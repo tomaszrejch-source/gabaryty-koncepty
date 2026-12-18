@@ -3,169 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transport Gabarytowy — Minimal (koncepcja 1)</title>
-<meta name="claude:search" content="Minimalistyczna koncepcja strony transportu ponadgabarytowego w ciemnym motywie z dużą typografią. Sekcje to usługi, tabor, zezwolenia i kontakt. Użytkownik przegląda ofertę i dzwoni albo pisze do firmy.">
-<meta name="description" content="Transport ponadgabarytowy i ponadnormatywny w Polsce i Europie. Firma transportowa od 2007 roku. Darmowa wycena.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Transport Gabarytowy — Ciemny ekran (koncepcja 1)</title>
+<meta name="description" content="Transport ponadgabarytowy w Polsce i w Europie. Działamy od 2007 roku. Darmowa wycena bez opłat.">
+<meta name="claude:search" content="Koncepcja 1: ciemna strona w stylu minimalnym z pełnoekranowym zdjęciem. Zakładki: usługi, tabor z listą zestawów, jak działamy, zezwolenia, pytania, darmowa wycena i kontakt.">
+<link rel="stylesheet" href="../fonts/instrument-sans/fonts.css">
 <link rel="stylesheet" href="../wspolne/wycena.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-odslon=".card,.step,.value,.limit,.row,.w-faq details">
+<body>
 
-<nav class="nav pad" id="nav">
-  <a class="brand" href="#top">Transport <b>Gabarytowy</b></a>
-  <ul>
-    <li><a href="#uslugi">Usługi</a></li>
-    <li><a href="#jak">Jak to działa</a></li>
-    <li><a href="#tabor">Tabor</a></li>
-    <li><a href="#dlaczego">Dlaczego my</a></li>
-    <li><a href="#zezwolenia">Zezwolenia</a></li>
-    <li><a href="#pytania">Pytania</a></li>
-    <li><a href="#kontakt">Kontakt</a></li>
-  </ul>
-  <a class="pill orange" href="#wycena">Darmowa wycena</a>
+<nav class="bar" id="nav" aria-label="Zakładki strony">
+  <a class="logo" href="#top">Transport Gabarytowy</a>
+  <div class="links">
+    <ul>
+      <li><a href="#uslugi">Usługi</a></li>
+      <li><a href="#tabor">Tabor</a></li>
+      <li><a href="#jak">Jak działamy</a></li>
+      <li><a href="#zezwolenia">Zezwolenia</a></li>
+      <li><a href="#pytania">Pytania</a></li>
+      <li><a href="#wycena">Wycena</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+  <a class="tel" href="tel:+48781654698">781 654 698</a>
 </nav>
 
-<header class="hero pad" id="top">
+<header class="hero" id="top">
+  <img class="hero-img" src="../img/28.jpg" alt="Łopaty wiatraka na naczepie na tle zielonego pola" fetchpriority="high">
   <div class="hero-in">
-    <p class="kicker">Od 2007 · Polska i cała Europa</p>
-    <h1>Ponadgabarytowy. To nasza robota.</h1>
-    <p class="lead">Zezwolenia, pilotaż, eskorta i darmowa wycena. Przewozimy maszyny, elementy wiatraków, zbiorniki i całe linie produkcyjne.</p>
+    <h1>Mamy moc do bycia najlepszymi.</h1>
+    <p class="lead">Transport ponadgabarytowy w Polsce i w całej Europie. Działamy od 2007 roku.</p>
     <div class="cta">
-      <a class="pill light" href="#wycena">Darmowa wycena</a>
-      <a class="pill line" href="tel:+48781654698">Zadzwoń teraz</a>
+      <a class="pill solid" href="#wycena">Darmowa wycena</a>
+      <a class="pill line" href="tel:+48781654698">+48 781 654 698</a>
     </div>
-    <div class="hero-numer"><form class="w-form w-numer" data-wycena aria-label="Zostaw numer – oddzwonimy">
-      <p class="w-numer-tyt">Nie masz czasu? Zostaw numer – oddzwonimy.</p><input type="hidden" name="opis" value="Prośba o oddzwonienie">
+    <form class="w-form w-numer hero-numer" data-wycena aria-label="Zostaw numer, oddzwonimy">
+      <p class="w-numer-tyt">Wolisz rozmowę? Zostaw numer, oddzwonimy.</p>
+      <input type="hidden" name="opis" value="Prośba o oddzwonienie">
       <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
       <label class="w-ukryj" for="h1-tel">Twój numer telefonu</label>
-      <div class="w-wiersz"><input id="h1-tel" name="telefon" type="tel" placeholder="Twój numer – oddzwonimy z wyceną"><button class="w-wyslij " type="submit">Oddzwońcie</button></div>
-    </form></div>
+      <div class="w-wiersz"><input id="h1-tel" name="telefon" type="tel" placeholder="Twój numer telefonu"><button class="w-wyslij" type="submit">Oddzwońcie</button></div>
+    </form>
   </div>
 </header>
 
-<div class="stats">
-  <div class="stats-in pad">
-    <div class="stat"><b>2007</b><span>od roku na rynku</span></div>
-    <div class="stat"><b data-licz="16">16</b><span>typów zestawów w flocie</span></div>
-    <div class="stat"><b data-licz="300" data-po=" t">300 t</b><span>ładowności zestawu</span></div>
-    <div class="stat"><b data-licz="2,55" data-po=" m">2,55 m</b><span>szerokość, od której ładunek jest ponadgabarytowy</span></div>
-  </div>
-</div>
-
-<section id="uslugi" class="pad" data-panel>
+<section id="uslugi" class="panel" data-panel aria-labelledby="h-uslugi">
   <div class="wrap">
-    <p class="eyebrow">Możliwości</p>
-    <h2>Co przewozimy</h2>
-    <p class="sub">Maszyny, elementy elektrowni wiatrowych i ładunki, które przekraczają dopuszczalne normy.</p>
-    <div class="cards">
-      <article class="card"><img src="../img/60.jpg" alt="Koparka na naczepie niskopodwoziowej"><div class="card-body"><h3>Maszyny budowlane</h3><p>Koparki, ładowarki, spycharki, kruszarki, żurawie i maszyny drogowe.</p></div></article>
-      <article class="card"><img src="../img/37.jpg" alt="Ciągnik gąsienicowy na niskopodwoziu"><div class="card-body"><h3>Maszyny rolnicze</h3><p>Kombajny, ciągniki, siewniki i opryskiwacze. Bezpiecznie i na czas.</p></div></article>
-      <article class="card"><img src="../img/19.jpg" alt="Łopata wiatraka na naczepie przy budynku"><div class="card-body"><h3>Elementy wiatraków</h3><p>Łopaty, segmenty wież i części elektrowni wiatrowych.</p></div></article>
-      <article class="card"><img src="../img/76.jpg" alt="Duży zbiornik na naczepie"><div class="card-body"><h3>Zbiorniki i silosy</h3><p>Zbiorniki, cysterny i silosy o dużych średnicach.</p></div></article>
-    </div>
-    <p class="eyebrow" style="margin-top:72px">Dodatkowe usługi</p>
-    <div class="tabor">
-      <div class="row"><h3>Relokacja fabryk</h3><p class="big">Linie i maszyny</p><p>Demontaż, transport i pomoc przy ustawieniu linii produkcyjnych.</p></div>
-      <div class="row"><h3>Maszyny leśne</h3><p class="big">Niskopodwozia</p><p>Harwestery, forwardery i rębaki przewozimy na niskopodwoziach.</p></div>
-      <div class="row"><h3>Jachty i łodzie</h3><p class="big">W kraju i za granicą</p><p>Jednostki pływające przewozimy z odpowiednim zabezpieczeniem na naczepie.</p></div>
-      <div class="row"><h3>Domy modułowe</h3><p class="big">Nietypowa szerokość</p><p>Domki, kontenery i obiekty dobieramy do wymiarów naczepy.</p></div>
-      <div class="row"><h3>Import z zagranicy</h3><p class="big">Anglia · Niemcy</p><p>Sprowadzamy maszyny z Anglii, Niemiec, Skandynawii i ze Wschodu.</p></div>
-    </div>
-  </div>
-  <div class="tasma" aria-hidden="true"><div class="tasma-in"><img src="../img/5.jpg" alt="" loading="lazy"><img src="../img/25.jpg" alt="" loading="lazy"><img src="../img/57.jpg" alt="" loading="lazy"><img src="../img/60.jpg" alt="" loading="lazy"><img src="../img/37.jpg" alt="" loading="lazy"><img src="../img/19.jpg" alt="" loading="lazy"><img src="../img/76.jpg" alt="" loading="lazy"><img src="../img/22.jpg" alt="" loading="lazy"><img src="../img/28.jpg" alt="" loading="lazy"><img src="../img/40.jpg" alt="" loading="lazy"><img src="../img/44.jpg" alt="" loading="lazy"><img src="../img/63.jpg" alt="" loading="lazy"><img src="../img/5.jpg" alt="" loading="lazy"><img src="../img/25.jpg" alt="" loading="lazy"><img src="../img/57.jpg" alt="" loading="lazy"><img src="../img/60.jpg" alt="" loading="lazy"><img src="../img/37.jpg" alt="" loading="lazy"><img src="../img/19.jpg" alt="" loading="lazy"><img src="../img/76.jpg" alt="" loading="lazy"><img src="../img/22.jpg" alt="" loading="lazy"><img src="../img/28.jpg" alt="" loading="lazy"><img src="../img/40.jpg" alt="" loading="lazy"><img src="../img/44.jpg" alt="" loading="lazy"><img src="../img/63.jpg" alt="" loading="lazy"></div></div>
-</section>
-
-<section id="jak" class="pad" data-panel>
-  <div class="wrap">
-    <p class="eyebrow">Jak działamy</p>
-    <h2>Od zapytania do dostawy</h2>
-    <div class="steps">
-      <div class="step"><b>01</b><h3>Zapytanie</h3><p>Wystarczy telefon albo formularz: wymiary, waga i trasa. Możesz zostawić sam numer, oddzwonimy.</p></div>
-      <div class="step"><b>02</b><h3>Darmowa wycena</h3><p>Dobieramy naczepę, planujemy przejazd i podajemy konkretną cenę. Bez opłat.</p></div>
-      <div class="step"><b>03</b><h3>Zezwolenia i eskorta</h3><p>Załatwiamy zezwolenia, objazd trasy, eskortę policji i ekspertyzy mostowe.</p></div>
-      <div class="step"><b>04</b><h3>Załadunek i dostawa</h3><p>Organizujemy załadunek, przewóz i rozładunek. Terminowo i bezpiecznie.</p></div>
-    </div>
-  </div>
-  <div class="band" role="img" aria-label="Konwój łopat wiatraków na zielonym polu">
-    <div class="band-in wrap"><p>Od 2007 roku wozimy ciężko.</p></div>
-  </div>
-</section>
-
-
-<section id="tabor" class="pad" data-panel>
-  <div class="wrap">
-    <p class="eyebrow">Tabor</p>
-    <h2>Naczepa do każdego ładunku</h2>
-    <p class="sub">Od niskopodwozi po zestawy modułowe 300 t. Typ dobieramy do masy i trasy.</p>
-    <div class="tabor">
-      <div class="row"><h3>Niskopodwozia i semi</h3><p class="big">25–70 t</p><p>Od dwóch do sześciu osi. Maszyny budowlane, rolnicze i leśne.</p></div>
-      <div class="row"><h3>Tiefbett i Kesselbrücke</h3><p class="big">48–100 t</p><p>Wysokie ładunki: zbiorniki, maszyny i transformatory.</p></div>
-      <div class="row"><h3>Zestawy modułowe</h3><p class="big">120–300 t</p><p>Najcięższe elementy. Zestaw dobieramy do masy i trasy.</p></div>
-      <div class="row"><h3>Naczepy standardowe</h3><p class="big">Firanka · BDE · Mega</p><p>Platforma 13,6 m, maszyny, stal i materiały budowlane.</p></div>
-      <div class="row"><h3>Materiały sypkie i płyny</h3><p class="big">Silos · Cysterna</p><p>Wywrotki, silosy i cysterny oraz pojazdy z żurawiem HDS.</p></div>
+    <h2 id="h-uslugi">Co przewozimy</h2>
+    <p class="sub">Od pojedynczej koparki po elementy całych zakładów. Każdy transport planujemy od początku do końca.</p>
+    <div class="tiles">
+      <article class="tile">
+        <img src="../img/49.jpg" alt="Żółty kombajn na czerwonej naczepie" loading="lazy">
+        <h3>Maszyny rolnicze</h3>
+        <p>Kombajny, ciągniki, siewniki, opryskiwacze – bezpiecznie i na czas.</p>
+        <a class="more" href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+      </article>
+      <article class="tile">
+        <img src="../img/69.jpg" alt="Żółta maszyna na niskopodwoziu" loading="lazy">
+        <h3>Maszyny leśne</h3>
+        <p>Harwestery, forwardery i rębaki na niskopodwoziach.</p>
+        <a class="more" href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+      </article>
+      <article class="tile">
+        <img src="../img/14.jpg" alt="Łopata wiatraka na naczepie przy domu" loading="lazy">
+        <h3>Elementy wiatraków</h3>
+        <p>Łopaty, segmenty wież i części elektrowni wiatrowych.</p>
+        <a class="more" href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+      </article>
+      <article class="tile">
+        <img src="../img/76.jpg" alt="Biały zbiornik na naczepie" loading="lazy">
+        <h3>Zbiorniki i silosy</h3>
+        <p>Zbiorniki, cysterny i silosy o dużych średnicach.</p>
+        <a class="more" href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+      </article>
+      <article class="tile">
+        <img src="../img/67.jpg" alt="Łódź motorowa na naczepie" loading="lazy">
+        <h3>Jachty i łodzie</h3>
+        <p>Ostrożny przewóz jednostek pływających w kraju i z zagranicy.</p>
+        <a class="more" href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+      </article>
+      <article class="tile">
+        <img src="../img/42.jpg" alt="Biały dom na niskopodwoziu" loading="lazy">
+        <h3>Domy modułowe</h3>
+        <p>Domki, kontenery i obiekty o nietypowej szerokości.</p>
+        <a class="more" href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+      </article>
+      <article class="tile">
+        <img src="../img/15.jpg" alt="Duży transformator na naczepie modułowej" loading="lazy">
+        <h3>Relokacja fabryk</h3>
+        <p>Linie produkcyjne i maszyny przemysłowe – od demontażu po ustawienie.</p>
+        <a class="more" href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+      </article>
+      <article class="tile">
+        <img src="../img/81.jpg" alt="Koparka na niskopodwoziu" loading="lazy">
+        <h3>Maszyny budowlane</h3>
+        <p>Koparki, ładowarki, spycharki, kruszarki, żurawie, wiertnice i maszyny drogowe.</p>
+        <a class="more" href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="dlaczego" class="pad" data-panel>
+<section id="tabor" class="panel" data-panel aria-labelledby="h-tabor">
   <div class="wrap">
-    <p class="eyebrow">Dlaczego my</p>
-    <h2>Robimy to od 2007 roku</h2>
-    <p class="sub">Każdy transport nienormatywny jest inny. Podchodzimy do niego indywidualnie i kompleksowo.</p>
-    <div class="values">
-      <div class="value"><b>01</b><h3>Doświadczenie</h3><p>Od 2007 roku. Każdy transport nienormatywny jest inny, więc podchodzimy do niego indywidualnie.</p></div>
-      <div class="value"><b>02</b><h3>Specjalistyczny tabor</h3><p>Od lat inwestujemy we własną flotę, od niskopodwozi po zestawy modułowe 300 t.</p></div>
-      <div class="value"><b>03</b><h3>Wykwalifikowana kadra</h3><p>Doświadczeni kierowcy, którzy specjalizują się w ładunkach niestandardowych.</p></div>
-      <div class="value"><b>04</b><h3>Formalności po naszej stronie</h3><p>Zezwolenia, objazd trasy, eskorta policji, ekspertyzy mostowe. Załatwiamy wszystko.</p></div>
-      <div class="value"><b>05</b><h3>Stały kontakt</h3><p>Jeden opiekun zlecenia i informacja na każdym etapie, od załadunku po rozładunek.</p></div>
-      <div class="value"><b>06</b><h3>Sieć kontaktów</h3><p>Kilkanaście lat w branży i sieć partnerów, dzięki której działamy szybko w całej Europie.</p></div>
+    <h2 id="h-tabor">Naczepa do każdego ładunku</h2>
+    <p class="sub">Od niskopodwozi po zestawy modułowe 300 t. Naczepę dobieramy do masy, wymiarów i trasy.</p>
+
+    <div class="naczepy">
+      <article class="naczepa">
+        <img src="../img/59.jpg" alt="Dwa ciągniki na niskopodwoziu" loading="lazy">
+        <div class="naczepa-in">
+          <h3>Ciągnik rolniczy</h3>
+          <dl>
+            <div><dt>Naczepa</dt><dd>Niskopodwozie 3–4 osie</dd></div>
+            <div><dt>Ładowność</dt><dd>do 45 t</dd></div>
+            <div><dt>Szerokość</dt><dd>do 3,0 m</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="naczepa">
+        <img src="../img/69.jpg" alt="Żółta maszyna na niskopodwoziu" loading="lazy">
+        <div class="naczepa-in">
+          <h3>Harwester</h3>
+          <dl>
+            <div><dt>Naczepa</dt><dd>Niskopodwozie 4-osiowe</dd></div>
+            <div><dt>Ładowność</dt><dd>do 48 t</dd></div>
+            <div><dt>Szerokość</dt><dd>do 3,0 m</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="naczepa">
+        <img src="../img/80.jpg" alt="Zbiornik na niskopodwoziowej naczepie" loading="lazy">
+        <div class="naczepa-in">
+          <h3>Zbiornik</h3>
+          <dl>
+            <div><dt>Naczepa</dt><dd>Tiefbett / Kesselbrücke</dd></div>
+            <div><dt>Ładowność</dt><dd>do 100 t</dd></div>
+            <div><dt>Szerokość</dt><dd>do 4,8 m</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="naczepa">
+        <img src="../img/89.jpg" alt="Duży niebieski element na niskopodwoziu modułowym" loading="lazy">
+        <div class="naczepa-in">
+          <h3>Twój ładunek?</h3>
+          <dl>
+            <div><dt>Naczepa</dt><dd>Dobierzemy za Ciebie</dd></div>
+            <div><dt>Ładowność</dt><dd>do 300 t</dd></div>
+            <div><dt>Zasięg</dt><dd>Cała Europa</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="podtytul">Cały tabor</h3>
+    <div class="tabela-wrap">
+      <table class="zestawy">
+        <caption class="sr-only">Zestawy transportowe: ładowność, szerokość i wysokość pokładu</caption>
+        <thead>
+          <tr><th scope="col">Zestaw</th><th scope="col">Ładowność</th><th scope="col">Szerokość</th><th scope="col">Wysokość pokładu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Semi-trailer 2-osiowy</td><td>25 t</td><td>2,75–3,40 m</td><td>0,9 m</td></tr>
+          <tr><td>Niskopodwozie 3-osiowe</td><td>32 t</td><td>2,5 m</td><td>1,05–1,25 m</td></tr>
+          <tr><td>Niskopodwozie 4-osiowe</td><td>45 t</td><td>2,5–3,0 m</td><td>0,9 m</td></tr>
+          <tr><td>Semi 4-osiowa, wysoki pokład</td><td>48 t</td><td>2,5 m</td><td>1,35 m</td></tr>
+          <tr><td>Tiefbett 4-osiowy</td><td>48 t</td><td>2,75–3,75 m</td><td>1,0 m</td></tr>
+          <tr><td>Tiefbett rozsuwany</td><td>48 t</td><td>2,85–3,84 m</td><td>0,9 m</td></tr>
+          <tr><td>Niskopodwozie 5-osiowe</td><td>60 t</td><td>2,5–3,0 m</td><td>0,9 m</td></tr>
+          <tr><td>Vario 5-osiowe poszerzane</td><td>60 t</td><td>2,75–3,25 m</td><td>1,0 m</td></tr>
+          <tr><td>Niskopodwozie 6-osiowe</td><td>70 t</td><td>3,0 m</td><td>0,94 m</td></tr>
+          <tr><td>Tiefbett z wózkiem</td><td>75 t</td><td>2,75–3,40 m</td><td>1,0 m</td></tr>
+          <tr><td>Vario Max 6-osiowe</td><td>80 t</td><td>2,75–3,20 m</td><td>0,94 m</td></tr>
+          <tr><td>Kesselbrücke</td><td>100 t</td><td>3,0–4,8 m</td><td>0,8–1,4 m</td></tr>
+          <tr><td>Zestaw modułowy 120 t</td><td>120 t</td><td>3,0–4,8 m</td><td>0,8–1,4 m</td></tr>
+          <tr><td>Moduły THP z wózkiem</td><td>160 t</td><td>3,0–3,5 m</td><td>0,8–1,4 m</td></tr>
+          <tr><td>Moduły THP 190 t</td><td>190 t</td><td>3,0–3,5 m</td><td>0,8–1,4 m</td></tr>
+          <tr><td>Zestaw modułowy 300 t</td><td>300 t</td><td>3,0–3,5 m</td><td>0,8–1,4 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="podtytul">Standardowy tabor</h3>
+    <ul class="std">
+      <li><span>Firanka / BDE</span><span>szer. 2,48 m, wys. 2,7 m</span></li>
+      <li><span>Mega</span><span>szer. 2,48 m, wys. 3,0 m</span></li>
+      <li><span>Firanka poszerzana</span><span>szer. 3,0 m, wys. 3,0 m</span></li>
+      <li><span>Platforma 13,6 m</span><span>szer. 2,48 m</span></li>
+      <li><span>Cysterna</span><span>szer. 2,48 m, wys. 2,7 m</span></li>
+      <li><span>Silos</span><span>szer. 2,48 m, wys. 2,7 m</span></li>
+      <li><span>Wywrotka</span><span>materiały sypkie</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="jak" class="panel" data-panel aria-labelledby="h-jak">
+  <div class="wrap">
+    <h2 id="h-jak">Od zapytania do dostawy</h2>
+    <p class="sub">Cztery etapy. Przez cały czas masz jednego opiekuna zlecenia.</p>
+    <ol class="kroki">
+      <li><span class="n">1</span><h3>Zapytanie</h3><p>Wystarczy telefon albo formularz – wymiary, waga i trasa. Możesz zostawić sam numer, oddzwonimy.</p></li>
+      <li><span class="n">2</span><h3>Darmowa wycena</h3><p>Dobieramy naczepę, planujemy przejazd i podajemy konkretną cenę – bez opłat.</p></li>
+      <li><span class="n">3</span><h3>Zezwolenia i eskorta</h3><p>Załatwiamy zezwolenia, objazd trasy, eskortę policji i ekspertyzy mostowe.</p></li>
+      <li><span class="n">4</span><h3>Załadunek i dostawa</h3><p>Organizujemy załadunek, przewóz i rozładunek – terminowo i bezpiecznie.</p></li>
+    </ol>
+
+    <h3 class="podtytul">Dlaczego my</h3>
+    <div class="wartosci">
+      <div><h3>Doświadczenie</h3><p>Od 2007 roku. Każdy transport nienormatywny jest inny – podchodzimy do niego indywidualnie i kompleksowo.</p></div>
+      <div><h3>Specjalistyczny tabor</h3><p>Od lat inwestujemy we własną flotę – od niskopodwozi po zestawy modułowe 300 t.</p></div>
+      <div><h3>Wykwalifikowana kadra</h3><p>Doświadczeni kierowcy specjalizujący się w przewozie ładunków niestandardowych.</p></div>
+      <div><h3>Formalności po naszej stronie</h3><p>Zezwolenia, objazd trasy, eskorta policji, ekspertyzy mostowe – załatwiamy wszystko.</p></div>
+      <div><h3>Stały kontakt</h3><p>Jeden opiekun zlecenia i informacja na każdym etapie – od załadunku po rozładunek.</p></div>
+      <div><h3>Sieć kontaktów</h3><p>Kilkanaście lat w branży i sieć partnerów, dzięki której działamy szybko w całej Europie.</p></div>
     </div>
   </div>
 </section>
 
-<section id="zezwolenia" class="pad" data-panel>
+<section id="zezwolenia" class="panel" data-panel aria-labelledby="h-zez">
   <div class="wrap">
-    <p class="eyebrow">Formalności</p>
-    <h2>Zezwolenia? Nasza głowa.</h2>
-    <p class="sub">Od tych wymiarów i masy ładunek jest ponadgabarytowy:</p>
-    <div class="limits">
-      <div class="limit"><b>16,5 m</b><span>długość (ciągnik z naczepą)</span></div>
-      <div class="limit"><b>4 m</b><span>wysokość</span></div>
-      <div class="limit"><b>2,55 m</b><span>szerokość</span></div>
-      <div class="limit"><b>40 t</b><span>masa całkowita</span></div>
-    </div>
-    <p class="note">Zezwolenia, objazd trasy, eskorta policji i ekspertyzy mostowe. Wszystko organizujemy za Ciebie.</p>
+    <h2 id="h-zez">Zezwolenia załatwiamy za Ciebie.</h2>
+    <p class="sub">Ładunek jest ponadgabarytowy, gdy przekracza którykolwiek z tych parametrów.</p>
+    <dl class="granice">
+      <div><dt>Długość zestawu z ciągnikiem i naczepą</dt><dd>16,5 m</dd></div>
+      <div><dt>Wysokość</dt><dd>4 m</dd></div>
+      <div><dt>Szerokość</dt><dd>2,55 m</dd></div>
+      <div><dt>Masa całkowita</dt><dd>40 t</dd></div>
+    </dl>
+    <ul class="punkty">
+      <li>Zezwolenia kategorii I–VII</li>
+      <li>Objazd i analiza trasy</li>
+      <li>Pilotowanie i eskorta</li>
+      <li>Załadunek i zabezpieczenie ładunku</li>
+      <li>Polska i cała Europa</li>
+    </ul>
+    <p class="note">Przed przejazdem weryfikujemy trasę: wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Gdy przepisy tego wymagają, zapewniamy pilotaż, a przy największych gabarytach – eskortę policji.</p>
+    <p class="note"><a href="#wycena">Podaj wymiary w formularzu</a>, a sprawdzimy, czy ładunek wymaga zezwolenia.</p>
   </div>
 </section>
 
-<section id="pytania" class="pad" data-panel>
+<section id="pytania" class="panel" data-panel aria-labelledby="h-pyt">
   <div class="wrap">
-    <p class="eyebrow">Pytania</p>
-    <h2>Najczęściej pytają o to</h2>
-    <p class="sub">Krótkie odpowiedzi. Każdy przejazd i tak wyceniamy osobno.</p>
-    <div class="values">
-      <div class="value"><b>01</b><h3>Kiedy ładunek jest ponadgabarytowy?</h3><p>Gdy przekracza 16,5 m długości zestawu, 2,55 m szerokości, 4 m wysokości albo 40 t masy całkowitej.</p></div>
-      <div class="value"><b>02</b><h3>Kto wydaje zezwolenie?</h3><p>Zarządca drogi. Na drogach krajowych to GDDKiA. Formalności załatwiamy za Ciebie.</p></div>
-      <div class="value"><b>03</b><h3>Czy pilot i eskorta są zawsze potrzebne?</h3><p>Nie zawsze. Zależy od wymiarów i trasy. Zabezpieczenie dobieramy przy wycenie.</p></div>
-      <div class="value"><b>04</b><h3>Ile kosztuje wycena?</h3><p>Nic. Wycena jest bezpłatna. Wypełnij formularz albo zadzwoń.</p></div>
-      <div class="value"><b>05</b><h3>Czy przewozicie maszyny z zagranicy?</h3><p>Tak, regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu.</p></div>
-      <div class="value"><b>06</b><h3>Jak szybko dostanę odpowiedź?</h3><p>Odezwiemy się najszybciej, jak to możliwe. Pilne sprawy załatwisz telefonem.</p></div>
+    <h2 id="h-pyt">Najczęstsze pytania</h2>
+    <p class="sub">Krótkie odpowiedzi. Każde zlecenie wyceniamy osobno.</p>
+    <div class="pytania">
+      <div><h3>Kiedy ładunek jest ponadgabarytowy?</h3><p>Gdy przekracza którykolwiek z parametrów: długość 16,5 m (ciągnik z naczepą), szerokość 2,55 m, wysokość 4 m lub masę całkowitą 40 t. Wtedy potrzebna jest specjalna naczepa i zezwolenia – i tym właśnie się zajmujemy.</p></div>
+      <div><h3>Co przewozicie?</h3><p>Maszyny budowlane, rolnicze, leśne, produkcyjne i przemysłowe, pojazdy cięższe niż dopuszczalne normy, jachty i łodzie, elementy elektrowni wiatrowych, zbiorniki oraz wyposażenie całych fabryk.</p></div>
+      <div><h3>Czy załatwiacie zezwolenia i formalności?</h3><p>Tak. Planujemy przewóz od początku do końca, razem z zezwoleniami, objazdem trasy, eskortą policji i ekspertyzami mostowymi.</p></div>
+      <div><h3>Kto wydaje zezwolenie?</h3><p>W zależności od kategorii – starosta, naczelnik urzędu celno-skarbowego albo Generalny Dyrektor Dróg Krajowych i Autostrad. Przygotowujemy i składamy wnioski za klienta.</p></div>
+      <div><h3>Czy przewozicie maszyny z zagranicy?</h3><p>Tak – regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu, a dzięki sieci partnerów działamy w całej Europie.</p></div>
+      <div><h3>Ile kosztuje wycena?</h3><p>Nic. Wypełnij formularz albo zadzwoń – podamy wstępną wycenę zlecenia.</p></div>
+      <div><h3>Czy pracujecie z klientami indywidualnymi?</h3><p>Tak. Współpracują z nami zarówno duże firmy, jak i klienci indywidualni.</p></div>
     </div>
   </div>
 </section>
 
-<section id="wycena" class="pad" data-panel>
+<section id="wycena" class="panel" data-panel aria-labelledby="h-wyc">
   <div class="wrap">
-    <p class="eyebrow">Darmowa wycena</p>
-    <h2>Opisz ładunek. Resztą zajmiemy się my.</h2>
-    <p class="sub">Wymiary, masa i trasa. Nie wiesz wszystkiego? Wystarczy numer telefonu.</p>
+    <h2 id="h-wyc">Opisz ładunek. Resztą zajmiemy się my.</h2>
+    <p class="sub">Zaczynamy od wymiarów i masy ładunku oraz adresów załadunku i rozładunku. Wystarczy sam numer telefonu.</p>
     <div class="w-uklad">
       <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
         <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
-        <fieldset class="w-sekcja"><legend>01 · Ładunek</legend>
+        <fieldset class="w-sekcja"><legend>1. Ładunek</legend>
           <p class="w-etykieta">Rodzaj ładunku</p>
           <div class="w-chipy" role="radiogroup" aria-label="Rodzaj ładunku">
             <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna budowlana"><span>Maszyna budowlana</span></label>
@@ -179,31 +279,34 @@
             <label class="w-chip"><input type="radio" name="rodzaj" value="Inny ładunek"><span>Inny ładunek</span></label>
           </div>
           <div class="w-siatka">
-            <label>Co przewozimy<input name="opis" placeholder="np. koparka CAT 336"></label>
+            <label>Co przewozimy<input name="opis" placeholder="np. koparka 30 t"></label>
           </div>
           <div class="w-siatka w-4">
             <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
             <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
             <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
-            <label>Waga (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
+            <label>Masa (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
           </div>
         </fieldset>
-        <fieldset class="w-sekcja"><legend>02 · Trasa</legend>
+        <fieldset class="w-sekcja"><legend>2. Trasa</legend>
           <div class="w-siatka">
             <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
             <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
           </div>
           <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
         </fieldset>
-        <fieldset class="w-sekcja"><legend>03 · Kontakt</legend>
+        <fieldset class="w-sekcja"><legend>3. Kontakt</legend>
           <div class="w-siatka">
-            <label><span>Telefon <span class="w-gw">*</span></span><input id="k1-wtel" name="telefon" type="tel" placeholder="600 100 200" required></label>
+            <div class="w-pole">
+              <label for="k1-tel">Telefon <span class="w-gw">*</span></label>
+              <input id="k1-tel" name="telefon" type="tel" placeholder="600 100 200" required>
+            </div>
             <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
           </div>
-          <label>Imię i nazwisko / firma<input name="imie" autocomplete="name"></label>
-          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem…"></textarea></label>
+          <label>Imię i nazwisko albo firma<input name="imie" autocomplete="name"></label>
+          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem"></textarea></label>
         </fieldset>
-        <button class="w-wyslij" type="submit">Wyślij zapytanie →</button>
+        <button class="w-wyslij" type="submit">Wyślij zapytanie</button>
         <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
       </form>
       <aside class="w-bok">
@@ -211,72 +314,64 @@
         <ol>
           <li><div><b>Oddzwaniamy</b><span>Dopytamy o ładunek i trasę.</span></div></li>
           <li><div><b>Dobieramy zestaw</b><span>Naczepa, zezwolenia, eskorta i trasa przejazdu.</span></div></li>
-          <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat i zobowiązań.</span></div></li>
+          <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat.</span></div></li>
         </ol>
-        <span>Wolisz od razu porozmawiać?</span>
+        <p class="w-dalej">Wolisz od razu porozmawiać?</p>
         <a class="w-tel" href="tel:+48781654698">+48 781 654 698</a>
       </aside>
     </div>
   </div>
 </section>
 
-<section id="kontakt" class="pad" data-panel>
+<section id="kontakt" class="panel" data-panel aria-labelledby="h-kon">
   <div class="wrap">
-    <p class="eyebrow">Kontakt</p>
-    <h2>Zadzwoń albo napisz.</h2>
-    <div class="contact-rows">
-      <a class="krow" href="tel:+48781654698"><span>Telefon</span><b>+48 781 654 698</b></a>
+    <h2 id="h-kon">Zadzwoń albo napisz.</h2>
+    <a class="big-tel" href="tel:+48781654698">+48 781 654 698</a>
+    <div class="krows">
       <a class="krow" href="mailto:biuro@transportgabarytowy.pl"><span>E-mail</span><b>biuro@transportgabarytowy.pl</b></a>
-      <div class="krow"><span>Adres</span><b>ul. Zawiła 65<br>05-825 Kraków</b></div>
-    </div>
-    <div class="contact-cta">
-      <a class="pill light" href="tel:+48781654698">Zadzwoń teraz</a>
-      <a class="pill line" href="#wycena">Darmowa wycena</a>
+      <a class="krow" href="#wycena"><span>Wycena</span><b>Bezpłatna</b></a>
     </div>
   </div>
 </section>
 
-<footer class="pad">
-  <div class="wrap">
-    <div><b>Transport Gabarytowy</b><br>Mamy moc do bycia najlepszymi.<br>Firma transportowa. Transport ponadgabarytowy w Polsce i całej Europie od 2007 roku.</div>
-    <div>transportgabarytowy.pl<br><a href="../index.html" style="color:var(--acc)">← Wszystkie wersje</a></div>
+<footer>
+  <div class="wrap foot">
+    <span>Transport Gabarytowy</span>
+    <a href="../index.html">Wszystkie wersje</a>
   </div>
 </footer>
 
 <script>
-  (function () {
-    var nav = document.getElementById('nav');
-    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-</script>
-<script>
 (function () {
-  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('#nav ul a[href^="#"]'));
-  var nav = document.getElementById('nav');
+  var bar = document.getElementById('nav');
+  function stan() { bar.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', stan, { passive: true });
+  stan();
 
+  var panele = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var karty = Array.prototype.slice.call(document.querySelectorAll('#nav ul a[href^="#"]'));
+
+  // pokazuje tylko jedną zakładkę (sekcję) naraz; startowo „Usługi”
   function pokaz() {
     var nazwa = (location.hash || '').slice(1);
-    var aktywny = panels.filter(function (p) { return p.id === nazwa; })[0] || panels[0];
-    panels.forEach(function (p) { p.hidden = p !== aktywny; });
-    tabs.forEach(function (t) {
-      if (t.getAttribute('href') === '#' + aktywny.id) t.setAttribute('aria-current', 'page');
-      else t.removeAttribute('aria-current');
+    var aktywny = panele.filter(function (p) { return p.id === nazwa; })[0] || panele[0];
+    panele.forEach(function (p) { p.hidden = p !== aktywny; });
+    karty.forEach(function (k) {
+      if (k.getAttribute('href') === '#' + aktywny.id) k.setAttribute('aria-current', 'page');
+      else k.removeAttribute('aria-current');
     });
+    return aktywny;
   }
-
+  function doPanelu(p) {
+    var y = p.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 12;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
   window.addEventListener('hashchange', function () {
     if (location.hash === '#top') { window.scrollTo(0, 0); return; }
-    pokaz();
-    var aktywny = document.querySelector('[data-panel]:not([hidden])');
-    if (aktywny) {
-      var y = aktywny.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-    }
+    doPanelu(pokaz());
   });
-  pokaz();
+  var start = pokaz();
+  if (location.hash && location.hash !== '#top') requestAnimationFrame(function () { doPanelu(start); });
 })();
 </script>
 <script src="../wspolne/wycena.js" defer></script>

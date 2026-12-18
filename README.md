@@ -1,30 +1,37 @@
 # Transport Gabarytowy – 5 koncepcji strony
 
-Pięć statycznych wersji strony (HTML i CSS, bez frameworka). Każda leży w osobnym folderze, a `index.html` w katalogu głównym to spis wersji.
+Pięć statycznych wersji strony: HTML, CSS i zwykły JavaScript, bez frameworka. `index.html` w katalogu głównym to spis wersji.
 
-| Folder | Koncepcja | Zakładki i sekcje | Najważniejsze |
+| Folder | Koncepcja | Zakładki | Najważniejsze |
 |---|---|---|---|
-| `1-minimal/` | Minimal w stylu Starlink | Usługi, Jak to działa, Tabor, Dlaczego my, Zezwolenia, Kontakt | Ciemny start na pełnym zdjęciu, liczby, wycena w trzech kliknięciach |
-| `2-kalkulator/` | Kalkulator | Kalkulator, Co wozimy, Jak liczymy cenę, FAQ, Kontakt | Sprawdzenie ładunku (długość, szerokość, wysokość, masa), gotowa wiadomość e-mail |
-| `3-tabor/` | Tabor jak katalog | Katalog, filtry ładunków, Lista zestawów, Kontakt | Filtry (maszyny, ciężkie, płyny i sypkie itd.), pełna lista z ładownością, standard osobno |
-| `4-galeria/` | Galeria transportów | Galeria, filtry po typie ładunku, Kontakt | 35 zdjęć, podgląd na pełny ekran (strzałki, Esc) |
-| `5-poradnik/` | Poradnik | Co to jest, Kiedy zezwolenie, Jak wygląda przewóz, Zezwolenia, Eskorta i pilotaż, Od czego zależy cena, Najczęstsze pytania, Kontakt | Spis treści z boku, pięć kroków, cztery limity, pytania i odpowiedzi |
+| `1-minimal/` | Ciemny ekran | Usługi, Tabor, Jak działamy, Zezwolenia, Pytania, Wycena, Kontakt | Pełnoekranowe zdjęcie, jedna sekcja naraz, „zostaw numer” na starcie |
+| `2-kalkulator/` | Plac | Kalkulator, Co wozimy, Cena, Pytania, Wycena, Kontakt | Trzy kroki: rodzaj ładunku, wymiary, dane; wynik i gotowy e-mail |
+| `3-tabor/` | Lista zestawów | Tabor, Standardowy tabor, Usługi, Zezwolenia, Wycena, Kontakt | Szesnaście zestawów z tonażem, filtry grup, zdjęcie grupy zmienia się po najechaniu |
+| `4-galeria/` | Ściana zdjęć | Wszystkie, sześć kategorii z licznikami, Usługi, Wycena, Kontakt | 35 zdjęć z podpisami, powiększenie ze strzałkami i Escape |
+| `5-poradnik/` | Rysunek | Osiem rozdziałów z numerami, Wycena, Kontakt | Spis treści z boku, rysunek z wymiarami, pięć kroków przewozu |
 
-## Wspólne dla wszystkich wersji (`wspolne/`)
+## Wspólne (`wspolne/`)
 
-- **Darmowa wycena** – osobna zakładka z pełnym formularzem (ładunek, trasa, kontakt) i „Zostaw numer – oddzwonimy” na starcie strony.
-- **Numer telefonu**: polski numer musi mieć 9 cyfr (+48 można dopisać), zagraniczny z kierunkowym. Przy złym numerze strona przewija do pola, ustawia w nim kursor i pisze przy nim, czego brakuje („6 z 9 cyfr”). Po wyjściu z pola numer zapisuje się jako 600 100 200.
-- Zapytania idą do `wycena.php` na transportgabarytowy.pl (jak formularz na stronie); gdy się nie uda – link do wysłania e-mailem.
-- Liczby liczą się przy przewinięciu, sekcje pojawiają się płynnie, na telefonie stały pasek „Zadzwoń / Darmowa wycena”.
+- `wycena.js` i `wycena.css` są używane przez wszystkie pięć wersji.
+- Każdy formularz ma pole `telefon`. Przy złym numerze skrypt pokazuje, czego brakuje, i przewija do pola.
+- Zapytania idą na `wycena.php` w transportgabarytowy.pl. Gdy wysyłka się nie uda, pokazuje się link do wysłania e-mailem.
+- Na telefonie pojawia się pasek „Zadzwoń / Darmowa wycena”.
+
+## Czcionki
+
+- Czcionki są w `fonts/` i ładują się z własnych plików. Google Fonts nie są używane.
+- Każdy folder ma `LICENSE.txt` (SIL Open Font License).
+- Foldery: `instrument-sans`, `archivo`, `barlow-condensed`, `barlow`, `literata`, `schibsted-grotesk`.
 
 ## Jak obejrzeć
 
-- Lokalnie: otwórz `index.html` w przeglądarce.
-- Na GitHub Pages: w repozytorium wejdź w Settings → Pages, wybierz gałąź `main` i folder `/ (root)`.
+- Lokalnie: uruchom `python3 -m http.server` w tym folderze i otwórz `http://localhost:8000`.
+- GitHub Pages: Settings → Pages, gałąź `main`, folder `/ (root)`.
 
-## Uwagi przed publikacją
+## Uwagi przed wyborem
 
-- Dane kontaktowe i zestawy (ładowność, osie) pochodzą z repozytorium strony transportgabarytowy.pl. Przed publikacją sprawdź je z aktualną stroną.
-- Zdjęcia wyglądają na zewnętrzne. Przed publikacją potwierdź prawa do każdego z nich.
-- Czcionki Inter i Oswald ładują się z Google Fonts. Bez dostępu do tej usługi strona używa czcionek zastępczych.
-- Limity ponadgabarytowe (16,5 m, 2,55 m, 4 m, 40 t) są podane według GDDKiA, tak jak na stronie firmy.
+- Zdjęcia w `img/` (40 plików) pochodzą z przesłanego zestawu. Prawa do nich nie są potwierdzone.
+- Adres firmy nie jest na żadnej stronie. Adres z repozytorium transportgabarytowy.pl ma kod pocztowy, który nie pasuje do Krakowa. Do sprawdzenia.
+- Skrypt wymaga 9 cyfr w polskim numerze. Na transportgabarytowy.pl reguła jest inna (7 cyfr). Do uzgodnienia.
+- Limity 16,5 m, 2,55 m, 4 m i 40 t są podane według GDDKiA, tak jak na stronie firmy.
+- Ładowność i wymiary zestawów pochodzą z `lib/dane.ts` w repozytorium strony.

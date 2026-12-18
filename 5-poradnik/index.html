@@ -4,297 +4,317 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transport Gabarytowy — Poradnik (koncepcja 5)</title>
-<meta name="claude:search" content="Koncepcja strony w formie poradnika o transporcie ponadgabarytowym. Opisuje, czym jest taki przewóz, kiedy potrzebne jest zezwolenie, jak wygląda przejazd, jakie usługi wchodzą w zlecenie i od czego zależy cena. Użytkownik czyta rozdział po rozdziale i przechodzi do kalkulatora albo kontaktu.">
-<meta name="description" content="Poradnik transportu ponadgabarytowego: kiedy są potrzebne zezwolenia, jak wygląda przewóz, eskorta, usługi i od czego zależy cena.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Poradnik o transporcie ponadgabarytowym: kiedy ładunek jest ponadgabarytowy, jak wygląda przewóz, zezwolenia, eskorta i cena. Działamy od 2007 roku.">
+<meta name="claude:search" content="Koncepcja 5: poradnik w formie rozdziałów z numerami, spisem treści z boku i rysunkiem pojazdu z wymiarami. Jeden rozdział naraz, wycena i kontakt na końcu.">
+<link rel="stylesheet" href="../fonts/literata/fonts.css">
 <link rel="stylesheet" href="../wspolne/wycena.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-odslon=".sec2 > *,.w-faq details">
+<body>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="brand" href="#top">Transport <span>Gabarytowy</span></a>
-    <a class="btn btn-dark" href="tel:+48781654698">Zadzwoń</a>
+<div class="postep" aria-hidden="true"><i id="postep-i"></i></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#co">Transport Gabarytowy</a>
+    <a class="tel" href="tel:+48781654698">781 654 698</a>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Poradnik</p>
-    <h1>Transport ponadgabarytowy – jak to działa</h1>
-    <p class="lead">Krok po kroku: kiedy potrzebujesz zezwolenia, jak wygląda przewóz i od czego zależy cena. Bez żargonu.</p>
-    <div class="hero-numer"><form class="w-form w-numer" data-wycena aria-label="Zostaw numer – oddzwonimy">
-      <p class="w-numer-tyt">Masz konkretny ładunek? Zostaw numer – oddzwonimy.</p><input type="hidden" name="opis" value="Prośba o oddzwonienie">
-      <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
-      <label class="w-ukryj" for="h5-tel">Twój numer telefonu</label>
-      <div class="w-wiersz"><input id="h5-tel" name="telefon" type="tel" placeholder="Twój numer – oddzwonimy z wyceną"><button class="w-wyslij " type="submit">Oddzwońcie</button></div>
-    </form></div>
-  </div>
-</section>
+<div class="wrap poradnik">
+  <nav class="toc" aria-label="Spis treści">
+    <p class="toc-tyt">Spis treści</p>
+    <ol>
+      <li><a href="#co"><span class="nr">01</span> Co to jest</a></li>
+      <li><a href="#kiedy"><span class="nr">02</span> Kiedy ładunek jest ponadgabarytowy</a></li>
+      <li><a href="#przewoz"><span class="nr">03</span> Przewóz krok po kroku</a></li>
+      <li><a href="#zezwolenia"><span class="nr">04</span> Zezwolenia i formalności</a></li>
+      <li><a href="#eskorta"><span class="nr">05</span> Pilotaż i eskorta</a></li>
+      <li><a href="#cena"><span class="nr">06</span> Ile to kosztuje</a></li>
+      <li><a href="#uslugi"><span class="nr">07</span> Co przewozimy</a></li>
+      <li><a href="#faq"><span class="nr">08</span> Pytania i odpowiedzi</a></li>
+      <li><a href="#wycena">Wycena</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ol>
+  </nav>
 
-<div class="wrap">
-  <div class="guide">
+  <main class="rozdzialy">
 
-    <aside class="toc">
-      <p>W tym poradniku</p>
-      <ol>
-        <li><a href="#co">Co to jest</a></li>
-        <li><a href="#kiedy">Kiedy potrzebne zezwolenie</a></li>
-        <li><a href="#przewoz">Jak wygląda przewóz</a></li>
-        <li><a href="#zezwolenia">Zezwolenia</a></li>
-        <li><a href="#eskorta">Eskorta i pilotaż</a></li>
-        <li><a href="#cena">Od czego zależy cena</a></li>
-        <li><a href="#uslugi">Usługi</a></li>
-        <li><a href="#faq">Najczęstsze pytania</a></li>
-        <li><a href="#wycena">Darmowa wycena</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+    <section id="co" class="sec2" data-panel aria-labelledby="h-co">
+      <p class="nr">01</p>
+      <h2 id="h-co">Co to jest transport ponadgabarytowy</h2>
+      <p>To przewóz ładunku, który nie mieści się w normalnych wymiarach i masie ciężarówki. Takie zlecenia wymagają specjalnej naczepy, zezwoleń i często pilota.</p>
+      <p>Od 2007 roku przewozimy maszyny budowlane, rolnicze i leśne, elementy wiatraków, zbiorniki, jachty, domy modułowe i wyposażenie fabryk.</p>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#kiedy">Dalej: Kiedy ładunek jest ponadgabarytowy</a>
+      </nav>
+    </section>
+
+    <section id="kiedy" class="sec2" data-panel aria-labelledby="h-kiedy">
+      <p class="nr">02</p>
+      <h2 id="h-kiedy">Kiedy ładunek jest ponadgabarytowy</h2>
+      <p>Ładunek jest ponadgabarytowy, gdy przekracza którykolwiek z tych parametrów. Wymiary dotyczą zestawu z ciągnikiem i naczepą.</p>
+      <dl class="granice">
+        <div><dt>Długość</dt><dd>16,5 m</dd></div>
+        <div><dt>Wysokość</dt><dd>4 m</dd></div>
+        <div><dt>Szerokość</dt><dd>2,55 m</dd></div>
+        <div><dt>Masa całkowita</dt><dd>40 t</dd></div>
+      </dl>
+      <figure class="rysunek">
+        <svg viewBox="0 0 700 316" role="img" aria-labelledby="rys-t rys-o">
+          <title id="rys-t">Zestaw z ładunkiem z boku i z przodu</title>
+          <desc id="rys-o">Długość zestawu 16,5 m, wysokość 4 m, szerokość 2,55 m.</desc>
+          <line x1="20" y1="258" x2="690" y2="258" stroke="#D7DAD5" stroke-width="2"/>
+          <g fill="none" stroke="#17202A" stroke-width="2">
+            <rect x="30" y="176" width="120" height="50"/>
+            <rect x="112" y="150" width="38" height="26"/>
+            <rect x="150" y="226" width="375" height="12"/>
+            <circle cx="62" cy="244" r="14"/>
+            <circle cx="126" cy="244" r="14"/>
+            <circle cx="200" cy="244" r="14"/>
+            <circle cx="230" cy="244" r="14"/>
+            <circle cx="470" cy="244" r="14"/>
+            <circle cx="500" cy="244" r="14"/>
+          </g>
+          <rect x="190" y="138" width="335" height="88" fill="#E3E8E4" stroke="#17202A" stroke-width="2"/>
+          <rect x="600" y="138" width="77" height="120" fill="#E3E8E4" stroke="#17202A" stroke-width="2"/>
+          <g fill="none" stroke="#0E6A73" stroke-width="1.5">
+            <line x1="30" y1="106" x2="525" y2="106"/>
+            <line x1="30" y1="97" x2="30" y2="115"/>
+            <line x1="525" y1="97" x2="525" y2="115"/>
+            <line x1="552" y1="138" x2="552" y2="258"/>
+            <line x1="544" y1="138" x2="560" y2="138"/>
+            <line x1="544" y1="258" x2="560" y2="258"/>
+            <line x1="600" y1="280" x2="677" y2="280"/>
+            <line x1="600" y1="272" x2="600" y2="288"/>
+            <line x1="677" y1="272" x2="677" y2="288"/>
+          </g>
+          <g fill="#0E6A73" font-family="Literata, Georgia, serif" font-size="17">
+            <text x="277" y="96" text-anchor="middle">16,5 m</text>
+            <text x="566" y="202">4 m</text>
+            <text x="638" y="306" text-anchor="middle">2,55 m</text>
+          </g>
+          <g fill="#5B6573" font-family="Literata, Georgia, serif" font-size="15">
+            <text x="30" y="132">z boku</text>
+            <text x="600" y="128">z przodu</text>
+          </g>
+        </svg>
+        <figcaption>Rysunek poglądowy, nie w skali.</figcaption>
+      </figure>
+      <p class="uwaga">Gdy któryś z tych parametrów jest przekroczony, potrzebne są zezwolenia i specjalna naczepa. Sprawdzimy to za Ciebie w wycenie.</p>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#co">Wcześniej: Co to jest</a>
+        <a href="#przewoz">Dalej: Przewóz krok po kroku</a>
+      </nav>
+    </section>
+
+    <section id="przewoz" class="sec2" data-panel aria-labelledby="h-przewoz">
+      <p class="nr">03</p>
+      <h2 id="h-przewoz">Przewóz krok po kroku</h2>
+      <ol class="kroki">
+        <li><span class="nr">1</span><div><h3>Zapytanie</h3><p>Wymiary, masa, trasa i termin załadunku. Wystarczy telefon albo formularz.</p></div></li>
+        <li><span class="nr">2</span><div><h3>Wycena</h3><p>Dobieramy naczepę i podajemy konkretną cenę, bez opłat.</p></div></li>
+        <li><span class="nr">3</span><div><h3>Zezwolenia i trasa</h3><p>Składamy wnioski i sprawdzamy trasę: wiadukty, mosty, ronda i zwężenia.</p></div></li>
+        <li><span class="nr">4</span><div><h3>Pilot albo eskorta</h3><p>Gdy przepisy tego wymagają, zapewniamy pilota albo eskortę policji.</p></div></li>
+        <li><span class="nr">5</span><div><h3>Załadunek i dostawa</h3><p>Organizujemy załadunek, przewóz i rozładunek. Przez cały czas jest jeden opiekun zlecenia.</p></div></li>
       </ol>
-    </aside>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#kiedy">Wcześniej: Kiedy ładunek jest ponadgabarytowy</a>
+        <a href="#zezwolenia">Dalej: Zezwolenia i formalności</a>
+      </nav>
+    </section>
 
-    <div class="content">
+    <section id="zezwolenia" class="sec2" data-panel aria-labelledby="h-zez">
+      <p class="nr">04</p>
+      <h2 id="h-zez">Zezwolenia i formalności</h2>
+      <p>W zależności od kategorii zezwolenie wydaje starosta, naczelnik urzędu celno-skarbowego albo Generalny Dyrektor Dróg Krajowych i Autostrad. Kategorie są od I do VII.</p>
+      <p>Wnioski przygotowujemy i składamy za klienta. Przed przejazdem sprawdzamy trasę: wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi.</p>
+      <ul class="punkty">
+        <li>Zezwolenia kategorii I–VII</li>
+        <li>Objazd i analiza trasy</li>
+        <li>Ekspertyzy mostowe</li>
+        <li>Załadunek i zabezpieczenie ładunku</li>
+      </ul>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#przewoz">Wcześniej: Przewóz krok po kroku</a>
+        <a href="#eskorta">Dalej: Pilotaż i eskorta</a>
+      </nav>
+    </section>
 
-      <section class="sec2" id="co" data-panel>
-        <span class="n">01</span>
-        <h2>Co to jest</h2>
-        <p>Transport ponadgabarytowy to przewóz ładunku, który przekracza dopuszczalne wymiary albo masę zestawu. Takiego ładunku nie zawieziesz zwykłą naczepą. Potrzebny jest specjalistyczny tabor, zezwolenia i zabezpieczenie na drodze.</p>
-        <p>Najczęściej wozimy maszyny budowlane i rolnicze, łopaty wiatraków, zbiorniki, jachty, domy modułowe i wyposażenie fabryk.</p>
-      </section>
+    <section id="eskorta" class="sec2" data-panel aria-labelledby="h-esk">
+      <p class="nr">05</p>
+      <h2 id="h-esk">Pilotaż i eskorta</h2>
+      <figure class="zdjecie">
+        <img src="../img/43.jpg" alt="Żółty pojazd towarzyszący przy szarym zbiorniku" loading="lazy">
+        <figcaption>Pojazd towarzyszący przy zbiorniku.</figcaption>
+      </figure>
+      <p>Przy największych ładunkach zapewniamy pilotaż i eskortę policji, gdy przepisy tego wymagają. Dobieramy je do trasy i wymiarów ładunku.</p>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#zezwolenia">Wcześniej: Zezwolenia i formalności</a>
+        <a href="#cena">Dalej: Ile to kosztuje</a>
+      </nav>
+    </section>
 
-      <section class="sec2" id="kiedy" data-panel>
-        <span class="n">02</span>
-        <h2>Kiedy potrzebne zezwolenie</h2>
-        <p>Wystarczy, że jeden parametr przekracza normę, i ładunek jest ponadgabarytowy. Sprawdź cztery liczby:</p>
-        <div class="limits">
-          <div class="limit"><b>16,5 m</b><span>długość zestawu, czyli ciągnik z naczepą</span></div>
-          <div class="limit"><b>2,55 m</b><span>szerokość z ładunkiem</span></div>
-          <div class="limit"><b>4 m</b><span>wysokość z ładunkiem</span></div>
-          <div class="limit"><b>40 t</b><span>masa całkowita zestawu</span></div>
-        </div>
-        <p class="note">Limity dla Polski według GDDKiA. Nie masz pewności? <a href="../2-kalkulator/index.html">Sprawdź ładunek w kalkulatorze</a> albo zadzwoń.</p>
-      </section>
+    <section id="cena" class="sec2" data-panel aria-labelledby="h-cena">
+      <p class="nr">06</p>
+      <h2 id="h-cena">Ile to kosztuje</h2>
+      <p>Cena zależy od kilku spraw:</p>
+      <ul class="punkty">
+        <li>wymiarów i masy ładunku</li>
+        <li>długości trasy</li>
+        <li>rodzaju zezwolenia</li>
+        <li>tego, czy potrzebny jest pilot albo eskorta</li>
+      </ul>
+      <p>Wycena jest bezpłatna. Wypełnij formularz albo zadzwoń, a podamy wstępną cenę zlecenia.</p>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#eskorta">Wcześniej: Pilotaż i eskorta</a>
+        <a href="#uslugi">Dalej: Co przewozimy</a>
+      </nav>
+    </section>
 
-      <section class="sec2" id="przewoz" data-panel>
-        <span class="n">03</span>
-        <h2>Jak wygląda przewóz</h2>
-        <p>Od pytania do rozładunku to pięć kroków. Na każdym etapie masz jednego opiekuna zlecenia.</p>
-        <ol class="steps">
-          <li><span class="dot">1</span><h3>Zapytanie</h3><p>Podaj rodzaj ładunku, wymiary, masę i trasę. Wystarczy telefon albo formularz.</p></li>
-          <li><span class="dot">2</span><h3>Darmowa wycena</h3><p>Dobieramy naczepę, planujemy przejazd i podajemy konkretną cenę. Bez opłat.</p></li>
-          <li><span class="dot">3</span><h3>Zezwolenia</h3><p>Składamy wnioski do zarządców dróg. Jeśli trzeba, robimy ekspertyzy mostowe.</p></li>
-          <li><span class="dot">4</span><h3>Eskorta i objazd</h3><p>Organizujemy eskortę policji albo pilotaż oraz objazd trasy, gdy jest potrzebny.</p></li>
-          <li><span class="dot">5</span><h3>Załadunek i dostawa</h3><p>Zajmujemy się załadunkiem, przewozem i rozładunkiem. Informujemy na każdym etapie.</p></li>
-        </ol>
-      </section>
+    <section id="uslugi" class="sec2" data-panel aria-labelledby="h-usl">
+      <p class="nr">07</p>
+      <h2 id="h-usl">Co przewozimy</h2>
+      <dl class="uslugi">
+        <div><dt>Maszyny rolnicze</dt><dd>Kombajny, ciągniki, siewniki, opryskiwacze – bezpiecznie i na czas.</dd></div>
+        <div><dt>Maszyny leśne</dt><dd>Harwestery, forwardery i rębaki na niskopodwoziach.</dd></div>
+        <div><dt>Elementy wiatraków</dt><dd>Łopaty, segmenty wież i części elektrowni wiatrowych.</dd></div>
+        <div><dt>Zbiorniki i silosy</dt><dd>Zbiorniki, cysterny i silosy o dużych średnicach.</dd></div>
+        <div><dt>Jachty i łodzie</dt><dd>Ostrożny przewóz jednostek pływających w kraju i z zagranicy.</dd></div>
+        <div><dt>Domy modułowe</dt><dd>Domki, kontenery i obiekty o nietypowej szerokości.</dd></div>
+        <div><dt>Relokacja fabryk</dt><dd>Linie produkcyjne i maszyny przemysłowe – od demontażu po ustawienie.</dd></div>
+        <div><dt>Maszyny budowlane</dt><dd>Koparki, ładowarki, spycharki, kruszarki, żurawie, wiertnice i maszyny drogowe.</dd></div>
+      </dl>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#cena">Wcześniej: Ile to kosztuje</a>
+        <a href="#faq">Dalej: Pytania i odpowiedzi</a>
+      </nav>
+    </section>
 
-      <section class="sec2" id="zezwolenia" data-panel>
-        <span class="n">04</span>
-        <h2>Zezwolenia</h2>
-        <p>Zezwolenie na przejazd wydaje zarządca drogi, po której ładunek ma jechać. Każdy transport ponadgabarytowy musi mieć zezwolenie jednej z pięciu kategorii, od I do V. Dokument określa trasę, godziny jazdy, warunki techniczne i sposób zabezpieczenia konwoju. Wszystkie formalności bierzemy na siebie.</p>
-        <div class="qa">
-          <div><h3>Kto wydaje zezwolenie?</h3><p>Zarządca drogi. Na drogach krajowych to GDDKiA, a na pozostałych zarząd województwa, powiatu albo gminy.</p></div>
-          <div><h3>Ile to trwa?</h3><p>Zależy od trasy i liczby zarządców dróg. Termin podajemy przy wycenie.</p></div>
-          <div><h3>Co trzeba podać we wniosku?</h3><p>Wymiary zestawu z ładunkiem, masę, dokładną trasę i termin przejazdu.</p></div>
-          <div><h3>Czy jedno zezwolenie wystarczy na całą drogę?</h3><p>Zwykle zezwolenie dotyczy konkretnej trasy i terminu. Zmiana trasy oznacza zwykle nowy wniosek.</p></div>
-        </div>
-      </section>
+    <section id="faq" class="sec2" data-panel aria-labelledby="h-faq">
+      <p class="nr">08</p>
+      <h2 id="h-faq">Pytania i odpowiedzi</h2>
+      <div class="pytania">
+        <div><h3>Czy przewozicie maszyny z zagranicy?</h3><p>Tak. Regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu. Dzięki sieci partnerów działamy w całej Europie.</p></div>
+        <div><h3>Czy załatwiacie zezwolenia i formalności?</h3><p>Tak. Planujemy przewóz od początku do końca, razem z zezwoleniami, objazdem trasy i eskortą.</p></div>
+        <div><h3>Czy pracujecie z klientami indywidualnymi?</h3><p>Tak. Współpracują z nami zarówno duże firmy, jak i klienci indywidualni.</p></div>
+      </div>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#uslugi">Wcześniej: Co przewozimy</a>
+        <a href="#wycena">Dalej: Wycena</a>
+      </nav>
+    </section>
 
-      <section class="sec2" id="eskorta" data-panel>
-        <span class="n">05</span>
-        <h2>Eskorta i pilotaż</h2>
-        <p>Przy dużych gabarytach droga musi być zabezpieczona. Zależnie od przepisów i trasy to eskorta policji albo pilotaż, czyli pojazd, który jedzie przed lub za ładunkiem i ostrzega innych kierowców.</p>
-        <p>Dobór zabezpieczenia zależy od szerokości, długości i trasy. Ustalamy go przy wycenie.</p>
-        <figure class="photo">
-          <img src="../img/44.jpg" alt="Zbiornik z pojazdem eskortującym" loading="lazy">
-          <figcaption>Zbiornik na trasie z pojazdem eskortującym</figcaption>
-        </figure>
-      </section>
+    <section id="wycena" class="sec2" data-panel aria-labelledby="h-wyc">
+      <h2 id="h-wyc">Wycena</h2>
+      <p class="lead">Podaj wymiary i masę. Resztą zajmiemy się my.</p>
+      <div class="w-uklad w-uklad--waski">
+        <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
+          <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
+          <fieldset class="w-sekcja"><legend>1. Ładunek</legend>
+            <p class="w-etykieta">Rodzaj ładunku</p>
+            <div class="w-chipy" role="radiogroup" aria-label="Rodzaj ładunku">
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna budowlana"><span>Maszyna budowlana</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna rolnicza"><span>Maszyna rolnicza</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna leśna"><span>Maszyna leśna</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Element wiatraka"><span>Element wiatraka</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Zbiornik lub silos"><span>Zbiornik lub silos</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Konstrukcja stalowa"><span>Konstrukcja stalowa</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Dom modułowy"><span>Dom modułowy</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Jacht lub łódź"><span>Jacht lub łódź</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Inny ładunek"><span>Inny ładunek</span></label>
+            </div>
+            <div class="w-siatka">
+              <label>Co przewozimy<input name="opis" placeholder="np. koparka 30 t"></label>
+            </div>
+            <div class="w-siatka w-4">
+              <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
+              <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
+              <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
+              <label>Masa (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
+            </div>
+          </fieldset>
+          <fieldset class="w-sekcja"><legend>2. Trasa</legend>
+            <div class="w-siatka">
+              <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
+              <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
+            </div>
+            <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
+          </fieldset>
+          <fieldset class="w-sekcja"><legend>3. Kontakt</legend>
+            <div class="w-siatka">
+              <div class="w-pole">
+                <label for="k5-tel">Telefon <span class="w-gw">*</span></label>
+                <input id="k5-tel" name="telefon" type="tel" placeholder="600 100 200" required>
+              </div>
+              <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
+            </div>
+            <label>Imię i nazwisko albo firma<input name="imie" autocomplete="name"></label>
+            <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem"></textarea></label>
+          </fieldset>
+          <button class="w-wyslij" type="submit">Wyślij zapytanie</button>
+          <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
+        </form>
+      </div>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#faq">Wcześniej: Pytania i odpowiedzi</a>
+        <a href="#kontakt">Dalej: Kontakt</a>
+      </nav>
+    </section>
 
-      <section class="sec2" id="cena" data-panel>
-        <span class="n">06</span>
-        <h2>Od czego zależy cena</h2>
-        <p>Każde zlecenie wyceniamy osobno. Najbardziej wpływają trzy rzeczy:</p>
-        <div class="factors">
-          <div class="factor"><span class="n">01</span><div><h3>Trasa</h3><p>Szerokość dróg, przejazdy pod mostami i wiaduktami, ronda. Trudniejsza trasa to więcej pracy i czasu.</p></div></div>
-          <div class="factor"><span class="n">02</span><div><h3>Wymiary i masa</h3><p>Większy i cięższy ładunek wymaga większej naczepy i większej liczby osi.</p></div></div>
-          <div class="factor"><span class="n">03</span><div><h3>Zezwolenia i eskorta</h3><p>Zezwolenia, objazd trasy, eskorta policji i ekspertyzy mostowe. Koszt zależy od parametrów zestawu.</p></div></div>
-        </div>
-        <div class="callout"><b>Wycena jest bezpłatna.</b> Wypełnij formularz albo zadzwoń, a podamy wstępną cenę zlecenia.</div>
-      </section>
+    <section id="kontakt" class="sec2" data-panel aria-labelledby="h-kon">
+      <h2 id="h-kon">Kontakt</h2>
+      <a class="big-tel" href="tel:+48781654698">+48 781 654 698</a>
+      <dl class="kontakt-dane">
+        <div><dt>E-mail</dt><dd><a href="mailto:biuro@transportgabarytowy.pl">biuro@transportgabarytowy.pl</a></dd></div>
+        <div><dt>Działamy od</dt><dd>2007 roku</dd></div>
+      </dl>
+      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
+        <a href="#wycena">Wcześniej: Wycena</a>
+      </nav>
+    </section>
 
-      <section class="sec2" id="uslugi" data-panel>
-        <span class="n">07</span>
-        <h2>Usługi</h2>
-        <p>Zlecenie od A do Z. Na każdym etapie masz jednego opiekuna zlecenia, a formalności i trasę bierzemy na siebie.</p>
-        <div class="factors">
-          <div class="factor"><span class="n">01</span><div><h3>Dobór naczepy</h3><p>Wybieramy zestaw pod wymiary, masę i wysokość pokładu.</p></div></div>
-          <div class="factor"><span class="n">02</span><div><h3>Zezwolenia</h3><p>Przygotowujemy wniosek i pilnujemy kategorii zezwolenia oraz jego warunków.</p></div></div>
-          <div class="factor"><span class="n">03</span><div><h3>Objazd trasy</h3><p>Sprawdzamy przejazdy, łuki, mosty i wiadukty. Gdy trzeba, zamawiamy ekspertyzę mostową.</p></div></div>
-          <div class="factor"><span class="n">04</span><div><h3>Pilotaż i eskorta</h3><p>Pilot ostrzega innych kierowców. Przy największych ładunkach dochodzi eskorta policji.</p></div></div>
-          <div class="factor"><span class="n">05</span><div><h3>Znaki i infrastruktura</h3><p>Gdy trasa tego wymaga, organizujemy tymczasowe zdjęcie znaków drogowych.</p></div></div>
-          <div class="factor"><span class="n">06</span><div><h3>Załadunek i rozładunek</h3><p>Dobieramy sprzęt do załadunku i pilnujemy rozładunku u odbiorcy.</p></div></div>
-          <div class="factor"><span class="n">07</span><div><h3>Import z zagranicy</h3><p>Sprowadzamy maszyny z Anglii, Niemiec, Skandynawii i ze Wschodu.</p></div></div>
-          <div class="factor"><span class="n">08</span><div><h3>Relokacja fabryk</h3><p>Demontaż, transport i pomoc przy ustawieniu linii produkcyjnych.</p></div></div>
-        </div>
-      </section>
-
-      <section class="sec2" id="faq" data-panel>
-        <span class="n">08</span>
-        <h2>Najczęstsze pytania</h2>
-        <div class="qa">
-          <div><h3>Kiedy ładunek jest ponadgabarytowy?</h3><p>Gdy przekracza którykolwiek z parametrów: długość 16,5 m (ciągnik z naczepą), szerokość 2,55 m, wysokość 4 m lub masę całkowitą 40 t. Wtedy potrzebna jest specjalna naczepa i zezwolenia – i tym właśnie się zajmujemy.</p></div>
-          <div><h3>Co przewozicie?</h3><p>Maszyny budowlane, rolnicze, leśne, produkcyjne i przemysłowe, pojazdy cięższe niż dopuszczalne normy, jachty i łodzie, elementy elektrowni wiatrowych, zbiorniki oraz wyposażenie całych fabryk.</p></div>
-          <div><h3>Czy załatwiacie zezwolenia i formalności?</h3><p>Tak. Planujemy przewóz od początku do końca, razem z zezwoleniami, objazdem trasy, eskortą policji i ekspertyzami mostowymi.</p></div>
-          <div><h3>Czy przewozicie maszyny z zagranicy?</h3><p>Tak – regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu, a dzięki sieci partnerów działamy w całej Europie.</p></div>
-          <div><h3>Ile kosztuje wycena?</h3><p>Nic. Wypełnij formularz albo zadzwoń – podamy wstępną wycenę zlecenia.</p></div>
-          <div><h3>Czy pilot i eskorta są zawsze potrzebne?</h3><p>Nie zawsze. Zależy od wymiarów, trasy i przepisów. Zabezpieczenie dobieramy przy wycenie.</p></div>
-          <div><h3>Jak szybko dostanę odpowiedź?</h3><p>Odezwiemy się najszybciej, jak to możliwe. Pilne sprawy załatwisz telefonem.</p></div>
-        </div>
-      </section>
-
-      <section class="sec2" id="wycena" data-panel>
-        <span class="n">09</span>
-        <h2>Darmowa wycena</h2>
-        <p>Wpisz, co wiesz. Obowiązkowy jest tylko telefon – resztę dopytamy.</p>
-        <div class="w-uklad w-uklad--waski">
-      <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
-        <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
-        <fieldset class="w-sekcja"><legend>01 · Ładunek</legend>
-          <p class="w-etykieta">Rodzaj ładunku</p>
-          <div class="w-chipy" role="radiogroup" aria-label="Rodzaj ładunku">
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna budowlana"><span>Maszyna budowlana</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna rolnicza"><span>Maszyna rolnicza</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna leśna"><span>Maszyna leśna</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Element wiatraka"><span>Element wiatraka</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Zbiornik lub silos"><span>Zbiornik lub silos</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Konstrukcja stalowa"><span>Konstrukcja stalowa</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Dom modułowy"><span>Dom modułowy</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Jacht lub łódź"><span>Jacht lub łódź</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Inny ładunek"><span>Inny ładunek</span></label>
-          </div>
-          <div class="w-siatka">
-            <label>Co przewozimy<input name="opis" placeholder="np. koparka CAT 336"></label>
-          </div>
-          <div class="w-siatka w-4">
-            <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
-            <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
-            <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
-            <label>Waga (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
-          </div>
-        </fieldset>
-        <fieldset class="w-sekcja"><legend>02 · Trasa</legend>
-          <div class="w-siatka">
-            <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
-            <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
-          </div>
-          <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
-        </fieldset>
-        <fieldset class="w-sekcja"><legend>03 · Kontakt</legend>
-          <div class="w-siatka">
-            <label><span>Telefon <span class="w-gw">*</span></span><input id="k5-wtel" name="telefon" type="tel" placeholder="600 100 200" required></label>
-            <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
-          </div>
-          <label>Imię i nazwisko / firma<input name="imie" autocomplete="name"></label>
-          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem…"></textarea></label>
-        </fieldset>
-        <button class="w-wyslij" type="submit">Wyślij zapytanie →</button>
-        <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
-      </form>
-        </div>
-      </section>
-
-      <section class="sec2" id="kontakt" data-panel>
-        <div class="contact">
-          <p class="eyebrow">Kontakt</p>
-          <h2>Masz pytanie? Napisz albo zadzwoń</h2>
-          <p>Wymiary, masa i trasa wystarczą, żeby zacząć.</p>
-          <a class="krow" href="tel:+48781654698"><span>Telefon</span><b>+48 781 654 698</b></a>
-          <a class="krow" href="mailto:biuro@transportgabarytowy.pl"><span>E-mail</span><b>biuro@transportgabarytowy.pl</b></a>
-          <div class="krow"><span>Adres</span><b>ul. Zawiła 65, 05-825 Kraków</b></div>
-          <div class="cbtns">
-            <a class="btn btn-acc" href="tel:+48781654698">Zadzwoń teraz</a>
-            <a class="btn btn-line" href="#wycena">Darmowa wycena</a>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </div>
+  </main>
 </div>
 
-<footer>
-  <div class="wrap">
-    <span><b>Transport Gabarytowy</b> · Mamy moc do bycia najlepszymi · transportgabarytowy.pl</span>
-    <a href="../index.html" style="color:var(--acc)">← Wszystkie wersje</a>
+<footer class="stopka">
+  <div class="wrap foot">
+    <span>Transport Gabarytowy</span>
+    <a href="../index.html">Wszystkie wersje</a>
   </div>
 </footer>
 
 <script>
 (function () {
-  // spis treści działa jak zakładki: pokazuje jeden rozdział naraz
-  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
-  var top = document.querySelector('.top');
+  // jeden rozdział naraz; spis treści i pasek postępu idą za wybranym rozdziałem
+  var panele = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var spis = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var pasek = document.getElementById('postep-i');
 
   function pokaz() {
     var nazwa = (location.hash || '').slice(1);
-    var aktywny = panels.filter(function (p) { return p.id === nazwa; })[0] || panels[0];
-    panels.forEach(function (p) { p.hidden = p !== aktywny; });
-    tabs.forEach(function (t) {
-      if (t.getAttribute('href') === '#' + aktywny.id) {
-        t.setAttribute('aria-current', 'page');
-        var ol = t.parentNode.parentNode;
-        if (window.innerWidth <= 900 && ol && ol.scrollWidth > ol.clientWidth) {
-          var r = t.getBoundingClientRect(), o = ol.getBoundingClientRect();
-          ol.scrollLeft += (r.left - o.left) - (o.width - r.width) / 2;
-        }
-      } else {
-        t.removeAttribute('aria-current');
-      }
+    var ids = panele.map(function (p) { return p.id; });
+    var i = ids.indexOf(nazwa);
+    if (i < 0) i = 0;
+    var aktywny = panele[i];
+    panele.forEach(function (p) { p.hidden = p !== aktywny; });
+    spis.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + aktywny.id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
     });
+    pasek.style.width = ((i + 1) / panele.length * 100) + '%';
+    return aktywny;
   }
-
-  window.addEventListener('hashchange', function () {
-    if (location.hash === '#top') { window.scrollTo(0, 0); return; }
-    pokaz();
-    var toc = document.querySelector('.toc');
-    var off = (top ? top.offsetHeight : 0) + (window.innerWidth <= 900 && toc ? toc.offsetHeight : 0) + 16;
-    var el = document.querySelector('[data-panel]:not([hidden])');
-    if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' });
-  });
-  pokaz();
+  function doRozdzialu(p) {
+    var y = p.getBoundingClientRect().top + window.scrollY - 24;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
+  window.addEventListener('hashchange', function () { doRozdzialu(pokaz()); });
+  var start = pokaz();
+  if (location.hash) requestAnimationFrame(function () { doRozdzialu(start); });
 })();
 </script>
 <script src="../wspolne/wycena.js" defer></script>
-<script>
-// Poradnik czyta się jak książkę: na dole każdego rozdziału „Następny” i pasek, ile już przeczytane
-(function () {
-  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
-  var bar = document.createElement('div');
-  bar.className = 'postep';
-  bar.innerHTML = '<span></span>';
-  document.body.appendChild(bar);
-  panels.forEach(function (p, i) {
-    var h = function (x) { var t = x && x.querySelector('h2'); return t ? t.textContent.trim() : ''; };
-    var nav = document.createElement('nav');
-    nav.className = 'rozdzialy';
-    nav.setAttribute('aria-label', 'Rozdziały');
-    var prev = panels[i - 1], next = panels[i + 1];
-    nav.innerHTML = (prev ? '<a class="r-prev" href="#' + prev.id + '"><small>← Poprzedni</small><b></b></a>' : '<span></span>') +
-      (next ? '<a class="r-next" href="#' + next.id + '"><small>Następny →</small><b></b></a>' : '');
-    if (prev) nav.querySelector('.r-prev b').textContent = h(prev);
-    if (next) nav.querySelector('.r-next b').textContent = h(next);
-    p.appendChild(nav);
-  });
-  function postep() {
-    var i = panels.findIndex(function (p) { return !p.hidden; });
-    bar.firstChild.style.width = ((i + 1) / panels.length * 100) + '%';
-  }
-  window.addEventListener('hashchange', postep);
-  postep();
-})();
-</script>
 </body>
 </html>
+

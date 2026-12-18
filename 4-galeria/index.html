@@ -3,214 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transport Gabarytowy — Galeria transportów (koncepcja 4)</title>
-<meta name="claude:search" content="Koncepcja strony z galerią zrealizowanych transportów ponadgabarytowych. Zdjęcia są w układzie kafelków, można je filtrować według typu ładunku i powiększać w podglądzie. Na końcu jest kontakt do firmy.">
-<meta name="description" content="Galeria transportów ponadgabarytowych: maszyny budowlane i rolnicze, łopaty wiatraków, zbiorniki, jachty i domy modułowe.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Transport Gabarytowy — Ściana zdjęć (koncepcja 4)</title>
+<meta name="description" content="Zdjęcia z transportów ponadgabarytowych: maszyny budowlane i rolnicze, łopaty wiatraków, zbiorniki, jachty i domy modułowe. Wycena bezpłatna.">
+<meta name="claude:search" content="Koncepcja 4: jasna galeria zdjęć z kategoriami w zakładkach, podpisy pod zdjęciami i powiększenie z klawiaturą. Zakładki: kategorie, usługi, wycena i kontakt.">
+<link rel="stylesheet" href="../fonts/schibsted-grotesk/fonts.css">
 <link rel="stylesheet" href="../wspolne/wycena.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-odslon=".w-faq details">
+<body>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="brand" href="#top">Transport <span>Gabarytowy</span></a>
-    <a class="btn btn-dark" href="tel:+48781654698">Zadzwoń</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#galeria">Transport Gabarytowy</a>
+    <a class="btn-tel" href="tel:+48781654698">781 654 698</a>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Galeria</p>
-    <h1>Galeria transportów</h1>
-    <p class="lead">Wybrane przejazdy: maszyny, łopaty wiatraków, zbiorniki, jachty i domy. Wybierz kategorię albo przeglądaj wszystko. Kliknij zdjęcie, żeby je powiększyć.</p>
-    <div class="hero-numer"><form class="w-form w-numer" data-wycena aria-label="Zostaw numer – oddzwonimy">
-      <p class="w-numer-tyt">Chcesz taki transport? Zostaw numer.</p><input type="hidden" name="opis" value="Prośba o oddzwonienie">
-      <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
-      <label class="w-ukryj" for="h4-tel">Twój numer telefonu</label>
-      <div class="w-wiersz"><input id="h4-tel" name="telefon" type="tel" placeholder="Twój numer – oddzwonimy z wyceną"><button class="w-wyslij " type="submit">Oddzwońcie</button></div>
-    </form></div>
-  </div>
-</section>
-
-<nav class="tabbar" aria-label="Zakładki">
+<nav class="tabbar" aria-label="Kategorie i zakładki strony">
   <div class="wrap tabbar-in">
-    <a class="tab" href="#galeria" data-f="all">Wszystkie <span class="n"></span></a>
-    <a class="tab" href="#budowlane" data-f="budowlane">Budowlane <span class="n"></span></a>
-    <a class="tab" href="#rolnicze" data-f="rolnicze">Rolnicze <span class="n"></span></a>
-    <a class="tab" href="#wiatraki" data-f="wiatraki">Wiatraki <span class="n"></span></a>
-    <a class="tab" href="#zbiorniki" data-f="zbiorniki">Zbiorniki <span class="n"></span></a>
-    <a class="tab" href="#jachty" data-f="jachty">Jachty <span class="n"></span></a>
-    <a class="tab" href="#inne" data-f="inne">Inne <span class="n"></span></a>
+    <a class="tab" href="#galeria">Wszystkie <span class="n">35</span></a>
+    <a class="tab" href="#budowlane">Budowlane <span class="n">6</span></a>
+    <a class="tab" href="#rolnicze">Rolnicze <span class="n">6</span></a>
+    <a class="tab" href="#wiatraki">Wiatraki <span class="n">7</span></a>
+    <a class="tab" href="#zbiorniki">Zbiorniki <span class="n">7</span></a>
+    <a class="tab" href="#jachty">Jachty <span class="n">3</span></a>
+    <a class="tab" href="#inne">Inne <span class="n">6</span></a>
     <a class="tab" href="#uslugi">Usługi</a>
-    <a class="tab" href="#wycena">Darmowa wycena</a>
+    <a class="tab" href="#wycena">Wycena</a>
     <a class="tab" href="#kontakt">Kontakt</a>
   </div>
 </nav>
 
-<main class="wrap" id="galeria" data-panel>
-  <div class="masonry">
-
-    <figure class="shot" data-cat="budowlane">
-      <button class="hit" type="button" aria-label="Powiększ: Duża wywrotka na niskopodwoziu"><img src="../img/5.jpg" alt="Duża wywrotka na niskopodwoziu" loading="lazy"></button>
-      <figcaption class="cap"><b>Duża wywrotka na niskopodwoziu</b><span>Budowlane</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="budowlane">
-      <button class="hit" type="button" aria-label="Powiększ: Ciężka wywrotka na niskopodwoziu"><img src="../img/25.jpg" alt="Ciężka wywrotka na niskopodwoziu" loading="lazy"></button>
-      <figcaption class="cap"><b>Ciężka wywrotka na niskopodwoziu</b><span>Budowlane</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="budowlane">
-      <button class="hit" type="button" aria-label="Powiększ: Żuraw samojezdny na naczepie"><img src="../img/57.jpg" alt="Żuraw samojezdny na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Żuraw samojezdny na naczepie</b><span>Budowlane</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="budowlane">
-      <button class="hit" type="button" aria-label="Powiększ: Koparka na niskopodwoziu"><img src="../img/60.jpg" alt="Koparka na niskopodwoziu" loading="lazy"></button>
-      <figcaption class="cap"><b>Koparka na niskopodwoziu</b><span>Budowlane</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="budowlane">
-      <button class="hit" type="button" aria-label="Powiększ: Koparka gąsienicowa na naczepie"><img src="../img/81.jpg" alt="Koparka gąsienicowa na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Koparka gąsienicowa na naczepie</b><span>Budowlane</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="budowlane">
-      <button class="hit" type="button" aria-label="Powiększ: Wywrotka przegubowa na naczepie"><img src="../img/91.jpg" alt="Wywrotka przegubowa na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Wywrotka przegubowa na naczepie</b><span>Budowlane</span></figcaption>
-    </figure>
-
-    <figure class="shot" data-cat="rolnicze">
-      <button class="hit" type="button" aria-label="Powiększ: Ciągnik gąsienicowy na naczepie"><img src="../img/37.jpg" alt="Ciągnik gąsienicowy na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Ciągnik gąsienicowy na naczepie</b><span>Rolnicze</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="rolnicze">
-      <button class="hit" type="button" aria-label="Powiększ: Maszyna rolnicza na niskopodwoziu"><img src="../img/40.jpg" alt="Maszyna rolnicza na niskopodwoziu" loading="lazy"></button>
-      <figcaption class="cap"><b>Maszyna rolnicza na niskopodwoziu</b><span>Rolnicze</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="rolnicze">
-      <button class="hit" type="button" aria-label="Powiększ: Kombajn na niskopodwoziu"><img src="../img/49.jpg" alt="Kombajn na niskopodwoziu" loading="lazy"></button>
-      <figcaption class="cap"><b>Kombajn na niskopodwoziu</b><span>Rolnicze</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="rolnicze">
-      <button class="hit" type="button" aria-label="Powiększ: Dwa ciągniki na naczepie"><img src="../img/59.jpg" alt="Dwa ciągniki na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Dwa ciągniki na naczepie</b><span>Rolnicze</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="rolnicze">
-      <button class="hit" type="button" aria-label="Powiększ: Kombajn zbożowy na naczepie"><img src="../img/63.jpg" alt="Kombajn zbożowy na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Kombajn zbożowy na naczepie</b><span>Rolnicze</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="rolnicze">
-      <button class="hit" type="button" aria-label="Powiększ: Kombajn na zestawie ciężarowym"><img src="../img/69.jpg" alt="Kombajn na zestawie ciężarowym" loading="lazy"></button>
-      <figcaption class="cap"><b>Kombajn na zestawie ciężarowym</b><span>Rolnicze</span></figcaption>
-    </figure>
-
-    <figure class="shot" data-cat="wiatraki">
-      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka na naczepie"><img src="../img/3.jpg" alt="Łopata wiatraka na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Łopata wiatraka na naczepie</b><span>Wiatraki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="wiatraki">
-      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka zimą"><img src="../img/13.jpg" alt="Łopata wiatraka zimą" loading="lazy"></button>
-      <figcaption class="cap"><b>Łopata wiatraka zimą</b><span>Wiatraki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="wiatraki">
-      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka na trasie"><img src="../img/14.jpg" alt="Łopata wiatraka na trasie" loading="lazy"></button>
-      <figcaption class="cap"><b>Łopata wiatraka na trasie</b><span>Wiatraki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="wiatraki">
-      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka na specjalnej ramie"><img src="../img/19.jpg" alt="Łopata wiatraka na specjalnej ramie" loading="lazy"></button>
-      <figcaption class="cap"><b>Łopata wiatraka na specjalnej ramie</b><span>Wiatraki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="wiatraki">
-      <button class="hit" type="button" aria-label="Powiększ: Element wiatraka na naczepie"><img src="../img/22.jpg" alt="Element wiatraka na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Element wiatraka na naczepie</b><span>Wiatraki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="wiatraki">
-      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka w krajobrazie"><img src="../img/23.jpg" alt="Łopata wiatraka w krajobrazie" loading="lazy"></button>
-      <figcaption class="cap"><b>Łopata wiatraka w krajobrazie</b><span>Wiatraki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="wiatraki">
-      <button class="hit" type="button" aria-label="Powiększ: Łopaty wiatraków na zielonym polu"><img src="../img/28.jpg" alt="Łopaty wiatraków na zielonym polu" loading="lazy"></button>
-      <figcaption class="cap"><b>Łopaty wiatraków na zielonym polu</b><span>Wiatraki</span></figcaption>
-    </figure>
-
-    <figure class="shot" data-cat="zbiorniki">
-      <button class="hit" type="button" aria-label="Powiększ: Duży zbiornik na ciężarówce"><img src="../img/6.jpg" alt="Duży zbiornik na ciężarówce" loading="lazy"></button>
-      <figcaption class="cap"><b>Duży zbiornik na ciężarówce</b><span>Zbiorniki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="zbiorniki">
-      <button class="hit" type="button" aria-label="Powiększ: Dwa zbiorniki na niskopodwoziu"><img src="../img/8.jpg" alt="Dwa zbiorniki na niskopodwoziu" loading="lazy"></button>
-      <figcaption class="cap"><b>Dwa zbiorniki na niskopodwoziu</b><span>Zbiorniki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="zbiorniki">
-      <button class="hit" type="button" aria-label="Powiększ: Zbiorniki na naczepie"><img src="../img/20.jpg" alt="Zbiorniki na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Zbiorniki na naczepie</b><span>Zbiorniki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="zbiorniki">
-      <button class="hit" type="button" aria-label="Powiększ: Duży zbiornik nocą"><img src="../img/35.jpg" alt="Duży zbiornik nocą" loading="lazy"></button>
-      <figcaption class="cap"><b>Duży zbiornik nocą</b><span>Zbiorniki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="zbiorniki">
-      <button class="hit" type="button" aria-label="Powiększ: Zbiornik z eskortą"><img src="../img/43.jpg" alt="Zbiornik z eskortą" loading="lazy"></button>
-      <figcaption class="cap"><b>Zbiornik z eskortą</b><span>Zbiorniki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="zbiorniki">
-      <button class="hit" type="button" aria-label="Powiększ: Srebrny silos na naczepie"><img src="../img/76.jpg" alt="Srebrny silos na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Srebrny silos na naczepie</b><span>Zbiorniki</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="zbiorniki">
-      <button class="hit" type="button" aria-label="Powiększ: Duży silos na drodze"><img src="../img/80.jpg" alt="Duży silos na drodze" loading="lazy"></button>
-      <figcaption class="cap"><b>Duży silos na drodze</b><span>Zbiorniki</span></figcaption>
-    </figure>
-
-    <figure class="shot" data-cat="jachty">
-      <button class="hit" type="button" aria-label="Powiększ: Jacht motorowy na naczepie"><img src="../img/67.jpg" alt="Jacht motorowy na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Jacht motorowy na naczepie</b><span>Jachty</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="jachty">
-      <button class="hit" type="button" aria-label="Powiększ: Jacht żaglowy na naczepie"><img src="../img/71.jpg" alt="Jacht żaglowy na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Jacht żaglowy na naczepie</b><span>Jachty</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="jachty">
-      <button class="hit" type="button" aria-label="Powiększ: Łódź motorowa na naczepie"><img src="../img/94.jpg" alt="Łódź motorowa na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Łódź motorowa na naczepie</b><span>Jachty</span></figcaption>
-    </figure>
-
-    <figure class="shot" data-cat="inne">
-      <button class="hit" type="button" aria-label="Powiększ: Lokomotywa parowa na naczepie"><img src="../img/4.jpg" alt="Lokomotywa parowa na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Lokomotywa parowa na naczepie</b><span>Inne</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="inne">
-      <button class="hit" type="button" aria-label="Powiększ: Transformator na naczepie"><img src="../img/15.jpg" alt="Transformator na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Transformator na naczepie</b><span>Inne</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="inne">
-      <button class="hit" type="button" aria-label="Powiększ: Moduł na drodze"><img src="../img/26.jpg" alt="Moduł na drodze" loading="lazy"></button>
-      <figcaption class="cap"><b>Moduł na drodze</b><span>Inne</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="inne">
-      <button class="hit" type="button" aria-label="Powiększ: Dom modułowy na niskopodwoziu"><img src="../img/42.jpg" alt="Dom modułowy na niskopodwoziu" loading="lazy"></button>
-      <figcaption class="cap"><b>Dom modułowy na niskopodwoziu</b><span>Inne</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="inne">
-      <button class="hit" type="button" aria-label="Powiększ: Autobus na niskopodwoziu"><img src="../img/74.jpg" alt="Autobus na niskopodwoziu" loading="lazy"></button>
-      <figcaption class="cap"><b>Autobus na niskopodwoziu</b><span>Inne</span></figcaption>
-    </figure>
-    <figure class="shot" data-cat="inne">
-      <button class="hit" type="button" aria-label="Powiększ: Długa konstrukcja na naczepie"><img src="../img/90.jpg" alt="Długa konstrukcja na naczepie" loading="lazy"></button>
-      <figcaption class="cap"><b>Długa konstrukcja na naczepie</b><span>Inne</span></figcaption>
-    </figure>
-
-  </div>
-</main>
-
-<section id="wycena" class="sec-wycena" data-panel>
+<section id="galeria" class="panel" data-panel aria-labelledby="h-gal">
   <div class="wrap">
-    <p class="eyebrow">Darmowa wycena</p>
-    <h2>Wyceń podobny transport</h2>
-    <p class="lead">Opisz ładunek i trasę. Oddzwonimy z ceną – bez opłat.</p>
+    <div class="galeria-top">
+      <h2 id="h-gal">Transport ponadgabarytowy w zdjęciach</h2>
+      <p class="licznik" aria-live="polite"><span id="licznik">35</span> zdjęć</p>
+    </div>
+
+    <div class="sciana">
+      <figure class="shot" data-cat="wiatraki"><button class="hit" type="button" data-i="0" aria-label="Powiększ: Łopata wiatraka na naczepie na tle zielonego pola"><img src="../img/28.jpg" alt="Łopata wiatraka na naczepie na tle zielonego pola" loading="lazy" decoding="async"></button><figcaption class="cap">Łopata wiatraka na naczepie</figcaption></figure>
+      <figure class="shot" data-cat="budowlane"><button class="hit" type="button" data-i="1" aria-label="Powiększ: Żółta koparka na niskopodwoziu"><img src="../img/81.jpg" alt="Żółta koparka na niskopodwoziu" loading="lazy" decoding="async"></button><figcaption class="cap">Żółta koparka na niskopodwoziu</figcaption></figure>
+      <figure class="shot" data-cat="wiatraki"><button class="hit" type="button" data-i="2" aria-label="Powiększ: Łopata wiatraka przy zabudowaniach"><img src="../img/14.jpg" alt="Łopata wiatraka przy zabudowaniach" loading="lazy" decoding="async"></button><figcaption class="cap">Łopata wiatraka przy zabudowaniach</figcaption></figure>
+      <figure class="shot" data-cat="rolnicze"><button class="hit" type="button" data-i="3" aria-label="Powiększ: Żółty kombajn na czerwonej naczepie"><img src="../img/49.jpg" alt="Żółty kombajn na czerwonej naczepie" loading="lazy" decoding="async"></button><figcaption class="cap">Żółty kombajn na czerwonej naczepie</figcaption></figure>
+      <figure class="shot" data-cat="zbiorniki"><button class="hit" type="button" data-i="4" aria-label="Powiększ: Szary zbiornik na zestawie"><img src="../img/6.jpg" alt="Szary zbiornik na zestawie" loading="lazy" decoding="async"></button><figcaption class="cap">Szary zbiornik na zestawie</figcaption></figure>
+      <figure class="shot" data-cat="jachty"><button class="hit" type="button" data-i="5" aria-label="Powiększ: Motorówka na przyczepie"><img src="../img/67.jpg" alt="Motorówka na przyczepie" loading="lazy" decoding="async"></button><figcaption class="cap">Motorówka na przyczepie</figcaption></figure>
+      <figure class="shot" data-cat="inne"><button class="hit" type="button" data-i="6" aria-label="Powiększ: Lokomotywa na zielono-czerwonym zestawie"><img src="../img/4.jpg" alt="Lokomotywa na zielono-czerwonym zestawie" loading="lazy" decoding="async"></button><figcaption class="cap">Lokomotywa na zielono-czerwonym zestawie</figcaption></figure>
+      <figure class="shot" data-cat="rolnicze"><button class="hit" type="button" data-i="7" aria-label="Powiększ: Dwa czerwone ciągniki na naczepie"><img src="../img/59.jpg" alt="Dwa czerwone ciągniki na naczepie" loading="lazy" decoding="async"></button><figcaption class="cap">Dwa czerwone ciągniki na naczepie</figcaption></figure>
+      <figure class="shot" data-cat="wiatraki"><button class="hit" type="button" data-i="8" aria-label="Powiększ: Łopata wiatraka w śniegu"><img src="../img/13.jpg" alt="Łopata wiatraka w śniegu" loading="lazy" decoding="async"></button><figcaption class="cap">Łopata wiatraka w śniegu</figcaption></figure>
+      <figure class="shot" data-cat="budowlane"><button class="hit" type="button" data-i="9" aria-label="Powiększ: Żółty dumper na zielonej naczepie"><img src="../img/25.jpg" alt="Żółty dumper na zielonej naczepie" loading="lazy" decoding="async"></button><figcaption class="cap">Żółty dumper na zielonej naczepie</figcaption></figure>
+      <figure class="shot" data-cat="rolnicze"><button class="hit" type="button" data-i="10" aria-label="Powiększ: Zielony kombajn na niskopodwoziu"><img src="../img/40.jpg" alt="Zielony kombajn na niskopodwoziu" loading="lazy" decoding="async"></button><figcaption class="cap">Zielony kombajn na niskopodwoziu</figcaption></figure>
+      <figure class="shot" data-cat="zbiorniki"><button class="hit" type="button" data-i="11" aria-label="Powiększ: Biały zbiornik przy samochodzie dostawczym"><img src="../img/20.jpg" alt="Biały zbiornik przy samochodzie dostawczym" loading="lazy" decoding="async"></button><figcaption class="cap">Biały zbiornik przy samochodzie dostawczym</figcaption></figure>
+      <figure class="shot" data-cat="jachty"><button class="hit" type="button" data-i="12" aria-label="Powiększ: Jacht na granatowym zestawie"><img src="../img/71.jpg" alt="Jacht na granatowym zestawie" loading="lazy" decoding="async"></button><figcaption class="cap">Jacht na granatowym zestawie</figcaption></figure>
+      <figure class="shot" data-cat="inne"><button class="hit" type="button" data-i="13" aria-label="Powiększ: Dom modułowy na niskopodwoziu"><img src="../img/42.jpg" alt="Dom modułowy na niskopodwoziu" loading="lazy" decoding="async"></button><figcaption class="cap">Dom modułowy na niskopodwoziu</figcaption></figure>
+      <figure class="shot" data-cat="wiatraki"><button class="hit" type="button" data-i="14" aria-label="Powiększ: Łopata wiatraka na ciężarówce"><img src="../img/3.jpg" alt="Łopata wiatraka na ciężarówce" loading="lazy" decoding="async"></button><figcaption class="cap">Łopata wiatraka na ciężarówce</figcaption></figure>
+      <figure class="shot" data-cat="budowlane"><button class="hit" type="button" data-i="15" aria-label="Powiększ: Żółta maszyna wiertnicza na naczepie"><img src="../img/57.jpg" alt="Żółta maszyna wiertnicza na naczepie" loading="lazy" decoding="async"></button><figcaption class="cap">Żółta maszyna wiertnicza na naczepie</figcaption></figure>
+      <figure class="shot" data-cat="zbiorniki"><button class="hit" type="button" data-i="16" aria-label="Powiększ: Szary zbiornik na placu nocą"><img src="../img/35.jpg" alt="Szary zbiornik na placu nocą" loading="lazy" decoding="async"></button><figcaption class="cap">Szary zbiornik na placu nocą</figcaption></figure>
+
+      <figure class="shot" data-cat="rolnicze"><button class="hit" type="button" data-i="17" aria-label="Powiększ: Żółta maszyna na czerwonym zestawie"><img src="../img/69.jpg" alt="Żółta maszyna na czerwonym zestawie" loading="lazy" decoding="async"></button><figcaption class="cap">Żółta maszyna na czerwonym zestawie</figcaption></figure>
+      <figure class="shot" data-cat="wiatraki"><button class="hit" type="button" data-i="18" aria-label="Powiększ: Łopata wiatraka przy polu"><img src="../img/23.jpg" alt="Łopata wiatraka przy polu" loading="lazy" decoding="async"></button><figcaption class="cap">Łopata wiatraka przy polu</figcaption></figure>
+      <figure class="shot" data-cat="inne"><button class="hit" type="button" data-i="19" aria-label="Powiększ: Biały autobus na niskopodwoziu"><img src="../img/74.jpg" alt="Biały autobus na niskopodwoziu" loading="lazy" decoding="async"></button><figcaption class="cap">Biały autobus na niskopodwoziu</figcaption></figure>
+      <figure class="shot" data-cat="zbiorniki"><button class="hit" type="button" data-i="20" aria-label="Powiększ: Biały zbiornik na naczepie przy polu"><img src="../img/8.jpg" alt="Biały zbiornik na naczepie przy polu" loading="lazy" decoding="async"></button><figcaption class="cap">Biały zbiornik na naczepie przy polu</figcaption></figure>
+      <figure class="shot" data-cat="budowlane"><button class="hit" type="button" data-i="21" aria-label="Powiększ: Dumper na niskopodwoziu"><img src="../img/5.jpg" alt="Dumper na niskopodwoziu" loading="lazy" decoding="async"></button><figcaption class="cap">Dumper na niskopodwoziu</figcaption></figure>
+      <figure class="shot" data-cat="wiatraki"><button class="hit" type="button" data-i="22" aria-label="Powiększ: Duży element na czerwonym zestawie"><img src="../img/22.jpg" alt="Duży element na czerwonym zestawie" loading="lazy" decoding="async"></button><figcaption class="cap">Duży element na czerwonym zestawie</figcaption></figure>
+      <figure class="shot" data-cat="rolnicze"><button class="hit" type="button" data-i="23" aria-label="Powiększ: Biały zestaw z zielonym kombajnem"><img src="../img/63.jpg" alt="Biały zestaw z zielonym kombajnem" loading="lazy" decoding="async"></button><figcaption class="cap">Biały zestaw z zielonym kombajnem</figcaption></figure>
+      <figure class="shot" data-cat="inne"><button class="hit" type="button" data-i="24" aria-label="Powiększ: Szary moduł na autostradzie"><img src="../img/26.jpg" alt="Szary moduł na autostradzie" loading="lazy" decoding="async"></button><figcaption class="cap">Szary moduł na autostradzie</figcaption></figure>
+      <figure class="shot" data-cat="zbiorniki"><button class="hit" type="button" data-i="25" aria-label="Powiększ: Szary zbiornik na ciężarówce"><img src="../img/80.jpg" alt="Szary zbiornik na ciężarówce" loading="lazy" decoding="async"></button><figcaption class="cap">Szary zbiornik na ciężarówce</figcaption></figure>
+      <figure class="shot" data-cat="rolnicze"><button class="hit" type="button" data-i="26" aria-label="Powiększ: Ciągniki rolnicze na zestawie z plandeką"><img src="../img/37.jpg" alt="Ciągniki rolnicze na zestawie z plandeką" loading="lazy" decoding="async"></button><figcaption class="cap">Ciągniki rolnicze na zestawie z plandeką</figcaption></figure>
+      <figure class="shot" data-cat="inne"><button class="hit" type="button" data-i="27" aria-label="Powiększ: Transformator na naczepie modułowej"><img src="../img/15.jpg" alt="Transformator na naczepie modułowej" loading="lazy" decoding="async"></button><figcaption class="cap">Transformator na naczepie modułowej</figcaption></figure>
+      <figure class="shot" data-cat="jachty"><button class="hit" type="button" data-i="28" aria-label="Powiększ: Łódź na czerwonym zestawie"><img src="../img/94.jpg" alt="Łódź na czerwonym zestawie" loading="lazy" decoding="async"></button><figcaption class="cap">Łódź na czerwonym zestawie</figcaption></figure>
+      <figure class="shot" data-cat="budowlane"><button class="hit" type="button" data-i="29" aria-label="Powiększ: Dźwig na niskopodwoziu"><img src="../img/60.jpg" alt="Dźwig na niskopodwoziu" loading="lazy" decoding="async"></button><figcaption class="cap">Dźwig na niskopodwoziu</figcaption></figure>
+      <figure class="shot" data-cat="wiatraki"><button class="hit" type="button" data-i="30" aria-label="Powiększ: Łopata wiatraka przy budynku z cegły"><img src="../img/19.jpg" alt="Łopata wiatraka przy budynku z cegły" loading="lazy" decoding="async"></button><figcaption class="cap">Łopata wiatraka przy budynku z cegły</figcaption></figure>
+      <figure class="shot" data-cat="zbiorniki"><button class="hit" type="button" data-i="31" aria-label="Powiększ: Duży biały zbiornik na naczepie"><img src="../img/76.jpg" alt="Duży biały zbiornik na naczepie" loading="lazy" decoding="async"></button><figcaption class="cap">Duży biały zbiornik na naczepie</figcaption></figure>
+      <figure class="shot" data-cat="budowlane"><button class="hit" type="button" data-i="32" aria-label="Powiększ: Żółty dumper na naczepie"><img src="../img/91.jpg" alt="Żółty dumper na naczepie" loading="lazy" decoding="async"></button><figcaption class="cap">Żółty dumper na naczepie</figcaption></figure>
+      <figure class="shot" data-cat="zbiorniki"><button class="hit" type="button" data-i="33" aria-label="Powiększ: Zbiornik z pojazdem towarzyszącym"><img src="../img/43.jpg" alt="Zbiornik z pojazdem towarzyszącym" loading="lazy" decoding="async"></button><figcaption class="cap">Zbiornik z pojazdem towarzyszącym</figcaption></figure>
+      <figure class="shot" data-cat="inne"><button class="hit" type="button" data-i="34" aria-label="Powiększ: Element konstrukcyjny na naczepie"><img src="../img/90.jpg" alt="Element konstrukcyjny na naczepie" loading="lazy" decoding="async"></button><figcaption class="cap">Element konstrukcyjny na naczepie</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="uslugi" class="panel" data-panel aria-labelledby="h-uslugi">
+  <div class="wrap">
+    <h2 id="h-uslugi">Co przewozimy</h2>
+    <p class="lead">Od pojedynczej koparki po elementy całych zakładów. Każdy transport planujemy od początku do końca.</p>
+    <ul class="uslugi">
+      <li><h3>Maszyny rolnicze</h3><p>Kombajny, ciągniki, siewniki, opryskiwacze – bezpiecznie i na czas.</p><div class="linki"><a class="link" href="#rolnicze">Zobacz zdjęcia</a><a class="link" href="#wycena" data-zapytaj="Maszyny rolnicze">Zapytaj o taki transport</a></div></li>
+      <li><h3>Maszyny leśne</h3><p>Harwestery, forwardery i rębaki na niskopodwoziach.</p><div class="linki"><a class="link" href="#wycena" data-zapytaj="Maszyny leśne">Zapytaj o taki transport</a></div></li>
+      <li><h3>Elementy wiatraków</h3><p>Łopaty, segmenty wież i części elektrowni wiatrowych.</p><div class="linki"><a class="link" href="#wiatraki">Zobacz zdjęcia</a><a class="link" href="#wycena" data-zapytaj="Elementy wiatraków">Zapytaj o taki transport</a></div></li>
+      <li><h3>Zbiorniki i silosy</h3><p>Zbiorniki, cysterny i silosy o dużych średnicach.</p><div class="linki"><a class="link" href="#zbiorniki">Zobacz zdjęcia</a><a class="link" href="#wycena" data-zapytaj="Zbiorniki i silosy">Zapytaj o taki transport</a></div></li>
+      <li><h3>Jachty i łodzie</h3><p>Ostrożny przewóz jednostek pływających w kraju i z zagranicy.</p><div class="linki"><a class="link" href="#jachty">Zobacz zdjęcia</a><a class="link" href="#wycena" data-zapytaj="Jachty i łodzie">Zapytaj o taki transport</a></div></li>
+      <li><h3>Domy modułowe</h3><p>Domki, kontenery i obiekty o nietypowej szerokości.</p><div class="linki"><a class="link" href="#inne">Zobacz zdjęcia</a><a class="link" href="#wycena" data-zapytaj="Domy modułowe">Zapytaj o taki transport</a></div></li>
+      <li><h3>Relokacja fabryk</h3><p>Linie produkcyjne i maszyny przemysłowe – od demontażu po ustawienie.</p><div class="linki"><a class="link" href="#wycena" data-zapytaj="Relokacja fabryk">Zapytaj o taki transport</a></div></li>
+      <li><h3>Maszyny budowlane</h3><p>Koparki, ładowarki, spycharki, kruszarki, żurawie, wiertnice i maszyny drogowe.</p><div class="linki"><a class="link" href="#budowlane">Zobacz zdjęcia</a><a class="link" href="#wycena" data-zapytaj="Maszyny budowlane">Zapytaj o taki transport</a></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="wycena" class="panel" data-panel aria-labelledby="h-wyc">
+  <div class="wrap">
+    <h2 id="h-wyc">Opisz ładunek. Resztą zajmiemy się my.</h2>
+    <p class="lead">Zacznij od wymiarów, masy i adresów. Wystarczy sam numer telefonu – resztę ustalimy w rozmowie.</p>
     <div class="w-uklad">
       <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
         <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
-        <fieldset class="w-sekcja"><legend>01 · Ładunek</legend>
+        <fieldset class="w-sekcja"><legend>1. Ładunek</legend>
           <p class="w-etykieta">Rodzaj ładunku</p>
           <div class="w-chipy" role="radiogroup" aria-label="Rodzaj ładunku">
             <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna budowlana"><span>Maszyna budowlana</span></label>
@@ -224,31 +120,34 @@
             <label class="w-chip"><input type="radio" name="rodzaj" value="Inny ładunek"><span>Inny ładunek</span></label>
           </div>
           <div class="w-siatka">
-            <label>Co przewozimy<input name="opis" placeholder="np. koparka CAT 336"></label>
+            <label>Co przewozimy<input name="opis" placeholder="np. koparka 30 t"></label>
           </div>
           <div class="w-siatka w-4">
             <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
             <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
             <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
-            <label>Waga (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
+            <label>Masa (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
           </div>
         </fieldset>
-        <fieldset class="w-sekcja"><legend>02 · Trasa</legend>
+        <fieldset class="w-sekcja"><legend>2. Trasa</legend>
           <div class="w-siatka">
             <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
             <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
           </div>
           <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
         </fieldset>
-        <fieldset class="w-sekcja"><legend>03 · Kontakt</legend>
+        <fieldset class="w-sekcja"><legend>3. Kontakt</legend>
           <div class="w-siatka">
-            <label><span>Telefon <span class="w-gw">*</span></span><input id="k4-wtel" name="telefon" type="tel" placeholder="600 100 200" required></label>
+            <div class="w-pole">
+              <label for="k4-tel">Telefon <span class="w-gw">*</span></label>
+              <input id="k4-tel" name="telefon" type="tel" placeholder="600 100 200" required>
+            </div>
             <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
           </div>
-          <label>Imię i nazwisko / firma<input name="imie" autocomplete="name"></label>
-          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem…"></textarea></label>
+          <label>Imię i nazwisko albo firma<input name="imie" autocomplete="name"></label>
+          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem"></textarea></label>
         </fieldset>
-        <button class="w-wyslij" type="submit">Wyślij zapytanie →</button>
+        <button class="w-wyslij" type="submit">Wyślij zapytanie</button>
         <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
       </form>
       <aside class="w-bok">
@@ -256,175 +155,128 @@
         <ol>
           <li><div><b>Oddzwaniamy</b><span>Dopytamy o ładunek i trasę.</span></div></li>
           <li><div><b>Dobieramy zestaw</b><span>Naczepa, zezwolenia, eskorta i trasa przejazdu.</span></div></li>
-          <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat i zobowiązań.</span></div></li>
+          <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat.</span></div></li>
         </ol>
-        <span>Wolisz od razu porozmawiać?</span>
+        <p class="w-dalej">Wolisz od razu porozmawiać?</p>
         <a class="w-tel" href="tel:+48781654698">+48 781 654 698</a>
       </aside>
     </div>
   </div>
 </section>
 
-<section class="uslugi-sekcja" id="uslugi" data-panel>
+<section id="kontakt" class="panel kontakt" data-panel aria-labelledby="h-kon">
   <div class="wrap">
-    <p class="eyebrow">Usługi</p>
-    <h2>Od planu do rozładunku</h2>
-    <p class="lead">Zlecenie prowadzimy od pierwszej rozmowy do dostawy. Formalności i trasa są po naszej stronie.</p>
-    <div class="uslugi-lista">
-      <div class="usluga"><b>01</b><h3>Zezwolenia</h3><p>Przygotowujemy wnioski i pilnujemy warunków zezwolenia: trasy, godzin i zabezpieczenia.</p></div>
-      <div class="usluga"><b>02</b><h3>Pilotaż i eskorta</h3><p>Pilot ostrzega innych kierowców. Przy największych ładunkach dochodzi eskorta policji.</p></div>
-      <div class="usluga"><b>03</b><h3>Objazd trasy</h3><p>Sprawdzamy przejazdy pod wiaduktami, ronda i mosty. Gdy trzeba, zamawiamy ekspertyzę mostową.</p></div>
-      <div class="usluga"><b>04</b><h3>Załadunek i rozładunek</h3><p>Dobieramy sprzęt do załadunku, zabezpieczamy ładunek na naczepie i pilnujemy rozładunku.</p></div>
-      <div class="usluga"><b>05</b><h3>Import z zagranicy</h3><p>Regularnie sprowadzamy maszyny z Anglii, Niemiec, Skandynawii i ze Wschodu.</p></div>
-      <div class="usluga"><b>06</b><h3>Relokacja fabryk</h3><p>Demontujemy i przewozimy linie produkcyjne oraz maszyny przemysłowe. Przy ustawieniu pomagamy.</p></div>
-      <div class="usluga"><b>07</b><h3>Domy i kontenery</h3><p>Przewozimy domy modułowe i kontenery, dobierając naczepę do ich wymiarów.</p></div>
-      <div class="usluga"><b>08</b><h3>Jachty i łodzie</h3><p>Przewozimy jednostki pływające w kraju i za granicą, z odpowiednim zabezpieczeniem.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="cta" id="kontakt" data-panel>
-  <div class="wrap">
-    <h2>Chcesz taki transport u siebie?</h2>
-    <p>Zadzwoń albo napisz. Dobierzemy zestaw i podamy wycenę bez opłat.</p>
-    <div class="ctabtns">
-      <a class="btn btn-dark" href="tel:+48781654698">+48 781 654 698</a>
-      <a class="btn btn-line" href="mailto:biuro@transportgabarytowy.pl">biuro@transportgabarytowy.pl</a>
-      <a class="btn btn-dark" href="#wycena">Darmowa wycena</a>
+    <h2 id="h-kon">Zadzwoń albo napisz.</h2>
+    <a class="big-tel" href="tel:+48781654698">+48 781 654 698</a>
+    <div class="krows">
+      <a class="krow" href="mailto:biuro@transportgabarytowy.pl"><span>E-mail</span><b>biuro@transportgabarytowy.pl</b></a>
+      <a class="krow" href="#wycena"><span>Wycena</span><b>Bezpłatna</b></a>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <span><b>Transport Gabarytowy</b> · ul. Zawiła 65, 05-825 Kraków · transportgabarytowy.pl</span>
-    <a href="../index.html" style="color:var(--acc)">← Wszystkie wersje</a>
+  <div class="wrap foot">
+    <span>Transport Gabarytowy</span>
+    <a href="../index.html">Wszystkie wersje</a>
   </div>
 </footer>
 
-<dialog class="lb" id="lb" aria-label="Powiększone zdjęcie">
-  <figure class="lbfig">
-    <img id="lbImg" src="" alt="">
-    <figcaption><span id="lbCap"></span><span id="lbCount"></span><a class="lbwycena" id="lbWycena" href="#wycena" data-zapytaj="">Wyceń podobny transport →</a></figcaption>
+<dialog id="lb" class="lb" aria-label="Powiększone zdjęcie">
+  <figure class="lb-fig">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
   </figure>
-  <button class="lbbtn lbclose" id="lbClose" type="button" aria-label="Zamknij">×</button>
-  <button class="lbbtn lbprev" id="lbPrev" type="button" aria-label="Poprzednie zdjęcie">←</button>
-  <button class="lbbtn lbnext" id="lbNext" type="button" aria-label="Następne zdjęcie">→</button>
+  <div class="lb-pas">
+    <p id="lbCount" class="lb-licznik"></p>
+    <div class="lb-przyciski">
+      <button id="lbPrev" class="lb-btn" type="button">Poprzednie zdjęcie</button>
+      <button id="lbNext" class="lb-btn" type="button">Następne zdjęcie</button>
+      <a id="lbWycena" class="lb-btn lb-acc" href="#wycena" data-zapytaj="">Zapytaj o taki transport</a>
+      <button id="lbClose" class="lb-btn" type="button">Zamknij</button>
+    </div>
+  </div>
 </dialog>
 
 <script>
 (function () {
-  var chips = document.querySelectorAll('.tabbar .tab[data-f]');
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
-  var dlg = document.getElementById('lb');
+  var KATEGORIE = ['budowlane', 'rolnicze', 'wiatraki', 'zbiorniki', 'jachty', 'inne'];
+  var bar = document.querySelector('.tabbar');
+  var panele = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var karty = Array.prototype.slice.call(document.querySelectorAll('.tabbar a.tab'));
+  var zdjecia = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var licznik = document.getElementById('licznik');
+
+  // zakładki i kategorie: kategoria filtruje zdjęcia w panelu „galeria”
+  function pokaz() {
+    var nazwa = (location.hash || '').slice(1);
+    var znane = ['galeria', 'uslugi', 'wycena', 'kontakt'].concat(KATEGORIE);
+    if (znane.indexOf(nazwa) < 0) nazwa = 'galeria';
+    var wybrana = KATEGORIE.indexOf(nazwa) >= 0 ? nazwa : 'wszystkie';
+    var idPanelu = KATEGORIE.indexOf(nazwa) >= 0 ? 'galeria' : nazwa;
+    var aktywny = panele.filter(function (p) { return p.id === idPanelu; })[0] || panele[0];
+
+    panele.forEach(function (p) { p.hidden = p !== aktywny; });
+    karty.forEach(function (k) {
+      if (k.getAttribute('href') === '#' + nazwa) k.setAttribute('aria-current', 'page');
+      else k.removeAttribute('aria-current');
+    });
+    zdjecia.forEach(function (z) {
+      z.classList.toggle('hide', wybrana !== 'wszystkie' && z.getAttribute('data-cat') !== wybrana);
+    });
+    licznik.textContent = String(zdjecia.filter(function (z) { return !z.classList.contains('hide'); }).length);
+    return aktywny;
+  }
+  function doPanelu(p) {
+    var y = p.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 12;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
+  window.addEventListener('hashchange', function () { doPanelu(pokaz()); });
+  var start = pokaz();
+  if (location.hash) requestAnimationFrame(function () { doPanelu(start); });
+
+  // powiększenie: strzałki i Escape, podpis przenosi się do formularza wyceny
+  var lb = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
   var lbCap = document.getElementById('lbCap');
   var lbCount = document.getElementById('lbCount');
-  var btnPrev = document.getElementById('lbPrev');
-  var btnNext = document.getElementById('lbNext');
-  var btnClose = document.getElementById('lbClose');
-  var widoczne = shots;
-  var i = 0;
+  var lbWyc = document.getElementById('lbWycena');
+  var idx = 0;
 
-  // liczniki przy kategoriach
-  chips.forEach(function (ch) {
-    var f = ch.getAttribute('data-f');
-    var n = shots.filter(function (s) {
-      return f === 'all' || s.getAttribute('data-cat') === f;
-    }).length;
-    ch.querySelector('.n').textContent = n;
-  });
-
-  function filtruj(f) {
-    widoczne = shots.filter(function (s) {
-      var ok = f === 'all' || s.getAttribute('data-cat') === f;
-      s.classList.toggle('hide', !ok);
-      return ok;
-    });
+  function widoczne() { return zdjecia.filter(function (z) { return !z.classList.contains('hide'); }); }
+  function pokazZdjecie(i) {
+    var lista = widoczne();
+    if (!lista.length) return;
+    idx = (i + lista.length) % lista.length;
+    var z = lista[idx];
+    var img = z.querySelector('img');
+    var podpis = z.querySelector('.cap').textContent;
+    lbImg.setAttribute('src', img.getAttribute('src'));
+    lbImg.setAttribute('alt', img.getAttribute('alt'));
+    lbCap.textContent = podpis;
+    lbCount.textContent = (idx + 1) + ' z ' + lista.length;
+    lbWyc.setAttribute('data-zapytaj', 'Podobnie jak na zdjęciu: ' + podpis);
   }
-
-  // zakładki: #galeria, #budowlane … #inne (filtr) oraz #kontakt
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbar .tab'));
-  var galeria = document.getElementById('galeria');
-  var kontakt = document.getElementById('kontakt');
-  var uslugi = document.getElementById('uslugi');
-  var wycena = document.getElementById('wycena');
-  var bar = document.querySelector('.tabbar');
-  var kategorie = ['budowlane', 'rolnicze', 'wiatraki', 'zbiorniki', 'jachty', 'inne'];
-
-  function pokazZakladke() {
-    var h = (location.hash || '').slice(1);
-    var f = kategorie.indexOf(h) !== -1 ? h : 'all';
-    var naKontakt = h === 'kontakt';
-    var naUslugach = h === 'uslugi';
-    var naWycenie = h === 'wycena';
-    galeria.hidden = naKontakt || naUslugach || naWycenie;
-    kontakt.hidden = !naKontakt;
-    uslugi.hidden = !naUslugach;
-    wycena.hidden = !naWycenie;
-    filtruj(f);
-    var aktywny = naKontakt ? 'kontakt' : (naUslugach ? 'uslugi' : (naWycenie ? 'wycena' : (f === 'all' ? 'galeria' : f)));
-    tabs.forEach(function (t) {
-      if (t.getAttribute('href') === '#' + aktywny) t.setAttribute('aria-current', 'page');
-      else t.removeAttribute('aria-current');
-    });
+  function otworz(i) {
+    pokazZdjecie(i);
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
   }
-
-  window.addEventListener('hashchange', function () {
-    if (location.hash === '#top') { window.scrollTo(0, 0); return; }
-    pokazZakladke();
-    var top = document.querySelector('.top');
-    var off = (top ? top.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 8;
-    var el = document.querySelector('[data-panel]:not([hidden])');
-    if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' });
+  document.querySelector('.sciana').addEventListener('click', function (e) {
+    var przycisk = e.target.closest ? e.target.closest('.hit') : null;
+    if (!przycisk) return;
+    otworz(widoczne().indexOf(przycisk.closest('.shot')));
   });
-  pokazZakladke();
-
-  function pokaz() {
-    var img = widoczne[i].querySelector('img');
-    lbImg.src = img.getAttribute('src');
-    lbImg.alt = img.getAttribute('alt');
-    lbCap.textContent = img.getAttribute('alt');
-    lbCount.textContent = (i + 1) + ' / ' + widoczne.length;
-  }
-
-  function krok(d) {
-    i = (i + d + widoczne.length) % widoczne.length;
-    pokaz();
-  }
-
-  shots.forEach(function (s) {
-    s.querySelector('.hit').addEventListener('click', function () {
-      var pos = widoczne.indexOf(s);
-      i = pos < 0 ? 0 : pos;
-      pokaz();
-      dlg.showModal();
-    });
-  });
-
-  btnPrev.addEventListener('click', function () { krok(-1); });
-  btnNext.addEventListener('click', function () { krok(1); });
-  btnClose.addEventListener('click', function () { dlg.close(); });
-  dlg.addEventListener('click', function (e) {
-    if (e.target === dlg) dlg.close();
-  });
-  dlg.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') krok(-1);
-    if (e.key === 'ArrowRight') krok(1);
+  document.getElementById('lbPrev').addEventListener('click', function () { pokazZdjecie(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { pokazZdjecie(idx + 1); });
+  document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
+  lbWyc.addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') pokazZdjecie(idx - 1);
+    if (e.key === 'ArrowRight') pokazZdjecie(idx + 1);
   });
 })();
 </script>
 <script src="../wspolne/wycena.js" defer></script>
-<script>
-// „Wyceń podobny transport” z podglądu: zamyka podgląd i wpisuje opis zdjęcia do formularza
-(function () {
-  var a = document.getElementById('lbWycena'), lb = document.getElementById('lb'), cap = document.getElementById('lbCap');
-  if (!a || !lb) return;
-  a.addEventListener('click', function () {
-    a.setAttribute('data-zapytaj', 'Podobnie jak na zdjęciu: ' + cap.textContent);
-    if (lb.open) lb.close();
-  });
-})();
-</script>
 </body>
 </html>
+
