@@ -164,3 +164,8 @@ details p{font-size:18px}
 .rozdzialy small{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .rozdzialy b{color:var(--ink);font-size:16px}
 .rozdzialy .r-next{margin-left:auto;text-align:right}
+/* v3: pytania i odpowiedzi bez rozwijania */
+.qa{margin-top:26px;border-top:1px solid var(--line)}
+.qa > div{padding:26px 0;border-bottom:1px solid var(--line)}
+.qa h3{font-size:28px;margin-bottom:10px}
+.qa p{margin:0;color:var(--mut);font-size:18px;max-width:680px}

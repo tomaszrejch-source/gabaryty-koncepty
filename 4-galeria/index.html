@@ -44,6 +44,7 @@
     <a class="tab" href="#zbiorniki" data-f="zbiorniki">Zbiorniki <span class="n"></span></a>
     <a class="tab" href="#jachty" data-f="jachty">Jachty <span class="n"></span></a>
     <a class="tab" href="#inne" data-f="inne">Inne <span class="n"></span></a>
+    <a class="tab" href="#uslugi">Usługi</a>
     <a class="tab" href="#wycena">Darmowa wycena</a>
     <a class="tab" href="#kontakt">Kontakt</a>
   </div>
@@ -210,8 +211,19 @@
       <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
         <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
         <fieldset class="w-sekcja"><legend>01 · Ładunek</legend>
+          <p class="w-etykieta">Rodzaj ładunku</p>
+          <div class="w-chipy" role="radiogroup" aria-label="Rodzaj ładunku">
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna budowlana"><span>Maszyna budowlana</span></label>
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna rolnicza"><span>Maszyna rolnicza</span></label>
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna leśna"><span>Maszyna leśna</span></label>
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Element wiatraka"><span>Element wiatraka</span></label>
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Zbiornik lub silos"><span>Zbiornik lub silos</span></label>
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Konstrukcja stalowa"><span>Konstrukcja stalowa</span></label>
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Dom modułowy"><span>Dom modułowy</span></label>
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Jacht lub łódź"><span>Jacht lub łódź</span></label>
+            <label class="w-chip"><input type="radio" name="rodzaj" value="Inny ładunek"><span>Inny ładunek</span></label>
+          </div>
           <div class="w-siatka">
-            <label>Rodzaj ładunku<select name="rodzaj"><option>Maszyna budowlana</option><option>Maszyna rolnicza</option><option>Maszyna leśna</option><option>Element wiatraka</option><option>Zbiornik lub silos</option><option>Konstrukcja stalowa</option><option>Dom modułowy</option><option>Jacht lub łódź</option><option>Inny ładunek</option></select></label>
             <label>Co przewozimy<input name="opis" placeholder="np. koparka CAT 336"></label>
           </div>
           <div class="w-siatka w-4">
@@ -249,6 +261,24 @@
         <span>Wolisz od razu porozmawiać?</span>
         <a class="w-tel" href="tel:+48781654698">+48 781 654 698</a>
       </aside>
+    </div>
+  </div>
+</section>
+
+<section class="uslugi-sekcja" id="uslugi" data-panel>
+  <div class="wrap">
+    <p class="eyebrow">Usługi</p>
+    <h2>Od planu do rozładunku</h2>
+    <p class="lead">Zlecenie prowadzimy od pierwszej rozmowy do dostawy. Formalności i trasa są po naszej stronie.</p>
+    <div class="uslugi-lista">
+      <div class="usluga"><b>01</b><h3>Zezwolenia</h3><p>Przygotowujemy wnioski i pilnujemy warunków zezwolenia: trasy, godzin i zabezpieczenia.</p></div>
+      <div class="usluga"><b>02</b><h3>Pilotaż i eskorta</h3><p>Pilot ostrzega innych kierowców. Przy największych ładunkach dochodzi eskorta policji.</p></div>
+      <div class="usluga"><b>03</b><h3>Objazd trasy</h3><p>Sprawdzamy przejazdy pod wiaduktami, ronda i mosty. Gdy trzeba, zamawiamy ekspertyzę mostową.</p></div>
+      <div class="usluga"><b>04</b><h3>Załadunek i rozładunek</h3><p>Dobieramy sprzęt do załadunku, zabezpieczamy ładunek na naczepie i pilnujemy rozładunku.</p></div>
+      <div class="usluga"><b>05</b><h3>Import z zagranicy</h3><p>Regularnie sprowadzamy maszyny z Anglii, Niemiec, Skandynawii i ze Wschodu.</p></div>
+      <div class="usluga"><b>06</b><h3>Relokacja fabryk</h3><p>Demontujemy i przewozimy linie produkcyjne oraz maszyny przemysłowe. Przy ustawieniu pomagamy.</p></div>
+      <div class="usluga"><b>07</b><h3>Domy i kontenery</h3><p>Przewozimy domy modułowe i kontenery, dobierając naczepę do ich wymiarów.</p></div>
+      <div class="usluga"><b>08</b><h3>Jachty i łodzie</h3><p>Przewozimy jednostki pływające w kraju i za granicą, z odpowiednim zabezpieczeniem.</p></div>
     </div>
   </div>
 </section>
@@ -317,6 +347,8 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbar .tab'));
   var galeria = document.getElementById('galeria');
   var kontakt = document.getElementById('kontakt');
+  var uslugi = document.getElementById('uslugi');
+  var wycena = document.getElementById('wycena');
   var bar = document.querySelector('.tabbar');
   var kategorie = ['budowlane', 'rolnicze', 'wiatraki', 'zbiorniki', 'jachty', 'inne'];
 
@@ -324,10 +356,14 @@
     var h = (location.hash || '').slice(1);
     var f = kategorie.indexOf(h) !== -1 ? h : 'all';
     var naKontakt = h === 'kontakt';
-    galeria.hidden = naKontakt;
+    var naUslugach = h === 'uslugi';
+    var naWycenie = h === 'wycena';
+    galeria.hidden = naKontakt || naUslugach || naWycenie;
     kontakt.hidden = !naKontakt;
+    uslugi.hidden = !naUslugach;
+    wycena.hidden = !naWycenie;
     filtruj(f);
-    var aktywny = naKontakt ? 'kontakt' : (f === 'all' ? 'galeria' : f);
+    var aktywny = naKontakt ? 'kontakt' : (naUslugach ? 'uslugi' : (naWycenie ? 'wycena' : (f === 'all' ? 'galeria' : f)));
     tabs.forEach(function (t) {
       if (t.getAttribute('href') === '#' + aktywny) t.setAttribute('aria-current', 'page');
       else t.removeAttribute('aria-current');

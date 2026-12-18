@@ -146,3 +146,38 @@ details p{font-size:17px}
 .po-wyniku{margin-top:16px;padding:16px;border-radius:14px;background:var(--light);border:1px solid var(--line)}
 .mailbtn-link{display:inline-block;margin-top:10px;font-size:14px;color:var(--mut)}
 #wycena .w-uklad{margin-top:28px}
+/* v3: kalkulator krok po kroku, kafelki zamiast listy, paski przy wymiarach */
+.kroki-pasek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0 0 26px;padding:0}
+.kroki-pasek li{height:6px;border-radius:6px;background:#E3E6EA;transition:background .3s}
+.kroki-pasek li.on{background:var(--acc)}
+.krok-q{font-family:Oswald,Inter,sans-serif;text-transform:uppercase;font-size:26px;line-height:1.05;margin:0 0 16px;font-weight:700}
+.kafelki{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.kafelek{font:inherit;font-size:16px;font-weight:600;text-align:left;min-height:62px;padding:14px 16px;border:1px solid #CDD3D9;border-radius:14px;background:#fff;color:var(--dark);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.kafelek:hover{border-color:var(--acc)}
+.kafelek:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kafelek[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.calc-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.calc-nav .btn{width:auto;margin-top:0;padding:14px 22px}
+.pasek{height:5px;border-radius:5px;background:#E3E6EA;overflow:hidden;margin-top:-4px}
+.pasek i{display:block;height:100%;width:0;background:var(--ok);border-radius:5px;transition:width .3s,background .3s}
+.pasek i.ponad{background:var(--acc)}
+.lim{font-size:12px;color:var(--mut);margin-top:2px}
+.lim.ponad{color:var(--acc2);font-weight:600}
+.status{border-radius:14px;padding:16px 18px;background:#EEF8F2;border-left:6px solid var(--ok);margin:8px 0 6px;display:grid;gap:4px}
+.status b{font-family:Oswald,Inter,sans-serif;text-transform:uppercase;font-size:20px;font-weight:700;line-height:1.1}
+.status span{font-size:15px;color:#2D3237;line-height:1.5}
+.status.wstep{background:var(--light);border-left-color:#9AA0A6}
+.status.ponad{background:#FFF4EC;border-left-color:var(--acc)}
+.status.ponad b{color:var(--acc2)}
+.status.blad{background:#FDECEA;border-left-color:#B42318}
+.podsum{list-style:none;margin:0 0 16px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.podsum li{display:flex;justify-content:space-between;gap:16px;padding:11px 16px;border-top:1px solid var(--line);font-size:16px}
+.podsum li:first-child{border-top:0}
+.podsum b{font-weight:600;color:var(--mut);font-size:14px}
+.podtytul{font-family:Oswald,Inter,sans-serif;text-transform:uppercase;font-size:28px;line-height:1.05;margin:48px 0 18px}
+.tiles.qa{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){
+  .kafelki{grid-template-columns:1fr}
+  .tiles.qa{grid-template-columns:1fr}
+  .krok-q{font-size:22px}
+}

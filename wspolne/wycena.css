@@ -77,3 +77,12 @@
 .tasma img{height:clamp(150px,18vw,240px);width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
 @keyframes tasma{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tasma{overflow-x:auto}.tasma-in{animation:none}}
+/* rodzaj ładunku – kafelki zamiast listy rozwijanej */
+.w-form .w-etykieta{margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--w-tekst,inherit)}
+.w-form .w-chipy{display:flex;flex-wrap:wrap;gap:8px}
+.w-form .w-chip{position:relative;display:inline-flex;flex-direction:row;gap:0;font-size:14px;font-weight:600;letter-spacing:0}
+.w-form .w-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0;border:0;pointer-events:none}
+.w-form .w-chip span{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;border:1.5px solid var(--w-linia,#d0d5db);background:var(--w-pole,#fff);color:var(--w-tekst,inherit);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.w-form .w-chip:hover span{border-color:var(--w-acc)}
+.w-form .w-chip input:checked + span{background:var(--w-acc);border-color:var(--w-acc);color:#fff}
+.w-form .w-chip input:focus-visible + span{box-shadow:0 0 0 4px color-mix(in srgb,var(--w-acc) 30%,transparent)}

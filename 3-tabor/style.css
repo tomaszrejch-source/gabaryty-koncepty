@@ -143,3 +143,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .hero-numer .w-info--ok{color:#86efac}.hero-numer .w-info--blad{color:#fca5a5}
 #wycena .w-uklad{margin-top:28px}
 .tasma{padding:0 0 clamp(40px,6vw,72px)}
+/* v3: usługi i dobór naczepy */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px}
+.svc b{display:block;font-family:Oswald,Inter,sans-serif;color:var(--acc);font-size:15px;letter-spacing:.1em;margin-bottom:12px}
+.svc h3{font-size:26px;margin-bottom:12px}
+.svc p{margin:0;color:var(--mut);font-size:16px}
+.dobor{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--line)}
+.dobor div{padding:26px 0;border-bottom:1px solid var(--line)}
+.dobor h3{font-size:24px;margin-bottom:10px}
+.dobor p{margin:0;color:var(--mut);font-size:17px}
+@media (max-width:1040px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.svc-grid,.dobor{grid-template-columns:1fr}}
