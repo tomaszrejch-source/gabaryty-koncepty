@@ -138,3 +138,11 @@ details p{font-size:17px}
   .calc{padding:22px}
   .brand{font-size:15px;white-space:nowrap}
 }
+
+/* formularze (wspolne/wycena.css) */
+.w-bok{--w-karta:#fff;--w-linia:var(--line);--w-szary:var(--mut)}
+.w-form{--w-linia:var(--line);--w-szary:var(--mut)}
+.hero-numer{margin-top:26px;max-width:480px}
+.po-wyniku{margin-top:16px;padding:16px;border-radius:14px;background:var(--light);border:1px solid var(--line)}
+.mailbtn-link{display:inline-block;margin-top:10px;font-size:14px;color:var(--mut)}
+#wycena .w-uklad{margin-top:28px}

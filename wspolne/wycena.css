@@ -1,0 +1,79 @@
+/* Wspólny wygląd formularzy we wszystkich 5 koncepcjach. Kolory z każdej strony: --w-acc, --w-tlo, --w-tekst, --w-linia, --w-pole */
+.w-form{--w-acc:var(--acc,#DA5F0B);display:grid;gap:14px}
+.w-form .w-siatka{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.w-form .w-siatka.w-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--w-tekst,inherit)}
+.w-form label .w-gw{color:var(--w-acc)}
+.w-form input,.w-form select,.w-form textarea{font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--w-linia,#d0d5db);background:var(--w-pole,#fff);color:var(--w-tekst-pola,#1A1E21);width:100%;transition:border-color .15s,box-shadow .15s}
+.w-form textarea{min-height:110px;resize:vertical}
+.w-form input:focus,.w-form select:focus,.w-form textarea:focus{outline:none;border-color:var(--w-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--w-acc) 22%,transparent)}
+.w-form input.zle{border-color:#dc2626;background:#fef2f2;box-shadow:0 0 0 4px rgba(220,38,38,.16);animation:w-trzes .35s ease}
+@keyframes w-trzes{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.w-info{margin:-6px 0 0;font-size:13px;line-height:1.4;color:var(--w-szary,#6b7280)}
+.w-info--ok{color:#15803d;font-weight:600}
+.w-info--blad{color:#b91c1c;font-weight:700}
+.w-form .w-wyslij{justify-self:start;display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:16px;padding:15px 26px;border:0;border-radius:999px;background:var(--w-acc);color:#fff;cursor:pointer;transition:transform .15s,filter .15s}
+.w-form .w-wyslij:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.w-form .w-wyslij:disabled{opacity:.6;cursor:wait}
+.w-form .w-drobne{font-size:12px;color:var(--w-szary,#6b7280);margin:0}
+.w-form .w-pulapka{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.w-wynik{font-size:14px;color:#b91c1c}
+.w-dzieki{padding:22px;border-radius:16px;background:color-mix(in srgb,#16a34a 12%,transparent);border:1px solid color-mix(in srgb,#16a34a 40%,transparent)}
+.w-dzieki b{font-size:20px}
+.w-dzieki p{margin:6px 0 14px}
+.w-dzieki button{font:inherit;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+/* „Zostaw numer” – jeden rząd */
+.w-numer .w-wiersz{display:flex;gap:8px}
+.w-numer .w-wiersz input{flex:1;min-width:0;border-radius:999px;padding:14px 18px}
+.w-numer .w-wiersz .w-wyslij{border-radius:999px;white-space:nowrap}
+.w-numer .w-info{margin:2px 0 0 6px}
+/* pasek na telefonie */
+.w-pasek{display:none}
+@media (max-width:760px){
+  .w-form .w-siatka,.w-form .w-siatka.w-4{grid-template-columns:1fr 1fr}
+  .w-numer .w-wiersz{flex-direction:column}
+  .w-pasek{display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;padding:8px;border-radius:999px;background:rgba(20,22,25,.92);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .w-pasek a{flex:1;text-align:center;padding:12px 10px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+  .w-pasek-tel{color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .w-pasek-wyc{color:#fff;background:var(--acc,#DA5F0B)}
+  body{padding-bottom:78px}
+}
+@media (max-width:480px){.w-form .w-siatka,.w-form .w-siatka.w-4{grid-template-columns:1fr}}
+/* pojawianie się */
+.odslon{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.odslon.widac{opacity:1;transform:none}
+.odslon:nth-child(2){transition-delay:.06s}.odslon:nth-child(3){transition-delay:.12s}.odslon:nth-child(4){transition-delay:.18s}.odslon:nth-child(5){transition-delay:.24s}.odslon:nth-child(6){transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.odslon{opacity:1;transform:none;transition:none}.w-form input.zle{animation:none}}
+/* pytania – <details> */
+.w-faq{display:grid;gap:10px}
+.w-faq details{border:1px solid var(--w-linia,#d0d5db);border-radius:14px;padding:0 18px;background:var(--w-karta,transparent)}
+.w-faq summary{cursor:pointer;list-style:none;padding:17px 30px 17px 0;font-weight:700;position:relative}
+.w-faq summary::-webkit-details-marker{display:none}
+.w-faq summary::after{content:'+';position:absolute;right:0;top:12px;font-size:24px;font-weight:400;color:var(--acc,#DA5F0B);transition:transform .2s}
+.w-faq details[open] summary::after{transform:rotate(45deg)}
+.w-faq details p{margin:0 0 18px;color:var(--w-szary,#6b7280)}
+
+/* panel „Darmowa wycena” */
+.w-uklad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.w-uklad--waski{grid-template-columns:1fr}
+.w-sekcja{margin:6px 0 0;padding:0;border:0;display:grid;gap:14px}
+.w-sekcja legend{padding:0;margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc,#DA5F0B)}
+.w-bok{border-radius:20px;padding:26px;background:var(--w-karta,#fff);border:1px solid var(--w-linia,#d0d5db);position:sticky;top:90px}
+.w-bok h3{margin:0 0 14px;font-size:20px}
+.w-bok ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:k;display:grid;gap:14px}
+.w-bok li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:15px}
+.w-bok li::before{content:counter(k);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc,#DA5F0B);color:#fff;font-weight:800;font-size:14px}
+.w-bok li b{display:block}
+.w-bok li span{color:var(--w-szary,#6b7280);font-size:14px}
+.w-bok .w-tel{display:block;margin-top:6px;font-size:26px;font-weight:800;text-decoration:none;color:inherit;letter-spacing:-.01em}
+.w-bok .w-tel:hover{color:var(--acc,#DA5F0B)}
+.w-ukryj{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.w-numer-tyt{margin:0 0 8px;font-weight:700;font-size:15px}
+@media (max-width:900px){.w-uklad{grid-template-columns:1fr}.w-bok{position:static}}
+/* taśma zdjęć */
+.tasma{overflow:hidden;padding:clamp(40px,6vw,80px) 0 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tasma-in{display:flex;gap:14px;width:max-content;animation:tasma 70s linear infinite}
+.tasma:hover .tasma-in{animation-play-state:paused}
+.tasma img{height:clamp(150px,18vw,240px);width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+@keyframes tasma{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tasma{overflow-x:auto}.tasma-in{animation:none}}

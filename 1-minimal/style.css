@@ -174,3 +174,20 @@ h2{font-size:clamp(40px,6vw,92px)}
   .card h3{font-size:26px}
   .band{height:min(70vh,520px)}
 }
+
+/* formularze (wspolne/wycena.css) w ciemnym motywie */
+.w-form{--w-linia:rgba(255,255,255,.16);--w-pole:#171b1f;--w-tekst-pola:#fff;--w-szary:#A9AEB3}
+.w-form input.zle{background:#2a1414}
+.w-bok{--w-karta:var(--ink2);--w-linia:var(--line);--w-szary:var(--mut)}
+.w-faq{--w-linia:var(--line);--w-szary:var(--mut)}
+.w-faq details{background:var(--ink2)}
+.hero-numer{margin-top:28px;max-width:520px}
+.hero-numer .w-form{--w-pole:rgba(255,255,255,.95);--w-tekst-pola:#0E1114;--w-szary:#D7DADD}
+.hero-numer .w-info--ok{color:#86efac}.hero-numer .w-info--blad{color:#fca5a5}
+.nav ul{gap:22px}
+.nav ul a{white-space:nowrap}
+@media (max-width:1240px){.nav ul{gap:16px}.nav ul a{font-size:13px}}
+@media (max-width:1120px){.nav ul{display:none}}
+.cards .card{aspect-ratio:auto;height:clamp(320px,30vw,400px)}
+.tasma{max-width:100%}
+@media (max-width:600px){.cards .card{height:280px}}

@@ -133,3 +133,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .lista-wrap{padding:6px 14px}
   .tbl td.num{font-size:18px}
 }
+
+/* formularze (wspolne/wycena.css) w ciemnym motywie */
+.w-form{--w-linia:var(--line);--w-pole:var(--card);--w-tekst-pola:var(--txt);--w-szary:var(--mut)}
+.w-form input.zle{background:#2a1414}
+.w-bok{--w-karta:var(--panel);--w-linia:var(--line);--w-szary:var(--mut)}
+.hero-numer{margin-top:28px;max-width:540px}
+.hero-numer .w-form{--w-pole:#fff;--w-tekst-pola:#16191C}
+.hero-numer .w-info--ok{color:#86efac}.hero-numer .w-info--blad{color:#fca5a5}
+#wycena .w-uklad{margin-top:28px}
+.tasma{padding:0 0 clamp(40px,6vw,72px)}

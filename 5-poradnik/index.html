@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../wspolne/wycena.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-odslon=".sec2 > *,.w-faq details">
 
 <header class="top" id="top">
   <div class="wrap">
@@ -25,6 +26,12 @@
     <p class="eyebrow">Poradnik</p>
     <h1>Transport ponadgabarytowy – jak to działa</h1>
     <p class="lead">Krok po kroku: kiedy potrzebujesz zezwolenia, jak wygląda przewóz i od czego zależy cena. Bez żargonu.</p>
+    <div class="hero-numer"><form class="w-form w-numer" data-wycena aria-label="Zostaw numer – oddzwonimy">
+      <p class="w-numer-tyt">Masz konkretny ładunek? Zostaw numer – oddzwonimy.</p><input type="hidden" name="opis" value="Prośba o oddzwonienie">
+      <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
+      <label class="w-ukryj" for="h5-tel">Twój numer telefonu</label>
+      <div class="w-wiersz"><input id="h5-tel" name="telefon" type="tel" placeholder="Twój numer – oddzwonimy z wyceną"><button class="w-wyslij " type="submit">Oddzwońcie</button></div>
+    </form></div>
   </div>
 </section>
 
@@ -41,6 +48,7 @@
         <li><a href="#eskorta">Eskorta i pilotaż</a></li>
         <li><a href="#cena">Od czego zależy cena</a></li>
         <li><a href="#faq">Najczęstsze pytania</a></li>
+        <li><a href="#wycena">Darmowa wycena</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ol>
     </aside>
@@ -154,6 +162,46 @@
         </details>
       </section>
 
+      <section class="sec2" id="wycena" data-panel>
+        <span class="n">09</span>
+        <h2>Darmowa wycena</h2>
+        <p>Wpisz, co wiesz. Obowiązkowy jest tylko telefon – resztę dopytamy.</p>
+        <div class="w-uklad w-uklad--waski">
+      <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
+        <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
+        <fieldset class="w-sekcja"><legend>01 · Ładunek</legend>
+          <div class="w-siatka">
+            <label>Rodzaj ładunku<select name="rodzaj"><option>Maszyna budowlana</option><option>Maszyna rolnicza</option><option>Maszyna leśna</option><option>Element wiatraka</option><option>Zbiornik lub silos</option><option>Konstrukcja stalowa</option><option>Dom modułowy</option><option>Jacht lub łódź</option><option>Inny ładunek</option></select></label>
+            <label>Co przewozimy<input name="opis" placeholder="np. koparka CAT 336"></label>
+          </div>
+          <div class="w-siatka w-4">
+            <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
+            <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
+            <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
+            <label>Waga (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
+          </div>
+        </fieldset>
+        <fieldset class="w-sekcja"><legend>02 · Trasa</legend>
+          <div class="w-siatka">
+            <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
+            <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
+          </div>
+          <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
+        </fieldset>
+        <fieldset class="w-sekcja"><legend>03 · Kontakt</legend>
+          <div class="w-siatka">
+            <label><span>Telefon <span class="w-gw">*</span></span><input id="k5-wtel" name="telefon" type="tel" placeholder="600 100 200" required></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
+          </div>
+          <label>Imię i nazwisko / firma<input name="imie" autocomplete="name"></label>
+          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem…"></textarea></label>
+        </fieldset>
+        <button class="w-wyslij" type="submit">Wyślij zapytanie →</button>
+        <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
+      </form>
+        </div>
+      </section>
+
       <section class="sec2" id="kontakt" data-panel>
         <div class="contact">
           <p class="eyebrow">Kontakt</p>
@@ -164,7 +212,7 @@
           <div class="krow"><span>Adres</span><b>ul. Zawiła 65, 05-825 Kraków</b></div>
           <div class="cbtns">
             <a class="btn btn-acc" href="tel:+48781654698">Zadzwoń teraz</a>
-            <a class="btn btn-line" href="https://transportgabarytowy.pl/formularz-wyceny/">Darmowa wycena</a>
+            <a class="btn btn-line" href="#wycena">Darmowa wycena</a>
           </div>
         </div>
       </section>
@@ -214,6 +262,35 @@
     if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' });
   });
   pokaz();
+})();
+</script>
+<script src="../wspolne/wycena.js" defer></script>
+<script>
+// Poradnik czyta się jak książkę: na dole każdego rozdziału „Następny” i pasek, ile już przeczytane
+(function () {
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var bar = document.createElement('div');
+  bar.className = 'postep';
+  bar.innerHTML = '<span></span>';
+  document.body.appendChild(bar);
+  panels.forEach(function (p, i) {
+    var h = function (x) { var t = x && x.querySelector('h2'); return t ? t.textContent.trim() : ''; };
+    var nav = document.createElement('nav');
+    nav.className = 'rozdzialy';
+    nav.setAttribute('aria-label', 'Rozdziały');
+    var prev = panels[i - 1], next = panels[i + 1];
+    nav.innerHTML = (prev ? '<a class="r-prev" href="#' + prev.id + '"><small>← Poprzedni</small><b></b></a>' : '<span></span>') +
+      (next ? '<a class="r-next" href="#' + next.id + '"><small>Następny →</small><b></b></a>' : '');
+    if (prev) nav.querySelector('.r-prev b').textContent = h(prev);
+    if (next) nav.querySelector('.r-next b').textContent = h(next);
+    p.appendChild(nav);
+  });
+  function postep() {
+    var i = panels.findIndex(function (p) { return !p.hidden; });
+    bar.firstChild.style.width = ((i + 1) / panels.length * 100) + '%';
+  }
+  window.addEventListener('hashchange', postep);
+  postep();
 })();
 </script>
 </body>

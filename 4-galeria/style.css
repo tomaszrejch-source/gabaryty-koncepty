@@ -102,3 +102,14 @@ dialog.lb::backdrop{background:rgba(12,14,16,.92)}
   .cta{padding:72px 0}
   .brand{font-size:15px;white-space:nowrap}
 }
+
+/* formularze (wspolne/wycena.css) */
+.w-form{--w-linia:var(--line);--w-szary:var(--mut)}
+.w-bok{--w-karta:var(--card);--w-linia:var(--line);--w-szary:var(--mut)}
+.hero-numer{margin-top:24px;max-width:520px}
+.sec-wycena{padding:clamp(48px,7vw,96px) 0}
+.sec-wycena h2{font-family:Oswald,Inter,sans-serif;text-transform:uppercase;font-size:clamp(32px,4.4vw,56px);line-height:1.05;margin:0 0 12px}
+.sec-wycena .lead{color:var(--mut);margin:0 0 28px}
+.sec-wycena .eyebrow{color:var(--acc);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.lbwycena{margin-left:auto;padding:8px 16px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.lbwycena:hover{background:var(--acc2)}

@@ -10,6 +10,13 @@ Pięć statycznych wersji strony (HTML i CSS, bez frameworka). Każda leży w os
 | `4-galeria/` | Galeria transportów | Galeria, filtry po typie ładunku, Kontakt | 35 zdjęć, podgląd na pełny ekran (strzałki, Esc) |
 | `5-poradnik/` | Poradnik | Co to jest, Kiedy zezwolenie, Jak wygląda przewóz, Zezwolenia, Eskorta i pilotaż, Od czego zależy cena, Najczęstsze pytania, Kontakt | Spis treści z boku, pięć kroków, cztery limity, pytania i odpowiedzi |
 
+## Wspólne dla wszystkich wersji (`wspolne/`)
+
+- **Darmowa wycena** – osobna zakładka z pełnym formularzem (ładunek, trasa, kontakt) i „Zostaw numer – oddzwonimy” na starcie strony.
+- **Numer telefonu jak na transportgabarytowy.pl**: polski numer musi mieć 9 cyfr (+48 można dopisać), zagraniczny z kierunkowym. Przy złym numerze strona przewija do pola, ustawia w nim kursor i pisze przy nim, czego brakuje („6 z 9 cyfr”). Po wyjściu z pola numer zapisuje się jako 600 100 200.
+- Zapytania idą do `wycena.php` na transportgabarytowy.pl (jak formularz na stronie); gdy się nie uda – link do wysłania e-mailem.
+- Liczby liczą się przy przewinięciu, sekcje pojawiają się płynnie, na telefonie stały pasek „Zadzwoń / Darmowa wycena”.
+
 ## Jak obejrzeć
 
 - Lokalnie: otwórz `index.html` w przeglądarce.

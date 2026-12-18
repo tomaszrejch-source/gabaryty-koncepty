@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../wspolne/wycena.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-odslon=".w-faq details">
 
 <header class="top" id="top">
   <div class="wrap">
@@ -25,6 +26,12 @@
     <p class="eyebrow">Galeria</p>
     <h1>Galeria transportów</h1>
     <p class="lead">Wybrane przejazdy: maszyny, łopaty wiatraków, zbiorniki, jachty i domy. Wybierz kategorię albo przeglądaj wszystko. Kliknij zdjęcie, żeby je powiększyć.</p>
+    <div class="hero-numer"><form class="w-form w-numer" data-wycena aria-label="Zostaw numer – oddzwonimy">
+      <p class="w-numer-tyt">Chcesz taki transport? Zostaw numer.</p><input type="hidden" name="opis" value="Prośba o oddzwonienie">
+      <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
+      <label class="w-ukryj" for="h4-tel">Twój numer telefonu</label>
+      <div class="w-wiersz"><input id="h4-tel" name="telefon" type="tel" placeholder="Twój numer – oddzwonimy z wyceną"><button class="w-wyslij " type="submit">Oddzwońcie</button></div>
+    </form></div>
   </div>
 </section>
 
@@ -37,6 +44,7 @@
     <a class="tab" href="#zbiorniki" data-f="zbiorniki">Zbiorniki <span class="n"></span></a>
     <a class="tab" href="#jachty" data-f="jachty">Jachty <span class="n"></span></a>
     <a class="tab" href="#inne" data-f="inne">Inne <span class="n"></span></a>
+    <a class="tab" href="#wycena">Darmowa wycena</a>
     <a class="tab" href="#kontakt">Kontakt</a>
   </div>
 </nav>
@@ -193,6 +201,58 @@
   </div>
 </main>
 
+<section id="wycena" class="sec-wycena" data-panel>
+  <div class="wrap">
+    <p class="eyebrow">Darmowa wycena</p>
+    <h2>Wyceń podobny transport</h2>
+    <p class="lead">Opisz ładunek i trasę. Oddzwonimy z ceną – bez opłat.</p>
+    <div class="w-uklad">
+      <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
+        <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
+        <fieldset class="w-sekcja"><legend>01 · Ładunek</legend>
+          <div class="w-siatka">
+            <label>Rodzaj ładunku<select name="rodzaj"><option>Maszyna budowlana</option><option>Maszyna rolnicza</option><option>Maszyna leśna</option><option>Element wiatraka</option><option>Zbiornik lub silos</option><option>Konstrukcja stalowa</option><option>Dom modułowy</option><option>Jacht lub łódź</option><option>Inny ładunek</option></select></label>
+            <label>Co przewozimy<input name="opis" placeholder="np. koparka CAT 336"></label>
+          </div>
+          <div class="w-siatka w-4">
+            <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
+            <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
+            <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
+            <label>Waga (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
+          </div>
+        </fieldset>
+        <fieldset class="w-sekcja"><legend>02 · Trasa</legend>
+          <div class="w-siatka">
+            <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
+            <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
+          </div>
+          <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
+        </fieldset>
+        <fieldset class="w-sekcja"><legend>03 · Kontakt</legend>
+          <div class="w-siatka">
+            <label><span>Telefon <span class="w-gw">*</span></span><input id="k4-wtel" name="telefon" type="tel" placeholder="600 100 200" required></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
+          </div>
+          <label>Imię i nazwisko / firma<input name="imie" autocomplete="name"></label>
+          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem…"></textarea></label>
+        </fieldset>
+        <button class="w-wyslij" type="submit">Wyślij zapytanie →</button>
+        <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
+      </form>
+      <aside class="w-bok">
+        <h3>Co dalej?</h3>
+        <ol>
+          <li><div><b>Oddzwaniamy</b><span>Dopytamy o ładunek i trasę.</span></div></li>
+          <li><div><b>Dobieramy zestaw</b><span>Naczepa, zezwolenia, eskorta i trasa przejazdu.</span></div></li>
+          <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat i zobowiązań.</span></div></li>
+        </ol>
+        <span>Wolisz od razu porozmawiać?</span>
+        <a class="w-tel" href="tel:+48781654698">+48 781 654 698</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section class="cta" id="kontakt" data-panel>
   <div class="wrap">
     <h2>Chcesz taki transport u siebie?</h2>
@@ -200,6 +260,7 @@
     <div class="ctabtns">
       <a class="btn btn-dark" href="tel:+48781654698">+48 781 654 698</a>
       <a class="btn btn-line" href="mailto:biuro@transportgabarytowy.pl">biuro@transportgabarytowy.pl</a>
+      <a class="btn btn-dark" href="#wycena">Darmowa wycena</a>
     </div>
   </div>
 </section>
@@ -214,7 +275,7 @@
 <dialog class="lb" id="lb" aria-label="Powiększone zdjęcie">
   <figure class="lbfig">
     <img id="lbImg" src="" alt="">
-    <figcaption><span id="lbCap"></span><span id="lbCount"></span></figcaption>
+    <figcaption><span id="lbCap"></span><span id="lbCount"></span><a class="lbwycena" id="lbWycena" href="#wycena" data-zapytaj="">Wyceń podobny transport →</a></figcaption>
   </figure>
   <button class="lbbtn lbclose" id="lbClose" type="button" aria-label="Zamknij">×</button>
   <button class="lbbtn lbprev" id="lbPrev" type="button" aria-label="Poprzednie zdjęcie">←</button>
@@ -314,6 +375,18 @@
   dlg.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') krok(-1);
     if (e.key === 'ArrowRight') krok(1);
+  });
+})();
+</script>
+<script src="../wspolne/wycena.js" defer></script>
+<script>
+// „Wyceń podobny transport” z podglądu: zamyka podgląd i wpisuje opis zdjęcia do formularza
+(function () {
+  var a = document.getElementById('lbWycena'), lb = document.getElementById('lb'), cap = document.getElementById('lbCap');
+  if (!a || !lb) return;
+  a.addEventListener('click', function () {
+    a.setAttribute('data-zapytaj', 'Podobnie jak na zdjęciu: ' + cap.textContent);
+    if (lb.open) lb.close();
   });
 })();
 </script>

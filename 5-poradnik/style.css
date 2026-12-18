@@ -148,3 +148,19 @@ details p{font-size:18px}
   .contact{padding:32px 24px}
   .brand{font-size:15px;white-space:nowrap}
 }
+
+/* formularze (wspolne/wycena.css) */
+.w-form{--w-linia:var(--line);--w-szary:var(--mut)}
+.hero-numer{margin-top:24px;max-width:540px}
+.hero-numer .w-form{--w-szary:rgba(255,255,255,.85)}
+.hero-numer .w-numer-tyt{color:#fff}
+.hero-numer .w-info--ok{color:#86efac}.hero-numer .w-info--blad{color:#fecaca;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:8px;display:inline-block}
+.hero{height:auto;max-height:none;min-height:640px;padding-top:110px}
+.postep{position:fixed;left:0;right:0;top:0;height:4px;z-index:60;background:transparent}
+.postep span{display:block;height:100%;width:0;background:var(--acc);transition:width .4s ease}
+.rozdzialy{display:flex;justify-content:space-between;gap:14px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.rozdzialy a{display:flex;flex-direction:column;gap:4px;max-width:48%;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .2s,transform .2s}
+.rozdzialy a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.rozdzialy small{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rozdzialy b{color:var(--ink);font-size:16px}
+.rozdzialy .r-next{margin-left:auto;text-align:right}

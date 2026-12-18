@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../wspolne/wycena.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-odslon=".card,.step,.value,.limit,.row,.w-faq details">
 
 <nav class="nav pad" id="nav">
   <a class="brand" href="#top">Transport <b>Gabarytowy</b></a>
@@ -21,9 +22,10 @@
     <li><a href="#tabor">Tabor</a></li>
     <li><a href="#dlaczego">Dlaczego my</a></li>
     <li><a href="#zezwolenia">Zezwolenia</a></li>
+    <li><a href="#pytania">Pytania</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
   </ul>
-  <a class="pill orange" href="https://transportgabarytowy.pl/formularz-wyceny/">Darmowa wycena</a>
+  <a class="pill orange" href="#wycena">Darmowa wycena</a>
 </nav>
 
 <header class="hero pad" id="top">
@@ -32,18 +34,24 @@
     <h1>Ponadgabarytowy. To nasza robota.</h1>
     <p class="lead">Zezwolenia, pilotaż, eskorta i darmowa wycena. Przewozimy maszyny, elementy wiatraków, zbiorniki i całe linie produkcyjne.</p>
     <div class="cta">
-      <a class="pill light" href="https://transportgabarytowy.pl/formularz-wyceny/">Darmowa wycena</a>
+      <a class="pill light" href="#wycena">Darmowa wycena</a>
       <a class="pill line" href="tel:+48781654698">Zadzwoń teraz</a>
     </div>
+    <div class="hero-numer"><form class="w-form w-numer" data-wycena aria-label="Zostaw numer – oddzwonimy">
+      <p class="w-numer-tyt">Nie masz czasu? Zostaw numer – oddzwonimy.</p><input type="hidden" name="opis" value="Prośba o oddzwonienie">
+      <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
+      <label class="w-ukryj" for="h1-tel">Twój numer telefonu</label>
+      <div class="w-wiersz"><input id="h1-tel" name="telefon" type="tel" placeholder="Twój numer – oddzwonimy z wyceną"><button class="w-wyslij " type="submit">Oddzwońcie</button></div>
+    </form></div>
   </div>
 </header>
 
 <div class="stats">
   <div class="stats-in pad">
     <div class="stat"><b>2007</b><span>od roku na rynku</span></div>
-    <div class="stat"><b>16</b><span>typów zestawów w flocie</span></div>
-    <div class="stat"><b>300 t</b><span>ładowności zestawu</span></div>
-    <div class="stat"><b>2,55 m</b><span>szerokość, od której ładunek jest ponadgabarytowy</span></div>
+    <div class="stat"><b data-licz="16">16</b><span>typów zestawów w flocie</span></div>
+    <div class="stat"><b data-licz="300" data-po=" t">300 t</b><span>ładowności zestawu</span></div>
+    <div class="stat"><b data-licz="2,55" data-po=" m">2,55 m</b><span>szerokość, od której ładunek jest ponadgabarytowy</span></div>
   </div>
 </div>
 
@@ -59,6 +67,7 @@
       <article class="card"><img src="../img/76.jpg" alt="Duży zbiornik na naczepie"><div class="card-body"><h3>Zbiorniki i silosy</h3><p>Zbiorniki, cysterny i silosy o dużych średnicach.</p></div></article>
     </div>
   </div>
+  <div class="tasma" aria-hidden="true"><div class="tasma-in"><img src="../img/5.jpg" alt="" loading="lazy"><img src="../img/25.jpg" alt="" loading="lazy"><img src="../img/57.jpg" alt="" loading="lazy"><img src="../img/60.jpg" alt="" loading="lazy"><img src="../img/37.jpg" alt="" loading="lazy"><img src="../img/19.jpg" alt="" loading="lazy"><img src="../img/76.jpg" alt="" loading="lazy"><img src="../img/22.jpg" alt="" loading="lazy"><img src="../img/28.jpg" alt="" loading="lazy"><img src="../img/40.jpg" alt="" loading="lazy"><img src="../img/44.jpg" alt="" loading="lazy"><img src="../img/63.jpg" alt="" loading="lazy"><img src="../img/5.jpg" alt="" loading="lazy"><img src="../img/25.jpg" alt="" loading="lazy"><img src="../img/57.jpg" alt="" loading="lazy"><img src="../img/60.jpg" alt="" loading="lazy"><img src="../img/37.jpg" alt="" loading="lazy"><img src="../img/19.jpg" alt="" loading="lazy"><img src="../img/76.jpg" alt="" loading="lazy"><img src="../img/22.jpg" alt="" loading="lazy"><img src="../img/28.jpg" alt="" loading="lazy"><img src="../img/40.jpg" alt="" loading="lazy"><img src="../img/44.jpg" alt="" loading="lazy"><img src="../img/63.jpg" alt="" loading="lazy"></div></div>
 </section>
 
 <section id="jak" class="pad" data-panel>
@@ -124,6 +133,74 @@
   </div>
 </section>
 
+<section id="pytania" class="pad" data-panel>
+  <div class="wrap">
+    <p class="eyebrow">Pytania</p>
+    <h2>Najczęściej pytacie.</h2>
+    <p class="sub">Nie ma tu Twojego pytania? Zadzwoń – odpowiemy od ręki.</p>
+    <div class="w-faq">
+      <details open><summary>Kiedy ładunek jest ponadgabarytowy?</summary><p>Gdy przekracza którykolwiek z parametrów: długość 16,5 m (ciągnik z naczepą), szerokość 2,55 m, wysokość 4 m lub masę całkowitą 40 t. Wtedy potrzebna jest specjalna naczepa i zezwolenia.</p></details>
+      <details><summary>Co przewozicie?</summary><p>Maszyny budowlane, rolnicze, leśne, produkcyjne i przemysłowe, jachty i łodzie, elementy elektrowni wiatrowych, zbiorniki oraz wyposażenie całych fabryk.</p></details>
+      <details><summary>Czy załatwiacie zezwolenia i formalności?</summary><p>Tak. Planujemy przewóz od początku do końca, razem z zezwoleniami, objazdem trasy, eskortą policji i ekspertyzami mostowymi.</p></details>
+      <details><summary>Czy przewozicie maszyny z zagranicy?</summary><p>Tak – regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu, a dzięki sieci partnerów działamy w całej Europie.</p></details>
+      <details><summary>Ile kosztuje wycena?</summary><p>Nic. Wypełnij formularz, zostaw sam numer albo zadzwoń – podamy wycenę zlecenia.</p></details>
+      <details><summary>Czy pracujecie z klientami indywidualnymi?</summary><p>Tak. Współpracują z nami zarówno duże firmy, jak i klienci indywidualni.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="wycena" class="pad" data-panel>
+  <div class="wrap">
+    <p class="eyebrow">Darmowa wycena</p>
+    <h2>Opisz ładunek. Resztą zajmiemy się my.</h2>
+    <p class="sub">Wymiary, masa i trasa. Nie wiesz wszystkiego? Wystarczy numer telefonu.</p>
+    <div class="w-uklad">
+      <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
+        <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
+        <fieldset class="w-sekcja"><legend>01 · Ładunek</legend>
+          <div class="w-siatka">
+            <label>Rodzaj ładunku<select name="rodzaj"><option>Maszyna budowlana</option><option>Maszyna rolnicza</option><option>Maszyna leśna</option><option>Element wiatraka</option><option>Zbiornik lub silos</option><option>Konstrukcja stalowa</option><option>Dom modułowy</option><option>Jacht lub łódź</option><option>Inny ładunek</option></select></label>
+            <label>Co przewozimy<input name="opis" placeholder="np. koparka CAT 336"></label>
+          </div>
+          <div class="w-siatka w-4">
+            <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
+            <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
+            <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
+            <label>Waga (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
+          </div>
+        </fieldset>
+        <fieldset class="w-sekcja"><legend>02 · Trasa</legend>
+          <div class="w-siatka">
+            <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
+            <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
+          </div>
+          <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
+        </fieldset>
+        <fieldset class="w-sekcja"><legend>03 · Kontakt</legend>
+          <div class="w-siatka">
+            <label><span>Telefon <span class="w-gw">*</span></span><input id="k1-wtel" name="telefon" type="tel" placeholder="600 100 200" required></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
+          </div>
+          <label>Imię i nazwisko / firma<input name="imie" autocomplete="name"></label>
+          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem…"></textarea></label>
+        </fieldset>
+        <button class="w-wyslij" type="submit">Wyślij zapytanie →</button>
+        <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
+      </form>
+      <aside class="w-bok">
+        <h3>Co dalej?</h3>
+        <ol>
+          <li><div><b>Oddzwaniamy</b><span>Dopytamy o ładunek i trasę.</span></div></li>
+          <li><div><b>Dobieramy zestaw</b><span>Naczepa, zezwolenia, eskorta i trasa przejazdu.</span></div></li>
+          <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat i zobowiązań.</span></div></li>
+        </ol>
+        <span>Wolisz od razu porozmawiać?</span>
+        <a class="w-tel" href="tel:+48781654698">+48 781 654 698</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section id="kontakt" class="pad" data-panel>
   <div class="wrap">
     <p class="eyebrow">Kontakt</p>
@@ -135,7 +212,7 @@
     </div>
     <div class="contact-cta">
       <a class="pill light" href="tel:+48781654698">Zadzwoń teraz</a>
-      <a class="pill line" href="https://transportgabarytowy.pl/formularz-wyceny/">Darmowa wycena</a>
+      <a class="pill line" href="#wycena">Darmowa wycena</a>
     </div>
   </div>
 </section>
@@ -183,5 +260,6 @@
   pokaz();
 })();
 </script>
+<script src="../wspolne/wycena.js" defer></script>
 </body>
 </html>
