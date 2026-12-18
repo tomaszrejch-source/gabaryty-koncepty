@@ -57,7 +57,8 @@
 .w-uklad{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .w-uklad--waski{grid-template-columns:1fr}
 .w-sekcja{margin:6px 0 0;padding:0;border:0;display:grid;gap:14px}
-.w-sekcja legend{padding:0;margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc,#DA5F0B)}
+.w-sekcja legend{padding:0;margin:0 0 4px;font-size:17px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--acc,#DA5F0B)}
+.w-pole label{flex-direction:row;align-items:baseline;gap:4px}
 .w-bok{border-radius:20px;padding:26px;background:var(--w-karta,#fff);border:1px solid var(--w-linia,#d0d5db);position:sticky;top:90px}
 .w-bok h3{margin:0 0 14px;font-size:20px}
 .w-bok ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:k;display:grid;gap:14px}

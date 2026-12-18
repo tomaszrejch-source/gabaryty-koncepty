@@ -6,9 +6,9 @@ Pięć statycznych wersji strony: HTML, CSS i zwykły JavaScript, bez frameworka
 |---|---|---|---|
 | `1-minimal/` | Ciemny ekran | Usługi, Tabor, Jak działamy, Zezwolenia, Pytania, Wycena, Kontakt | Pełnoekranowe zdjęcie, jedna sekcja naraz, „zostaw numer” na starcie |
 | `2-kalkulator/` | Plac | Kalkulator, Co wozimy, Cena, Pytania, Wycena, Kontakt | Trzy kroki: rodzaj ładunku, wymiary, dane; wynik i gotowy e-mail |
-| `3-tabor/` | Lista zestawów | Tabor, Standardowy tabor, Usługi, Zezwolenia, Wycena, Kontakt | Szesnaście zestawów z tonażem, filtry grup, zdjęcie grupy zmienia się po najechaniu |
+| `3-tabor/` | Lista zestawów | Tabor, Standardowy tabor, Usługi, Zezwolenia, Wycena, Kontakt | Liczby firmy na starcie, szesnaście zestawów z tonażem, filtry grup, zdjęcie grupy zmienia się po najechaniu |
 | `4-galeria/` | Ściana zdjęć | Wszystkie, sześć kategorii z licznikami, Usługi, Wycena, Kontakt | 35 zdjęć z podpisami, powiększenie ze strzałkami i Escape |
-| `5-poradnik/` | Rysunek | Osiem rozdziałów z numerami, Wycena, Kontakt | Spis treści z boku, rysunek z wymiarami, pięć kroków przewozu |
+| `5-poradnik/` | Rysunek | Osiem rozdziałów z numerami, Wycena, Kontakt | Tytuł i spis treści z boku, rysunek z wymiarami, zdjęcie w rozdziale 1, pięć kroków przewozu |
 
 ## Wspólne (`wspolne/`)
 

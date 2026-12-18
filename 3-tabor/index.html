@@ -33,8 +33,19 @@
 
 <section id="tabor" class="panel" data-panel aria-labelledby="h-tabor">
   <div class="wrap">
-    <h2 id="h-tabor" class="duzy">16 zestawów od 25 do 300 t</h2>
-    <p class="lead">Naczepę dobieramy do masy, wymiarów i trasy. Najedź na wiersz albo wybierz grupę, a po prawej zobaczysz, jak wygląda taki zestaw.</p>
+    <h2 id="h-tabor" class="duzy">Naczepę dobieramy do ładunku.</h2>
+    <p class="lead">Masa, wymiary i trasa decydują o zestawie. Najedź na wiersz albo wybierz grupę, a po prawej zobaczysz, jak wygląda taki zestaw.</p>
+
+    <dl class="statystyki">
+      <div><dt>zestawów w taborze</dt><dd>16</dd></div>
+      <div><dt>największy zestaw</dt><dd>300 t</dd></div>
+      <div><dt>działamy od roku</dt><dd>2007</dd></div>
+      <div><dt>kategorii zezwoleń</dt><dd>I–VII</dd></div>
+    </dl>
+
+    <figure class="pas-zdjecie">
+      <img src="../img/8.jpg" alt="Dwa duże zbiorniki na niskopodwoziu przy drodze" loading="lazy">
+    </figure>
 
     <div class="filtry" role="group" aria-label="Grupy zestawów">
       <button class="chip" type="button" aria-pressed="true" data-filtr="wszystkie">Wszystkie <span class="n">16</span></button>
@@ -298,8 +309,10 @@
     return aktywny;
   }
   function doPanelu(p) {
+    // przewijamy co najmniej do dołu nagłówka, żeby pasek zakładek przylgnął do góry ekranu
+    var naglowek = document.querySelector('.top').getBoundingClientRect().bottom + window.scrollY;
     var y = p.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 12;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+    window.scrollTo({ top: Math.max(naglowek, y), behavior: 'auto' });
   }
   window.addEventListener('hashchange', function () { doPanelu(pokaz()); });
   var start = pokaz();
@@ -332,6 +345,7 @@
   });
 })();
 </script>
+<script src="../wspolne/wycena.js" defer></script>
 </body>
 </html>
 
