@@ -3,220 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transport Gabarytowy — Poradnik (koncepcja 5)</title>
-<meta name="description" content="Poradnik o transporcie ponadgabarytowym: kiedy ładunek jest ponadgabarytowy, jak wygląda przewóz, zezwolenia, eskorta i cena. Działamy od 2007 roku.">
-<meta name="claude:search" content="Koncepcja 5: poradnik w formie rozdziałów z numerami, spisem treści z boku i rysunkiem pojazdu z wymiarami. Jeden rozdział naraz, wycena i kontakt na końcu.">
+<title>Transport Gabarytowy — koncepcja 5: poradnik przewozu</title>
+<meta name="description" content="Poradnik przewozu ładunku ponadgabarytowego: kiedy potrzebne jest zezwolenie, jak planujemy trasę i od czego zależy cena.">
+<meta name="claude:search" content="Koncepcja 5: poradnik w rozdziałach. Spis treści z boku, zdjęcia przy tekście, zaznaczone kluczowe zdania. Rozdziały: co to jest, zezwolenie, trasa, pilotaż, przebieg, cena, pytania, wycena, kontakt.">
 <link rel="stylesheet" href="../fonts/literata/fonts.css">
+<link rel="stylesheet" href="../fonts/instrument-sans/fonts.css">
 <link rel="stylesheet" href="../wspolne/wycena.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="postep" aria-hidden="true"><i id="postep-i"></i></div>
+<body data-wycena-href="#wycena">
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#co">Transport Gabarytowy</a>
-    <a class="tel" href="tel:+48781654698">781 654 698</a>
+<header class="bar" data-pasek>
+  <a class="logo" href="#top">Transport Gabarytowy</a>
+  <a class="tel" href="tel:+48781654698">781 654 698</a>
+</header>
+
+<header class="glowa" id="top">
+  <div class="wrap">
+    <h1>Przewóz ładunku ponadgabarytowego, krok po kroku</h1>
+    <p class="deck">Poradnik o tym, kiedy potrzebne jest zezwolenie, jak planujemy trasę i od czego zależy cena.</p>
   </div>
 </header>
 
-<div class="wrap masthead">
-  <h1 class="tytul">Poradnik o transporcie ponadgabarytowym</h1>
-  <p class="lead-m">Co to jest, kiedy ładunek wymaga zezwoleń, jak przebiega przewóz i ile kosztuje. Działamy od 2007 roku.</p>
-</div>
+<div class="uklad wrap" data-glowna>
 
-<div class="wrap poradnik">
-  <nav class="toc" aria-label="Spis treści">
-    <p class="toc-tyt">Spis treści</p>
-    <ol>
-      <li><a href="#co"><span class="nr">01</span> Co to jest</a></li>
-      <li><a href="#kiedy"><span class="nr">02</span> Kiedy ładunek jest ponadgabarytowy</a></li>
-      <li><a href="#przewoz"><span class="nr">03</span> Przewóz krok po kroku</a></li>
-      <li><a href="#zezwolenia"><span class="nr">04</span> Zezwolenia i formalności</a></li>
-      <li><a href="#eskorta"><span class="nr">05</span> Pilotaż i eskorta</a></li>
-      <li><a href="#cena"><span class="nr">06</span> Ile to kosztuje</a></li>
-      <li><a href="#uslugi"><span class="nr">07</span> Co przewozimy</a></li>
-      <li><a href="#faq"><span class="nr">08</span> Pytania i odpowiedzi</a></li>
-      <li><a href="#wycena">Wycena</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-    </ol>
+  <nav class="spis" aria-label="Spis treści">
+    <ul>
+      <li><a data-zakladka href="#co" aria-current="page">Co to jest</a></li>
+      <li><a data-zakladka href="#zezwolenie">Kiedy zezwolenie</a></li>
+      <li><a data-zakladka href="#trasa">Trasa</a></li>
+      <li><a data-zakladka href="#pilot">Pilotaż i eskorta</a></li>
+      <li><a data-zakladka href="#przebieg">Jak przebiega przewóz</a></li>
+      <li><a data-zakladka href="#cena">Od czego zależy cena</a></li>
+      <li><a data-zakladka href="#pytania">Pytania</a></li>
+      <li><a data-zakladka href="#wycena">Wycena</a></li>
+      <li><a data-zakladka href="#kontakt">Kontakt</a></li>
+    </ul>
   </nav>
 
-  <main class="rozdzialy">
+  <div class="tresc">
 
-    <section id="co" class="sec2" data-panel aria-labelledby="h-co">
-      <p class="nr">01</p>
+    <section id="co" class="rozdzial" data-panel aria-labelledby="h-co">
       <h2 id="h-co">Co to jest transport ponadgabarytowy</h2>
-      <p>To przewóz ładunku, który nie mieści się w normalnych wymiarach i masie ciężarówki. Takie zlecenia wymagają specjalnej naczepy, zezwoleń i często pilota.</p>
-      <p>Od 2007 roku przewozimy maszyny budowlane, rolnicze i leśne, elementy wiatraków, zbiorniki, jachty, domy modułowe i wyposażenie fabryk.</p>
-      <figure class="zdjecie-duze">
-        <img src="../img/3.jpg" alt="Łopata wiatraka na ciężarówce" loading="lazy">
-        <figcaption>Łopata wiatraka na naczepie. Takie ładunki planujemy od początku do końca.</figcaption>
+      <p>Dopuszczalne w Polsce wymiary zestawu ciągnika z naczepą to 16,5 m długości, 2,55 m szerokości, 4 m wysokości i 40 t masy całkowitej. Przekroczenie któregokolwiek z nich sprawia, że przejazd staje się nienormatywny.</p>
+      <p>W praktyce są to najczęściej maszyny budowlane i rolnicze, elementy konstrukcji stalowych, zbiorniki, łopaty i segmenty wież wiatrowych, jachty, domy modułowe oraz linie produkcyjne.</p>
+      <figure>
+        <img src="../img/3.jpg" alt="Łopata wiatraka na naczepie" loading="lazy">
+        <figcaption>Łopaty wiatraków przewozimy na naczepach rozsuwanych i w specjalnych stelażach.</figcaption>
       </figure>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#kiedy">Dalej: Kiedy ładunek jest ponadgabarytowy</a>
-      </nav>
     </section>
 
-    <section id="kiedy" class="sec2" data-panel aria-labelledby="h-kiedy">
-      <p class="nr">02</p>
-      <h2 id="h-kiedy">Kiedy ładunek jest ponadgabarytowy</h2>
-      <p>Ładunek jest ponadgabarytowy, gdy przekracza którykolwiek z tych parametrów. Wymiary dotyczą zestawu z ciągnikiem i naczepą.</p>
-      <dl class="granice">
-        <div><dt>Długość</dt><dd>16,5 m</dd></div>
-        <div><dt>Wysokość</dt><dd>4 m</dd></div>
-        <div><dt>Szerokość</dt><dd>2,55 m</dd></div>
-        <div><dt>Masa całkowita</dt><dd>40 t</dd></div>
-      </dl>
-      <figure class="rysunek">
-        <svg viewBox="0 0 700 316" role="img" aria-labelledby="rys-t rys-o">
-          <title id="rys-t">Zestaw z ładunkiem z boku i z przodu</title>
-          <desc id="rys-o">Długość zestawu 16,5 m, wysokość 4 m, szerokość 2,55 m.</desc>
-          <line x1="20" y1="258" x2="690" y2="258" stroke="#D7DAD5" stroke-width="2"/>
-          <g fill="none" stroke="#17202A" stroke-width="2">
-            <rect x="30" y="176" width="120" height="50"/>
-            <rect x="112" y="150" width="38" height="26"/>
-            <rect x="150" y="226" width="375" height="12"/>
-            <circle cx="62" cy="244" r="14"/>
-            <circle cx="126" cy="244" r="14"/>
-            <circle cx="200" cy="244" r="14"/>
-            <circle cx="230" cy="244" r="14"/>
-            <circle cx="470" cy="244" r="14"/>
-            <circle cx="500" cy="244" r="14"/>
-          </g>
-          <rect x="190" y="138" width="335" height="88" fill="#E3E8E4" stroke="#17202A" stroke-width="2"/>
-          <rect x="600" y="138" width="77" height="120" fill="#E3E8E4" stroke="#17202A" stroke-width="2"/>
-          <g fill="none" stroke="#0E6A73" stroke-width="1.5">
-            <line x1="30" y1="106" x2="525" y2="106"/>
-            <line x1="30" y1="97" x2="30" y2="115"/>
-            <line x1="525" y1="97" x2="525" y2="115"/>
-            <line x1="552" y1="138" x2="552" y2="258"/>
-            <line x1="544" y1="138" x2="560" y2="138"/>
-            <line x1="544" y1="258" x2="560" y2="258"/>
-            <line x1="600" y1="280" x2="677" y2="280"/>
-            <line x1="600" y1="272" x2="600" y2="288"/>
-            <line x1="677" y1="272" x2="677" y2="288"/>
-          </g>
-          <g fill="#0E6A73" font-family="Literata, Georgia, serif" font-size="17">
-            <text x="277" y="96" text-anchor="middle">16,5 m</text>
-            <text x="566" y="202">4 m</text>
-            <text x="638" y="306" text-anchor="middle">2,55 m</text>
-          </g>
-          <g fill="#5B6573" font-family="Literata, Georgia, serif" font-size="15">
-            <text x="30" y="132">z boku</text>
-            <text x="600" y="128">z przodu</text>
-          </g>
-        </svg>
-        <figcaption>Rysunek poglądowy, nie w skali.</figcaption>
-      </figure>
-      <p class="uwaga">Gdy któryś z tych parametrów jest przekroczony, potrzebne są zezwolenia i specjalna naczepa. Sprawdzimy to za Ciebie w wycenie.</p>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#co">Wcześniej: Co to jest</a>
-        <a href="#przewoz">Dalej: Przewóz krok po kroku</a>
-      </nav>
+    <section id="zezwolenie" class="rozdzial" data-panel aria-labelledby="h-zez">
+      <h2 id="h-zez">Kiedy potrzebne jest zezwolenie</h2>
+      <p><mark>Wystarczy, że jeden parametr jest większy od dopuszczalnego</mark>: długość, szerokość, wysokość, masa albo nacisk osi. Wtedy przejazd jest nienormatywny i wymaga zezwolenia odpowiedniej kategorii.</p>
+      <p>Zezwolenia mają kategorie od I do VII. O kategorii decydują wymiary i masa zestawu oraz rodzaj dróg na trasie.</p>
+      <p>Nie wiesz, czy twój ładunek wymaga zezwolenia? Podaj wymiary w formularzu wyceny, a sprawdzimy to przed zleceniem.</p>
     </section>
 
-    <section id="przewoz" class="sec2" data-panel aria-labelledby="h-przewoz">
-      <p class="nr">03</p>
-      <h2 id="h-przewoz">Przewóz krok po kroku</h2>
-      <ol class="kroki">
-        <li><span class="nr">1</span><div><h3>Zapytanie</h3><p>Wymiary, masa, trasa i termin załadunku. Wystarczy telefon albo formularz.</p></div></li>
-        <li><span class="nr">2</span><div><h3>Wycena</h3><p>Dobieramy naczepę i podajemy konkretną cenę, bez opłat.</p></div></li>
-        <li><span class="nr">3</span><div><h3>Zezwolenia i trasa</h3><p>Składamy wnioski i sprawdzamy trasę: wiadukty, mosty, ronda i zwężenia.</p></div></li>
-        <li><span class="nr">4</span><div><h3>Pilot albo eskorta</h3><p>Gdy przepisy tego wymagają, zapewniamy pilota albo eskortę policji.</p></div></li>
-        <li><span class="nr">5</span><div><h3>Załadunek i dostawa</h3><p>Organizujemy załadunek, przewóz i rozładunek. Przez cały czas jest jeden opiekun zlecenia.</p></div></li>
+    <section id="trasa" class="rozdzial" data-panel aria-labelledby="h-tra">
+      <h2 id="h-tra">Trasa</h2>
+      <p>Przed przejazdem sprawdzamy trasę: wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Czasem wystarczy inna droga, a czasem trzeba zaplanować objazd.</p>
+      <p>Ostatnie kilometry to często drogi polne i technologiczne. Sprawdzamy promienie skrętu, nośność i przeszkody, żeby zestaw dojechał bez przeładunku.</p>
+      <figure>
+        <img src="../img/33.jpg" alt="Ciężarówka z ładunkiem na drodze, widok z góry" loading="lazy">
+        <figcaption>Plan trasy sprawdzamy przed wyjazdem, nie w połowie drogi.</figcaption>
+      </figure>
+    </section>
+
+    <section id="pilot" class="rozdzial" data-panel aria-labelledby="h-pil">
+      <h2 id="h-pil">Pilotaż i eskorta</h2>
+      <p>Gdy pojazd przekracza co najmniej jedną z wartości: 23 m długości, 3,2 m szerokości, 4,5 m wysokości albo 60 t rzeczywistej masy całkowitej, przejazd musi być pilotowany.</p>
+      <p>Przy największych gabarytach potrzebna jest także eskorta policji. Pilotów i eskortę organizujemy razem z przejazdem.</p>
+      <figure>
+        <img src="../img/44.jpg" alt="Samochód eskorty przy zestawie na drodze" loading="lazy">
+        <figcaption>Eskortę zapewniamy tam, gdzie wymagają tego przepisy i gabaryty.</figcaption>
+      </figure>
+    </section>
+
+    <section id="przebieg" class="rozdzial" data-panel aria-labelledby="h-prz">
+      <h2 id="h-prz">Jak przebiega przewóz</h2>
+      <p>Od pierwszego kontaktu do dostawy są cztery etapy.</p>
+      <ol class="etapy">
+        <li><strong>Zapytanie.</strong> Wystarczy telefon albo formularz: wymiary, masa i trasa.</li>
+        <li><strong>Darmowa wycena.</strong> Dobieramy naczepę, planujemy przejazd i podajemy konkretną cenę.</li>
+        <li><strong>Zezwolenia i eskorta.</strong> Załatwiamy zezwolenia, objazd trasy, eskortę policji i ekspertyzy mostowe.</li>
+        <li><strong>Załadunek i dostawa.</strong> Organizujemy załadunek, przewóz i rozładunek, terminowo i bezpiecznie.</li>
       </ol>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#kiedy">Wcześniej: Kiedy ładunek jest ponadgabarytowy</a>
-        <a href="#zezwolenia">Dalej: Zezwolenia i formalności</a>
-      </nav>
     </section>
 
-    <section id="zezwolenia" class="sec2" data-panel aria-labelledby="h-zez">
-      <p class="nr">04</p>
-      <h2 id="h-zez">Zezwolenia i formalności</h2>
-      <p>W zależności od kategorii zezwolenie wydaje starosta, naczelnik urzędu celno-skarbowego albo Generalny Dyrektor Dróg Krajowych i Autostrad. Kategorie są od I do VII.</p>
-      <p>Wnioski przygotowujemy i składamy za klienta. Przed przejazdem sprawdzamy trasę: wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi.</p>
-      <ul class="punkty">
-        <li>Zezwolenia kategorii I–VII</li>
-        <li>Objazd i analiza trasy</li>
-        <li>Ekspertyzy mostowe</li>
-        <li>Załadunek i zabezpieczenie ładunku</li>
-      </ul>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#przewoz">Wcześniej: Przewóz krok po kroku</a>
-        <a href="#eskorta">Dalej: Pilotaż i eskorta</a>
-      </nav>
+    <section id="cena" class="rozdzial" data-panel aria-labelledby="h-cen">
+      <h2 id="h-cen">Od czego zależy cena</h2>
+      <p><mark>Cena zależy od wymiarów i masy ładunku, długości trasy, rodzaju zezwolenia i tego, czy potrzebny jest pilot.</mark></p>
+      <p>Wycenę przygotowujemy bezpłatnie. Wystarczą wymiary oraz adresy załadunku i rozładunku.</p>
     </section>
 
-    <section id="eskorta" class="sec2" data-panel aria-labelledby="h-esk">
-      <p class="nr">05</p>
-      <h2 id="h-esk">Pilotaż i eskorta</h2>
-      <figure class="zdjecie">
-        <img src="../img/43.jpg" alt="Żółty pojazd towarzyszący przy szarym zbiorniku" loading="lazy">
-        <figcaption>Pojazd towarzyszący przy zbiorniku.</figcaption>
-      </figure>
-      <p>Przy największych ładunkach zapewniamy pilotaż i eskortę policji, gdy przepisy tego wymagają. Dobieramy je do trasy i wymiarów ładunku.</p>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#zezwolenia">Wcześniej: Zezwolenia i formalności</a>
-        <a href="#cena">Dalej: Ile to kosztuje</a>
-      </nav>
-    </section>
-
-    <section id="cena" class="sec2" data-panel aria-labelledby="h-cena">
-      <p class="nr">06</p>
-      <h2 id="h-cena">Ile to kosztuje</h2>
-      <p>Cena zależy od kilku spraw:</p>
-      <ul class="punkty">
-        <li>wymiarów i masy ładunku</li>
-        <li>długości trasy</li>
-        <li>rodzaju zezwolenia</li>
-        <li>tego, czy potrzebny jest pilot albo eskorta</li>
-      </ul>
-      <p>Wycena jest bezpłatna. Wypełnij formularz albo zadzwoń, a podamy wstępną cenę zlecenia.</p>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#eskorta">Wcześniej: Pilotaż i eskorta</a>
-        <a href="#uslugi">Dalej: Co przewozimy</a>
-      </nav>
-    </section>
-
-    <section id="uslugi" class="sec2" data-panel aria-labelledby="h-usl">
-      <p class="nr">07</p>
-      <h2 id="h-usl">Co przewozimy</h2>
-      <dl class="uslugi">
-        <div><dt>Maszyny rolnicze</dt><dd>Kombajny, ciągniki, siewniki, opryskiwacze – bezpiecznie i na czas.</dd></div>
-        <div><dt>Maszyny leśne</dt><dd>Harwestery, forwardery i rębaki na niskopodwoziach.</dd></div>
-        <div><dt>Elementy wiatraków</dt><dd>Łopaty, segmenty wież i części elektrowni wiatrowych.</dd></div>
-        <div><dt>Zbiorniki i silosy</dt><dd>Zbiorniki, cysterny i silosy o dużych średnicach.</dd></div>
-        <div><dt>Jachty i łodzie</dt><dd>Ostrożny przewóz jednostek pływających w kraju i z zagranicy.</dd></div>
-        <div><dt>Domy modułowe</dt><dd>Domki, kontenery i obiekty o nietypowej szerokości.</dd></div>
-        <div><dt>Relokacja fabryk</dt><dd>Linie produkcyjne i maszyny przemysłowe – od demontażu po ustawienie.</dd></div>
-        <div><dt>Maszyny budowlane</dt><dd>Koparki, ładowarki, spycharki, kruszarki, żurawie, wiertnice i maszyny drogowe.</dd></div>
-      </dl>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#cena">Wcześniej: Ile to kosztuje</a>
-        <a href="#faq">Dalej: Pytania i odpowiedzi</a>
-      </nav>
-    </section>
-
-    <section id="faq" class="sec2" data-panel aria-labelledby="h-faq">
-      <p class="nr">08</p>
-      <h2 id="h-faq">Pytania i odpowiedzi</h2>
-      <div class="pytania">
-        <div><h3>Czy przewozicie maszyny z zagranicy?</h3><p>Tak. Regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu. Dzięki sieci partnerów działamy w całej Europie.</p></div>
-        <div><h3>Czy załatwiacie zezwolenia i formalności?</h3><p>Tak. Planujemy przewóz od początku do końca, razem z zezwoleniami, objazdem trasy i eskortą.</p></div>
-        <div><h3>Czy pracujecie z klientami indywidualnymi?</h3><p>Tak. Współpracują z nami zarówno duże firmy, jak i klienci indywidualni.</p></div>
+    <section id="pytania" class="rozdzial" data-panel aria-labelledby="h-pyt">
+      <h2 id="h-pyt">Pytania</h2>
+      <div class="qa">
+        <h3>Ile trwa załatwienie zezwolenia?</h3>
+        <p>To zależy od kategorii zezwolenia i urzędu, który je wydaje. Przy prostszych przejazdach to zwykle kilka dni, a przy największych gabarytach trzeba liczyć więcej, dlatego warto zgłosić się z wyprzedzeniem.</p>
+        <h3>Kto wydaje zezwolenie na przejazd nienormatywny?</h3>
+        <p>W zależności od kategorii: starosta, naczelnik urzędu celno-skarbowego albo Generalny Dyrektor Dróg Krajowych i Autostrad. Wnioski przygotowujemy i składamy za klienta.</p>
+        <h3>Czy przewozicie ładunki za granicę?</h3>
+        <p>Tak. Realizujemy przewozy w całej Europie, w tym z Niemiec, Anglii, Skandynawii i ze Wschodu.</p>
       </div>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#uslugi">Wcześniej: Co przewozimy</a>
-        <a href="#wycena">Dalej: Wycena</a>
-      </nav>
     </section>
 
-    <section id="wycena" class="sec2" data-panel aria-labelledby="h-wyc">
+    <section id="wycena" class="rozdzial" data-panel aria-labelledby="h-wyc">
       <h2 id="h-wyc">Wycena</h2>
-      <p class="lead">Podaj wymiary i masę. Resztą zajmiemy się my.</p>
-      <div class="w-uklad w-uklad--waski">
+      <p>Wymiary, masa i adresy wystarczą na start. Dopisz numer telefonu, a oddzwonimy.</p>
+      <div class="w-uklad">
         <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
           <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
           <fieldset class="w-sekcja"><legend>1. Ładunek</legend>
@@ -258,71 +154,60 @@
               <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
             </div>
             <label>Imię i nazwisko albo firma<input name="imie" autocomplete="name"></label>
-            <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem"></textarea></label>
+            <label>Uwagi<textarea name="uwagi" placeholder="Rodzaj załadunku, dostęp do placu. Zdjęcia wyślesz mailem."></textarea></label>
           </fieldset>
           <button class="w-wyslij" type="submit">Wyślij zapytanie</button>
-          <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
+          <p class="w-drobne">Wystarczy sam numer telefonu, resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
         </form>
+        <aside class="w-bok">
+          <h3>Co dalej?</h3>
+          <ol>
+            <li><div><b>Oddzwaniamy</b><span>Dopytamy o ładunek i trasę.</span></div></li>
+            <li><div><b>Dobieramy zestaw</b><span>Naczepa, zezwolenia, eskorta i trasa przejazdu.</span></div></li>
+            <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat.</span></div></li>
+          </ol>
+          <p class="w-dalej">Wolisz od razu porozmawiać?</p>
+          <a class="w-tel" href="tel:+48781654698">+48 781 654 698</a>
+        </aside>
       </div>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#faq">Wcześniej: Pytania i odpowiedzi</a>
-        <a href="#kontakt">Dalej: Kontakt</a>
-      </nav>
     </section>
 
-    <section id="kontakt" class="sec2" data-panel aria-labelledby="h-kon">
+    <section id="kontakt" class="rozdzial" data-panel aria-labelledby="h-kon">
       <h2 id="h-kon">Kontakt</h2>
-      <a class="big-tel" href="tel:+48781654698">+48 781 654 698</a>
-      <dl class="kontakt-dane">
-        <div><dt>E-mail</dt><dd><a href="mailto:biuro@transportgabarytowy.pl">biuro@transportgabarytowy.pl</a></dd></div>
-        <div><dt>Działamy od</dt><dd>2007 roku</dd></div>
-      </dl>
-      <nav class="krok-nawig" aria-label="Sąsiednie rozdziały">
-        <a href="#wycena">Wcześniej: Wycena</a>
-      </nav>
+      <a class="duzy-tel" href="tel:+48781654698">+48 781 654 698</a>
+      <div class="wiersze">
+        <a class="wiersz" href="mailto:biuro@transportgabarytowy.pl"><span>E-mail</span><b>biuro@transportgabarytowy.pl</b></a>
+        <a class="wiersz" href="#wycena"><span>Wycena</span><b>Bezpłatna</b></a>
+      </div>
+      <form class="w-form w-numer" data-wycena aria-label="Zostaw numer, oddzwonimy">
+        <p class="w-numer-tyt">Wolisz rozmowę? Zostaw numer, oddzwonimy.</p>
+        <input type="hidden" name="opis" value="Prośba o oddzwonienie">
+        <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
+        <label class="w-ukryj" for="k5-tel-2">Twój numer telefonu</label>
+        <div class="w-wiersz"><input id="k5-tel-2" name="telefon" type="tel" placeholder="Twój numer telefonu"><button class="w-wyslij" type="submit">Oddzwońcie</button></div>
+      </form>
     </section>
 
-  </main>
+  </div>
 </div>
 
 <footer class="stopka">
-  <div class="wrap foot">
-    <span>Transport Gabarytowy</span>
+  <div class="wrap stopka-in">
+    <span>Transport Gabarytowy. Mamy moc do bycia najlepszymi.</span>
     <a href="../index.html">Wszystkie wersje</a>
   </div>
 </footer>
 
 <script>
 (function () {
-  // jeden rozdział naraz; spis treści i pasek postępu idą za wybranym rozdziałem
-  var panele = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
-  var spis = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
-  var pasek = document.getElementById('postep-i');
-
-  function pokaz() {
-    var nazwa = (location.hash || '').slice(1);
-    var ids = panele.map(function (p) { return p.id; });
-    var i = ids.indexOf(nazwa);
-    if (i < 0) i = 0;
-    var aktywny = panele[i];
-    panele.forEach(function (p) { p.hidden = p !== aktywny; });
-    spis.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + aktywny.id) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    pasek.style.width = ((i + 1) / panele.length * 100) + '%';
-    return aktywny;
-  }
-  function doRozdzialu(p) {
-    var y = p.getBoundingClientRect().top + window.scrollY - 24;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-  }
-  window.addEventListener('hashchange', function () { doRozdzialu(pokaz()); });
-  var start = pokaz();
-  if (location.hash) requestAnimationFrame(function () { doRozdzialu(start); });
+  var bar = document.querySelector('[data-pasek]');
+  if (!bar) return;
+  var stan = function () { bar.classList.toggle('scrolled', window.pageYOffset > 40); };
+  window.addEventListener('scroll', stan, { passive: true });
+  stan();
 })();
 </script>
+<script src="../wspolne/zakladki.js" defer></script>
 <script src="../wspolne/wycena.js" defer></script>
 </body>
 </html>
-

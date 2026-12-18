@@ -3,452 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transport Gabarytowy — Plac (koncepcja 2)</title>
-<meta name="description" content="Sprawdź w kilka sekund, czy Twój ładunek jest ponadgabarytowy. Wycena bez opłat, transport w Polsce i Europie.">
-<meta name="claude:search" content="Koncepcja 2: strona z kalkulatorem, który sprawdza, czy ładunek jest ponadgabarytowy. Wybór rodzaju ładunku z kafelków, wymiary i masa z paskami limitów, wynik i gotowy e-mail. Usługi, sposób liczenia ceny, pytania i darmowa wycena.">
+<title>Transport Gabarytowy — koncepcja 2: kalkulator wymiarów</title>
+<meta name="description" content="Czy twój ładunek jest ponadgabarytowy? Wpisz wymiary i masę, a od razu zobaczysz, czy potrzebne jest zezwolenie.">
+<meta name="claude:search" content="Koncepcja 2: strona z kalkulatorem wymiarów na starcie. Sprawdza długość, szerokość, wysokość i masę względem granic zwykłego transportu i przekazuje wynik do wyceny. Zakładki: co wozimy, jak liczymy cenę, pytania, wycena, kontakt.">
 <link rel="stylesheet" href="../fonts/barlow-condensed/fonts.css">
 <link rel="stylesheet" href="../fonts/barlow/fonts.css">
 <link rel="stylesheet" href="../wspolne/wycena.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-wycena-href="#wycena">
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#kalkulator">Transport Gabarytowy</a>
-    <a class="btn btn-acc" href="tel:+48781654698">Zadzwoń 781 654 698</a>
-  </div>
+<header class="bar" data-pasek>
+  <a class="logo" href="#top">Transport Gabarytowy</a>
+  <nav class="zakladki" aria-label="Zakładki strony">
+    <a data-zakladka href="#kalkulator">Kalkulator</a>
+    <a data-zakladka href="#wozimy">Co wozimy</a>
+    <a data-zakladka href="#cena">Jak liczymy cenę</a>
+    <a data-zakladka href="#pytania">Pytania</a>
+    <a data-zakladka href="#wycena">Wycena</a>
+    <a data-zakladka href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="tel" href="tel:+48781654698">781 654 698</a>
 </header>
 
-<nav class="tabbar" aria-label="Zakładki strony">
-  <div class="wrap tabbar-in">
-    <a class="tab" href="#kalkulator">Kalkulator</a>
-    <a class="tab" href="#co">Co wozimy</a>
-    <a class="tab" href="#usluge">Usługi</a>
-    <a class="tab" href="#cena">Jak liczymy cenę</a>
-    <a class="tab" href="#faq">Pytania</a>
-    <a class="tab" href="#wycena">Darmowa wycena</a>
-    <a class="tab" href="#kontakt">Kontakt</a>
-  </div>
-</nav>
+<main data-glowna>
 
-<section class="hero" id="kalkulator" data-panel aria-labelledby="h-hero">
-  <div class="wrap hero-grid">
-    <div class="hero-txt">
-      <h1 id="h-hero">Czy Twój ładunek jest ponadgabarytowy?</h1>
-      <p class="lead">Wybierz rodzaj ładunku, wpisz wymiary i masę. Od razu zobaczysz, czy potrzebne są zezwolenia. Wycena jest bezpłatna.</p>
-      <ul class="pts">
-        <li>Firma transportowa od 2007 roku</li>
-        <li>Zezwolenia, objazd trasy i eskorta policji</li>
-        <li>Ekspertyzy mostowe i pilotaż</li>
+  <section id="kalkulator" class="panel pas" data-panel aria-labelledby="h-kalk">
+    <div class="pas-in wrap">
+      <div class="pas-tekst">
+        <h1 id="h-kalk">Czy twój ładunek jest ponadgabarytowy?</h1>
+        <p class="lead">Wpisz wymiary i masę. Od razu zobaczysz, czy transport wymaga zezwolenia.</p>
+        <ul class="granice-mini" aria-label="Granice zwykłego transportu">
+          <li><span>Długość zestawu</span><b>16,5 m</b></li>
+          <li><span>Szerokość</span><b>2,55 m</b></li>
+          <li><span>Wysokość</span><b>4 m</b></li>
+          <li><span>Masa całkowita</span><b>40 t</b></li>
+        </ul>
+        <p class="drobne">Granice zwykłego transportu według GDDKiA. Przy wątpliwościach sprawdzimy trasę.</p>
+      </div>
+
+      <div class="kalk">
+        <h2 class="kalk-tyt">Wymiary ładunku</h2>
+        <div class="kalk-pola">
+          <label class="pole"><span>Długość (m)</span><input name="dlugosc" inputmode="decimal" autocomplete="off" placeholder="np. 17"></label>
+          <label class="pole"><span>Szerokość (m)</span><input name="szerokosc" inputmode="decimal" autocomplete="off" placeholder="np. 2,6"></label>
+          <label class="pole"><span>Wysokość (m)</span><input name="wysokosc" inputmode="decimal" autocomplete="off" placeholder="np. 4,2"></label>
+          <label class="pole"><span>Masa (t)</span><input name="masa" inputmode="decimal" autocomplete="off" placeholder="np. 42"></label>
+        </div>
+        <div class="wynik neutralny" id="wynik" role="status" aria-live="polite">
+          <p class="wynik-tyt" id="wynik-tyt">Wpisz wymiary, a sprawdzimy.</p>
+          <ul class="wynik-lista" id="wynik-lista"></ul>
+        </div>
+        <div class="kalk-przyciski">
+          <button type="button" class="przycisk" id="do-wyceny" disabled>Przekaż do wyceny</button>
+          <button type="button" class="przycisk jasny" id="wyczysc">Wyczyść</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wozimy" class="panel" data-panel aria-labelledby="h-woz">
+    <div class="wrap">
+      <h2 class="tyt" id="h-woz">Co wozimy</h2>
+      <p class="sub">Ładunki, które nie mieszczą się w zwykłym transporcie. Każdy planujemy osobno.</p>
+      <div class="uslugi">
+        <article class="usluga">
+          <img src="../img/49.jpg" alt="Żółty kombajn na czerwonej naczepie" loading="lazy">
+          <div>
+            <h3>Maszyny rolnicze</h3>
+            <p>Kombajny, ciągniki, siewniki i opryskiwacze. Bezpiecznie i na czas.</p>
+            <a href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+          </div>
+        </article>
+        <article class="usluga">
+          <img src="../img/69.jpg" alt="Żółta maszyna leśna na niskopodwoziu" loading="lazy">
+          <div>
+            <h3>Maszyny leśne</h3>
+            <p>Harwestery, forwardery i rębaki na niskopodwoziach.</p>
+            <a href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+          </div>
+        </article>
+        <article class="usluga">
+          <img src="../img/14.jpg" alt="Łopata wiatraka na naczepie przy domu" loading="lazy">
+          <div>
+            <h3>Elementy wiatraków</h3>
+            <p>Łopaty, segmenty wież i części elektrowni wiatrowych.</p>
+            <a href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+          </div>
+        </article>
+        <article class="usluga">
+          <img src="../img/76.jpg" alt="Biały zbiornik na naczepie" loading="lazy">
+          <div>
+            <h3>Zbiorniki i silosy</h3>
+            <p>Zbiorniki, cysterny i silosy o dużych średnicach.</p>
+            <a href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+          </div>
+        </article>
+        <article class="usluga">
+          <img src="../img/67.jpg" alt="Łódź motorowa na naczepie" loading="lazy">
+          <div>
+            <h3>Jachty i łodzie</h3>
+            <p>Ostrożny przewóz jednostek pływających w kraju i z zagranicy.</p>
+            <a href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+          </div>
+        </article>
+        <article class="usluga">
+          <img src="../img/42.jpg" alt="Biały dom na niskopodwoziu" loading="lazy">
+          <div>
+            <h3>Domy modułowe</h3>
+            <p>Domki, kontenery i obiekty o nietypowej szerokości.</p>
+            <a href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+          </div>
+        </article>
+        <article class="usluga">
+          <img src="../img/15.jpg" alt="Duży transformator na naczepie modułowej" loading="lazy">
+          <div>
+            <h3>Relokacja fabryk</h3>
+            <p>Linie produkcyjne i maszyny przemysłowe, od demontażu po ustawienie.</p>
+            <a href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+          </div>
+        </article>
+        <article class="usluga">
+          <img src="../img/81.jpg" alt="Koparka na niskopodwoziu" loading="lazy">
+          <div>
+            <h3>Maszyny budowlane</h3>
+            <p>Koparki, ładowarki, spycharki, kruszarki, żurawie, wiertnice i maszyny drogowe.</p>
+            <a href="#wycena" data-zapytaj>Zapytaj o taki transport</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cena" class="panel" data-panel aria-labelledby="h-cena">
+    <div class="wrap">
+      <h2 class="tyt" id="h-cena">Od czego zależy cena</h2>
+      <p class="sub">Cena zależy od wymiarów i masy ładunku, długości trasy, rodzaju zezwolenia i tego, czy potrzebny jest pilot.</p>
+      <ul class="czynniki">
+        <li><h3>Masa i rozkład ciężaru</h3><p>Od tego zależy, jaka naczepa i ile osi będzie potrzebnych.</p></li>
+        <li><h3>Wymiary</h3><p>Im większy gabaryt, tym trudniejszy dobór zestawu i więcej formalności.</p></li>
+        <li><h3>Trasa</h3><p>Wiadukty, mosty, ronda i zwężenia. Czasem potrzebny jest objazd.</p></li>
+        <li><h3>Zezwolenia, pilot i eskorta</h3><p>Zależą od kategorii przejazdu i parametrów ładunku.</p></li>
+        <li><h3>Termin i miejsce</h3><p>Dostęp do placu, godziny przejazdu i termin załadunku.</p></li>
       </ul>
-      <form class="w-form w-numer hero-numer" data-wycena aria-label="Zostaw numer, oddzwonimy">
-        <p class="w-numer-tyt">Wolisz rozmowę? Zostaw numer.</p>
-        <input type="hidden" name="opis" value="Prośba o oddzwonienie">
-        <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
-        <label class="w-ukryj" for="h2-tel">Twój numer telefonu</label>
-        <div class="w-wiersz"><input id="h2-tel" name="telefon" type="tel" placeholder="Twój numer telefonu"><button class="w-wyslij" type="submit">Oddzwońcie</button></div>
-      </form>
+      <p class="note">Wstępną cenę podajemy po krótkiej rozmowie, a dokładną po sprawdzeniu trasy.</p>
     </div>
+  </section>
 
-    <div class="calc">
-      <div class="calc-head">
-        <h2>Sprawdź ładunek</h2>
-        <span class="stepno" id="stepno" aria-live="polite">Krok 1 z 3</span>
+  <section id="pytania" class="panel" data-panel aria-labelledby="h-pyt">
+    <div class="wrap">
+      <h2 class="tyt" id="h-pyt">Pytania</h2>
+      <p class="sub">Krótkie odpowiedzi. Każde zlecenie wyceniamy osobno.</p>
+      <div class="qa">
+        <div><h3>Kiedy ładunek jest ponadgabarytowy?</h3><p>Gdy przekracza którykolwiek z parametrów: długość 16,5 m (ciągnik z naczepą), szerokość 2,55 m, wysokość 4 m lub masę całkowitą 40 t. Wtedy potrzebna jest specjalna naczepa i zezwolenia, a tym właśnie się zajmujemy.</p></div>
+        <div><h3>Co przewozicie?</h3><p>Maszyny budowlane, rolnicze, leśne, produkcyjne i przemysłowe, pojazdy cięższe niż dopuszczalne normy, jachty i łodzie, elementy elektrowni wiatrowych, zbiorniki oraz wyposażenie całych fabryk.</p></div>
+        <div><h3>Czy załatwiacie zezwolenia?</h3><p>Tak. Planujemy przewóz od początku do końca, razem z zezwoleniami, objazdem trasy, eskortą policji i ekspertyzami mostowymi.</p></div>
+        <div><h3>Czy przewozicie maszyny z zagranicy?</h3><p>Tak. Regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu, a dzięki sieci partnerów działamy w całej Europie.</p></div>
+        <div><h3>Ile kosztuje wycena?</h3><p>Nic. Wypełnij formularz albo zadzwoń, a podamy wstępną wycenę zlecenia.</p></div>
+        <div><h3>Czy pracujecie z klientami indywidualnymi?</h3><p>Tak. Współpracują z nami zarówno duże firmy, jak i klienci indywidualni.</p></div>
       </div>
-      <ol class="kroki-pasek" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
+    </div>
+  </section>
 
-      <form id="calc" novalidate autocomplete="off">
-        <div class="krok" data-krok="1">
-          <p class="krok-q">Co wozisz?</p>
-          <div class="kafelki">
-            <button type="button" class="kafelek" data-val="Maszyna budowlana" aria-pressed="false">Maszyna budowlana</button>
-            <button type="button" class="kafelek" data-val="Maszyna rolnicza" aria-pressed="false">Maszyna rolnicza</button>
-            <button type="button" class="kafelek" data-val="Maszyna leśna" aria-pressed="false">Maszyna leśna</button>
-            <button type="button" class="kafelek" data-val="Element wiatraka" aria-pressed="false">Element wiatraka</button>
-            <button type="button" class="kafelek" data-val="Zbiornik lub silos" aria-pressed="false">Zbiornik lub silos</button>
-            <button type="button" class="kafelek" data-val="Dom modułowy" aria-pressed="false">Dom modułowy</button>
-            <button type="button" class="kafelek" data-val="Jacht lub łódź" aria-pressed="false">Jacht lub łódź</button>
-            <button type="button" class="kafelek" data-val="Inny ładunek" aria-pressed="false">Inny ładunek</button>
-          </div>
-          <input type="hidden" id="rodzaj" name="rodzaj" value="">
-          <p class="hint" id="rodzaj-blad" hidden>Wybierz jedną kategorię, żeby przejść dalej.</p>
-          <div class="calc-nav"><span></span><button class="btn btn-acc" type="button" id="dalej">Dalej</button></div>
-        </div>
-
-        <div class="krok" data-krok="2" hidden>
-          <p class="krok-q">Podaj wymiary i masę</p>
-          <div class="row2">
-            <div class="field"><label for="dl">Długość (m)</label><input id="dl" name="dlugosc" inputmode="decimal" placeholder="np. 16,5"><div class="pasek"><i></i></div><small class="lim">Limit 16,5 m</small></div>
-            <div class="field"><label for="sz">Szerokość (m)</label><input id="sz" name="szerokosc" inputmode="decimal" placeholder="np. 2,55"><div class="pasek"><i></i></div><small class="lim">Limit 2,55 m</small></div>
-          </div>
-          <div class="row2">
-            <div class="field"><label for="wy">Wysokość (m)</label><input id="wy" name="wysokosc" inputmode="decimal" placeholder="np. 4"><div class="pasek"><i></i></div><small class="lim">Limit 4 m</small></div>
-            <div class="field"><label for="ma">Masa (t)</label><input id="ma" name="masa" inputmode="decimal" placeholder="np. 40"><div class="pasek"><i></i></div><small class="lim">Limit 40 t</small></div>
-          </div>
-          <div class="status wstep" id="status" aria-live="polite"><b>Wpisz wymiary</b><span>Od razu pokażemy, czy ładunek mieści się w normie.</span></div>
-          <p class="hint">Liczby wpisuj z przecinkiem, np. 2,55. Długość liczymy dla zestawu ciągnik z naczepą.</p>
-          <div class="calc-nav"><button class="btn btn-dark" type="button" data-wstecz>Wstecz</button><button class="btn btn-acc" type="submit">Pokaż wynik</button></div>
-        </div>
-      </form>
-
-      <div class="krok" data-krok="3" hidden>
-        <p class="krok-q">Wynik sprawdzenia</p>
-        <ul class="podsum" id="podsum"></ul>
-        <div class="wynik" id="wynik" aria-live="polite"></div>
-        <a class="btn btn-acc mailbtn" id="mail" href="#">Wyślij zapytanie e-mailem</a>
-        <form class="w-form w-numer po-wyniku" id="calc-numer" data-wycena aria-label="Zostaw numer, oddzwonimy z wyceną">
-          <p class="w-numer-tyt">Zostaw numer, oddzwonimy z wyceną tego ładunku</p>
-          <input type="hidden" name="rodzaj"><input type="hidden" name="dlugosc"><input type="hidden" name="szerokosc"><input type="hidden" name="wysokosc"><input type="hidden" name="waga"><input type="hidden" name="uwagi">
+  <section id="wycena" class="panel" data-panel aria-labelledby="h-wyc">
+    <div class="wrap">
+      <h2 class="tyt" id="h-wyc">Wycena</h2>
+      <p class="sub">Wymiary i masa z kalkulatora trafiają tu same. Dopisz adresy i dane kontaktowe, a oddzwonimy.</p>
+      <div class="w-uklad">
+        <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
           <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
-          <label class="w-ukryj" for="calc-tel">Twój numer telefonu</label>
-          <div class="w-wiersz"><input id="calc-tel" name="telefon" type="tel" placeholder="Twój numer telefonu"><button class="w-wyslij" type="submit">Oddzwońcie</button></div>
-        </form>
-        <div class="calc-nav"><button class="btn btn-dark" type="button" data-wstecz>Zmień wymiary</button><span></span></div>
-      </div>
-
-      <a class="fullform" href="#wycena">Wolisz pełny formularz? Przejdź do wyceny.</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="co" data-panel aria-labelledby="h-co">
-  <div class="wrap">
-    <h2 id="h-co">Od maszyn po wiatraki</h2>
-    <p class="lead">Ładunki, które nie mieszczą się w normie. Przy każdym planujemy trasę i zezwolenie.</p>
-    <div class="fotki">
-      <article class="fotka"><img src="../img/81.jpg" alt="Koparka na niskopodwoziu" loading="lazy"><h3>Maszyny budowlane</h3><p>Koparki, ładowarki, spycharki, kruszarki, żurawie, wiertnice i maszyny drogowe.</p></article>
-      <article class="fotka"><img src="../img/40.jpg" alt="Zielony kombajn na niskopodwoziu" loading="lazy"><h3>Maszyny rolnicze</h3><p>Kombajny, ciągniki, siewniki, opryskiwacze – bezpiecznie i na czas.</p></article>
-      <article class="fotka"><img src="../img/69.jpg" alt="Żółta maszyna na niskopodwoziu" loading="lazy"><h3>Maszyny leśne</h3><p>Harwestery, forwardery i rębaki na niskopodwoziach.</p></article>
-      <article class="fotka"><img src="../img/28.jpg" alt="Łopata wiatraka na naczepie w polu" loading="lazy"><h3>Elementy wiatraków</h3><p>Łopaty, segmenty wież i części elektrowni wiatrowych.</p></article>
-      <article class="fotka"><img src="../img/80.jpg" alt="Zbiornik na naczepie" loading="lazy"><h3>Zbiorniki i silosy</h3><p>Zbiorniki, cysterny i silosy o dużych średnicach.</p></article>
-      <article class="fotka"><img src="../img/94.jpg" alt="Łódź na czerwonej naczepie" loading="lazy"><h3>Jachty i łodzie</h3><p>Ostrożny przewóz jednostek pływających w kraju i z zagranicy.</p></article>
-      <article class="fotka"><img src="../img/42.jpg" alt="Biały dom na niskopodwoziu" loading="lazy"><h3>Domy modułowe</h3><p>Domki, kontenery i obiekty o nietypowej szerokości.</p></article>
-      <article class="fotka"><img src="../img/15.jpg" alt="Duży transformator na naczepie modułowej" loading="lazy"><h3>Relokacja fabryk</h3><p>Linie produkcyjne i maszyny przemysłowe – od demontażu po ustawienie.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt" id="usluge" data-panel aria-labelledby="h-us">
-  <div class="wrap">
-    <h2 id="h-us">Nie tylko przewóz</h2>
-    <p class="lead">Od planowania trasy po rozładunek u odbiorcy. Formalności i objazd trasy bierzemy na siebie.</p>
-    <ul class="lista">
-      <li><h3>Zezwolenia kategorii I–VII</h3><p>Dobieramy kategorię, przygotowujemy kompletne wnioski i składamy je za klienta.</p></li>
-      <li><h3>Objazd i analiza trasy</h3><p>Sprawdzamy wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Gdy trzeba, planujemy objazd.</p></li>
-      <li><h3>Pilotowanie i eskorta</h3><p>Gdy przepisy tego wymagają, zapewniamy pilota, a przy największych gabarytach – eskortę policji.</p></li>
-      <li><h3>Ekspertyzy mostowe</h3><p>Zamawiamy je wtedy, gdy trasa tego wymaga.</p></li>
-      <li><h3>Załadunek i zabezpieczenie</h3><p>Organizujemy załadunek i zabezpieczamy ładunek na naczepie.</p></li>
-      <li><h3>Relokacja fabryk</h3><p>Linie produkcyjne i maszyny przemysłowe – od demontażu po ustawienie.</p></li>
-      <li><h3>Import maszyn</h3><p>Maszyny z Niemiec, Anglii, Skandynawii i ze Wschodu. Odbiór od sprzedawcy i zezwolenia.</p></li>
-      <li><h3>Domy i kontenery</h3><p>Domki, kontenery i obiekty o nietypowej szerokości. Naczepę dobieramy do wymiarów.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="cena" data-panel aria-labelledby="h-cena">
-  <div class="wrap">
-    <h2 id="h-cena">Od czego zależy cena</h2>
-    <p class="lead">Cena zależy od wymiarów i masy ładunku, długości trasy, rodzaju zezwolenia i tego, czy potrzebny jest pilot. Każde zlecenie wyceniamy osobno.</p>
-    <ul class="kryteria">
-      <li><h3>Trasa</h3><p>Wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi na całej drodze przejazdu.</p></li>
-      <li><h3>Wymiary i masa</h3><p>Decydują o tym, jaką naczepę dobieramy.</p></li>
-      <li><h3>Zezwolenia i pilot</h3><p>Zależą od kategorii zezwolenia oraz od tego, czy potrzebny jest pilot albo eskorta.</p></li>
-    </ul>
-    <h3 class="podtytul">Co przygotować, żeby dostać wycenę</h3>
-    <ul class="pts">
-      <li>Wymiary zestawu z ładunkiem i masę</li>
-      <li>Trasę: skąd i dokąd</li>
-      <li>Termin załadunku</li>
-      <li>Rodzaj ładunku i krótki opis</li>
-    </ul>
-    <p class="lead koniec">Wycena jest bezpłatna. Wypełnij formularz albo zadzwoń, a podamy wstępną cenę zlecenia.</p>
-  </div>
-</section>
-
-<section class="sec alt" id="faq" data-panel aria-labelledby="h-faq">
-  <div class="wrap">
-    <h2 id="h-faq">Najczęstsze pytania</h2>
-    <div class="qa">
-      <div><h3>Kiedy ładunek jest ponadgabarytowy?</h3><p>Gdy przekracza którykolwiek z parametrów: długość 16,5 m (ciągnik z naczepą), szerokość 2,55 m, wysokość 4 m lub masę całkowitą 40 t. Wtedy potrzebna jest specjalna naczepa i zezwolenia – i tym właśnie się zajmujemy.</p></div>
-      <div><h3>Co przewozicie?</h3><p>Maszyny budowlane, rolnicze, leśne, produkcyjne i przemysłowe, pojazdy cięższe niż dopuszczalne normy, jachty i łodzie, elementy elektrowni wiatrowych, zbiorniki oraz wyposażenie całych fabryk.</p></div>
-      <div><h3>Czy załatwiacie zezwolenia i formalności?</h3><p>Tak. Planujemy przewóz od początku do końca, razem z zezwoleniami, objazdem trasy, eskortą policji i ekspertyzami mostowymi.</p></div>
-      <div><h3>Kto wydaje zezwolenie?</h3><p>W zależności od kategorii – starosta, naczelnik urzędu celno-skarbowego albo Generalny Dyrektor Dróg Krajowych i Autostrad. Przygotowujemy i składamy wnioski za klienta.</p></div>
-      <div><h3>Czy przewozicie maszyny z zagranicy?</h3><p>Tak – regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu, a dzięki sieci partnerów działamy w całej Europie.</p></div>
-      <div><h3>Ile kosztuje wycena?</h3><p>Nic. Wypełnij formularz albo zadzwoń – podamy wstępną wycenę zlecenia.</p></div>
-      <div><h3>Czy pracujecie z klientami indywidualnymi?</h3><p>Tak. Współpracują z nami zarówno duże firmy, jak i klienci indywidualni.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="wycena" data-panel aria-labelledby="h-wyc">
-  <div class="wrap">
-    <h2 id="h-wyc">Pełny formularz wyceny</h2>
-    <p class="lead">Zaczynamy od wymiarów i masy ładunku oraz adresów załadunku i rozładunku. Obowiązkowy jest tylko telefon.</p>
-    <div class="w-uklad">
-      <form class="w-form" data-wycena aria-label="Formularz darmowej wyceny">
-        <label class="w-pulapka" aria-hidden="true">Nie wypełniaj<input name="www" tabindex="-1" autocomplete="off"></label>
-        <fieldset class="w-sekcja"><legend>1. Ładunek</legend>
-          <p class="w-etykieta">Rodzaj ładunku</p>
-          <div class="w-chipy" role="radiogroup" aria-label="Rodzaj ładunku">
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna budowlana"><span>Maszyna budowlana</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna rolnicza"><span>Maszyna rolnicza</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna leśna"><span>Maszyna leśna</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Element wiatraka"><span>Element wiatraka</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Zbiornik lub silos"><span>Zbiornik lub silos</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Konstrukcja stalowa"><span>Konstrukcja stalowa</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Dom modułowy"><span>Dom modułowy</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Jacht lub łódź"><span>Jacht lub łódź</span></label>
-            <label class="w-chip"><input type="radio" name="rodzaj" value="Inny ładunek"><span>Inny ładunek</span></label>
-          </div>
-          <div class="w-siatka">
-            <label>Co przewozimy<input name="opis" placeholder="np. koparka 30 t"></label>
-          </div>
-          <div class="w-siatka w-4">
-            <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
-            <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
-            <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
-            <label>Masa (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
-          </div>
-        </fieldset>
-        <fieldset class="w-sekcja"><legend>2. Trasa</legend>
-          <div class="w-siatka">
-            <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
-            <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
-          </div>
-          <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
-        </fieldset>
-        <fieldset class="w-sekcja"><legend>3. Kontakt</legend>
-          <div class="w-siatka">
-            <div class="w-pole">
-              <label for="k2-tel">Telefon <span class="w-gw">*</span></label>
-              <input id="k2-tel" name="telefon" type="tel" placeholder="600 100 200" required>
+          <fieldset class="w-sekcja"><legend>1. Ładunek</legend>
+            <p class="w-etykieta">Rodzaj ładunku</p>
+            <div class="w-chipy" role="radiogroup" aria-label="Rodzaj ładunku">
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna budowlana"><span>Maszyna budowlana</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna rolnicza"><span>Maszyna rolnicza</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Maszyna leśna"><span>Maszyna leśna</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Element wiatraka"><span>Element wiatraka</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Zbiornik lub silos"><span>Zbiornik lub silos</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Konstrukcja stalowa"><span>Konstrukcja stalowa</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Dom modułowy"><span>Dom modułowy</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Jacht lub łódź"><span>Jacht lub łódź</span></label>
+              <label class="w-chip"><input type="radio" name="rodzaj" value="Inny ładunek"><span>Inny ładunek</span></label>
             </div>
-            <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
-          </div>
-          <label>Imię i nazwisko albo firma<input name="imie" autocomplete="name"></label>
-          <label>Uwagi<textarea name="uwagi" placeholder="Wszystko, co warto wiedzieć: rodzaj załadunku, dostęp do placu, zdjęcia wyślemy mailem"></textarea></label>
-        </fieldset>
-        <button class="w-wyslij" type="submit">Wyślij zapytanie</button>
-        <p class="w-drobne">Wystarczy sam numer telefonu – resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
-      </form>
-      <aside class="w-bok">
-        <h3>Co dalej?</h3>
-        <ol>
-          <li><div><b>Oddzwaniamy</b><span>Dopytamy o ładunek i trasę.</span></div></li>
-          <li><div><b>Dobieramy zestaw</b><span>Naczepa, zezwolenia, eskorta i trasa przejazdu.</span></div></li>
-          <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat.</span></div></li>
-        </ol>
-        <p class="w-dalej">Wolisz od razu porozmawiać?</p>
-        <a class="w-tel" href="tel:+48781654698">+48 781 654 698</a>
-      </aside>
+            <div class="w-siatka">
+              <label>Co przewozimy<input name="opis" placeholder="np. koparka 30 t"></label>
+            </div>
+            <div class="w-siatka w-4">
+              <label>Długość (m)<input name="dlugosc" inputmode="decimal" placeholder="16,5"></label>
+              <label>Szerokość (m)<input name="szerokosc" inputmode="decimal" placeholder="2,55"></label>
+              <label>Wysokość (m)<input name="wysokosc" inputmode="decimal" placeholder="4"></label>
+              <label>Masa (t)<input name="waga" inputmode="decimal" placeholder="40"></label>
+            </div>
+          </fieldset>
+          <fieldset class="w-sekcja"><legend>2. Trasa</legend>
+            <div class="w-siatka">
+              <label>Skąd<input name="zaladunek" placeholder="miasto, kraj"></label>
+              <label>Dokąd<input name="rozladunek" placeholder="miasto, kraj"></label>
+            </div>
+            <label>Termin załadunku<input name="termin" placeholder="np. połowa stycznia"></label>
+          </fieldset>
+          <fieldset class="w-sekcja"><legend>3. Kontakt</legend>
+            <div class="w-siatka">
+              <div class="w-pole">
+                <label for="k2-tel">Telefon <span class="w-gw">*</span></label>
+                <input id="k2-tel" name="telefon" type="tel" placeholder="600 100 200" required>
+              </div>
+              <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="nazwa@firma.pl"></label>
+            </div>
+            <label>Imię i nazwisko albo firma<input name="imie" autocomplete="name"></label>
+            <label>Uwagi<textarea name="uwagi" placeholder="Rodzaj załadunku, dostęp do placu. Zdjęcia wyślesz mailem."></textarea></label>
+          </fieldset>
+          <button class="w-wyslij" type="submit">Wyślij zapytanie</button>
+          <p class="w-drobne">Wystarczy sam numer telefonu, resztę ustalimy w rozmowie. Wycena jest bezpłatna.</p>
+        </form>
+        <aside class="w-bok">
+          <h3>Co dalej?</h3>
+          <ol>
+            <li><div><b>Oddzwaniamy</b><span>Dopytamy o ładunek i trasę.</span></div></li>
+            <li><div><b>Dobieramy zestaw</b><span>Naczepa, zezwolenia, eskorta i trasa przejazdu.</span></div></li>
+            <li><div><b>Podajemy cenę</b><span>Konkretna wycena, bez opłat.</span></div></li>
+          </ol>
+          <p class="w-dalej">Wolisz od razu porozmawiać?</p>
+          <a class="w-tel" href="tel:+48781654698">+48 781 654 698</a>
+        </aside>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec kontakt" id="kontakt" data-panel aria-labelledby="h-kon">
-  <div class="wrap">
-    <h2 id="h-kon">Zadzwoń albo napisz</h2>
-    <div class="krows">
-      <a class="krow" href="tel:+48781654698"><span>Telefon</span><b>+48 781 654 698</b></a>
-      <a class="krow" href="mailto:biuro@transportgabarytowy.pl"><span>E-mail</span><b>biuro@transportgabarytowy.pl</b></a>
-      <a class="krow" href="#wycena"><span>Wycena</span><b>Bezpłatna</b></a>
+  <section id="kontakt" class="panel" data-panel aria-labelledby="h-kon">
+    <div class="wrap">
+      <h2 class="tyt" id="h-kon">Kontakt</h2>
+      <a class="duzy-tel" href="tel:+48781654698">+48 781 654 698</a>
+      <div class="wiersze">
+        <a class="wiersz" href="mailto:biuro@transportgabarytowy.pl"><span>E-mail</span><b>biuro@transportgabarytowy.pl</b></a>
+        <a class="wiersz" href="#wycena"><span>Wycena</span><b>Bezpłatna</b></a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="wrap foot">
-    <span class="ft-nazwa">Transport Gabarytowy</span>
+</main>
+
+<footer class="stopka">
+  <div class="wrap stopka-in">
+    <span>Transport Gabarytowy. Mamy moc do bycia najlepszymi.</span>
     <a href="../index.html">Wszystkie wersje</a>
   </div>
 </footer>
 
 <script>
+// Kalkulator: sprawdza cztery wymiary względem granic zwykłego transportu.
 (function () {
-  var form = document.getElementById('calc');
-  var rodzaj = document.getElementById('rodzaj');
-  var kafelki = Array.prototype.slice.call(document.querySelectorAll('.kafelek'));
-  var kroki = Array.prototype.slice.call(document.querySelectorAll('.krok'));
-  var pasek = Array.prototype.slice.call(document.querySelectorAll('.kroki-pasek li'));
-  var stepno = document.getElementById('stepno');
-  var status = document.getElementById('status');
-  var blad = document.getElementById('rodzaj-blad');
-  var podsum = document.getElementById('podsum');
-  var out = document.getElementById('wynik');
-  var mail = document.getElementById('mail');
-  var LIMITY = [
-    { id: 'dl', nazwa: 'długość', opis: 'długość powyżej 16,5 m', limit: 16.5 },
-    { id: 'sz', nazwa: 'szerokość', opis: 'szerokość powyżej 2,55 m', limit: 2.55 },
-    { id: 'wy', nazwa: 'wysokość', opis: 'wysokość powyżej 4 m', limit: 4 },
-    { id: 'ma', nazwa: 'masa', opis: 'masa powyżej 40 t', limit: 40 }
-  ];
+  var L = { dlugosc: 16.5, szerokosc: 2.55, wysokosc: 4, masa: 40 };
+  var nazwa = { dlugosc: 'Długość', szerokosc: 'Szerokość', wysokosc: 'Wysokość', masa: 'Masa' };
+  var jedn = { dlugosc: 'm', szerokosc: 'm', wysokosc: 'm', masa: 't' };
+  var klucze = ['dlugosc', 'szerokosc', 'wysokosc', 'masa'];
+  var kalk = document.getElementById('kalkulator');
+  var pole = {};
+  klucze.forEach(function (k) { pole[k] = kalk.querySelector('input[name="' + k + '"]'); });
+  var wynik = document.getElementById('wynik');
+  var tyt = document.getElementById('wynik-tyt');
+  var lista = document.getElementById('wynik-lista');
+  var doWyceny = document.getElementById('do-wyceny');
+  var wyczysc = document.getElementById('wyczysc');
 
-  function ucz(id) { return document.getElementById(id); }
-  function num(v) {
-    var s = String(v || '').trim().replace(',', '.');
-    return s === '' ? NaN : parseFloat(s);
+  function czytaj(s) {
+    var t = String(s || '').replace(',', '.').trim();
+    if (!t) return null;
+    var v = Number(t);
+    return isFinite(v) && v > 0 ? v : NaN;
   }
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  function tekst(v) { return String(v).replace('.', ','); }
+
+  function przelicz() {
+    var wpisane = 0, bledne = 0, ponad = [];
+    klucze.forEach(function (k) {
+      var v = czytaj(pole[k].value);
+      var zle = v !== null && isNaN(v);
+      pole[k].classList.toggle('zle', zle);
+      if (v === null) return;
+      wpisane++;
+      if (zle) { bledne++; return; }
+      if (v > L[k]) ponad.push({ k: k, v: v });
     });
-  }
 
-  function pokazKrok(n) {
-    kroki.forEach(function (k) { k.hidden = Number(k.getAttribute('data-krok')) !== n; });
-    pasek.forEach(function (li, i) { li.classList.toggle('on', i < n); });
-    stepno.textContent = 'Krok ' + n + ' z 3';
-  }
+    doWyceny.disabled = wpisane === 0;
+    lista.innerHTML = '';
+    wynik.className = 'wynik';
 
-  function wybierz(val) {
-    rodzaj.value = val;
-    kafelki.forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-val') === val));
-    });
-    blad.hidden = true;
-  }
-  kafelki.forEach(function (b) {
-    b.addEventListener('click', function () { wybierz(b.getAttribute('data-val')); });
-  });
-  // gdy stan strony zostanie przywrócony, zsynchronizuj kafelki
-  rodzaj.addEventListener('input', function () { wybierz(rodzaj.value); });
-
-  // stan na żywo: paski, etykiety limitów i komunikat nad przyciskiem
-  function stan() {
-    var wyniki = LIMITY.map(function (p) {
-      var pole = ucz(p.id), v = num(pole.value), ponad = !isNaN(v) && v > p.limit;
-      var box = pole.parentNode, slupek = box.querySelector('.pasek i');
-      slupek.style.width = isNaN(v) ? '0%' : Math.min(100, v / p.limit * 100) + '%';
-      slupek.classList.toggle('ponad', ponad);
-      box.querySelector('.lim').classList.toggle('ponad', ponad);
-      return { p: p, v: v, ponad: ponad, pusta: isNaN(v) };
-    });
-    var wpisane = wyniki.filter(function (w) { return !w.pusta; }).length;
-    var ponad = wyniki.filter(function (w) { return w.ponad; });
-
-    if (ponad.length) {
-      status.className = 'status ponad';
-      status.innerHTML = '<b>Ładunek ponadgabarytowy</b><span>Przekracza: ' +
-        ponad.map(function (w) { return w.p.nazwa; }).join(', ') +
-        '. Potrzebna będzie specjalna naczepa i zezwolenie.</span>';
-    } else if (wpisane === 4) {
-      status.className = 'status';
-      status.innerHTML = '<b>Mieści się w normie</b><span>Zezwolenie zwykle nie jest potrzebne. Wycenę przygotujemy bez opłat.</span>';
+    if (wpisane === 0) {
+      wynik.classList.add('neutralny');
+      tyt.textContent = 'Wpisz wymiary, a sprawdzimy.';
+    } else if (bledne) {
+      wynik.classList.add('czeka');
+      tyt.textContent = 'Popraw zaznaczone pole. Wpisz liczbę, np. 2,6.';
+    } else if (ponad.length) {
+      wynik.classList.add('ponad');
+      tyt.textContent = 'Ponadgabarytowy. Potrzebne zezwolenie.';
+      ponad.forEach(function (p) {
+        var li = document.createElement('li');
+        li.textContent = nazwa[p.k] + ' ' + tekst(p.v) + ' ' + jedn[p.k] + ', limit ' + tekst(L[p.k]) + ' ' + jedn[p.k];
+        lista.appendChild(li);
+      });
+    } else if (wpisane < 4) {
+      wynik.classList.add('czeka');
+      tyt.textContent = 'Uzupełnij wszystkie cztery pola, żeby mieć pewny wynik.';
     } else {
-      status.className = 'status wstep';
-      status.innerHTML = wpisane === 0
-        ? '<b>Wpisz wymiary</b><span>Od razu pokażemy, czy ładunek mieści się w normie.</span>'
-        : '<b>Jeszcze chwila</b><span>Uzupełnij pozostałe pola, a dokończymy sprawdzenie.</span>';
+      wynik.classList.add('w-normie');
+      tyt.textContent = 'W granicach zwykłego transportu.';
+      var ok = document.createElement('li');
+      ok.textContent = 'Wszystkie cztery wymiary mieszczą się w granicach. Przy wątpliwościach i tak sprawdzimy trasę.';
+      lista.appendChild(ok);
     }
   }
-  ['dl', 'sz', 'wy', 'ma'].forEach(function (id) { ucz(id).addEventListener('input', stan); });
 
-  document.getElementById('dalej').addEventListener('click', function () {
-    if (!rodzaj.value) { blad.hidden = false; return; }
-    pokazKrok(2);
+  doWyceny.addEventListener('click', function () {
+    var f = document.querySelector('#wycena form[data-wycena]');
+    if (f) {
+      var opis = [];
+      klucze.forEach(function (k) {
+        var v = pole[k].value.trim();
+        if (v) opis.push(nazwa[k].toLowerCase() + ' ' + v + ' ' + jedn[k]);
+      });
+      if (f.opis) f.opis.value = 'Ładunek z kalkulatora: ' + opis.join(', ');
+      if (f.dlugosc) f.dlugosc.value = pole.dlugosc.value.trim();
+      if (f.szerokosc) f.szerokosc.value = pole.szerokosc.value.trim();
+      if (f.wysokosc) f.wysokosc.value = pole.wysokosc.value.trim();
+      if (f.waga) f.waga.value = pole.masa.value.trim();
+    }
+    location.hash = 'wycena';
+  });
+
+  wyczysc.addEventListener('click', function () {
+    klucze.forEach(function (k) { pole[k].value = ''; pole[k].classList.remove('zle'); });
+    przelicz();
+  });
+  klucze.forEach(function (k) { pole[k].addEventListener('input', przelicz); });
+  przelicz();
+
+  var bar = document.querySelector('[data-pasek]');
+  if (bar) {
+    var stan = function () { bar.classList.toggle('scrolled', window.pageYOffset > 40); };
+    window.addEventListener('scroll', stan, { passive: true });
     stan();
-  });
-
-  // „Wstecz” i „Zmień wymiary” wracają o jeden krok
-  document.querySelectorAll('[data-wstecz]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      pokazKrok(Number(b.closest('.krok').getAttribute('data-krok')) - 1);
-    });
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var wyniki = LIMITY.map(function (p) {
-      var v = num(ucz(p.id).value);
-      return { p: p, v: v, pusta: isNaN(v), ponad: !isNaN(v) && v > p.limit };
-    });
-    if (wyniki.some(function (w) { return w.pusta; })) {
-      status.className = 'status blad';
-      status.innerHTML = '<b>Uzupełnij wymiary i masę</b><span>Wpisz liczby, np. 2,55. Potem pokażemy wynik.</span>';
-      return;
-    }
-
-    var dl = ucz('dl').value, sz = ucz('sz').value, wy = ucz('wy').value, ma = ucz('ma').value;
-    var przekr = wyniki.filter(function (w) { return w.ponad; }).map(function (w) { return w.p.opis; });
-    var nazwy = wyniki.filter(function (w) { return w.ponad; }).map(function (w) { return w.p.nazwa; });
-
-    podsum.innerHTML =
-      '<li><b>Rodzaj</b>' + esc(rodzaj.value) + '</li>' +
-      '<li><b>Długość</b>' + esc(dl) + ' m</li>' +
-      '<li><b>Szerokość</b>' + esc(sz) + ' m</li>' +
-      '<li><b>Wysokość</b>' + esc(wy) + ' m</li>' +
-      '<li><b>Masa</b>' + esc(ma) + ' t</li>';
-
-    if (przekr.length) {
-      out.className = 'wynik nie';
-      out.innerHTML = '<h3>Ładunek ponadgabarytowy</h3>' +
-        '<p>Przekracza normy, więc potrzebna jest specjalna naczepa i zezwolenia. Tym się zajmujemy.</p>' +
-        '<ul class="tags">' + przekr.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-        '<p class="wynik-uwaga">Wynik orientacyjny. Ostateczną ocenę robimy przy wycenie.</p>';
-    } else {
-      out.className = 'wynik ok';
-      out.innerHTML = '<h3>Ładunek mieści się w normie</h3>' +
-        '<p>Zezwolenie zwykle nie jest potrzebne. Przewóz i tak wycenimy bez opłat.</p>';
-    }
-
-    var wynik = nazwy.length ? 'ładunek ponadgabarytowy (' + przekr.join(', ') + ')' : 'ładunek w normie';
-    var body = [
-      'Dzień dobry, proszę o wycenę transportu.',
-      '',
-      'Rodzaj ładunku: ' + rodzaj.value,
-      'Długość zestawu: ' + dl + ' m',
-      'Szerokość: ' + sz + ' m',
-      'Wysokość: ' + wy + ' m',
-      'Masa: ' + ma + ' t',
-      '',
-      'Wynik sprawdzenia: ' + wynik,
-      '',
-      'Imię i telefon: (dopisz przed wysłaniem)'
-    ].join('\n');
-    mail.href = 'mailto:biuro@transportgabarytowy.pl?subject=' +
-      encodeURIComponent('Zapytanie o wycenę transportu') + '&body=' + encodeURIComponent(body);
-    var fn = document.getElementById('calc-numer');
-    fn.rodzaj.value = rodzaj.value;
-    fn.dlugosc.value = dl; fn.szerokosc.value = sz;
-    fn.wysokosc.value = wy; fn.waga.value = ma;
-    fn.uwagi.value = 'Kalkulator: ' + wynik;
-
-    pokazKrok(3);
-  });
-
-  // po odświeżeniu strony zsynchronizuj kafelki i pasek
-  if (rodzaj.value) wybierz(rodzaj.value);
-  stan();
-  pokazKrok(rodzaj.value ? 2 : 1);
+  }
 })();
 </script>
-<script>
-(function () {
-  var pasek = document.querySelector('.tabbar');
-  var panele = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
-  var karty = Array.prototype.slice.call(document.querySelectorAll('.tabbar a.tab'));
-
-  // pokazuje tylko jedną zakładkę naraz; startowo „Kalkulator”
-  function pokaz() {
-    var nazwa = (location.hash || '').slice(1);
-    var aktywny = panele.filter(function (p) { return p.id === nazwa; })[0] || panele[0];
-    panele.forEach(function (p) { p.hidden = p !== aktywny; });
-    karty.forEach(function (k) {
-      if (k.getAttribute('href') === '#' + aktywny.id) k.setAttribute('aria-current', 'page');
-      else k.removeAttribute('aria-current');
-    });
-    return aktywny;
-  }
-  function doPanelu(p) {
-    var y = p.getBoundingClientRect().top + window.scrollY - pasek.offsetHeight - 8;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-  }
-  window.addEventListener('hashchange', function () { doPanelu(pokaz()); });
-  var start = pokaz();
-  if (location.hash) requestAnimationFrame(function () { doPanelu(start); });
-})();
-</script>
+<script src="../wspolne/zakladki.js" defer></script>
 <script src="../wspolne/wycena.js" defer></script>
 </body>
 </html>

@@ -1,37 +1,42 @@
 # Transport Gabarytowy – 5 koncepcji strony
 
-Pięć statycznych wersji strony: HTML, CSS i zwykły JavaScript, bez frameworka. `index.html` w katalogu głównym to spis wersji.
+Pięć wersji strony do wyboru. Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
 
-| Folder | Koncepcja | Zakładki | Najważniejsze |
+Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/gabaryty-koncepty/
+
+## Wersje
+
+| Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
-| `1-minimal/` | Ciemny ekran | Usługi, Tabor, Jak działamy, Zezwolenia, Pytania, Wycena, Kontakt | Pełnoekranowe zdjęcie, jedna sekcja naraz, „zostaw numer” na starcie |
-| `2-kalkulator/` | Plac | Kalkulator, Co wozimy, Cena, Pytania, Wycena, Kontakt | Trzy kroki: rodzaj ładunku, wymiary, dane; wynik i gotowy e-mail |
-| `3-tabor/` | Lista zestawów | Tabor, Standardowy tabor, Usługi, Zezwolenia, Wycena, Kontakt | Liczby firmy na starcie, szesnaście zestawów z tonażem, filtry grup, zdjęcie grupy zmienia się po najechaniu |
-| `4-galeria/` | Ściana zdjęć | Wszystkie, sześć kategorii z licznikami, Usługi, Wycena, Kontakt | 35 zdjęć z podpisami, powiększenie ze strzałkami i Escape |
-| `5-poradnik/` | Rysunek | Osiem rozdziałów z numerami, Wycena, Kontakt | Tytuł i spis treści z boku, rysunek z wymiarami, zdjęcie w rozdziale 1, pięć kroków przewozu |
+| `1-minimal/` | Ciemny pokaz | Pełnoekranowe zdjęcia w tle, dwa przyciski na starcie, liczby firmy | Sarens: pokaz zdjęć na starcie, dwa przyciski, bloki pod spodem |
+| `2-kalkulator/` | Kalkulator wymiarów | Na starcie pytanie, czy ładunek jest ponadgabarytowy; wynik trafia do wyceny | Collett & Sons: bloki usług i wyraźne wezwanie do kontaktu |
+| `3-tabor/` | Tabor i zestawy | Szesnaście zestawów z ładownością, filtry grup, podgląd zdjęcia | Felbermayr: opis działu i szeroki pas zdjęcia |
+| `4-galeria/` | Ściana zdjęć | Realizacje w równej siatce, filtry, powiększanie ze strzałkami | Felbermayr: siatka realizacji i powiększanie; Sarens: lista usług |
+| `5-poradnik/` | Poradnik | Rozdziały z zakładkami, spis treści z boku, zdjęcia przy tekście | Mammoet: narracja o trasie i przejazdach |
 
-## Wspólne (`wspolne/`)
+Inspiracje dotyczą tylko układu. Teksty są napisane od nowa na podstawie danych firmy. Nie skopiowano żadnego tekstu ani zdjęcia z cudzych stron.
 
-- `wycena.js` i `wycena.css` są używane przez wszystkie pięć wersji.
-- Każdy formularz ma pole `telefon`. Przy złym numerze skrypt pokazuje, czego brakuje, i przewija do pola.
-- Zapytania idą na `wycena.php` w transportgabarytowy.pl. Gdy wysyłka się nie uda, pokazuje się link do wysłania e-mailem.
-- Na telefonie pojawia się pasek „Zadzwoń / Darmowa wycena”.
+## Pliki wspólne
 
-## Czcionki
+- `wspolne/wycena.js` i `wspolne/wycena.css` to formularz wyceny, ten sam co na transportgabarytowy.pl. Zapytanie idzie na adres strony. Gdy wysyłka się nie uda, pokazuje się link do wysłania e-mailem.
+- `wspolne/zakladki.js` pokazuje jedną sekcję naraz i wybiera ją adresem z `#`.
+- `fonts/` to czcionki z własnych plików. Każdy folder ma `LICENSE.txt` (SIL Open Font License).
+- `img/` to zdjęcia z zestawu firmy (40 plików).
 
-- Czcionki są w `fonts/` i ładują się z własnych plików. Google Fonts nie są używane.
-- Każdy folder ma `LICENSE.txt` (SIL Open Font License).
-- Foldery: `instrument-sans`, `archivo`, `barlow-condensed`, `barlow`, `literata`, `schibsted-grotesk`.
+## Jak obejrzeć lokalnie
 
-## Jak obejrzeć
+W tym folderze uruchom `python3 -m http.server 8000`, a potem otwórz http://localhost:8000
 
-- Lokalnie: uruchom `python3 -m http.server` w tym folderze i otwórz `http://localhost:8000`.
-- GitHub Pages: Settings → Pages, gałąź `main`, folder `/ (root)`.
+## Do sprawdzenia przed wyborem
 
-## Uwagi przed wyborem
+1. Prawa do zdjęć nie są potwierdzone. Trzeba ustalić, czy firma może je publikować.
+2. Adres w `lib/dane.ts` to ul. Zawiła 65, 05-825 Kraków. Kod 05-825 nie pasuje do Krakowa, bo kody Krakowa zaczynają się od 30 i 31. W konceptach adresu nie ma.
+3. Harwester: karta na stronie podaje do 48 t, a tabela zestawów 45 t dla niskopodwozia 4-osiowego. Koncepty pokazują 45 t. Trzeba wybrać jedną wartość.
+4. Skrypt wyceny wymaga 9 cyfr w polskim numerze. Strona transportgabarytowy.pl ma inną regułę (7 cyfr). Trzeba je ujednolicić przed wdrożeniem.
+5. Granice zwykłego transportu (16,5 m, 2,55 m, 4 m, 40 t) są z danych firmy, według GDDKiA. Warto sprawdzić, czy są aktualne.
+6. Progi pilotażu (23 m, 3,2 m, 4,5 m, 60 t) oraz to, kto wydaje zezwolenia, są z tekstów na stronie firmy. Przed publikacją sprawdzić z aktualnymi przepisami.
+7. Wysyłka formularza nie była testowana na prawdziwym serwerze.
 
-- Zdjęcia w `img/` (40 plików) pochodzą z przesłanego zestawu. Prawa do nich nie są potwierdzone.
-- Adres firmy nie jest na żadnej stronie. Adres z repozytorium transportgabarytowy.pl ma kod pocztowy, który nie pasuje do Krakowa. Do sprawdzenia.
-- Skrypt wymaga 9 cyfr w polskim numerze. Na transportgabarytowy.pl reguła jest inna (7 cyfr). Do uzgodnienia.
-- Limity 16,5 m, 2,55 m, 4 m i 40 t są podane według GDDKiA, tak jak na stronie firmy.
-- Ładowność i wymiary zestawów pochodzą z `lib/dane.ts` w repozytorium strony.
+## Źródło treści
+
+`lib/dane.ts` i `lib/oferta.ts` w repozytorium strony transportgabarytowy.pl: liczby, zestawy, usługi, kroki przewozu, pytania i wartości firmy.

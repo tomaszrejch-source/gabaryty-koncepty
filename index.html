@@ -3,112 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transport Gabarytowy — pięć koncepcji strony</title>
-<meta name="description" content="Pięć koncepcji strony dla firmy transportu ponadgabarytowego: ciemny ekran, plac z kalkulatorem, lista zestawów, galeria i poradnik.">
+<title>Transport Gabarytowy: pięć koncepcji strony</title>
+<meta name="description" content="Pięć wersji strony dla transportu ponadgabarytowego do porównania: ciemny pokaz, kalkulator wymiarów, tabor, ściana zdjęć i poradnik.">
 <link rel="stylesheet" href="fonts/instrument-sans/fonts.css">
 <style>
-  :root {
-    --bg: #F4F4F2;
-    --ink: #0B0C0E;
-    --soft: #4B5159;
-    --muted: #6A7079;
-    --line: #D9DBDD;
-    --acc: #0E6A73;
-  }
+  :root { --paper: #F4F3EF; --ink: #0B0B0C; --muted: #5D5F63; --linia: #D6D4CC; --zolty: #FFC400; }
   *, *::before, *::after { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, p { margin: 0; }
+  .wrap { width: min(1040px, calc(100% - 40px)); margin: 0 auto; padding: 88px 0 96px; }
+  h1 { font-size: clamp(46px, 7vw, 92px); font-weight: 500; letter-spacing: -.04em; line-height: 1; margin-bottom: 22px; }
+  .lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 54ch; margin-bottom: 56px; }
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .lista li { border-bottom: 1px solid var(--linia); }
+  .lista a { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 30px; align-items: center; padding: 22px 0; text-decoration: none; color: inherit; }
+  .lista img { width: 200px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #E3E1D9; }
+  .lista h2 { font-size: clamp(26px, 2.6vw, 32px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 6px; }
+  .lista p { color: var(--muted); font-size: 17px; }
+  .lista a:hover h2 { text-decoration: underline; text-decoration-color: var(--zolty); text-decoration-thickness: 4px; text-underline-offset: 5px; }
+  .lista a:focus-visible { outline: 3px solid var(--zolty); outline-offset: 4px; border-radius: 8px; }
+  @media (max-width: 640px) {
+    .wrap { padding-top: 56px; }
+    .lista a { grid-template-columns: 1fr; gap: 14px; }
+    .lista img { width: 100%; }
   }
-  a { color: inherit; text-decoration: none; }
-  a:focus-visible { outline: 3px solid var(--acc); outline-offset: 6px; border-radius: 20px; }
-  img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: #DADBD5; }
-  .wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
-
-  header { padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 5vw, 64px); }
-  h1 {
-    margin: 0; font-size: clamp(44px, 7vw, 96px); line-height: .98; font-weight: 400;
-    letter-spacing: -.04em; max-width: 16ch; text-wrap: balance;
-  }
-  .lead { margin: 24px 0 0; max-width: 56ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); }
-
-  .wersje {
-    list-style: none; margin: 0 0 72px; padding: 0;
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 24px;
-  }
-  .wersje li { min-width: 0; }
-  .wersje h2 { margin: 20px 0 6px; font-size: 22px; line-height: 1.25; font-weight: 500; letter-spacing: -.015em; }
-  .wersje a:hover h2 { text-decoration: underline; text-underline-offset: 5px; }
-  .wersje p { margin: 0; font-size: 15px; color: var(--soft); max-width: 46ch; }
-  .numer { color: var(--acc); font-variant-numeric: tabular-nums; margin-right: 6px; }
-
-  /* szerokie karty na górze, węższe pod spodem */
-  @media (min-width: 901px) {
-    .wersje li { grid-column: span 2; }
-    .wersje li:nth-child(-n+2) { grid-column: span 3; }
-  }
-  @media (max-width: 900px) and (min-width: 561px) {
-    .wersje { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .wersje li:last-child { grid-column: span 2; }
-  }
-  @media (max-width: 560px) {
-    .wersje { grid-template-columns: 1fr; }
-  }
-
-  footer { padding: 24px 0 48px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Transport Gabarytowy: pięć koncepcji strony</h1>
-    <p class="lead">Treść oparta na transportgabarytowy.pl i ten sam formularz wyceny w każdej wersji. Różni się układ, kolor i sposób przeglądania.</p>
-  </header>
-
-  <ul class="wersje">
-    <li>
-      <a href="1-minimal/">
-        <img src="img/28.jpg" alt="Łopata wiatraka na naczepie na tle zielonego pola" loading="lazy">
-        <h2><span class="numer">1.</span>Ciemny ekran</h2>
-        <p>Ciemne tło, pełnoekranowe zdjęcie i zakładki w pasku nad treścią.</p>
-      </a>
-    </li>
-    <li>
-      <a href="2-kalkulator/">
-        <img src="img/81.jpg" alt="Żółta koparka na niskopodwoziu" loading="lazy">
-        <h2><span class="numer">2.</span>Plac</h2>
-        <p>Beton, asfalt i żółty znak. Kalkulator ładunku jest na pierwszym ekranie.</p>
-      </a>
-    </li>
-    <li>
-      <a href="3-tabor/">
-        <img src="img/80.jpg" alt="Zbiornik na niskopodwoziowej naczepie" loading="lazy">
-        <h2><span class="numer">3.</span>Lista zestawów</h2>
-        <p>Szesnaście zestawów z tonażem przy każdym wierszu i zdjęcie grupy po najechaniu.</p>
-      </a>
-    </li>
-    <li>
-      <a href="4-galeria/">
-        <img src="img/14.jpg" alt="Łopata wiatraka przy zabudowaniach" loading="lazy">
-        <h2><span class="numer">4.</span>Ściana zdjęć</h2>
-        <p>Jasna galeria z kategoriami, podpisami i powiększeniem.</p>
-      </a>
-    </li>
-    <li>
-      <a href="5-poradnik/">
-        <img src="img/43.jpg" alt="Żółty pojazd towarzyszący przy szarym zbiorniku" loading="lazy">
-        <h2><span class="numer">5.</span>Rysunek</h2>
-        <p>Poradnik w rozdziałach, rysunek wymiarów i spis treści z boku.</p>
-      </a>
-    </li>
+<main class="wrap">
+  <h1>Pięć koncepcji strony</h1>
+  <p class="lead">Ten sam transport, pięć sposobów pokazania go. Każda wersja ma zakładki na każdej stronie i ten sam formularz wyceny.</p>
+  <ul class="lista">
+    <li><a href="1-minimal/"><img src="img/28.jpg" alt=""><div><h2>Ciemny pokaz</h2><p>Pełny ekran ze zdjęciami, dwa przyciski na starcie i liczby firmy.</p></div></a></li>
+    <li><a href="2-kalkulator/"><img src="img/33.jpg" alt=""><div><h2>Kalkulator wymiarów</h2><p>Na starcie pytanie, czy ładunek jest ponadgabarytowy. Wynik trafia do wyceny.</p></div></a></li>
+    <li><a href="3-tabor/"><img src="img/8.jpg" alt=""><div><h2>Tabor i zestawy</h2><p>Szesnaście zestawów z ładownością, wymiarami i podglądem zdjęcia.</p></div></a></li>
+    <li><a href="4-galeria/"><img src="img/14.jpg" alt=""><div><h2>Ściana zdjęć</h2><p>Realizacje w równej siatce, filtry i powiększanie zdjęć.</p></div></a></li>
+    <li><a href="5-poradnik/"><img src="img/3.jpg" alt=""><div><h2>Poradnik</h2><p>Przewóz krok po kroku: zezwolenie, trasa, pilotaż i cena.</p></div></a></li>
   </ul>
-
-  <footer>Wersje do porównania. Treść, zdjęcia i numer telefonu do sprawdzenia przed wyborem.</footer>
-</div>
+</main>
 </body>
 </html>
