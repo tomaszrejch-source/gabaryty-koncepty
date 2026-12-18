@@ -16,10 +16,6 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#top">Transport <span>Gabarytowy</span></a>
-    <nav>
-      <a href="../2-kalkulator/index.html">Kalkulator</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
     <a class="btn btn-dark" href="tel:+48781654698">Zadzwoń</a>
   </div>
 </header>
@@ -51,14 +47,14 @@
 
     <div class="content">
 
-      <section class="sec2" id="co">
+      <section class="sec2" id="co" data-panel>
         <span class="n">01</span>
         <h2>Co to jest</h2>
         <p>Transport ponadgabarytowy to przewóz ładunku, który przekracza dopuszczalne wymiary albo masę zestawu. Takiego ładunku nie zawieziesz zwykłą naczepą. Potrzebny jest specjalistyczny tabor, zezwolenia i zabezpieczenie na drodze.</p>
         <p>Najczęściej wozimy maszyny budowlane i rolnicze, łopaty wiatraków, zbiorniki, jachty, domy modułowe i wyposażenie fabryk.</p>
       </section>
 
-      <section class="sec2" id="kiedy">
+      <section class="sec2" id="kiedy" data-panel>
         <span class="n">02</span>
         <h2>Kiedy potrzebne zezwolenie</h2>
         <p>Wystarczy, że jeden parametr przekracza normę, i ładunek jest ponadgabarytowy. Sprawdź cztery liczby:</p>
@@ -71,7 +67,7 @@
         <p class="note">Limity dla Polski według GDDKiA. Nie masz pewności? <a href="../2-kalkulator/index.html">Sprawdź ładunek w kalkulatorze</a> albo zadzwoń.</p>
       </section>
 
-      <section class="sec2" id="przewoz">
+      <section class="sec2" id="przewoz" data-panel>
         <span class="n">03</span>
         <h2>Jak wygląda przewóz</h2>
         <p>Od pytania do rozładunku to pięć kroków. Na każdym etapie masz jednego opiekuna zlecenia.</p>
@@ -84,7 +80,7 @@
         </ol>
       </section>
 
-      <section class="sec2" id="zezwolenia">
+      <section class="sec2" id="zezwolenia" data-panel>
         <span class="n">04</span>
         <h2>Zezwolenia</h2>
         <p>Zezwolenie na przejazd wydaje zarządca drogi, po której ładunek ma jechać. Wszystkie formalności bierzemy na siebie.</p>
@@ -106,7 +102,7 @@
         </details>
       </section>
 
-      <section class="sec2" id="eskorta">
+      <section class="sec2" id="eskorta" data-panel>
         <span class="n">05</span>
         <h2>Eskorta i pilotaż</h2>
         <p>Przy dużych gabarytach droga musi być zabezpieczona. Zależnie od przepisów i trasy to eskorta policji albo pilotaż, czyli pojazd, który jedzie przed lub za ładunkiem i ostrzega innych kierowców.</p>
@@ -117,7 +113,7 @@
         </figure>
       </section>
 
-      <section class="sec2" id="cena">
+      <section class="sec2" id="cena" data-panel>
         <span class="n">06</span>
         <h2>Od czego zależy cena</h2>
         <p>Każde zlecenie wyceniamy osobno. Najbardziej wpływają trzy rzeczy:</p>
@@ -129,7 +125,7 @@
         <div class="callout"><b>Wycena jest bezpłatna.</b> Wypełnij formularz albo zadzwoń, a podamy wstępną cenę zlecenia.</div>
       </section>
 
-      <section class="sec2" id="faq">
+      <section class="sec2" id="faq" data-panel>
         <span class="n">07</span>
         <h2>Najczęstsze pytania</h2>
         <details open>
@@ -158,7 +154,7 @@
         </details>
       </section>
 
-      <section class="sec2" id="kontakt">
+      <section class="sec2" id="kontakt" data-panel>
         <div class="contact">
           <p class="eyebrow">Kontakt</p>
           <h2>Masz pytanie? Napisz albo zadzwoń</h2>
@@ -186,19 +182,38 @@
 
 <script>
 (function () {
-  var links = document.querySelectorAll('.toc a');
-  var mapa = {};
-  links.forEach(function (a) { mapa[a.getAttribute('href').slice(1)] = a; });
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (wpisy) {
-    wpisy.forEach(function (w) {
-      if (!w.isIntersecting) return;
-      links.forEach(function (a) { a.classList.remove('on'); });
-      var a = mapa[w.target.id];
-      if (a) a.classList.add('on');
+  // spis treści działa jak zakładki: pokazuje jeden rozdział naraz
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var top = document.querySelector('.top');
+
+  function pokaz() {
+    var nazwa = (location.hash || '').slice(1);
+    var aktywny = panels.filter(function (p) { return p.id === nazwa; })[0] || panels[0];
+    panels.forEach(function (p) { p.hidden = p !== aktywny; });
+    tabs.forEach(function (t) {
+      if (t.getAttribute('href') === '#' + aktywny.id) {
+        t.setAttribute('aria-current', 'page');
+        var ol = t.parentNode.parentNode;
+        if (window.innerWidth <= 900 && ol && ol.scrollWidth > ol.clientWidth) {
+          var r = t.getBoundingClientRect(), o = ol.getBoundingClientRect();
+          ol.scrollLeft += (r.left - o.left) - (o.width - r.width) / 2;
+        }
+      } else {
+        t.removeAttribute('aria-current');
+      }
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('.sec2').forEach(function (s) { io.observe(s); });
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#top') { window.scrollTo(0, 0); return; }
+    pokaz();
+    var toc = document.querySelector('.toc');
+    var off = (top ? top.offsetHeight : 0) + (window.innerWidth <= 900 && toc ? toc.offsetHeight : 0) + 16;
+    var el = document.querySelector('[data-panel]:not([hidden])');
+    if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' });
+  });
+  pokaz();
 })();
 </script>
 </body>

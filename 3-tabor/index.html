@@ -16,11 +16,6 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#top">Transport <span>Gabarytowy</span></a>
-    <nav>
-      <a href="#katalog">Katalog</a>
-      <a href="#lista">Lista zestawów</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
     <a class="btn btn-acc" href="tel:+48781654698">Zadzwoń</a>
   </div>
 </header>
@@ -38,7 +33,15 @@
   </div>
 </section>
 
-<section class="sec" id="katalog">
+<nav class="tabbar" aria-label="Zakładki">
+  <div class="wrap tabbar-in">
+    <a class="tab" href="#katalog">Katalog</a>
+    <a class="tab" href="#lista">Lista zestawów</a>
+    <a class="tab" href="#kontakt">Kontakt</a>
+  </div>
+</nav>
+
+<section class="sec" id="katalog" data-panel>
   <div class="wrap">
     <div class="pick">
       <p class="pick-label">Rodzaj ładunku</p>
@@ -148,7 +151,7 @@
   </div>
 </section>
 
-<section class="sec panel" id="lista">
+<section class="sec panel" id="lista" data-panel>
   <div class="wrap">
     <div class="sechead">
       <div>
@@ -202,7 +205,7 @@
   </div>
 </section>
 
-<section class="sec final" id="kontakt">
+<section class="sec final" id="kontakt" data-panel>
   <div class="wrap">
     <p class="eyebrow">Kontakt</p>
     <h2>Masz ładunek? Dobierzemy naczepę</h2>
@@ -272,6 +275,33 @@
       filtruj(chip.getAttribute('data-f'));
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var bar = document.querySelector('.tabbar');
+
+  function pokaz() {
+    var nazwa = (location.hash || '').slice(1);
+    var aktywny = panels.filter(function (p) { return p.id === nazwa; })[0] || panels[0];
+    panels.forEach(function (p) { p.hidden = p !== aktywny; });
+    tabs.forEach(function (t) {
+      if (t.getAttribute('href') === '#' + aktywny.id) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#top') { window.scrollTo(0, 0); return; }
+    pokaz();
+    var top = document.querySelector('.top');
+    var off = (top ? top.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 8;
+    var el = document.querySelector('[data-panel]:not([hidden])');
+    if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' });
+  });
+  pokaz();
 })();
 </script>
 </body>

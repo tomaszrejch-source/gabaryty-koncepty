@@ -16,10 +16,6 @@
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#top">Transport <span>Gabarytowy</span></a>
-    <nav>
-      <a href="#galeria">Galeria</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
     <a class="btn btn-dark" href="tel:+48781654698">Zadzwoń</a>
   </div>
 </header>
@@ -32,21 +28,20 @@
   </div>
 </section>
 
-<div class="bar" id="galeria">
-  <div class="wrap">
-    <div class="chips" role="group" aria-label="Kategorie zdjęć">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">Wszystkie <span class="n"></span></button>
-      <button class="chip" type="button" data-f="budowlane" aria-pressed="false">Budowlane <span class="n"></span></button>
-      <button class="chip" type="button" data-f="rolnicze" aria-pressed="false">Rolnicze <span class="n"></span></button>
-      <button class="chip" type="button" data-f="wiatraki" aria-pressed="false">Wiatraki <span class="n"></span></button>
-      <button class="chip" type="button" data-f="zbiorniki" aria-pressed="false">Zbiorniki <span class="n"></span></button>
-      <button class="chip" type="button" data-f="jachty" aria-pressed="false">Jachty <span class="n"></span></button>
-      <button class="chip" type="button" data-f="inne" aria-pressed="false">Inne <span class="n"></span></button>
-    </div>
+<nav class="tabbar" aria-label="Zakładki">
+  <div class="wrap tabbar-in">
+    <a class="tab" href="#galeria" data-f="all">Wszystkie <span class="n"></span></a>
+    <a class="tab" href="#budowlane" data-f="budowlane">Budowlane <span class="n"></span></a>
+    <a class="tab" href="#rolnicze" data-f="rolnicze">Rolnicze <span class="n"></span></a>
+    <a class="tab" href="#wiatraki" data-f="wiatraki">Wiatraki <span class="n"></span></a>
+    <a class="tab" href="#zbiorniki" data-f="zbiorniki">Zbiorniki <span class="n"></span></a>
+    <a class="tab" href="#jachty" data-f="jachty">Jachty <span class="n"></span></a>
+    <a class="tab" href="#inne" data-f="inne">Inne <span class="n"></span></a>
+    <a class="tab" href="#kontakt">Kontakt</a>
   </div>
-</div>
+</nav>
 
-<main class="wrap">
+<main class="wrap" id="galeria" data-panel>
   <div class="masonry">
 
     <figure class="shot" data-cat="budowlane">
@@ -198,7 +193,7 @@
   </div>
 </main>
 
-<section class="cta" id="kontakt">
+<section class="cta" id="kontakt" data-panel>
   <div class="wrap">
     <h2>Chcesz taki transport u siebie?</h2>
     <p>Zadzwoń albo napisz. Dobierzemy zestaw i podamy wycenę bez opłat.</p>
@@ -228,7 +223,7 @@
 
 <script>
 (function () {
-  var chips = document.querySelectorAll('.chip');
+  var chips = document.querySelectorAll('.tabbar .tab[data-f]');
   var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
   var dlg = document.getElementById('lb');
   var lbImg = document.getElementById('lbImg');
@@ -257,14 +252,36 @@
     });
   }
 
-  chips.forEach(function (ch) {
-    ch.addEventListener('click', function () {
-      chips.forEach(function (x) {
-        x.setAttribute('aria-pressed', x === ch ? 'true' : 'false');
-      });
-      filtruj(ch.getAttribute('data-f'));
+  // zakładki: #galeria, #budowlane … #inne (filtr) oraz #kontakt
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbar .tab'));
+  var galeria = document.getElementById('galeria');
+  var kontakt = document.getElementById('kontakt');
+  var bar = document.querySelector('.tabbar');
+  var kategorie = ['budowlane', 'rolnicze', 'wiatraki', 'zbiorniki', 'jachty', 'inne'];
+
+  function pokazZakladke() {
+    var h = (location.hash || '').slice(1);
+    var f = kategorie.indexOf(h) !== -1 ? h : 'all';
+    var naKontakt = h === 'kontakt';
+    galeria.hidden = naKontakt;
+    kontakt.hidden = !naKontakt;
+    filtruj(f);
+    var aktywny = naKontakt ? 'kontakt' : (f === 'all' ? 'galeria' : f);
+    tabs.forEach(function (t) {
+      if (t.getAttribute('href') === '#' + aktywny) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
     });
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#top') { window.scrollTo(0, 0); return; }
+    pokazZakladke();
+    var top = document.querySelector('.top');
+    var off = (top ? top.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 8;
+    var el = document.querySelector('[data-panel]:not([hidden])');
+    if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' });
   });
+  pokazZakladke();
 
   function pokaz() {
     var img = widoczne[i].querySelector('img');

@@ -104,3 +104,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .krow{flex-direction:column;gap:4px}
   .krow b{text-align:left}
 }
+
+/* v2: zakładki i większe wymiary */
+[hidden]{display:none!important}
+.tabbar{position:sticky;top:68px;z-index:5;background:rgba(248,249,250,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabbar-in{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:background .2s,color .2s}
+.tab:hover{color:var(--dark);border-color:var(--line)}
+.tab[aria-current="page"]{background:var(--dark);border-color:var(--dark);color:#fff}
+.wrap{max-width:1360px}
+.hero{padding:88px 0 72px}
+.hero h1{font-size:clamp(44px,5.4vw,88px)}
+.lead{font-size:20px}
+.calc{padding:36px}
+.calc-head h2{font-size:34px}
+.field input,.field select{font-size:18px;padding:14px 16px}
+.sec{padding:120px 0}
+#co{padding-top:0}
+#co > .wrap{padding-top:120px}
+.sec h2{font-size:clamp(44px,5vw,80px)}
+.strip{height:440px}
+.tiles{gap:18px}
+.tile{padding:30px}
+.tile h3{font-size:24px}
+.tile p{font-size:17px}
+.three .tile{padding:34px}
+details summary{font-size:19px}
+details p{font-size:17px}
+.krow b{font-size:28px}
+@media (max-width:560px){
+  .hero h1{font-size:clamp(34px,9.6vw,44px)}
+  .calc{padding:22px}
+  .brand{font-size:15px;white-space:nowrap}
+}

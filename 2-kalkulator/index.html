@@ -15,19 +15,22 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Transport <span>Gabarytowy</span></a>
-    <nav>
-      <a href="#kalkulator">Kalkulator</a>
-      <a href="#co">Co wozimy</a>
-      <a href="#cena">Jak liczymy cenę</a>
-      <a href="#faq">FAQ</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
+    <a class="brand" href="#kalkulator">Transport <span>Gabarytowy</span></a>
     <a class="btn btn-dark" href="tel:+48781654698">Zadzwoń</a>
   </div>
 </header>
 
-<section class="hero" id="top">
+<nav class="tabbar" aria-label="Zakładki">
+  <div class="wrap tabbar-in">
+    <a class="tab" href="#kalkulator">Kalkulator</a>
+    <a class="tab" href="#co">Co wozimy</a>
+    <a class="tab" href="#cena">Jak liczymy cenę</a>
+    <a class="tab" href="#faq">FAQ</a>
+    <a class="tab" href="#kontakt">Kontakt</a>
+  </div>
+</nav>
+
+<section class="hero" id="kalkulator" data-panel>
   <div class="wrap">
     <div>
       <p class="eyebrow">Wycena w jednym kroku</p>
@@ -40,7 +43,7 @@
       </ul>
     </div>
 
-    <div class="calc" id="kalkulator">
+    <div class="calc">
       <div class="calc-head"><h2>Sprawdź ładunek</h2><span class="stepno">30 sekund</span></div>
       <form id="calc" novalidate>
         <div class="field">
@@ -75,9 +78,8 @@
   </div>
 </section>
 
+<section class="sec" id="co" data-panel>
 <div class="strip"><div class="wrap strip-in"><p>Dużo dróg. Dużo przeszkód. Każdy przejazd planujemy.</p></div></div>
-
-<section class="sec" id="co">
   <div class="wrap">
     <p class="eyebrow">Co wozimy</p>
     <h2>Od maszyn po wiatraki</h2>
@@ -95,7 +97,7 @@
   </div>
 </section>
 
-<section class="sec alt" id="cena">
+<section class="sec alt" id="cena" data-panel>
   <div class="wrap">
     <p class="eyebrow">Cena</p>
     <h2>Od czego zależy cena</h2>
@@ -109,7 +111,7 @@
   </div>
 </section>
 
-<section class="sec" id="faq">
+<section class="sec" id="faq" data-panel>
   <div class="wrap">
     <p class="eyebrow">FAQ</p>
     <h2>Najczęstsze pytania</h2>
@@ -123,7 +125,7 @@
   </div>
 </section>
 
-<section class="sec kontakt" id="kontakt">
+<section class="sec kontakt" id="kontakt" data-panel>
   <div class="wrap">
     <p class="eyebrow">Kontakt</p>
     <h2>Zadzwoń albo napisz</h2>
@@ -210,5 +212,31 @@
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+(function () {
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var bar = document.querySelector('.tabbar');
+
+  function pokaz() {
+    var nazwa = (location.hash || '').slice(1);
+    var aktywny = panels.filter(function (p) { return p.id === nazwa; })[0] || panels[0];
+    panels.forEach(function (p) { p.hidden = p !== aktywny; });
+    tabs.forEach(function (t) {
+      if (t.getAttribute('href') === '#' + aktywny.id) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+  }
+
+  window.addEventListener('hashchange', function () {
+    pokaz();
+    var top = document.querySelector('.top');
+    var off = (top ? top.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 8;
+    var el = document.querySelector('[data-panel]:not([hidden])');
+    if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: 'auto' });
+  });
+  pokaz();
+})();
+</script>
 </body>
 </html>

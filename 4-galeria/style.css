@@ -75,3 +75,30 @@ dialog.lb::backdrop{background:rgba(12,14,16,.92)}
   .lbprev,.lbnext{top:auto;bottom:-64px}
   .lbfig figcaption{font-size:14px}
 }
+
+/* v2: zakładki i większe wymiary */
+[hidden]{display:none!important}
+.tabbar{position:sticky;top:68px;z-index:5;background:rgba(242,241,237,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabbar-in{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:background .2s,color .2s}
+.tab .n{font-weight:500;opacity:.6;margin-left:4px}
+.tab:hover{color:var(--ink);border-color:var(--line)}
+.tab[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wrap{max-width:1440px}
+.hero{padding:96px 0 56px}
+.hero h1{font-size:clamp(64px,10.5vw,168px)}
+.lead{font-size:20px}
+.masonry{column-gap:24px}
+.shot{margin-bottom:24px;border-radius:20px}
+.cap{font-size:15px;padding:14px 18px 16px}
+.cap b{font-size:16px}
+.cta{padding:120px 0}
+.cta h2{font-size:clamp(52px,7vw,110px)}
+.cta p{font-size:20px}
+@media (max-width:600px){
+  .hero h1{font-size:clamp(48px,15vw,72px)}
+  .cta h2{font-size:clamp(40px,11vw,64px)}
+  .cta{padding:72px 0}
+  .brand{font-size:15px;white-space:nowrap}
+}
