@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport Gabarytowy — Galeria transportów (koncepcja 4)</title>
+<meta name="claude:search" content="Koncepcja strony z galerią zrealizowanych transportów ponadgabarytowych. Zdjęcia są w układzie kafelków, można je filtrować według typu ładunku i powiększać w podglądzie. Na końcu jest kontakt do firmy.">
+<meta name="description" content="Galeria transportów ponadgabarytowych: maszyny budowlane i rolnicze, łopaty wiatraków, zbiorniki, jachty i domy modułowe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Transport <span>Gabarytowy</span></a>
+    <nav>
+      <a href="#galeria">Galeria</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-dark" href="tel:+48781654698">Zadzwoń</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Galeria</p>
+    <h1>Galeria transportów</h1>
+    <p class="lead">Wybrane przejazdy: maszyny, łopaty wiatraków, zbiorniki, jachty i domy. Wybierz kategorię albo przeglądaj wszystko. Kliknij zdjęcie, żeby je powiększyć.</p>
+  </div>
+</section>
+
+<div class="bar" id="galeria">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Kategorie zdjęć">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Wszystkie <span class="n"></span></button>
+      <button class="chip" type="button" data-f="budowlane" aria-pressed="false">Budowlane <span class="n"></span></button>
+      <button class="chip" type="button" data-f="rolnicze" aria-pressed="false">Rolnicze <span class="n"></span></button>
+      <button class="chip" type="button" data-f="wiatraki" aria-pressed="false">Wiatraki <span class="n"></span></button>
+      <button class="chip" type="button" data-f="zbiorniki" aria-pressed="false">Zbiorniki <span class="n"></span></button>
+      <button class="chip" type="button" data-f="jachty" aria-pressed="false">Jachty <span class="n"></span></button>
+      <button class="chip" type="button" data-f="inne" aria-pressed="false">Inne <span class="n"></span></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="masonry">
+
+    <figure class="shot" data-cat="budowlane">
+      <button class="hit" type="button" aria-label="Powiększ: Duża wywrotka na niskopodwoziu"><img src="../img/5.jpg" alt="Duża wywrotka na niskopodwoziu" loading="lazy"></button>
+      <figcaption class="cap"><b>Duża wywrotka na niskopodwoziu</b><span>Budowlane</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="budowlane">
+      <button class="hit" type="button" aria-label="Powiększ: Ciężka wywrotka na niskopodwoziu"><img src="../img/25.jpg" alt="Ciężka wywrotka na niskopodwoziu" loading="lazy"></button>
+      <figcaption class="cap"><b>Ciężka wywrotka na niskopodwoziu</b><span>Budowlane</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="budowlane">
+      <button class="hit" type="button" aria-label="Powiększ: Żuraw samojezdny na naczepie"><img src="../img/57.jpg" alt="Żuraw samojezdny na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Żuraw samojezdny na naczepie</b><span>Budowlane</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="budowlane">
+      <button class="hit" type="button" aria-label="Powiększ: Koparka na niskopodwoziu"><img src="../img/60.jpg" alt="Koparka na niskopodwoziu" loading="lazy"></button>
+      <figcaption class="cap"><b>Koparka na niskopodwoziu</b><span>Budowlane</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="budowlane">
+      <button class="hit" type="button" aria-label="Powiększ: Koparka gąsienicowa na naczepie"><img src="../img/81.jpg" alt="Koparka gąsienicowa na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Koparka gąsienicowa na naczepie</b><span>Budowlane</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="budowlane">
+      <button class="hit" type="button" aria-label="Powiększ: Wywrotka przegubowa na naczepie"><img src="../img/91.jpg" alt="Wywrotka przegubowa na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Wywrotka przegubowa na naczepie</b><span>Budowlane</span></figcaption>
+    </figure>
+
+    <figure class="shot" data-cat="rolnicze">
+      <button class="hit" type="button" aria-label="Powiększ: Ciągnik gąsienicowy na naczepie"><img src="../img/37.jpg" alt="Ciągnik gąsienicowy na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Ciągnik gąsienicowy na naczepie</b><span>Rolnicze</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="rolnicze">
+      <button class="hit" type="button" aria-label="Powiększ: Maszyna rolnicza na niskopodwoziu"><img src="../img/40.jpg" alt="Maszyna rolnicza na niskopodwoziu" loading="lazy"></button>
+      <figcaption class="cap"><b>Maszyna rolnicza na niskopodwoziu</b><span>Rolnicze</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="rolnicze">
+      <button class="hit" type="button" aria-label="Powiększ: Kombajn na niskopodwoziu"><img src="../img/49.jpg" alt="Kombajn na niskopodwoziu" loading="lazy"></button>
+      <figcaption class="cap"><b>Kombajn na niskopodwoziu</b><span>Rolnicze</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="rolnicze">
+      <button class="hit" type="button" aria-label="Powiększ: Dwa ciągniki na naczepie"><img src="../img/59.jpg" alt="Dwa ciągniki na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Dwa ciągniki na naczepie</b><span>Rolnicze</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="rolnicze">
+      <button class="hit" type="button" aria-label="Powiększ: Kombajn zbożowy na naczepie"><img src="../img/63.jpg" alt="Kombajn zbożowy na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Kombajn zbożowy na naczepie</b><span>Rolnicze</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="rolnicze">
+      <button class="hit" type="button" aria-label="Powiększ: Kombajn na zestawie ciężarowym"><img src="../img/69.jpg" alt="Kombajn na zestawie ciężarowym" loading="lazy"></button>
+      <figcaption class="cap"><b>Kombajn na zestawie ciężarowym</b><span>Rolnicze</span></figcaption>
+    </figure>
+
+    <figure class="shot" data-cat="wiatraki">
+      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka na naczepie"><img src="../img/3.jpg" alt="Łopata wiatraka na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Łopata wiatraka na naczepie</b><span>Wiatraki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="wiatraki">
+      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka zimą"><img src="../img/13.jpg" alt="Łopata wiatraka zimą" loading="lazy"></button>
+      <figcaption class="cap"><b>Łopata wiatraka zimą</b><span>Wiatraki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="wiatraki">
+      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka na trasie"><img src="../img/14.jpg" alt="Łopata wiatraka na trasie" loading="lazy"></button>
+      <figcaption class="cap"><b>Łopata wiatraka na trasie</b><span>Wiatraki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="wiatraki">
+      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka na specjalnej ramie"><img src="../img/19.jpg" alt="Łopata wiatraka na specjalnej ramie" loading="lazy"></button>
+      <figcaption class="cap"><b>Łopata wiatraka na specjalnej ramie</b><span>Wiatraki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="wiatraki">
+      <button class="hit" type="button" aria-label="Powiększ: Element wiatraka na naczepie"><img src="../img/22.jpg" alt="Element wiatraka na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Element wiatraka na naczepie</b><span>Wiatraki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="wiatraki">
+      <button class="hit" type="button" aria-label="Powiększ: Łopata wiatraka w krajobrazie"><img src="../img/23.jpg" alt="Łopata wiatraka w krajobrazie" loading="lazy"></button>
+      <figcaption class="cap"><b>Łopata wiatraka w krajobrazie</b><span>Wiatraki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="wiatraki">
+      <button class="hit" type="button" aria-label="Powiększ: Łopaty wiatraków na zielonym polu"><img src="../img/28.jpg" alt="Łopaty wiatraków na zielonym polu" loading="lazy"></button>
+      <figcaption class="cap"><b>Łopaty wiatraków na zielonym polu</b><span>Wiatraki</span></figcaption>
+    </figure>
+
+    <figure class="shot" data-cat="zbiorniki">
+      <button class="hit" type="button" aria-label="Powiększ: Duży zbiornik na ciężarówce"><img src="../img/6.jpg" alt="Duży zbiornik na ciężarówce" loading="lazy"></button>
+      <figcaption class="cap"><b>Duży zbiornik na ciężarówce</b><span>Zbiorniki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="zbiorniki">
+      <button class="hit" type="button" aria-label="Powiększ: Dwa zbiorniki na niskopodwoziu"><img src="../img/8.jpg" alt="Dwa zbiorniki na niskopodwoziu" loading="lazy"></button>
+      <figcaption class="cap"><b>Dwa zbiorniki na niskopodwoziu</b><span>Zbiorniki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="zbiorniki">
+      <button class="hit" type="button" aria-label="Powiększ: Zbiorniki na naczepie"><img src="../img/20.jpg" alt="Zbiorniki na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Zbiorniki na naczepie</b><span>Zbiorniki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="zbiorniki">
+      <button class="hit" type="button" aria-label="Powiększ: Duży zbiornik nocą"><img src="../img/35.jpg" alt="Duży zbiornik nocą" loading="lazy"></button>
+      <figcaption class="cap"><b>Duży zbiornik nocą</b><span>Zbiorniki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="zbiorniki">
+      <button class="hit" type="button" aria-label="Powiększ: Zbiornik z eskortą"><img src="../img/43.jpg" alt="Zbiornik z eskortą" loading="lazy"></button>
+      <figcaption class="cap"><b>Zbiornik z eskortą</b><span>Zbiorniki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="zbiorniki">
+      <button class="hit" type="button" aria-label="Powiększ: Srebrny silos na naczepie"><img src="../img/76.jpg" alt="Srebrny silos na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Srebrny silos na naczepie</b><span>Zbiorniki</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="zbiorniki">
+      <button class="hit" type="button" aria-label="Powiększ: Duży silos na drodze"><img src="../img/80.jpg" alt="Duży silos na drodze" loading="lazy"></button>
+      <figcaption class="cap"><b>Duży silos na drodze</b><span>Zbiorniki</span></figcaption>
+    </figure>
+
+    <figure class="shot" data-cat="jachty">
+      <button class="hit" type="button" aria-label="Powiększ: Jacht motorowy na naczepie"><img src="../img/67.jpg" alt="Jacht motorowy na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Jacht motorowy na naczepie</b><span>Jachty</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="jachty">
+      <button class="hit" type="button" aria-label="Powiększ: Jacht żaglowy na naczepie"><img src="../img/71.jpg" alt="Jacht żaglowy na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Jacht żaglowy na naczepie</b><span>Jachty</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="jachty">
+      <button class="hit" type="button" aria-label="Powiększ: Łódź motorowa na naczepie"><img src="../img/94.jpg" alt="Łódź motorowa na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Łódź motorowa na naczepie</b><span>Jachty</span></figcaption>
+    </figure>
+
+    <figure class="shot" data-cat="inne">
+      <button class="hit" type="button" aria-label="Powiększ: Lokomotywa parowa na naczepie"><img src="../img/4.jpg" alt="Lokomotywa parowa na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Lokomotywa parowa na naczepie</b><span>Inne</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="inne">
+      <button class="hit" type="button" aria-label="Powiększ: Transformator na naczepie"><img src="../img/15.jpg" alt="Transformator na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Transformator na naczepie</b><span>Inne</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="inne">
+      <button class="hit" type="button" aria-label="Powiększ: Moduł na drodze"><img src="../img/26.jpg" alt="Moduł na drodze" loading="lazy"></button>
+      <figcaption class="cap"><b>Moduł na drodze</b><span>Inne</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="inne">
+      <button class="hit" type="button" aria-label="Powiększ: Dom modułowy na niskopodwoziu"><img src="../img/42.jpg" alt="Dom modułowy na niskopodwoziu" loading="lazy"></button>
+      <figcaption class="cap"><b>Dom modułowy na niskopodwoziu</b><span>Inne</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="inne">
+      <button class="hit" type="button" aria-label="Powiększ: Autobus na niskopodwoziu"><img src="../img/74.jpg" alt="Autobus na niskopodwoziu" loading="lazy"></button>
+      <figcaption class="cap"><b>Autobus na niskopodwoziu</b><span>Inne</span></figcaption>
+    </figure>
+    <figure class="shot" data-cat="inne">
+      <button class="hit" type="button" aria-label="Powiększ: Długa konstrukcja na naczepie"><img src="../img/90.jpg" alt="Długa konstrukcja na naczepie" loading="lazy"></button>
+      <figcaption class="cap"><b>Długa konstrukcja na naczepie</b><span>Inne</span></figcaption>
+    </figure>
+
+  </div>
+</main>
+
+<section class="cta" id="kontakt">
+  <div class="wrap">
+    <h2>Chcesz taki transport u siebie?</h2>
+    <p>Zadzwoń albo napisz. Dobierzemy zestaw i podamy wycenę bez opłat.</p>
+    <div class="ctabtns">
+      <a class="btn btn-dark" href="tel:+48781654698">+48 781 654 698</a>
+      <a class="btn btn-line" href="mailto:biuro@transportgabarytowy.pl">biuro@transportgabarytowy.pl</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Transport Gabarytowy</b> · ul. Zawiła 65, 05-825 Kraków · transportgabarytowy.pl</span>
+    <a href="../index.html" style="color:var(--acc)">← Wszystkie wersje</a>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Powiększone zdjęcie">
+  <figure class="lbfig">
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbCap"></span><span id="lbCount"></span></figcaption>
+  </figure>
+  <button class="lbbtn lbclose" id="lbClose" type="button" aria-label="Zamknij">×</button>
+  <button class="lbbtn lbprev" id="lbPrev" type="button" aria-label="Poprzednie zdjęcie">←</button>
+  <button class="lbbtn lbnext" id="lbNext" type="button" aria-label="Następne zdjęcie">→</button>
+</dialog>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.chip');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var dlg = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCount = document.getElementById('lbCount');
+  var btnPrev = document.getElementById('lbPrev');
+  var btnNext = document.getElementById('lbNext');
+  var btnClose = document.getElementById('lbClose');
+  var widoczne = shots;
+  var i = 0;
+
+  // liczniki przy kategoriach
+  chips.forEach(function (ch) {
+    var f = ch.getAttribute('data-f');
+    var n = shots.filter(function (s) {
+      return f === 'all' || s.getAttribute('data-cat') === f;
+    }).length;
+    ch.querySelector('.n').textContent = n;
+  });
+
+  function filtruj(f) {
+    widoczne = shots.filter(function (s) {
+      var ok = f === 'all' || s.getAttribute('data-cat') === f;
+      s.classList.toggle('hide', !ok);
+      return ok;
+    });
+  }
+
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      chips.forEach(function (x) {
+        x.setAttribute('aria-pressed', x === ch ? 'true' : 'false');
+      });
+      filtruj(ch.getAttribute('data-f'));
+    });
+  });
+
+  function pokaz() {
+    var img = widoczne[i].querySelector('img');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt');
+    lbCap.textContent = img.getAttribute('alt');
+    lbCount.textContent = (i + 1) + ' / ' + widoczne.length;
+  }
+
+  function krok(d) {
+    i = (i + d + widoczne.length) % widoczne.length;
+    pokaz();
+  }
+
+  shots.forEach(function (s) {
+    s.querySelector('.hit').addEventListener('click', function () {
+      var pos = widoczne.indexOf(s);
+      i = pos < 0 ? 0 : pos;
+      pokaz();
+      dlg.showModal();
+    });
+  });
+
+  btnPrev.addEventListener('click', function () { krok(-1); });
+  btnNext.addEventListener('click', function () { krok(1); });
+  btnClose.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) dlg.close();
+  });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') krok(-1);
+    if (e.key === 'ArrowRight') krok(1);
+  });
+})();
+</script>
+</body>
+</html>

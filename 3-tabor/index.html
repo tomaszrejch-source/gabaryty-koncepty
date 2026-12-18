@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport Gabarytowy — Tabor (koncepcja 3)</title>
+<meta name="claude:search" content="Koncepcja strony prezentującej tabor firmy transportu ponadgabarytowego. Katalog pokazuje naczepy i zestawy, a tabela ładowności pozwala porównać parametry przed zapytaniem o wycenę. Strona ma też filtry i sekcję kontaktu.">
+<meta name="description" content="Tabor Transport Gabarytowy: niskopodwozia, Tiefbett i zestawy modułowe do 300 t. Dobierzemy naczepę pod Twój ładunek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Transport <span>Gabarytowy</span></a>
+    <nav>
+      <a href="#katalog">Katalog</a>
+      <a href="#lista">Lista zestawów</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-acc" href="tel:+48781654698">Zadzwoń</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Tabor</p>
+    <h1>Naczepa na każdy ładunek</h1>
+    <p class="lead">Od niskopodwozi po zestawy modułowe 300 t. Wybierz rodzaj ładunku, a pokażemy zestawy, które się do niego nadają.</p>
+    <ul class="stats">
+      <li><b>16</b>typów zestawów</li>
+      <li><b>300 t</b>największa ładowność</li>
+      <li><b>od 2007</b>na rynku</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="katalog">
+  <div class="wrap">
+    <div class="pick">
+      <p class="pick-label">Rodzaj ładunku</p>
+      <div class="chips" role="group" aria-label="Filtr zestawów">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Wszystkie</button>
+        <button class="chip" type="button" data-f="maszyny" aria-pressed="false">Maszyny</button>
+        <button class="chip" type="button" data-f="dlugie" aria-pressed="false">Długie</button>
+        <button class="chip" type="button" data-f="wysokie" aria-pressed="false">Wysokie</button>
+        <button class="chip" type="button" data-f="ciezkie" aria-pressed="false">Ciężkie</button>
+        <button class="chip" type="button" data-f="plyny" aria-pressed="false">Płyny i sypkie</button>
+        <button class="chip" type="button" data-f="standard" aria-pressed="false">Standard</button>
+        <button class="chip" type="button" data-f="szerokie" aria-pressed="false">Szerokie</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-cat="maszyny szerokie">
+        <img src="../img/81.jpg" alt="Koparka gąsienicowa na naczepie" loading="lazy">
+        <div class="cbody">
+          <ul class="tags"><li>Maszyny</li><li>Szerokie</li></ul>
+          <h3>Tiefbett 4-osiowy</h3>
+          <p class="bigload">48 t<small>ładowności</small></p>
+          <p>Koparki gąsienicowe i duże maszyny budowlane.</p>
+          <a class="more" href="https://transportgabarytowy.pl/formularz-wyceny/">Zapytaj o ten zestaw →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="dlugie szerokie">
+        <img src="../img/3.jpg" alt="Łopata wiatraka na naczepie" loading="lazy">
+        <div class="cbody">
+          <ul class="tags"><li>Długie</li><li>Szerokie</li></ul>
+          <h3>Tiefbett rozsuwany</h3>
+          <p class="bigload">48 t<small>ładowności</small></p>
+          <p>Łopaty wiatraków i inne długie elementy.</p>
+          <a class="more" href="https://transportgabarytowy.pl/formularz-wyceny/">Zapytaj o ten zestaw →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plyny ciezkie szerokie">
+        <img src="../img/6.jpg" alt="Duży zbiornik na naczepie ciężarówki" loading="lazy">
+        <div class="cbody">
+          <ul class="tags"><li>Płyny i sypkie</li><li>Ciężkie</li></ul>
+          <h3>Kesselbrücke</h3>
+          <p class="bigload">100 t<small>ładowności</small></p>
+          <p>Zbiorniki, kotły i silosy.</p>
+          <a class="more" href="https://transportgabarytowy.pl/formularz-wyceny/">Zapytaj o ten zestaw →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ciezkie szerokie">
+        <img src="../img/89.jpg" alt="Duży okrągły element na naczepie modułowej" loading="lazy">
+        <div class="cbody">
+          <ul class="tags"><li>Ciężkie</li><li>Szerokie</li></ul>
+          <h3>Zestaw modułowy 120 t</h3>
+          <p class="bigload">120 t<small>ładowności</small></p>
+          <p>Duże elementy przemysłowe na wielu osiach.</p>
+          <a class="more" href="https://transportgabarytowy.pl/formularz-wyceny/">Zapytaj o ten zestaw →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="maszyny">
+        <img src="../img/59.jpg" alt="Dwa ciągniki rolnicze na naczepie" loading="lazy">
+        <div class="cbody">
+          <ul class="tags"><li>Maszyny</li></ul>
+          <h3>Niskopodwozie 4-osiowe</h3>
+          <p class="bigload">45 t<small>ładowności</small></p>
+          <p>Ciągniki rolnicze i inne maszyny rolnicze.</p>
+          <a class="more" href="https://transportgabarytowy.pl/formularz-wyceny/">Zapytaj o ten zestaw →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="ciezkie szerokie">
+        <img src="../img/10.jpg" alt="Duża skrzynia pod plandeką na naczepie" loading="lazy">
+        <div class="cbody">
+          <ul class="tags"><li>Ciężkie</li><li>Szerokie</li></ul>
+          <h3>Vario 5-osiowe poszerzane</h3>
+          <p class="bigload">60 t<small>ładowności</small></p>
+          <p>Ładunki zapakowane w skrzynie i szerokie elementy.</p>
+          <a class="more" href="https://transportgabarytowy.pl/formularz-wyceny/">Zapytaj o ten zestaw →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="wysokie plyny">
+        <img src="../img/75.jpg" alt="Zbiornik rolniczy na wysokiej naczepie" loading="lazy">
+        <div class="cbody">
+          <ul class="tags"><li>Wysokie</li><li>Płyny i sypkie</li></ul>
+          <h3>Semi 4-osiowa, wysoki pokład</h3>
+          <p class="bigload">48 t<small>ładowności</small></p>
+          <p>Zbiorniki rolnicze i inne wysokie ładunki.</p>
+          <a class="more" href="https://transportgabarytowy.pl/formularz-wyceny/">Zapytaj o ten zestaw →</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="maszyny">
+        <img src="../img/42.jpg" alt="Domek modułowy na naczepie" loading="lazy">
+        <div class="cbody">
+          <ul class="tags"><li>Maszyny</li></ul>
+          <h3>Niskopodwozie 3-osiowe</h3>
+          <p class="bigload">32 t<small>ładowności</small></p>
+          <p>Maszyny i urządzenia, domy modułowe i kontenery.</p>
+          <a class="more" href="https://transportgabarytowy.pl/formularz-wyceny/">Zapytaj o ten zestaw →</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="empty" id="empty">Dla tej kategorii nie mamy zdjęć. Zestawy znajdziesz na liście poniżej.</p>
+  </div>
+</section>
+
+<section class="sec panel" id="lista">
+  <div class="wrap">
+    <div class="sechead">
+      <div>
+        <p class="eyebrow">Pełna lista</p>
+        <h2>Cały tabor</h2>
+      </div>
+      <p>Ładowność podajemy dla każdego zestawu. Dobór zawsze robimy pod konkretny ładunek.</p>
+    </div>
+
+    <div id="sec-pon">
+      <h3 class="subh">Ponadgabarytowy</h3>
+      <div class="lista-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>Zestaw</th><th class="num">Ładowność</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="szerokie"><td>Semi-trailer 2-osiowy</td><td class="num">25 t</td></tr>
+            <tr data-cat="maszyny"><td>Niskopodwozie 3-osiowe</td><td class="num">32 t</td></tr>
+            <tr data-cat="maszyny"><td>Niskopodwozie 4-osiowe</td><td class="num">45 t</td></tr>
+            <tr data-cat="wysokie plyny"><td>Semi 4-osiowa, wysoki pokład</td><td class="num">48 t</td></tr>
+            <tr data-cat="maszyny szerokie"><td>Tiefbett 4-osiowy</td><td class="num">48 t</td></tr>
+            <tr data-cat="dlugie szerokie"><td>Tiefbett rozsuwany</td><td class="num">48 t</td></tr>
+            <tr data-cat="ciezkie"><td>Niskopodwozie 5-osiowe</td><td class="num">60 t</td></tr>
+            <tr data-cat="ciezkie szerokie"><td>Vario 5-osiowe poszerzane</td><td class="num">60 t</td></tr>
+            <tr data-cat="ciezkie"><td>Niskopodwozie 6-osiowe</td><td class="num">70 t</td></tr>
+            <tr data-cat="maszyny ciezkie szerokie"><td>Tiefbett z wózkiem</td><td class="num">75 t</td></tr>
+            <tr data-cat="ciezkie szerokie"><td>Vario Max 6-osiowe</td><td class="num">80 t</td></tr>
+            <tr data-cat="plyny ciezkie szerokie"><td>Kesselbrücke</td><td class="num">100 t</td></tr>
+            <tr data-cat="ciezkie szerokie"><td>Zestaw modułowy 120 t</td><td class="num">120 t</td></tr>
+            <tr data-cat="ciezkie szerokie"><td>Moduły THP z wózkiem</td><td class="num">160 t</td></tr>
+            <tr data-cat="ciezkie szerokie"><td>Moduły THP 190 t</td><td class="num">190 t</td></tr>
+            <tr data-cat="ciezkie szerokie"><td>Zestaw modułowy 300 t</td><td class="num">300 t</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="sec-std">
+      <h3 class="subh">Standardowy</h3>
+      <ul class="stdlist">
+        <li data-cat="standard">Firanka / BDE</li>
+        <li data-cat="standard wysokie">Mega</li>
+        <li data-cat="standard">Firanka poszerzana</li>
+        <li data-cat="standard dlugie">Platforma 13,6 m</li>
+        <li data-cat="standard plyny">Cysterna</li>
+        <li data-cat="standard plyny">Silos</li>
+        <li data-cat="standard plyny">Wywrotka</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" id="kontakt">
+  <div class="wrap">
+    <p class="eyebrow">Kontakt</p>
+    <h2>Masz ładunek? Dobierzemy naczepę</h2>
+    <p class="lead">Podaj wymiary, masę i trasę. Oddzwonimy i podamy wycenę bez opłat.</p>
+    <div class="final-cta">
+      <a class="btn btn-acc" href="tel:+48781654698">Zadzwoń teraz</a>
+      <a class="btn btn-line" href="https://transportgabarytowy.pl/formularz-wyceny/">Darmowa wycena</a>
+    </div>
+    <div class="krows">
+      <a class="krow" href="tel:+48781654698"><span>Telefon</span><b>+48 781 654 698</b></a>
+      <a class="krow" href="mailto:biuro@transportgabarytowy.pl"><span>E-mail</span><b>biuro@transportgabarytowy.pl</b></a>
+      <div class="krow"><span>Adres</span><b>ul. Zawiła 65, 05-825 Kraków</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Transport Gabarytowy</b> · Mamy moc do bycia najlepszymi · transportgabarytowy.pl</span>
+    <a href="../index.html" style="color:var(--acc)">← Wszystkie wersje</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.card');
+  var rows = document.querySelectorAll('.tbl tbody tr');
+  var items = document.querySelectorAll('.stdlist li');
+  var empty = document.getElementById('empty');
+  var secPon = document.getElementById('sec-pon');
+  var secStd = document.getElementById('sec-std');
+
+  function pasuje(cat, f) {
+    return f === 'all' || cat.split(' ').indexOf(f) !== -1;
+  }
+
+  function filtruj(f) {
+    var nKart = 0, nWierszy = 0, nPozycji = 0;
+
+    cards.forEach(function (c) {
+      var ok = pasuje(c.getAttribute('data-cat'), f);
+      c.classList.toggle('hide', !ok);
+      if (ok) nKart++;
+    });
+    rows.forEach(function (r) {
+      var ok = pasuje(r.getAttribute('data-cat'), f);
+      r.classList.toggle('hide', !ok);
+      if (ok) nWierszy++;
+    });
+    items.forEach(function (li) {
+      var ok = pasuje(li.getAttribute('data-cat'), f);
+      li.classList.toggle('hide', !ok);
+      if (ok) nPozycji++;
+    });
+
+    empty.classList.toggle('show', nKart === 0);
+    secPon.classList.toggle('hide', nWierszy === 0);
+    secStd.classList.toggle('hide', nPozycji === 0);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (x) {
+        x.setAttribute('aria-pressed', x === chip ? 'true' : 'false');
+      });
+      filtruj(chip.getAttribute('data-f'));
+    });
+  });
+})();
+</script>
+</body>
+</html>
