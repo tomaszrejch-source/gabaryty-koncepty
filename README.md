@@ -8,7 +8,7 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
-| `1-minimal/` | Styl dużych firm | Zdjęcie na całą szerokość na starcie, kafle usług, realizacje, tabor, zezwolenia, pytania i wycena. Wersja polska (`index.html`) i angielska (`en.html`) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
+| `1-minimal/` | Styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), realizacje, tabor ze schematami naczep, zezwolenia, pytania i wycena z formularzem. Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
 | `2-kalkulator/` | Kalkulator wymiarów | Na starcie pytanie, czy ładunek jest ponadgabarytowy; wynik trafia do wyceny | Collett & Sons: bloki usług i wyraźne wezwanie do kontaktu |
 | `3-tabor/` | Tabor i zestawy | Szesnaście zestawów z ładownością, filtry grup, podgląd zdjęcia | Felbermayr: opis działu i szeroki pas zdjęcia |
 | `4-galeria/` | Ściana zdjęć | Realizacje w równej siatce, filtry, powiększanie ze strzałkami | Felbermayr: siatka realizacji i powiększanie; Sarens: lista usług |
@@ -29,14 +29,21 @@ W tym folderze uruchom `python3 -m http.server 8000`, a potem otwórz http://loc
 
 ## Przebudowa 1-minimal w Next.js
 
-`1-minimal/` jest zbudowany z folderu `1-minimal-next/` (Next.js, eksport statyczny). Źródła są w `app/` (strony PL i EN), `components/` (nagłówek, zakładki i wycena), `lib/` (treść obu wersji i sprawdzanie telefonu) oraz `styles/strona.css`.
+`1-minimal/` jest zbudowany z folderu `1-minimal-next/` (Next.js 16, eksport statyczny). Każda strona ma osobny plik HTML w katalogu `1-minimal/`, np. `maszyny-rolnicze.html`, a jej angielska wersja `agricultural-machinery.html`. Mapa nazw jest w `lib/strony.ts`. Źródła:
+
+- `app/(pl)/` i `app/(en)/`: po jednym pliku `page.tsx` na stronę, 30 stron, każda wywołuje ten sam widok,
+- `components/`: `Powloka.tsx` (nagłówek z zakładkami, stopka, pasek na telefonie), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, realizacje, tabor, zezwolenia, pytania, wycena), `Formularze.tsx` (formularz wyceny i numer do oddzwonienia), `Rysunki.tsx` (schematy naczep), `Pokaz.tsx` (zdjęcia na starcie),
+- `lib/`: treść w obu wersjach (`tresc-pl.ts`, `tresc-en.ts`), usługi (`uslugi-pl.ts`, `uslugi-en.ts`), sprawdzanie telefonu i adres (`wycena.ts`),
+- `styles/strona.css` i `styles/strona-tresc.css`.
 
 Jak przebudować (w folderze `1-minimal-next/`, najpierw `npm install`):
 
 1. `rm -rf .next out && KONCEPCJA_BAZA='../' npx next build`
-2. Z folderu `out/` przepisać do `1-minimal/` pliki `index.html`, `en.html` i folder `_next/`. Pliki `*.txt`, `404.html` i folder `en/` nie są potrzebne.
+2. Z folderu `out/` skopiować do `1-minimal/` wszystkie pliki `*.html` oprócz `404.html` i `_not-found.html`, a folder `_next/` zastąpić nowym. Pliki `*.txt` i foldery z nazwami stron (np. `en/`, `services/`) nie są potrzebne.
 
 Zmienna `KONCEPCJA_BAZA` mówi, skąd brać zdjęcia, czcionki i `wycena.css`: `'../'` dla repozytorium, pusta wartość dla artefaktu (wtedy pliki leżą obok HTML). Artefakt nie przyjmuje nazw zaczynających się od `_`, więc wersja do artefaktu ma folder `next/` i manifesty bez podkreślnika. Plik `.nojekyll` w głównym folderze musi zostać, żeby GitHub Pages nie pomijał folderu `_next`.
+
+Sprawdzono w Chromium: wszystkie 30 stron w sześciu szerokościach ekranu (320–1920 px), zakładki, przełącznik języka, zdjęcia, linki i walidację telefonu w formularzu. Formularz nie był wysyłany na prawdziwy serwer.
 
 ## Do sprawdzenia przed wyborem
 
@@ -44,11 +51,13 @@ Zmienna `KONCEPCJA_BAZA` mówi, skąd brać zdjęcia, czcionki i `wycena.css`: `
 2. Adres w `lib/dane.ts` to ul. Zawiła 65, 05-825 Kraków. Kod 05-825 nie pasuje do Krakowa, bo kody Krakowa zaczynają się od 30 i 31. W konceptach adresu nie ma.
 3. Harwester: karta na stronie podaje do 48 t, a tabela zestawów 45 t dla niskopodwozia 4-osiowego. Koncepty pokazują 45 t. Trzeba wybrać jedną wartość.
 4. Skrypt wyceny wymaga 9 cyfr w polskim numerze. Strona transportgabarytowy.pl ma inną regułę (7 cyfr). Trzeba je ujednolicić przed wdrożeniem.
-5. Granice zwykłego transportu (16,5 m, 2,55 m, 4 m, 40 t) są z danych firmy, według GDDKiA. Warto sprawdzić, czy są aktualne.
+5. Granice zwykłego transportu (16,5 m, 2,55 m, 4 m, 40 t) są z danych firmy, według GDDKiA. Warto sprawdzić, czy są aktualne. Na stronie zezwoleń jest też 18,75 m dla pojazdu z przyczepą; to również warto sprawdzić.
 6. Progi pilotażu (23 m, 3,2 m, 4,5 m, 60 t) oraz to, kto wydaje zezwolenia, są z tekstów na stronie firmy. Przed publikacją sprawdzić z aktualnymi przepisami.
-7. Wysyłka formularza nie była testowana na prawdziwym serwerze.
-8. Wersja angielska (`1-minimal/en.html`) jest tłumaczeniem polskiej. Warto, żeby przeczytał ją ktoś, kto pisze po angielsku. Komunikaty formularza też są po angielsku, a w zgłoszeniu idzie `jezyk: en`.
-9. W zestawie zdjęć nie ma harwestera ani żadnej maszyny leśnej (sprawdzone na wszystkich 40 zdjęciach). Kafel „Maszyny leśne” w `1-minimal/` pokazuje zielony ciągnik gąsienicowy (zdjęcie 37), a karta „Harwester” kombajn (zdjęcie 69). Potrzebne jest zdjęcie harwestera.
+7. Wysyłka formularza nie była testowana na prawdziwym serwerze. Sprawdzono tylko walidację (błędny numer), bez wysyłania.
+8. Wersja angielska (`1-minimal/en.html` i 14 podstron) jest tłumaczeniem polskiej. Warto, żeby przeczytał ją ktoś, kto pisze po angielsku. Komunikaty formularza też są po angielsku, a w zgłoszeniu idzie `jezyk: en`.
+9. W zestawie zdjęć nie ma harwestera ani żadnej maszyny leśnej (sprawdzone na wszystkich 40 zdjęciach). Strona i kafel „Maszyny leśne” w `1-minimal/` pokazują zielony ciągnik gąsienicowy (zdjęcie 37). Potrzebne jest zdjęcie harwestera.
+10. Teksty nowych podstron usług (maszyny rolnicze, maszyny leśne, elementy wiatraków, zbiorniki i silosy, jachty i łodzie, domy modułowe, relokacja fabryk, maszyny budowlane) to szkice. Trzeba je sprawdzić z firmą: co dokładnie przewozi, jakie są kroki i uwagi.
+11. Schematy naczep na stronie taboru są poglądowe, bez skali. Wymiary pochodzą z tabeli zestawów. Lista standardowego taboru pokazuje 6 z 16 zestawów; pełną listę trzeba podać w rozmowie albo w wycenie.
 
 ## Źródło treści
 

@@ -1,13 +1,13 @@
 'use client';
 
-// Blok „Wycena transportu i kontakt”. Jest pod każdą zakładką, więc zawsze widać wycenę i kontakt.
-import { useRef, useState, type FormEvent } from 'react';
-import type { Tresc } from '../lib/tresc';
+// Formularze: zapytanie o wycenę (na stronie Wycena) i prośba o oddzwonienie (pas na dole każdej strony).
+// Telefon sprawdza ta sama zasada co w wersji z wspolne/wycena.js. Wysyłka idzie pod adres wycena.php.
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { Tresc } from '../lib/typy';
 import {
   bladTekst,
   formatuj,
   mailto,
-  MAIL,
   podpowiedz,
   sprawdzTelefon,
   TEL,
@@ -86,15 +86,7 @@ function Komunikat({ id, tel }: { id: string; tel: Telefon }) {
   );
 }
 
-function Sukces({
-  t,
-  telefon,
-  onJeszcze,
-}: {
-  t: Tresc;
-  telefon: string;
-  onJeszcze: () => void;
-}) {
+function Sukces({ t, telefon, onJeszcze }: { t: Tresc; telefon: string; onJeszcze: () => void }) {
   return (
     <div className="w-dzieki" role="status">
       <b>{t.sukces.tytul}</b>
@@ -117,21 +109,21 @@ function Wynik({ t, o, en }: { t: Tresc; o: Dane; en: boolean }) {
   );
 }
 
-function FormularzWyceny({
-  t,
-  opis,
-  onOpis,
-}: {
-  t: Tresc;
-  opis: string;
-  onOpis: (v: string) => void;
-}) {
+// Zapytanie o wycenę: rodzaj ładunku, opis, trasa i telefon. Link z podstrony usługi (wycena.html#rolnicze)
+// od razu zaznacza rodzaj ładunku.
+export function FormularzWyceny({ t }: { t: Tresc }) {
   const en = t.lang === 'en';
   const f = t.form;
   const tel = useTelefon(en);
+  const [rodzaj, setRodzaj] = useState('');
   const [wysylanie, setWysylanie] = useState(false);
   const [wyslanyTel, setWyslanyTel] = useState<string | null>(null);
   const [blad, setBlad] = useState<Dane | null>(null);
+
+  useEffect(() => {
+    const klucz = window.location.hash.replace('#', '');
+    if (f.rodzaje.some((r) => r.klucz === klucz)) setRodzaj(klucz);
+  }, [f.rodzaje]);
 
   async function wyslijFormularz(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -156,82 +148,58 @@ function FormularzWyceny({
         telefon={wyslanyTel}
         onJeszcze={() => {
           setWyslanyTel(null);
+          setRodzaj('');
           tel.reset();
-          onOpis('');
         }}
       />
     );
   }
 
   return (
-    <form className="w-form" onSubmit={wyslijFormularz} noValidate aria-label={f.aria}>
+    <form id="formularz" className="w-form" onSubmit={wyslijFormularz} noValidate aria-label={f.aria}>
       <label className="w-pulapka" aria-hidden="true">
         {f.pulapka}
         <input name="www" tabIndex={-1} autoComplete="off" />
       </label>
 
       <fieldset className="w-sekcja">
-        <legend>{f.czescLadunek}</legend>
-        <p className="w-etykieta">{f.rodzajEtykieta}</p>
-        <div className="w-chipy" role="group" aria-label={f.rodzajEtykieta}>
+        <legend>{f.rodzajEtykieta}</legend>
+        <div className="w-chipy">
           {f.rodzaje.map((r) => (
-            <label className="w-chip" key={r}>
-              <input type="radio" name="rodzaj" value={r} />
-              <span>{r}</span>
+            <label className="w-chip" key={r.klucz}>
+              <input
+                type="radio"
+                name="rodzaj"
+                value={r.etykieta}
+                checked={rodzaj === r.klucz}
+                onChange={() => setRodzaj(r.klucz)}
+              />
+              <span>{r.etykieta}</span>
             </label>
           ))}
         </div>
-        <div className="w-siatka">
-          <label>
-            {f.opis}
-            <input
-              name="opis"
-              value={opis}
-              onChange={(e) => onOpis(e.target.value)}
-              placeholder={f.opisPodp}
-            />
-          </label>
-        </div>
-        <div className="w-siatka w-4">
-          <label>
-            {f.dlugosc}
-            <input name="dlugosc" inputMode="decimal" placeholder={f.dlugoscPodp} />
-          </label>
-          <label>
-            {f.szerokosc}
-            <input name="szerokosc" inputMode="decimal" placeholder={f.szerokoscPodp} />
-          </label>
-          <label>
-            {f.wysokosc}
-            <input name="wysokosc" inputMode="decimal" placeholder={f.wysokoscPodp} />
-          </label>
-          <label>
-            {f.masa}
-            <input name="waga" inputMode="decimal" placeholder={f.masaPodp} />
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset className="w-sekcja">
-        <legend>{f.czescTrasa}</legend>
-        <div className="w-siatka">
-          <label>
-            {f.skad}
-            <input name="zaladunek" placeholder={f.miejscePodp} />
-          </label>
-          <label>
-            {f.dokad}
-            <input name="rozladunek" placeholder={f.miejscePodp} />
-          </label>
-        </div>
         <label>
-          {f.termin}
-          <input name="termin" placeholder={f.terminPodp} />
+          {f.uwagi}
+          <textarea name="uwagi" rows={4} placeholder={f.uwagiPodp} />
         </label>
       </fieldset>
 
       <fieldset className="w-sekcja">
-        <legend>{f.czescKontakt}</legend>
+        <legend>{f.trasaTytul}</legend>
+        <div className="w-siatka">
+          <label>
+            {f.zaladunek}
+            <input name="zaladunek" placeholder={f.miejscePodp} />
+          </label>
+          <label>
+            {f.rozladunek}
+            <input name="rozladunek" placeholder={f.miejscePodp} />
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset className="w-sekcja">
+        <legend>{f.kontaktTytul}</legend>
         <div className="w-siatka">
           <div className="w-pole">
             <label htmlFor="k1-tel">
@@ -260,14 +228,6 @@ function FormularzWyceny({
             <input name="email" type="email" autoComplete="email" placeholder={f.emailPodp} />
           </label>
         </div>
-        <label>
-          {f.imie}
-          <input name="imie" autoComplete="name" />
-        </label>
-        <label>
-          {f.uwagi}
-          <textarea name="uwagi" placeholder={f.uwagiPodp} />
-        </label>
       </fieldset>
 
       <button className="w-wyslij" type="submit" disabled={wysylanie}>
@@ -279,6 +239,7 @@ function FormularzWyceny({
   );
 }
 
+// Prośba o oddzwonienie: sam numer telefonu.
 function FormularzOddzwon({ t }: { t: Tresc }) {
   const en = t.lang === 'en';
   const o = t.oddzwon;
@@ -317,12 +278,7 @@ function FormularzOddzwon({ t }: { t: Tresc }) {
   }
 
   return (
-    <form
-      className="w-form w-numer"
-      onSubmit={wyslijOddzwon}
-      noValidate
-      aria-label={o.aria}
-    >
+    <form className="w-form w-numer" onSubmit={wyslijOddzwon} noValidate aria-label={o.aria}>
       <p className="w-numer-tyt">{o.tekst}</p>
       <input type="hidden" name="opis" value={o.opis} />
       <label className="w-pulapka" aria-hidden="true">
@@ -359,53 +315,12 @@ function FormularzOddzwon({ t }: { t: Tresc }) {
   );
 }
 
-export function BlokWycena({
-  t,
-  baza,
-  opis,
-  onOpis,
-}: {
-  t: Tresc;
-  baza: string;
-  opis: string;
-  onOpis: (v: string) => void;
-}) {
+// Pas „Wolisz rozmowę?” pod każdą stroną (poza wyceną). Zawsze widać kontakt.
+export function CzyNumer({ t }: { t: Tresc }) {
   return (
-    <section id="wycena" className="blok-wycena" aria-labelledby="h-wyc">
-      <div className="pasmo">
-        <img src={`${baza}img/23.jpg`} alt={t.wycena.pasmoAlt} loading="lazy" />
-      </div>
-      <div className="pas">
-        <div className="wrap">
-          <div className="naglowek">
-            <h2 id="h-wyc">{t.wycena.tytul}</h2>
-            <p className="sub">{t.wycena.sub}</p>
-          </div>
-          <div className="w-uklad">
-            <FormularzWyceny t={t} opis={opis} onOpis={onOpis} />
-            <aside className="w-bok">
-              <h3>{t.wycena.dalejTytul}</h3>
-              <ol>
-                {t.wycena.dalej.map(([b, s]) => (
-                  <li key={b}>
-                    <div>
-                      <b>{b}</b>
-                      <span>{s}</span>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="w-dalej">{t.wycena.dalejPytanie}</p>
-              <a className="w-tel" href={'tel:' + TEL}>
-                {t.telefon}
-              </a>
-              <a className="w-mail" href={'mailto:' + MAIL}>
-                {t.email}
-              </a>
-              <FormularzOddzwon t={t} />
-            </aside>
-          </div>
-        </div>
+    <section className="pas-numer" aria-label={t.oddzwon.aria}>
+      <div className="wrap">
+        <FormularzOddzwon t={t} />
       </div>
     </section>
   );

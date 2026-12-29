@@ -1,0 +1,341 @@
+/* Koncepcja 1-minimal – część druga: stopka, tabor, zezwolenia, pytania, numer do oddzwonienia,
+   przeliczenia na węższe ekrany i mobilny pasek. Formularz wyceny (w-*) jest w wspolne/wycena.css. */
+
+/* ——— stopka ——— */
+.stopka {
+  padding: clamp(56px, 7vw, 88px) 0 clamp(40px, 5vw, 64px);
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 15px;
+}
+.stopka-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 40px clamp(24px, 3vw, 48px);
+}
+.stopka-in > * {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.stopka-tyt {
+  font-family: var(--head);
+  font-stretch: 118%;
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.stopka p { max-width: 34ch; line-height: 1.6; }
+.stopka h4 {
+  margin: 0 0 6px;
+  font-family: var(--head);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+}
+.stopka h4.stopka-wersje { margin-top: 24px; }
+.stopka a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.stopka a:hover { border-bottom-color: var(--yellow); }
+.stopka :focus-visible { outline-color: var(--yellow); }
+
+/* ——— numer do oddzwonienia (pod każdą stroną poza wyceną) ——— */
+.pas-numer {
+  padding: clamp(56px, 7vw, 96px) 0;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+}
+
+/* ——— tabor: karty z rysunkami ——— */
+.karty-tabor {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+.karta {
+  display: flex;
+  flex-direction: column;
+  background: var(--soft);
+  border-top: 3px solid var(--navy);
+}
+.rys {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rys .ziemia { fill: none; stroke: #B7C6D6; stroke-width: 2; }
+.rys .rama {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rys .ladunek { fill: var(--blue); }
+.rys .ladunek-gora { fill: var(--navy); }
+.rys .zbiornik { fill: var(--blue); }
+.rys .podpora { fill: var(--navy); }
+.rys .kolo { fill: var(--ink); }
+.rys .piasta { fill: var(--yellow); }
+.karta-in { padding: 22px 22px 26px; }
+.karta h3 { font-size: 19px; }
+.karta dl { margin-top: 14px; }
+.karta dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.karta dt { color: var(--muted); }
+.karta dd { font-weight: 700; text-align: right; color: var(--ink); }
+
+/* standardowe zestawy: dwie kolumny, bez tabeli */
+.std { border-top: 3px solid var(--navy); }
+.std li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.std li span:first-child { font-weight: 700; color: var(--navy); }
+.std li span:last-child { color: var(--muted); }
+
+.note {
+  margin-top: 22px;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.note a { color: var(--blue); font-weight: 700; }
+
+/* ——— zdjęcia w dwóch kolumnach ——— */
+.zdj { overflow: hidden; background: var(--soft); }
+.zdj img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ——— zezwolenia ——— */
+.zez {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.zez .zdj { position: sticky; top: 110px; }
+.zez .zdj img { aspect-ratio: 4 / 5; }
+.zez h2 { font-size: clamp(26px, 3vw, 40px); }
+.granice {
+  margin-top: 26px;
+  border-top: 3px solid var(--navy);
+}
+.granice > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.granice dt { color: var(--muted); font-size: 15px; }
+.granice dd {
+  font-family: var(--head);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.pod-h2 { margin-top: 56px; }
+
+/* ——— pytania: dwie kolumny, bez rozwijania ——— */
+.pytania {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(32px, 5vw, 80px);
+}
+.pytania > div {
+  padding: 34px 0 36px;
+  border-top: 1px solid var(--line);
+}
+.pytania h2 {
+  font-size: clamp(20px, 2vw, 26px);
+  font-stretch: 112%;
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--navy);
+}
+.pytania p {
+  margin-top: 14px;
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ——— wycena: pasek boczny ——— */
+.w-bok h3 { font-size: 20px; }
+.w-bok ol { margin-top: 16px; }
+.w-bok ol li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.w-bok ol li > div {
+  display: grid;
+  gap: 4px;
+}
+.w-bok ol b {
+  font-family: var(--head);
+  font-stretch: 112%;
+  font-weight: 800;
+  color: var(--navy);
+}
+.w-bok ol span {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.w-dalej { margin-top: 20px; font-size: 15px; color: var(--muted); }
+.w-tel,
+.w-mail {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--head);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 3px solid var(--yellow);
+}
+.w-mail { font-size: 17px; }
+
+/* ——— gdy strona nie ma zdjęcia w środku: lista na całą szerokość, ale nie za szeroka ——— */
+.uklad-1 > div { max-width: 780px; }
+.uklad-2 { align-items: start; }
+
+/* ——— przyciski na węższych ekranach ——— */
+@media (max-width: 1180px) {
+  .bar {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0;
+    padding-top: 12px;
+    padding-bottom: 4px;
+  }
+  .bar > nav:first-of-type {
+    order: 3;
+    flex: 1 0 100%;
+    margin-left: 0;
+    min-width: 0;
+  }
+  .tel { margin-left: auto; }
+  .karty-tabor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kierunki { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stopka-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .liczby { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
+  .liczby > div { padding-bottom: 20px; }
+}
+
+@media (max-width: 900px) {
+  .kafle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kierunki { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kroki { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .wartosci { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uklad-2,
+  .cta-in,
+  .zez { grid-template-columns: minmax(0, 1fr); }
+  .cta .przyciski { justify-content: flex-start; }
+  .zez .zdj { position: static; }
+  .zez .zdj img { aspect-ratio: 4 / 3; }
+  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main .w-uklad { grid-template-columns: minmax(0, 1fr); }
+  main .w-uklad > * { min-width: 0; }
+}
+
+@media (max-width: 760px) {
+  /* na telefonie nagłówek nie jest przyklejony: dolny pasek ma telefon i wycenę */
+  .bar {
+    position: relative;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .tel { display: none; }
+  .bar > nav:first-of-type { justify-content: flex-start; }
+  .zakladki { flex-wrap: wrap; overflow: visible; justify-content: flex-start; row-gap: 4px; }
+  .logo { font-size: 12px; }
+  .logo i { width: 32px; height: 32px; }
+  .zakladki a { padding: 9px 10px; font-size: 14px; }
+  .jezyk a { padding: 6px 7px; }
+  .hero,
+  .ph { min-height: 0; }
+  .hero-in { padding-top: 64px; padding-bottom: 88px; }
+  .kropki { right: 16px; bottom: 22px; }
+  .wartosci,
+  .pytania { grid-template-columns: minmax(0, 1fr); }
+  .karty-tabor { grid-template-columns: minmax(0, 1fr); }
+  .stopka { padding-bottom: 104px; }
+  .kafel h3 { font-size: 15px; }
+}
+
+@media (max-width: 560px) {
+  .kafle { gap: 28px 14px; }
+  .kafel .foto h3 { padding: 36px 12px 12px; }
+  .kierunki { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .kierunki li { font-size: 16px; }
+  .kroki { grid-template-columns: minmax(0, 1fr); }
+  .liczby { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .galeria { grid-template-columns: minmax(0, 1fr); }
+  .stopka-in { grid-template-columns: minmax(0, 1fr); }
+  .granice > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .przyciski .przycisk { width: 100%; }
+  .cta .przyciski .przycisk { width: 100%; }
+  .std li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pas { padding: 64px 0; }
+  .naglowek { margin-bottom: 32px; }
+  h2 { font-size: 26px; font-stretch: 100%; }
+  .hero h1 { font-size: 26px; font-stretch: 100%; }
+  .ph h1,
+  .ph-prosty h1 { font-size: 28px; font-stretch: 100%; }
+  main .w-drobne,
+  main .w-bok { overflow-wrap: anywhere; }
+  .w-mail { font-size: 15px; font-stretch: 100%; }
+  .w-tel { font-size: 20px; }
+  .karta dl > div { flex-direction: column; gap: 2px; }
+  .karta dd { text-align: left; }
+}
+
+@media (max-width: 400px) {
+  .hero h1 { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pokaz img { transform: none !important; }
+  .kafel img,
+  .galeria img { transition: none !important; }
+}

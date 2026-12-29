@@ -1,0 +1,332 @@
+// Treść strony po angielsku. Struktura zgodna z typem Tresc (lib/typy.ts).
+// Tłumaczenie wymaga sprawdzenia przez native speakera przed wdrożeniem.
+import type { Tresc } from './typy';
+
+export const EN: Tresc = {
+  lang: 'en',
+  tytulStrony: 'Transport Gabarytowy – oversize transport in Poland and Europe',
+  opisStrony:
+    'Oversize and non-standard transport in Poland and across Europe. Operating since 2007. Free quote.',
+  logo: 'Transport Gabarytowy',
+  telefon: '+48 781 654 698',
+  email: 'biuro@transportgabarytowy.pl',
+  pomin: 'Skip to content',
+  nawZakladki: 'Page sections',
+  nawJezyk: 'Language',
+  zakladki: {
+    uslugi: 'Services',
+    realizacje: 'Projects',
+    tabor: 'Fleet',
+    zezwolenia: 'Permits',
+    pytania: 'Questions',
+    wycena: 'Quote',
+  },
+  pasek: { zadzwon: 'Call', wycena: 'Free quote' },
+  wspolne: {
+    okruch: 'Breadcrumb',
+    zobaczWiecej: 'See more',
+    przewozimyTytul: 'What we move',
+    jakTytul: 'How we organise it',
+    uwagaTytul: 'What to watch for',
+    coWyslac: {
+      tytul: 'What to include in the enquiry',
+      punkty: [
+        'What we move: name, model and a photo',
+        'Dimensions: length, width and height',
+        'Total weight',
+        'Loading and unloading addresses',
+        'Date, and the times if you know them',
+        'Whether the load can be dismantled',
+      ],
+    },
+    inneTytul: 'Other types of loads',
+    cta: {
+      tytul: 'Have a load that does not fit a standard trailer?',
+      tekst: 'Send us the dimensions and weight. We will check the route and choose the set. The quote is free.',
+    },
+    przyciskWycena: 'Free quote',
+    przyciskTel: 'Call',
+  },
+  glowna: {
+    h1: ['Oversize?', 'We’ll move it.'],
+    lead:
+      'Transport of oversize and non-standard loads across Poland and throughout Europe. Operating since 2007.',
+    przyciskUslugi: 'What we move',
+    przyciskWycena: 'Free quote',
+    liczby: [
+      ['load capacity of a set', '300 t'],
+      ['load width', '6.5 m'],
+      ['types of sets', '16'],
+      ['in business since', '2007'],
+    ],
+    pokaz: [
+      { plik: '22', alt: 'White wind turbine tower section against a blue sky' },
+      { plik: '28', alt: 'Large white tanks in a green field' },
+      { plik: '40', alt: 'Green combine harvester on a low-loader against the sky' },
+    ],
+    pokazEtykieta: 'Background photos',
+    uslugiTytul: 'What we move',
+    uslugiSub: 'From an excavator to a wind turbine blade. We plan each move from the first enquiry to delivery.',
+    kierunkiTytul: 'Routes we run',
+    kierunki: ['Poland', 'Germany', 'England', 'Scandinavia', 'Eastern Europe', 'All of Europe'],
+    dlaczegoTytul: 'Why us',
+    dlaczegoSub: 'We move loads that don’t fit on a regular trailer.',
+    wartosci: [
+      {
+        tytul: 'Experience',
+        opis: 'Since 2007. Every non-standard transport is different, so we approach each one individually and end to end.',
+      },
+      {
+        tytul: 'Specialised fleet',
+        opis: 'For years we have invested in our own fleet, from low-loaders to 300 t modular sets.',
+      },
+      {
+        tytul: 'Skilled crew',
+        opis: 'Experienced drivers who specialise in non-standard loads.',
+      },
+      {
+        tytul: 'Paperwork on our side',
+        opis: 'Permits, route surveys, police escort, bridge assessments – we arrange it all.',
+      },
+      {
+        tytul: 'Steady contact',
+        opis: 'One account manager and updates at every stage, from loading to unloading.',
+      },
+      {
+        tytul: 'Network of contacts',
+        opis: 'Over a decade in the industry and a partner network that lets us act quickly across Europe.',
+      },
+    ],
+    krokiTytul: 'From enquiry to delivery',
+    krokiSub: 'Four steps, from the first call to unloading.',
+    kroki: [
+      {
+        tytul: 'Enquiry',
+        opis: 'Call or fill in the form: dimensions, weight and route. You can leave just your number and we will call back.',
+      },
+      {
+        tytul: 'Free quote',
+        opis: 'We choose the trailer, plan the move and give you a specific price, with no fees.',
+      },
+      {
+        tytul: 'Permits and escort',
+        opis: 'We arrange permits, route surveys, police escort and bridge assessments.',
+      },
+      {
+        tytul: 'Loading and delivery',
+        opis: 'We organise loading, transport and unloading – on time and safely.',
+      },
+    ],
+  },
+  uslugi: {
+    tytul: 'What we move',
+    sub: 'Eight types of load. For each one we explain what we move and what to watch for.',
+    siatkaTytul: 'Choose a type of load',
+    zdjecie: '59',
+    alt: 'Two tractors on a low-loader',
+  },
+  realizacje: {
+    tytul: 'Projects',
+    sub: 'Photos from our moves. Every load needs a different set of trailers and a different permit.',
+    zdjecie: '25',
+    alt: 'Yellow dump truck on a low-loader in a field',
+    zdjecia: [
+      { plik: '3', alt: 'Wind turbine blade on a trailer among trees', podpis: 'Wind turbine blade on a trailer' },
+      { plik: '6', alt: 'Grey tank on a trailer behind a blue truck', podpis: 'Tank on a trailer' },
+      { plik: '20', alt: 'Tank with an escort vehicle', podpis: 'Tank with an escort' },
+      { plik: '35', alt: 'Large tank on a trailer at night', podpis: 'Tank on a trailer at night' },
+      { plik: '57', alt: 'Yellow crane on a multi-axle truck', podpis: 'Crane on a truck' },
+      { plik: '63', alt: 'Green combine harvester on a low-loader', podpis: 'Combine harvester on a low-loader' },
+      { plik: '71', alt: 'White sailing yacht on a trailer', podpis: 'Yacht on a trailer' },
+      { plik: '90', alt: 'Long steel beam on a low-loader', podpis: 'Steel beam on a low-loader' },
+      { plik: '91', alt: 'Yellow articulated dump truck on a low-loader', podpis: 'Dump truck on a low-loader' },
+    ],
+  },
+  tabor: {
+    tytul: 'A trailer for every load',
+    sub: 'Four trailer types shown as diagrams. We match the trailer to the weight, dimensions and route.',
+    zdjecie: '80',
+    alt: 'White tank on a trailer by the road',
+    kartyTytul: 'Four types of trailers',
+    karty: [
+      {
+        typ: 'niskopodwozie',
+        nazwa: 'Low-loader',
+        dane: [
+          ['Capacity', '32–70 t'],
+          ['Width', '2.5–3.0 m'],
+          ['Deck height', '0.9–1.25 m'],
+        ],
+      },
+      {
+        typ: 'tiefbett',
+        nazwa: 'Tiefbett',
+        dane: [
+          ['Capacity', '48–75 t'],
+          ['Width', '2.75–3.84 m'],
+          ['Deck height', '0.9–1.0 m'],
+        ],
+      },
+      {
+        typ: 'kesselbrucke',
+        nazwa: 'Kesselbrücke',
+        dane: [
+          ['Capacity', 'up to 100 t'],
+          ['Width', '3.0–4.8 m'],
+          ['Deck height', '0.8–1.4 m'],
+        ],
+      },
+      {
+        typ: 'modulowy',
+        nazwa: 'Modular set',
+        dane: [
+          ['Capacity', '120–300 t'],
+          ['Width', '3.0–4.8 m'],
+          ['Deck height', '0.8–1.4 m'],
+        ],
+      },
+    ],
+    rysunekUwaga: 'Schematics are illustrative, not to scale.',
+    standardTytul: 'Standard fleet',
+    std: [
+      ['Curtain-sider / BDE', 'width 2.48 m, height 2.7 m'],
+      ['Mega', 'width 2.48 m, height 3.0 m'],
+      ['Widened curtain-sider', 'width 3.0 m, height 3.0 m'],
+      ['Flatbed 13.6 m', 'width 2.48 m'],
+      ['Tanker', 'width 2.48 m, height 2.7 m'],
+      ['Silo', 'width 2.48 m, height 2.7 m'],
+      ['Tipper', 'bulk materials'],
+    ],
+    pelnaLista: 'We give the full list of 16 sets in a call or in the quote.',
+  },
+  zezwolenia: {
+    tytul: 'We handle the permits',
+    sub: 'A load is oversize when it exceeds any of these limits.',
+    zdjecie: '44',
+    alt: 'Yellow escort car next to a truck with a tank against mountains',
+    granicaTytul: 'When a load is oversize',
+    granice: [
+      ['Length of truck and trailer', '16.5 m'],
+      ['Height', '4 m'],
+      ['Width', '2.55 m'],
+      ['Total weight', '40 t'],
+    ],
+    punktyTytul: 'What we arrange',
+    punkty: [
+      'Permits, categories I–VII',
+      'Route survey and analysis',
+      'Pilot vehicles and escort',
+      'Loading and securing the load',
+      'Poland and all of Europe',
+    ],
+    uwaga1:
+      'In Poland a truck with a trailer can be up to 16.5 m long, and a vehicle with a drawbar trailer up to 18.75 m. Before each move we check the route: overpasses, bridges, roundabouts, narrow sections and axle load limits. Where the rules require it, we provide pilot vehicles, and for the largest loads a police escort.',
+    linkTekst: 'Enter the dimensions in the form',
+    uwaga2: ' and we will check whether your load needs a permit.',
+    zdjecie2: '43',
+    alt2: 'Escort cars beside a tank on the road',
+  },
+  pytania: {
+    tytul: 'Frequently asked questions',
+    sub: 'Short answers. For a price, write to us or call.',
+    pozycje: [
+      {
+        pytanie: 'When is a load oversize?',
+        odpowiedz:
+          'When it exceeds any of these: length 16.5 m (truck with trailer), width 2.55 m, height 4 m or total weight 40 t. Then a special trailer and permits are needed, and that is what we take care of.',
+      },
+      {
+        pytanie: 'What do you carry?',
+        odpowiedz:
+          'Construction, agricultural, forestry, production and industrial machines, vehicles heavier than the usual limits, yachts and boats, wind power plant parts, tanks and whole factory equipment.',
+      },
+      {
+        pytanie: 'Do you arrange permits and paperwork?',
+        odpowiedz:
+          'Yes. We plan the move from start to finish, including permits, route surveys, police escort and bridge assessments.',
+      },
+      {
+        pytanie: 'Do you transport machines from abroad?',
+        odpowiedz:
+          'Yes – regularly from England, Germany, Scandinavia and the East, and thanks to our partner network we operate across Europe.',
+      },
+      {
+        pytanie: 'How much does a quote cost?',
+        odpowiedz: 'Nothing. Fill in the form or call, and we will give you a preliminary quote for the job.',
+      },
+      {
+        pytanie: 'Do you work with private customers?',
+        odpowiedz: 'Yes. Both large companies and private customers work with us.',
+      },
+    ],
+  },
+  wycena: {
+    tytul: 'Transport quote and contact',
+    sub: 'We start with the dimensions and weight of the load and the loading and unloading addresses. Your phone number is enough.',
+    zdjecie: '23',
+    alt: 'Red truck with a wind turbine blade in a field',
+    formTytul: 'Quote request',
+    formSub: 'The more dimensions you give, the faster you get a price.',
+    dalejTytul: 'What happens next?',
+    dalej: [
+      ['We call back', 'We ask about the load and the route.'],
+      ['We choose the set', 'Trailer, permits, escort and route.'],
+      ['We give the price', 'A specific quote, with no fees.'],
+    ],
+    dalejPytanie: 'Prefer to talk right away?',
+  },
+  form: {
+    aria: 'Free quote form',
+    pulapka: 'Leave this empty',
+    rodzajEtykieta: 'Type of load',
+    rodzaje: [
+      { klucz: 'rolnicze', etykieta: 'Agricultural machines' },
+      { klucz: 'lesne', etykieta: 'Forestry machines' },
+      { klucz: 'wiatraki', etykieta: 'Wind turbine parts' },
+      { klucz: 'zbiorniki', etykieta: 'Tanks and silos' },
+      { klucz: 'jachty', etykieta: 'Yachts and boats' },
+      { klucz: 'domy', etykieta: 'Modular houses' },
+      { klucz: 'fabryki', etykieta: 'Factory relocation' },
+      { klucz: 'budowlane', etykieta: 'Construction machines' },
+      { klucz: 'inny', etykieta: 'Other load' },
+    ],
+    trasaTytul: 'Route',
+    kontaktTytul: 'Contact',
+    uwagi: 'Describe the load',
+    uwagiPodp: 'Length, width, height and weight. Loading date, if you know it.',
+    zaladunek: 'From',
+    rozladunek: 'To',
+    miejscePodp: 'city, country',
+    telefon: 'Phone',
+    telefonPodp: '600 100 200',
+    email: 'E-mail (optional)',
+    emailPodp: 'name@company.com',
+    wyslij: 'Send request',
+    wysylam: 'Sending…',
+    drobne: 'Your phone number is enough. We will settle the details on the call. The quote is free.',
+  },
+  oddzwon: {
+    tekst: 'Prefer a call? Leave your number and we will call you back.',
+    opis: 'Callback request',
+    etykieta: 'Your phone number',
+    przycisk: 'Call me back',
+    aria: 'Leave your number, we will call you back',
+  },
+  sukces: {
+    tytul: 'Thank you!',
+    tekst: 'We will call you back on',
+    tekstKoniec: 'with the quote.',
+    jeszcze: 'Send another request',
+  },
+  blad: { tekst: 'Could not send the request.', mail: 'Send by e-mail', albo: 'or call:' },
+  stopka: {
+    haslo: 'We have what it takes to be the best.',
+    usluga: 'Services',
+    strona: 'Site',
+    kontakt: 'Contact',
+    wycena: 'Free quote',
+    wersje: 'Versions',
+    wersjaPl: 'Polish version',
+    wersjaEn: 'English version',
+  },
+};

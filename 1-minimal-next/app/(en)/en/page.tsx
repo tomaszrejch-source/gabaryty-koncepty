@@ -1,13 +1,7 @@
-import type { Metadata } from 'next';
-import Strona from '../../../components/Strona';
-import { BAZA } from '../../../lib/konfig';
-import { EN } from '../../../lib/tresc';
+import { Widok, metaDla } from '../../../components/Widok';
 
-export const metadata: Metadata = {
-  title: EN.tytulStrony,
-  description: EN.opisStrony,
-};
+export const metadata = metaDla('en', 'home');
 
-export default function StronaEn() {
-  return <Strona t={EN} baza={BAZA} />;
+export default function Strona() {
+  return <Widok jezyk="en" klucz="home" />;
 }
