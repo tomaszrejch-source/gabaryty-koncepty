@@ -6,6 +6,8 @@
   var ADRES = 'https://www.transportgabarytowy.pl/wycena.php';
   var MAIL = 'biuro@transportgabarytowy.pl';
   var TEL = '+48781654698';
+  // język z <html lang>: „en” → angielskie komunikaty, w każdym innym przypadku po polsku
+  var EN = document.documentElement.lang === 'en';
 
   // ——— numer telefonu: polski 9 cyfr (+48 / 0048 / 48 można dopisać), zagraniczny z „+” albo „00”: 8–15 cyfr ———
   function sprawdzTelefon(v) {
@@ -32,10 +34,10 @@
     return s;
   }
   function bladTekst(st) {
-    if (st.powod === 'pusty') return 'Podaj numer telefonu – oddzwonimy z wyceną.';
-    if (st.powod === 'zaMalo') return 'Numer ma za mało cyfr: ' + st.cyfry + ' z 9. Wpisz cały numer, np. 600 100 200.';
-    if (st.powod === 'zaDuzo') return 'Numer ma za dużo cyfr: ' + st.cyfry + ' zamiast 9. Sprawdź, czy nie ma literówki.';
-    return 'Numer zagraniczny wpisz z kierunkowym, np. +49 30 1234567.';
+    if (st.powod === 'pusty') return EN ? 'Enter a phone number – we will call you back with a quote.' : 'Podaj numer telefonu – oddzwonimy z wyceną.';
+    if (st.powod === 'zaMalo') return EN ? 'Too few digits: ' + st.cyfry + ' of 9. Enter the whole number, e.g. 600 100 200.' : 'Numer ma za mało cyfr: ' + st.cyfry + ' z 9. Wpisz cały numer, np. 600 100 200.';
+    if (st.powod === 'zaDuzo') return EN ? 'Too many digits: ' + st.cyfry + ' instead of 9. Check for a typo.' : 'Numer ma za dużo cyfr: ' + st.cyfry + ' zamiast 9. Sprawdź, czy nie ma literówki.';
+    return EN ? 'Enter a foreign number with the country code, e.g. +49 30 1234567.' : 'Numer zagraniczny wpisz z kierunkowym, np. +49 30 1234567.';
   }
 
   function infoPod(input) {
@@ -67,11 +69,11 @@
     }
     input.removeAttribute('aria-invalid');
     p.removeAttribute('role');
-    if (st.ok) { p.className = 'w-info w-info--ok'; p.textContent = '✓ Numer w porządku'; return; }
+    if (st.ok) { p.className = 'w-info w-info--ok'; p.textContent = EN ? '✓ Number looks good' : '✓ Numer w porządku'; return; }
     var c = String(v).replace(/\D/g, '').length;
-    if (c && !/^\s*(\+|00)/.test(v)) { p.className = 'w-info'; p.textContent = c + ' z 9 cyfr'; return; }
+    if (c && !/^\s*(\+|00)/.test(v)) { p.className = 'w-info'; p.textContent = EN ? c + ' of 9 digits' : c + ' z 9 cyfr'; return; }
     p.className = 'w-info';
-    p.textContent = '9 cyfr, np. 600 100 200. Numer zagraniczny z kierunkowym (+49 …).';
+    p.textContent = EN ? '9 digits, e.g. 600 100 200. Foreign number with the country code (+49 …).' : '9 cyfr, np. 600 100 200. Numer zagraniczny z kierunkowym (+49 …).';
   }
 
   function pokazPole(el) {
@@ -80,7 +82,7 @@
   }
 
   function dane(form) {
-    var o = { jezyk: 'pl', zrodlo: document.title };
+    var o = { jezyk: EN ? 'en' : 'pl', zrodlo: document.title };
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name || el.type === 'submit') return;
       if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
@@ -92,7 +94,7 @@
   function mailto(o) {
     var linie = Object.keys(o).filter(function (k) { return o[k] && k !== 'www' && k !== 'zrodlo'; })
       .map(function (k) { return k + ': ' + o[k]; });
-    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Wycena: ' + (o.opis || o.rodzaj || o.telefon)) + '&body=' + encodeURIComponent(linie.join('\n'));
+    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent((EN ? 'Quote: ' : 'Wycena: ') + (o.opis || o.rodzaj || o.telefon)) + '&body=' + encodeURIComponent(linie.join('\n'));
   }
 
   function podlacz(form) {
@@ -117,14 +119,14 @@
       if (!st.ok) { podpowiedz(tel, bladTekst(st)); pokazPole(tel); return; }
       var o = dane(form);
       var btn = form.querySelector('[type="submit"]');
-      if (btn) { btn.disabled = true; btn.dataset.tekst = btn.textContent; btn.textContent = 'Wysyłam…'; }
+      if (btn) { btn.disabled = true; btn.dataset.tekst = btn.textContent; btn.textContent = EN ? 'Sending…' : 'Wysyłam…'; }
       // odpowiedzi serwera nie widać z innej domeny (no-cors) – zapytanie i tak trafia do biura
       fetch(ADRES, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o) })
         .then(function () { gotowe(form, o); })
         .catch(function () {
           if (btn) { btn.disabled = false; btn.textContent = btn.dataset.tekst; }
           var p = form.querySelector('.w-wynik') || form.appendChild(Object.assign(document.createElement('p'), { className: 'w-wynik' }));
-          p.innerHTML = 'Nie udało się wysłać. <a href="' + mailto(o) + '">Wyślij e-mailem</a> albo zadzwoń: <a href="tel:' + TEL + '">781 654 698</a>.';
+          p.innerHTML = EN ? 'Could not send the request. <a href="' + mailto(o) + '">Send by e-mail</a> or call: <a href="tel:' + TEL + '">781 654 698</a>.' : 'Nie udało się wysłać. <a href="' + mailto(o) + '">Wyślij e-mailem</a> albo zadzwoń: <a href="tel:' + TEL + '">781 654 698</a>.';
         });
     });
   }
@@ -133,8 +135,8 @@
     var box = document.createElement('div');
     box.className = 'w-dzieki';
     box.setAttribute('role', 'status');
-    box.innerHTML = '<b>Dziękujemy!</b><p>Oddzwonimy na numer <strong></strong> z wyceną.</p>' +
-      '<button type="button" class="w-jeszcze">Wyślij kolejne zapytanie</button>';
+    box.innerHTML = (EN ? '<b>Thank you!</b><p>We will call you back on <strong></strong> with the quote.</p>' : '<b>Dziękujemy!</b><p>Oddzwonimy na numer <strong></strong> z wyceną.</p>') +
+      '<button type="button" class="w-jeszcze">' + (EN ? 'Send another request' : 'Wyślij kolejne zapytanie') + '</button>';
     box.querySelector('strong').textContent = o.telefon;
     form.hidden = true;
     form.parentNode.insertBefore(box, form.nextSibling);
@@ -194,7 +196,7 @@
     var cel = document.body.getAttribute('data-wycena-href') || '#wycena';
     var d = document.createElement('div');
     d.className = 'w-pasek';
-    d.innerHTML = '<a class="w-pasek-tel" href="tel:' + TEL + '">Zadzwoń</a><a class="w-pasek-wyc" href="' + cel + '">Darmowa wycena</a>';
+    d.innerHTML = '<a class="w-pasek-tel" href="tel:' + TEL + '">' + (EN ? 'Call' : 'Zadzwoń') + '</a><a class="w-pasek-wyc" href="' + cel + '">' + (EN ? 'Free quote' : 'Darmowa wycena') + '</a>';
     document.body.appendChild(d);
   }
 
