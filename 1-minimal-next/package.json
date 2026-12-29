@@ -1,0 +1,21 @@
+{
+  "name": "koncepcja-1-minimal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Koncepcja 1-minimal (styl dużych firm) dla transportgabarytowy.pl – PL i EN",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.0"
+  }
+}

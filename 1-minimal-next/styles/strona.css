@@ -1,6 +1,6 @@
-/* Koncepcja 1 – styl dużych firm ponadgabarytowych: zdjęcie na całą szerokość na starcie, wielkie nagłówki
+/* Koncepcja 1-minimal – styl dużych firm ponadgabarytowych: zdjęcie na całą szerokość na starcie, wielkie nagłówki
    wielkimi literami, dwa przyciski ścieżek, kafle usług ze zdjęciami, realizacje, tabor, zezwolenia, pytania,
-   wycena i stopka. Zamiast rozwijanych menu są zakładki. Ta sama konstrukcja w index.html (PL) i en/index.html (EN). */
+   a pod zakładkami stały blok „Wycena transportu i kontakt”. Zamiast rozwijanych menu są zakładki. */
 
 :root {
   --navy: #0B2A4A;
@@ -128,8 +128,26 @@ h3 { font-size: 18px; font-stretch: 112%; line-height: 1.2; letter-spacing: 0; }
 }
 .zakladki a:hover { background: rgba(255, 255, 255, 0.16); }
 .bar.scrolled .zakladki a:hover { background: var(--soft); }
-.zakladki a[aria-current="page"] { background: var(--yellow); color: var(--navy); }
-.tel { color: inherit; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.zakladki a[aria-current="page"],
+.bar.scrolled .zakladki a[aria-current="page"] { background: var(--yellow); color: var(--navy); }
+
+/* telefon w nagłówku – żółta pigułka, widoczna na szerokich ekranach */
+.tel {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.tel:hover { background: #ffd966; }
+
 .jezyk { display: flex; gap: 2px; font-size: 13px; font-weight: 700; }
 .jezyk a {
   padding: 7px 9px;
@@ -474,43 +492,21 @@ table.zestawy { width: 100%; min-width: 620px; border-collapse: collapse; font-s
 .pytania h3 { color: var(--navy); font-size: 19px; }
 .pytania p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--muted); }
 
-/* zdjęcie na pełną szerokość przed kontaktem */
+/* ——— stały blok: wycena transportu i kontakt, pod każdą zakładką ——— */
+.blok-wycena { scroll-margin-top: 90px; }
 .pasmo { height: clamp(220px, 30vw, 380px); overflow: hidden; }
 .pasmo img { width: 100%; height: 100%; object-fit: cover; }
-
-/* kontakt */
-.duzy-tel {
-  display: inline-block;
-  margin-top: 28px;
-  font-family: var(--head);
-  font-stretch: 120%;
-  font-weight: 800;
-  font-size: clamp(34px, 6vw, 88px);
-  line-height: 1;
-  color: var(--navy);
-  text-decoration: none;
+.blok-wycena .w-uklad { margin-top: clamp(40px, 5vw, 64px); }
+.w-dalej { margin-top: 26px; font-weight: 700; font-size: 16px; }
+.w-mail {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--blue);
+  overflow-wrap: anywhere;
 }
-.duzy-tel:hover { color: var(--blue); }
-.wiersze {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 40px;
-}
-.wiersz {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px;
-  border: 1px solid var(--line);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.2s;
-}
-.wiersz:hover { border-color: var(--blue); }
-.wiersz span { font-size: 14px; color: var(--muted); }
-.wiersz b { font-size: 19px; color: var(--navy); overflow-wrap: anywhere; }
-.kontakt-form { margin-top: 48px; max-width: 640px; }
+.w-bok .w-numer { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
 
 /* stopka */
 .stopka { background: var(--navy); color: #fff; padding: clamp(56px, 7vw, 96px) 0 32px; }
@@ -554,7 +550,6 @@ table.zestawy { width: 100%; min-width: 620px; border-collapse: collapse; font-s
   .zez { grid-template-columns: 1fr; }
   .zdj { aspect-ratio: 4 / 3; }
   .pytania { grid-template-columns: 1fr; }
-  .wiersze { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .bar { height: auto; flex-wrap: wrap; padding: 12px 16px 0; row-gap: 4px; }

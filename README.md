@@ -8,7 +8,7 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
-| `1-minimal/` | Styl dużych firm | Zdjęcie na całą szerokość na starcie, kafle usług, realizacje, tabor, zezwolenia, pytania i wycena. Wersja polska (`index.html`) i angielska (`en/index.html`) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
+| `1-minimal/` | Styl dużych firm | Zdjęcie na całą szerokość na starcie, kafle usług, realizacje, tabor, zezwolenia, pytania i wycena. Wersja polska (`index.html`) i angielska (`en.html`) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
 | `2-kalkulator/` | Kalkulator wymiarów | Na starcie pytanie, czy ładunek jest ponadgabarytowy; wynik trafia do wyceny | Collett & Sons: bloki usług i wyraźne wezwanie do kontaktu |
 | `3-tabor/` | Tabor i zestawy | Szesnaście zestawów z ładownością, filtry grup, podgląd zdjęcia | Felbermayr: opis działu i szeroki pas zdjęcia |
 | `4-galeria/` | Ściana zdjęć | Realizacje w równej siatce, filtry, powiększanie ze strzałkami | Felbermayr: siatka realizacji i powiększanie; Sarens: lista usług |
@@ -27,6 +27,17 @@ Inspiracje dotyczą tylko układu. Teksty są napisane od nowa na podstawie dany
 
 W tym folderze uruchom `python3 -m http.server 8000`, a potem otwórz http://localhost:8000
 
+## Przebudowa 1-minimal w Next.js
+
+`1-minimal/` jest zbudowany z folderu `1-minimal-next/` (Next.js, eksport statyczny). Źródła są w `app/` (strony PL i EN), `components/` (nagłówek, zakładki i wycena), `lib/` (treść obu wersji i sprawdzanie telefonu) oraz `styles/strona.css`.
+
+Jak przebudować (w folderze `1-minimal-next/`, najpierw `npm install`):
+
+1. `rm -rf .next out && KONCEPCJA_BAZA='../' npx next build`
+2. Z folderu `out/` przepisać do `1-minimal/` pliki `index.html`, `en.html` i folder `_next/`. Pliki `*.txt`, `404.html` i folder `en/` nie są potrzebne.
+
+Zmienna `KONCEPCJA_BAZA` mówi, skąd brać zdjęcia, czcionki i `wycena.css`: `'../'` dla repozytorium, pusta wartość dla artefaktu (wtedy pliki leżą obok HTML). Artefakt nie przyjmuje nazw zaczynających się od `_`, więc wersja do artefaktu ma folder `next/` i manifesty bez podkreślnika. Plik `.nojekyll` w głównym folderze musi zostać, żeby GitHub Pages nie pomijał folderu `_next`.
+
 ## Do sprawdzenia przed wyborem
 
 1. Prawa do zdjęć nie są potwierdzone. Trzeba ustalić, czy firma może je publikować.
@@ -36,7 +47,7 @@ W tym folderze uruchom `python3 -m http.server 8000`, a potem otwórz http://loc
 5. Granice zwykłego transportu (16,5 m, 2,55 m, 4 m, 40 t) są z danych firmy, według GDDKiA. Warto sprawdzić, czy są aktualne.
 6. Progi pilotażu (23 m, 3,2 m, 4,5 m, 60 t) oraz to, kto wydaje zezwolenia, są z tekstów na stronie firmy. Przed publikacją sprawdzić z aktualnymi przepisami.
 7. Wysyłka formularza nie była testowana na prawdziwym serwerze.
-8. Wersja angielska (`1-minimal/en/`) jest tłumaczeniem polskiej. Warto, żeby przeczytał ją ktoś, kto pisze po angielsku. Komunikaty formularza też są po angielsku, a w zgłoszeniu idzie `jezyk: en`.
+8. Wersja angielska (`1-minimal/en.html`) jest tłumaczeniem polskiej. Warto, żeby przeczytał ją ktoś, kto pisze po angielsku. Komunikaty formularza też są po angielsku, a w zgłoszeniu idzie `jezyk: en`.
 9. W zestawie zdjęć nie ma harwestera ani żadnej maszyny leśnej (sprawdzone na wszystkich 40 zdjęciach). Kafel „Maszyny leśne” w `1-minimal/` pokazuje zielony ciągnik gąsienicowy (zdjęcie 37), a karta „Harwester” kombajn (zdjęcie 69). Potrzebne jest zdjęcie harwestera.
 
 ## Źródło treści

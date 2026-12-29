@@ -1,0 +1,17 @@
+import type { ReactNode } from 'react';
+import '../../styles/strona.css';
+import { BAZA } from '../../lib/konfig';
+
+// Korzeń wersji angielskiej (lang="en"). Wersja polska ma osobny korzeń w app/(pl)/layout.tsx.
+export default function KorzenEn({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="stylesheet" href={`${BAZA}fonts/archivo/fonts.css`} />
+        <link rel="stylesheet" href={`${BAZA}fonts/instrument-sans/fonts.css`} />
+        <link rel="stylesheet" href={`${BAZA}wspolne/wycena.css`} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
