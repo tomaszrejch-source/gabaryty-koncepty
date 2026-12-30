@@ -1,7 +1,7 @@
 'use client';
 
 // Formularz wyceny (strona Wycena). Telefon sprawdza ta sama zasada co w wersji z wspolne/wycena.js.
-// Wysyłka idzie pod adres wycena.php.
+// Wysyłka idzie pod adres wycena.php; nazwy pól są te same co w $pola w tym pliku.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Tresc } from '../lib/typy';
 import {
@@ -15,6 +15,73 @@ import {
 } from '../lib/wycena';
 
 type Dane = Record<string, string>;
+
+// Ikony przy etykietach, w stylu linii jak na gabaryty.net. Są ozdobne, więc czytniki je pomijają.
+const IKONY = {
+  osoba: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+    </>
+  ),
+  firma: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="1" />
+      <path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2" />
+    </>
+  ),
+  telefon: (
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 7l9 6 9-6" />
+    </>
+  ),
+  pinezka: (
+    <>
+      <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </>
+  ),
+  paczka: (
+    <>
+      <path d="M3 7l9-4 9 4v10l-9 4-9-4z" />
+      <path d="M3 7l9 4 9-4M12 11v10" />
+    </>
+  ),
+  waga: (
+    <>
+      <path d="M12 4v16M7 20h10M5 7h14" />
+      <path d="M5 7l-2.5 6h5z" />
+      <path d="M19 7l-2.5 6h5z" />
+    </>
+  ),
+  wymiar: (
+    <>
+      <path d="M3 17L17 3l4 4L7 21z" />
+      <path d="M7 13l2 2M10 10l2 2M13 7l2 2" />
+    </>
+  ),
+  kalendarz: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
+  uwagi: <path d="M4 5h16v11H9l-5 4z" />,
+};
+
+type Ikonka = keyof typeof IKONY;
+
+function WyIkona({ nazwa }: { nazwa: Ikonka }) {
+  return (
+    <svg className="wy-ikona" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {IKONY[nazwa]}
+    </svg>
+  );
+}
 
 function przewinDoPola(el: HTMLInputElement | null) {
   if (!el) return;
@@ -109,8 +176,8 @@ function Wynik({ t, o, en }: { t: Tresc; o: Dane; en: boolean }) {
   );
 }
 
-// Zapytanie o wycenę: rodzaj ładunku, opis, trasa i telefon. Link z podstrony usługi (wycena.html#rolnicze)
-// od razu zaznacza rodzaj ładunku.
+// Zapytanie o wycenę: rodzaj ładunku, opis, wymiary i masa, trasa i kontakt. Wymagany jest tylko telefon.
+// Link z podstrony usługi (wycena.html#rolnicze) od razu zaznacza rodzaj ładunku.
 export function FormularzWyceny({ t }: { t: Tresc }) {
   const en = t.lang === 'en';
   const f = t.form;
@@ -156,7 +223,7 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
   }
 
   return (
-    <form id="formularz" className="w-form" onSubmit={wyslijFormularz} noValidate aria-label={f.aria}>
+    <form id="formularz" className="w-form wy-form" onSubmit={wyslijFormularz} noValidate aria-label={f.aria}>
       <label className="w-pulapka" aria-hidden="true">
         {f.pulapka}
         <input name="www" tabIndex={-1} autoComplete="off" />
@@ -178,22 +245,79 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
             </label>
           ))}
         </div>
+      </fieldset>
+
+      <fieldset className="w-sekcja">
+        <legend>{f.wymiaryTytul}</legend>
         <label>
-          {f.uwagi}
-          <textarea name="uwagi" rows={4} placeholder={f.uwagiPodp} />
+          <span className="wy-lab">
+            <WyIkona nazwa="paczka" />
+            {f.opis}
+          </span>
+          <input name="opis" placeholder={f.opisPodp} />
+        </label>
+        <div className="w-siatka w-4">
+          <label>
+            <span className="wy-lab">
+              <WyIkona nazwa="waga" />
+              {f.waga}
+            </span>
+            <input name="waga" inputMode="decimal" placeholder={f.wymiarPodp} />
+          </label>
+          <label>
+            <span className="wy-lab">
+              <WyIkona nazwa="wymiar" />
+              {f.dlugosc}
+            </span>
+            <input name="dlugosc" inputMode="decimal" placeholder={f.wymiarPodp} />
+          </label>
+          <label>
+            <span className="wy-lab">
+              <WyIkona nazwa="wymiar" />
+              {f.szerokosc}
+            </span>
+            <input name="szerokosc" inputMode="decimal" placeholder={f.wymiarPodp} />
+          </label>
+          <label>
+            <span className="wy-lab">
+              <WyIkona nazwa="wymiar" />
+              {f.wysokosc}
+            </span>
+            <input name="wysokosc" inputMode="decimal" placeholder={f.wymiarPodp} />
+          </label>
+        </div>
+        <label>
+          <span className="wy-lab">
+            <WyIkona nazwa="uwagi" />
+            {f.uwagi}
+          </span>
+          <textarea name="uwagi" rows={3} placeholder={f.uwagiPodp} />
         </label>
       </fieldset>
 
       <fieldset className="w-sekcja">
         <legend>{f.trasaTytul}</legend>
-        <div className="w-siatka">
+        <div className="w-siatka w-3">
           <label>
-            {f.zaladunek}
+            <span className="wy-lab">
+              <WyIkona nazwa="pinezka" />
+              {f.zaladunek}
+            </span>
             <input name="zaladunek" placeholder={f.miejscePodp} />
           </label>
           <label>
-            {f.rozladunek}
+            <span className="wy-lab">
+              <WyIkona nazwa="pinezka" />
+              {f.rozladunek}
+            </span>
             <input name="rozladunek" placeholder={f.miejscePodp} />
+          </label>
+          <label>
+            <span className="wy-lab">
+              <WyIkona nazwa="kalendarz" />
+              {f.termin}
+            </span>
+            <input name="termin" placeholder={f.terminPodp} />
           </label>
         </div>
       </fieldset>
@@ -201,9 +325,28 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
       <fieldset className="w-sekcja">
         <legend>{f.kontaktTytul}</legend>
         <div className="w-siatka">
+          <label>
+            <span className="wy-lab">
+              <WyIkona nazwa="osoba" />
+              {f.imie}
+            </span>
+            <input name="imie" autoComplete="name" placeholder={f.imiePodp} />
+          </label>
+          <label>
+            <span className="wy-lab">
+              <WyIkona nazwa="firma" />
+              {f.firma}
+            </span>
+            <input name="firma" autoComplete="organization" placeholder={f.firmaPodp} />
+          </label>
+        </div>
+        <div className="w-siatka">
           <div className="w-pole">
             <label htmlFor="k1-tel">
-              {f.telefon} <span className="w-gw">*</span>
+              <span className="wy-lab">
+                <WyIkona nazwa="telefon" />
+                {f.telefon} <span className="w-gw">*</span>
+              </span>
             </label>
             <input
               id="k1-tel"
@@ -224,7 +367,10 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
             <Komunikat id="k1-tel-info" tel={tel} />
           </div>
           <label>
-            {f.email}
+            <span className="wy-lab">
+              <WyIkona nazwa="mail" />
+              {f.email}
+            </span>
             <input name="email" type="email" autoComplete="email" placeholder={f.emailPodp} />
           </label>
         </div>

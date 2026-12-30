@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import '../../styles/strona.css';
 import '../../styles/strona-tresc.css';
+import '../../styles/strona-wycena.css';
 import { BAZA } from '../../lib/konfig';
 
 // Korzeń wersji polskiej (lang="pl"). Wersja angielska ma osobny korzeń w app/(en)/layout.tsx.
