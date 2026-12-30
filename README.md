@@ -21,7 +21,7 @@ Inspiracje dotyczą tylko układu. Teksty są napisane od nowa na podstawie dany
 - `wspolne/wycena.js` i `wspolne/wycena.css` to formularz wyceny, ten sam co na transportgabarytowy.pl. Zapytanie idzie na adres strony. Gdy wysyłka się nie uda, pokazuje się link do wysłania e-mailem.
 - `wspolne/zakladki.js` pokazuje jedną sekcję naraz i wybiera ją adresem z `#`.
 - `fonts/` to czcionki z własnych plików. Każdy folder ma `LICENSE.txt` (SIL Open Font License).
-- `img/` to zdjęcia z zestawu firmy (40 plików).
+- `img/` to zdjęcia w WebP, po kilka rozmiarów każdego (np. `3-1600.webp`). Powstają z 40 oryginałów JPG w `img-zrodla/` (zestaw firmy). Skrypt `1-minimal-next/tools/obrazy_webp.py` uruchamia się z folderu głównego repozytorium (potrzebny Pillow). Tworzy też `1-minimal-next/lib/obrazy.ts`.
 
 ## Jak obejrzeć lokalnie
 
@@ -32,8 +32,8 @@ W tym folderze uruchom `python3 -m http.server 8000`, a potem otwórz http://loc
 `1-minimal/` jest zbudowany z folderu `1-minimal-next/` (Next.js 16, eksport statyczny). Każda strona ma osobny plik HTML w katalogu `1-minimal/`, np. `maszyny-rolnicze.html`, a jej angielska wersja `agricultural-machinery.html`. Mapa nazw jest w `lib/strony.ts`. Źródła:
 
 - `app/(pl)/` i `app/(en)/`: po jednym pliku `page.tsx` na stronę, 32 strony, każda wywołuje ten sam widok,
-- `components/`: `Powloka.tsx` (nagłówek z zakładkami, pas kontaktu poza stroną Kontakt, stopka, pasek na telefonie), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, realizacje, tabor, zezwolenia, pytania, wycena, kontakt), `Formularze.tsx` (formularz wyceny), `Ikony.tsx` (ikony naczep w zakładce tabor), `Pokaz.tsx` (zdjęcia na starcie),
-- `lib/`: treść w obu wersjach (`tresc-pl.ts`, `tresc-en.ts`), usługi (`uslugi-pl.ts`, `uslugi-en.ts`), sprawdzanie telefonu i adres (`wycena.ts`),
+- `components/`: `Powloka.tsx` (nagłówek z zakładkami, pas kontaktu poza stroną Kontakt, stopka, pasek na telefonie), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, realizacje, tabor, zezwolenia, pytania, wycena, kontakt), `Formularze.tsx` (formularz wyceny), `Ikony.tsx` (ikony naczep w zakładce tabor), `Pokaz.tsx` (zdjęcia na starcie), `Obraz.tsx` (zdjęcie w WebP z wariantami),
+- `lib/`: treść w obu wersjach (`tresc-pl.ts`, `tresc-en.ts`), usługi (`uslugi-pl.ts`, `uslugi-en.ts`), sprawdzanie telefonu i adres (`wycena.ts`), zdjęcia w wariantach (`zdjecia.ts`; wymiary w `obrazy.ts` tworzy skrypt),
 - `styles/strona.css`, `styles/strona-tresc.css` i `styles/strona-wycena.css` (ten ostatni tylko dla strony wyceny).
 
 Jak przebudować (w folderze `1-minimal-next/`, najpierw `npm install`):
@@ -42,6 +42,13 @@ Jak przebudować (w folderze `1-minimal-next/`, najpierw `npm install`):
 2. Z folderu `out/` skopiować do `1-minimal/` wszystkie pliki `*.html` oprócz `404.html` i `_not-found.html`, a folder `_next/` zastąpić nowym. Pliki `*.txt` i foldery z nazwami stron (np. `en/`, `services/`) nie są potrzebne.
 
 Zmienna `KONCEPCJA_BAZA` mówi, skąd brać zdjęcia, czcionki i `wycena.css`: `'../'` dla repozytorium, pusta wartość dla artefaktu (wtedy pliki leżą obok HTML). Artefakt nie przyjmuje nazw zaczynających się od `_`, więc wersja do artefaktu ma folder `next/` i manifesty bez podkreślnika. Plik `.nojekyll` w głównym folderze musi zostać, żeby GitHub Pages nie pomijał folderu `_next`.
+
+### Szybkość
+
+- Zdjęcia są w WebP, w trzech rozmiarach: 480 px, 960 px i największym. Przeglądarka wybiera wariant pod szerokość ekranu (`components/Obraz.tsx`, `lib/zdjecia.ts`).
+- Zdjęcia poniżej ekranu ładują się przy przewijaniu. Zdjęcie główne na starcie ma priorytet. Taśma na stronie wyceny ładuje się od razu, bo leży w przesuwanym, obciętym pasie, gdzie leniwe ładowanie nie działa.
+- Pokaz na starcie (`components/Pokaz.tsx`) pobiera tylko zdjęcie aktywne i następne.
+- Pomiar w Chromium na artefakcie (serwer bez kompresji), przed → po: start strony głównej na komputerze 3682 KB → 1166 KB, zdjęcia 2943 KB → 423 KB. Na telefonie LCP 7,0 s → 0,9 s, wczytanie całej strony 19,1 s → 5,1 s. Zostają JavaScript (459 KB) i czcionki (212 KB).
 
 Sprawdzono w Chromium: wszystkie 32 strony w sześciu szerokościach ekranu (320–1920 px), zakładki (menu mieści się w jednym wierszu od 1181 px), przełącznik języka, zdjęcia, linki, pas kontaktu, strona Kontakt i walidację telefonu w formularzu. Formularz nie był wysyłany na prawdziwy serwer.
 

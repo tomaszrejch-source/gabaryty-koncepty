@@ -1,7 +1,7 @@
 // Strona główna: start ze zdjęciami w tle, kafle usług, kierunki, dlaczego my i cztery kroki.
 import type { Tresc } from '../lib/typy';
 import { PLIKI } from '../lib/strony';
-import { zdjecie } from '../lib/konfig';
+import { obraz } from '../lib/zdjecia';
 import { Pokaz } from './Pokaz';
 import { Cta, Kafle } from './Czesci';
 
@@ -13,7 +13,7 @@ export function Glowna({ t }: { t: Tresc }) {
       <section className="hero" aria-labelledby="h-start">
         <Pokaz
           etykieta={g.pokazEtykieta}
-          zdjecia={g.pokaz.map((z) => ({ src: zdjecie(z.plik), alt: z.alt }))}
+          zdjecia={g.pokaz.map((z) => ({ ...obraz(z.plik), alt: z.alt }))}
         />
         <div className="hero-in">
           <h1 id="h-start">

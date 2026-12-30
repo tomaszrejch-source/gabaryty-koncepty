@@ -2,7 +2,7 @@
 import type { Tresc, Usluga } from '../lib/typy';
 import { PLIKI } from '../lib/strony';
 import { USLUGI } from '../lib/uslugi';
-import { zdjecie } from '../lib/konfig';
+import { Obraz } from './Obraz';
 import { TEL } from '../lib/wycena';
 import { Cta, Kafle, PhStrony } from './Czesci';
 
@@ -82,7 +82,7 @@ export function StronaUslugi({ t, u }: { t: Tresc; u: Usluga }) {
           </div>
           {u.trescFoto && (
             <figure className="zdj">
-              <img src={zdjecie(u.trescFoto)} alt={u.trescAlt} loading="lazy" />
+              <Obraz plik={u.trescFoto} alt={u.trescAlt} sizes="(max-width: 760px) 100vw, 50vw" />
             </figure>
           )}
         </div>

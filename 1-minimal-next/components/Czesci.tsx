@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { Tresc } from '../lib/typy';
 import { PLIKI } from '../lib/strony';
 import { USLUGI } from '../lib/uslugi';
-import { zdjecie } from '../lib/konfig';
+import { Obraz } from './Obraz';
 import { TEL } from '../lib/wycena';
 
 // Nagłówek podstrony: zdjęcie na całą szerokość, tytuł i opis. Okruszki są opcjonalne.
@@ -26,7 +26,7 @@ export function PhStrony({
 }) {
   return (
     <section className="ph">
-      <img className="ph-tlo" src={zdjecie(plik)} alt={alt} />
+      <Obraz className="ph-tlo" plik={plik} alt={alt} sizes="100vw" priorytet />
       <div className="ph-in wrap">
         {okruch && (
           <nav aria-label={t.wspolne.okruch}>
@@ -67,7 +67,7 @@ export function Kafle({ t }: { t: Tresc }) {
       {USLUGI[jezyk].map((u) => (
         <a className="kafel" key={u.klucz} href={PLIKI[u.klucz][jezyk]}>
           <div className="foto">
-            <img src={zdjecie(u.kafelFoto)} alt={u.kafelAlt} loading="lazy" />
+            <Obraz plik={u.kafelFoto} alt={u.kafelAlt} sizes="(max-width: 760px) 100vw, 25vw" />
             <h3>{u.nazwa}</h3>
           </div>
           <p>{u.kafel}</p>

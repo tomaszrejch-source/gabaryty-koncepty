@@ -1,7 +1,7 @@
 // Podstrony zakładek: realizacje, tabor, zezwolenia, pytania, wycena i kontakt.
 import type { Tresc } from '../lib/typy';
 import { PLIKI } from '../lib/strony';
-import { zdjecie } from '../lib/konfig';
+import { Obraz } from './Obraz';
 import { MAIL, SIEDZIBA, TEL } from '../lib/wycena';
 import { FormularzWyceny } from './Formularze';
 import { Ikona } from './Ikony';
@@ -17,7 +17,7 @@ export function Realizacje({ t }: { t: Tresc }) {
           <div className="galeria">
             {r.zdjecia.map((z) => (
               <figure key={z.plik}>
-                <img src={zdjecie(z.plik)} alt={z.alt} loading="lazy" />
+                <Obraz plik={z.plik} alt={z.alt} sizes="(max-width: 760px) 100vw, 33vw" />
                 <figcaption>{z.podpis}</figcaption>
               </figure>
             ))}
@@ -89,7 +89,7 @@ export function Zezwolenia({ t }: { t: Tresc }) {
             </p>
           </div>
           <figure className="zdj">
-            <img src={zdjecie(z.zdjecie2)} alt={z.alt2} loading="lazy" />
+            <Obraz plik={z.zdjecie2} alt={z.alt2} sizes="(max-width: 760px) 100vw, 50vw" />
           </figure>
         </div>
       </section>
@@ -252,7 +252,7 @@ export function Wycena({ t }: { t: Tresc }) {
         <div className="tasma">
           <div className="tasma-in">
             {[...WYCENA_ZDJECIA, ...WYCENA_ZDJECIA].map((plik, i) => (
-              <img key={i} src={zdjecie(plik)} alt="" />
+              <Obraz key={i} plik={plik} alt="" sizes="(max-width: 760px) 50vw, 20vw" leniwie={false} />
             ))}
           </div>
         </div>
