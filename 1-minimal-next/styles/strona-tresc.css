@@ -1,4 +1,4 @@
-/* Koncepcja 1-minimal – część druga: stopka, tabor, zezwolenia, pytania, numer do oddzwonienia,
+/* Koncepcja 1-minimal – część druga: stopka, pas kontaktu, tabor, zezwolenia, pytania,
    przeliczenia na węższe ekrany i mobilny pasek. Formularz wyceny (w-*) jest w wspolne/wycena.css. */
 
 /* ——— stopka ——— */
@@ -47,17 +47,70 @@
 .stopka a:hover { border-bottom-color: var(--yellow); }
 .stopka :focus-visible { outline-color: var(--yellow); }
 
-/* ——— numer do oddzwonienia (pod każdą stroną poza wyceną) ——— */
-.pas-numer {
-  padding: clamp(56px, 7vw, 96px) 0;
-  background: var(--soft);
-  border-top: 1px solid var(--line);
+/* ——— pas kontaktu (na każdej stronie, także na wycenie) ——— */
+.pas-kontakt {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: var(--navy);
+  color: #fff;
 }
+.pas-kontakt-in {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) auto;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+.pas-kontakt h2 { color: #fff; font-size: clamp(26px, 3vw, 36px); }
+.pas-kontakt p { margin: 12px 0 0; max-width: 34ch; line-height: 1.55; color: rgba(255, 255, 255, 0.78); }
+.kontakt-dane { margin: 0; display: grid; }
+.kontakt-dane > div {
+  display: grid;
+  grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.kontakt-dane > div:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+.kontakt-dane dt { font-size: 14px; color: rgba(255, 255, 255, 0.6); }
+.kontakt-dane dd {
+  margin: 0;
+  font-family: var(--head);
+  font-stretch: 108%;
+  font-weight: 800;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.kontakt-dane a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.kontakt-dane a:hover { border-bottom-color: var(--yellow); }
+.kontakt-przycisk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 28px;
+  border-radius: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--head);
+  font-stretch: 108%;
+  font-weight: 800;
+  font-size: 17px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.kontakt-przycisk:hover { background: #fff; }
+.pas-kontakt :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 
-/* ——— tabor: karty z rysunkami ——— */
+/* ——— tabor: karty z ikonami naczep ——— */
 .karty-tabor {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 24px);
 }
 .karta {
@@ -66,25 +119,24 @@
   background: var(--soft);
   border-top: 3px solid var(--navy);
 }
-.rys {
+.karta-ikona {
+  display: grid;
+  place-items: center;
+  padding: 28px 28px 22px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.ikona {
   display: block;
-  width: 100%;
+  width: min(100%, 240px);
   height: auto;
 }
-.rys .ziemia { fill: none; stroke: #B7C6D6; stroke-width: 2; }
-.rys .rama {
-  fill: none;
-  stroke: var(--navy);
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.rys .ladunek { fill: var(--blue); }
-.rys .ladunek-gora { fill: var(--navy); }
-.rys .zbiornik { fill: var(--blue); }
-.rys .podpora { fill: var(--navy); }
-.rys .kolo { fill: var(--ink); }
-.rys .piasta { fill: var(--yellow); }
+.ikona .ziemia { fill: none; stroke: #B7C6D6; stroke-width: 1.6; stroke-linecap: round; }
+.ikona .rama { fill: var(--navy); }
+.ikona .skrzynia,
+.ikona .ladunek { fill: var(--blue); }
+.ikona .kolo { fill: var(--ink); }
+.ikona .piasta { fill: var(--yellow); }
 .karta-in { padding: 22px 22px 26px; }
 .karta h3 { font-size: 19px; }
 .karta dl { margin-top: 14px; }
@@ -98,19 +150,6 @@
 }
 .karta dt { color: var(--muted); }
 .karta dd { font-weight: 700; text-align: right; color: var(--ink); }
-
-/* standardowe zestawy: dwie kolumny, bez tabeli */
-.std { border-top: 3px solid var(--navy); }
-.std li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 16px;
-}
-.std li span:first-child { font-weight: 700; color: var(--navy); }
-.std li span:last-child { color: var(--muted); }
 
 .note {
   margin-top: 22px;
@@ -139,28 +178,23 @@
 .zez .zdj { position: sticky; top: 110px; }
 .zez .zdj img { aspect-ratio: 4 / 5; }
 .zez h2 { font-size: clamp(26px, 3vw, 40px); }
-.granice {
-  margin-top: 26px;
-  border-top: 3px solid var(--navy);
-}
-.granice > div {
+/* punkty z opisem: tytuł i dwa zdania pod nim */
+.punkty-opis li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  align-items: baseline;
+  gap: 8px;
+  padding: 22px 0 22px 30px;
+  font-weight: 400;
 }
-.granice dt { color: var(--muted); font-size: 15px; }
-.granice dd {
+.punkty-opis li::before { top: 29px; margin-top: 0; }
+.punkty-opis li b {
   font-family: var(--head);
-  font-stretch: 112%;
+  font-stretch: 108%;
   font-weight: 800;
-  font-size: 22px;
-  line-height: 1.2;
+  font-size: 19px;
+  line-height: 1.25;
   color: var(--navy);
 }
-.pod-h2 { margin-top: 56px; }
+.punkty-opis li span { font-size: 16px; line-height: 1.6; color: var(--muted); }
 
 /* ——— pytania: dwie kolumny, bez rozwijania ——— */
 .pytania {
@@ -263,6 +297,8 @@
   .cta-in,
   .zez { grid-template-columns: minmax(0, 1fr); }
   .cta .przyciski { justify-content: flex-start; }
+  .pas-kontakt-in { grid-template-columns: minmax(0, 1fr); }
+  .kontakt-przycisk { justify-self: start; }
   .zez .zdj { position: static; }
   .zez .zdj img { aspect-ratio: 4 / 3; }
   .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -305,10 +341,10 @@
   .liczby { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .galeria { grid-template-columns: minmax(0, 1fr); }
   .stopka-in { grid-template-columns: minmax(0, 1fr); }
-  .granice > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kontakt-dane > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .kontakt-przycisk { width: 100%; }
   .przyciski .przycisk { width: 100%; }
   .cta .przyciski .przycisk { width: 100%; }
-  .std li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .pas { padding: 64px 0; }
   .naglowek { margin-bottom: 32px; }
   h2 { font-size: 26px; font-stretch: 100%; }

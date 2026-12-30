@@ -1,4 +1,4 @@
-// Eight load-type pages in English. Figures (2.55 m, 4 m, 40 t, 16.5 m) match the Permits section.
+// Eight load-type pages in English.
 // Draft copy: to be checked with the company and by a native speaker.
 import type { Usluga } from './typy';
 
@@ -10,7 +10,7 @@ export const USLUGI_EN: Usluga[] = [
     kafelFoto: '49',
     kafelAlt: 'Yellow agricultural machine on a red trailer',
     lead:
-      'Combines, tractors and tillage machines are often moved in the busy season, so we set the date early. Many of them are wider than 2.55 m, so we check the route before we leave.',
+      'Combines, tractors and tillage machines are often moved in the busy season, so we set the date early. Many of them are wide, so we check the route before we leave.',
     tloFoto: '63',
     tloAlt: 'Green combine harvester on a low-loader',
     trescFoto: '69',
@@ -116,7 +116,7 @@ export const USLUGI_EN: Usluga[] = [
     kafelFoto: '76',
     kafelAlt: 'White silo on a trailer',
     lead:
-      'Large-diameter tanks, tankers and silos travel on low-loaders and Kesselbrücke trailers. A diameter above 2.55 m needs a permit, and carrying dangerous goods needs extra certification.',
+      'Large-diameter tanks, tankers and silos travel on low-loaders and Kesselbrücke trailers. We match the trailer and the number of supports to the diameter and weight. Carrying dangerous goods needs extra certification.',
     tloFoto: '35',
     tloAlt: 'Large tank on a trailer at night',
     trescFoto: '6',
@@ -131,7 +131,7 @@ export const USLUGI_EN: Usluga[] = [
     jak: [
       {
         tytul: 'Diameter and weight',
-        opis: 'Give us the diameter, height and weight of the tank. These decide the trailer, the number of supports and whether a permit is needed.',
+        opis: 'Give us the diameter, height and weight of the tank. These decide the trailer and the number of supports.',
       },
       {
         tytul: 'Supports under the tank',
@@ -178,7 +178,7 @@ export const USLUGI_EN: Usluga[] = [
       },
     ],
     uwaga:
-      'A mast over 4 m is oversize. Give us the height with the mast, even if the boat is already on its trailer.',
+      'Give us the height with the mast, even if the boat is already on its trailer.',
   },
   {
     klucz: 'domy',
@@ -187,7 +187,7 @@ export const USLUGI_EN: Usluga[] = [
     kafelFoto: '42',
     kafelAlt: 'White house module on a low-loader at sunset',
     lead:
-      'We move house modules, containers and pavilions whole. A module wider than 2.55 m needs a permit and a route check. We plan the narrow access to the plot separately.',
+      'We move house modules, containers and pavilions whole. We check every module against the route and the permits. We plan the narrow access to the plot separately.',
     tloFoto: '26',
     tloAlt: 'Grey house module on a blue truck on the motorway',
     trescFoto: null,
@@ -201,7 +201,7 @@ export const USLUGI_EN: Usluga[] = [
     jak: [
       {
         tytul: 'Dimensions of each module',
-        opis: 'We need the size of each module separately. The width decides the permit and whether the route has to change.',
+        opis: 'We need the size of each module separately. The width decides which route we choose.',
       },
       {
         tytul: 'Access to the plot',
@@ -258,7 +258,7 @@ export const USLUGI_EN: Usluga[] = [
     kafelFoto: '81',
     kafelAlt: 'Yellow tracked excavator on a low-loader',
     lead:
-      'We move excavators, loaders, bulldozers, crushers, cranes and drilling rigs on low-loaders. The arm is folded for transport, and the height after folding decides whether the move needs a permit.',
+      'We move excavators, loaders, bulldozers, crushers, cranes and drilling rigs on low-loaders. The arm is folded for transport, and the height after folding matters when we choose the route.',
     tloFoto: '81',
     tloAlt: 'Yellow tracked excavator on a low-loader',
     trescFoto: '91',
@@ -285,6 +285,6 @@ export const USLUGI_EN: Usluga[] = [
       },
     ],
     uwaga:
-      'A height over 4 m and a weight over 40 t are oversize. Give us the dimensions after folding and the weight with attachments.',
+      'Give us the dimensions after folding and the weight with attachments.',
   },
 ];

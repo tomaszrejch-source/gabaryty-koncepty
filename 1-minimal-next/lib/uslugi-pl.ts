@@ -1,4 +1,4 @@
-// Osiem podstron rodzajów ładunków, po polsku. Liczby (2,55 m, 4 m, 40 t, 16,5 m) pochodzą z zakładki Zezwolenia.
+// Osiem podstron rodzajów ładunków, po polsku.
 // Teksty są robocze i do sprawdzenia z firmą.
 import type { Usluga } from './typy';
 
@@ -10,7 +10,7 @@ export const USLUGI_PL: Usluga[] = [
     kafelFoto: '49',
     kafelAlt: 'Żółta maszyna rolnicza na czerwonej naczepie',
     lead:
-      'Kombajny, ciągniki i maszyny uprawowe jeździmy często w sezonie, dlatego termin ustalamy z wyprzedzeniem. Wiele z nich przekracza 2,55 m szerokości, więc trasę sprawdzamy przed wyjazdem.',
+      'Kombajny, ciągniki i maszyny uprawowe jeździmy często w sezonie, dlatego termin ustalamy z wyprzedzeniem. Wiele z nich jest szerokich, więc trasę sprawdzamy przed wyjazdem.',
     tloFoto: '63',
     tloAlt: 'Zielony kombajn na niskopodwoziu',
     trescFoto: '69',
@@ -116,7 +116,7 @@ export const USLUGI_PL: Usluga[] = [
     kafelFoto: '76',
     kafelAlt: 'Biały silos na naczepie',
     lead:
-      'Zbiorniki, cysterny i silosy o dużej średnicy wozimy na niskopodwoziach i naczepach Kesselbrücke. Średnica powyżej 2,55 m wymaga zezwolenia, a przewóz materiałów niebezpiecznych – dodatkowych uprawnień.',
+      'Zbiorniki, cysterny i silosy o dużej średnicy wozimy na niskopodwoziach i naczepach Kesselbrücke. Naczepę i liczbę podpór dobieramy do średnicy i masy. Przewóz materiałów niebezpiecznych wymaga dodatkowych uprawnień.',
     tloFoto: '35',
     tloAlt: 'Duży zbiornik na naczepie nocą',
     trescFoto: '6',
@@ -131,7 +131,7 @@ export const USLUGI_PL: Usluga[] = [
     jak: [
       {
         tytul: 'Średnica i masa',
-        opis: 'Podajemy średnicę, wysokość i masę zbiornika. Od tego zależy naczepa, liczba podpór i to, czy potrzebne jest zezwolenie.',
+        opis: 'Podajemy średnicę, wysokość i masę zbiornika. Od tego zależy naczepa i liczba podpór.',
       },
       {
         tytul: 'Podpory pod zbiornik',
@@ -178,7 +178,7 @@ export const USLUGI_PL: Usluga[] = [
       },
     ],
     uwaga:
-      'Maszt powyżej 4 m to już ponadgabaryt. Podaj wysokość z masztem, nawet gdy łódź stoi na przyczepie.',
+      'Podaj wysokość z masztem, nawet gdy łódź stoi na przyczepie.',
   },
   {
     klucz: 'domy',
@@ -187,7 +187,7 @@ export const USLUGI_PL: Usluga[] = [
     kafelFoto: '42',
     kafelAlt: 'Biały moduł domu na niskopodwoziu o zachodzie słońca',
     lead:
-      'Moduły domów, kontenery i pawilony przewozimy w całości. Moduł szerszy niż 2,55 m wymaga zezwolenia i objazdu trasy. Wąski dojazd na działkę planujemy osobno.',
+      'Moduły domów, kontenery i pawilony przewozimy w całości. Każdy moduł sprawdzamy pod kątem trasy i zezwoleń. Wąski dojazd na działkę planujemy osobno.',
     tloFoto: '26',
     tloAlt: 'Szary moduł domu na niebieskiej ciężarówce na autostradzie',
     trescFoto: null,
@@ -201,7 +201,7 @@ export const USLUGI_PL: Usluga[] = [
     jak: [
       {
         tytul: 'Wymiary każdego modułu',
-        opis: 'Podajemy wymiary każdego modułu z osobna. Szerokość decyduje o zezwoleniu i o tym, czy trzeba zmienić trasę.',
+        opis: 'Podajemy wymiary każdego modułu z osobna. Szerokość decyduje o tym, jaką trasę wybieramy.',
       },
       {
         tytul: 'Dojazd na działkę',
@@ -258,7 +258,7 @@ export const USLUGI_PL: Usluga[] = [
     kafelFoto: '81',
     kafelAlt: 'Żółta koparka gąsienicowa na niskopodwoziu',
     lead:
-      'Koparki, ładowarki, spycharki, kruszarki, dźwigi i wiertnice przewozimy na niskopodwoziach. Ramię składamy do transportu, a wysokość po złożeniu decyduje o tym, czy przejazd wymaga zezwolenia.',
+      'Koparki, ładowarki, spycharki, kruszarki, dźwigi i wiertnice przewozimy na niskopodwoziach. Ramię składamy do transportu, a wysokość po złożeniu bierzemy pod uwagę przy wyborze trasy.',
     tloFoto: '81',
     tloAlt: 'Żółta koparka gąsienicowa na niskopodwoziu',
     trescFoto: '91',
@@ -285,6 +285,6 @@ export const USLUGI_PL: Usluga[] = [
       },
     ],
     uwaga:
-      'Wysokość powyżej 4 m i masa powyżej 40 t to już ponadgabaryt. Podaj wymiary po złożeniu i masę z osprzętem.',
+      'Podaj wymiary po złożeniu i masę z osprzętem.',
   },
 ];

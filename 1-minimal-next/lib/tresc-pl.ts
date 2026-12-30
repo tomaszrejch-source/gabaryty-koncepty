@@ -77,7 +77,7 @@ export const PL: Tresc = {
       },
       {
         tytul: 'Specjalistyczny tabor',
-        opis: 'Od lat inwestujemy we własną flotę – od niskopodwozi po zestawy modułowe 300 t.',
+        opis: 'Od lat inwestujemy we własną flotę – od firanek i platform po zestawy modułowe 300 t.',
       },
       {
         tytul: 'Wykwalifikowana kadra',
@@ -143,83 +143,88 @@ export const PL: Tresc = {
   },
   tabor: {
     tytul: 'Naczepa do każdego ładunku',
-    sub: 'Cztery typy naczep pokazujemy na schematach. Naczepę dobieramy do masy, wymiarów i trasy.',
+    sub: 'Standardowe naczepy i zestawy modułowe. Dobieramy je do masy, wymiarów i trasy.',
     zdjecie: '80',
     alt: 'Biały zbiornik na naczepie przy drodze',
-    kartyTytul: 'Cztery typy naczep',
+    kartyTytul: 'Tabor i zestawy modułowe',
     karty: [
       {
-        typ: 'niskopodwozie',
-        nazwa: 'Niskopodwozie',
+        typ: 'firanka',
+        nazwa: 'Firanka / BDE',
         dane: [
-          ['Ładowność', '32–70 t'],
-          ['Szerokość', '2,5–3,0 m'],
-          ['Wysokość pokładu', '0,9–1,25 m'],
+          ['Szerokość', '2,48 m'],
+          ['Wysokość', '2,7 m'],
         ],
       },
       {
-        typ: 'tiefbett',
-        nazwa: 'Tiefbett',
+        typ: 'mega',
+        nazwa: 'Mega',
         dane: [
-          ['Ładowność', '48–75 t'],
-          ['Szerokość', '2,75–3,84 m'],
-          ['Wysokość pokładu', '0,9–1,0 m'],
+          ['Szerokość', '2,48 m'],
+          ['Wysokość', '3,0 m'],
         ],
       },
       {
-        typ: 'kesselbrucke',
-        nazwa: 'Kesselbrücke',
+        typ: 'firanka-poszerzana',
+        nazwa: 'Firanka poszerzana',
         dane: [
-          ['Ładowność', 'do 100 t'],
+          ['Szerokość', '3,0 m'],
+          ['Wysokość', '3,0 m'],
+        ],
+      },
+      {
+        typ: 'platforma',
+        nazwa: 'Platforma 13,6 m',
+        dane: [['Szerokość', '2,48 m']],
+      },
+      {
+        typ: 'modulowy-120',
+        nazwa: 'Zestaw modułowy 120 t',
+        dane: [
+          ['Ładowność', '120 t'],
           ['Szerokość', '3,0–4,8 m'],
           ['Wysokość pokładu', '0,8–1,4 m'],
         ],
       },
       {
-        typ: 'modulowy',
-        nazwa: 'Zestaw modułowy',
+        typ: 'modulowy-300',
+        nazwa: 'Zestaw modułowy 300 t',
         dane: [
-          ['Ładowność', '120–300 t'],
-          ['Szerokość', '3,0–4,8 m'],
+          ['Ładowność', '300 t'],
+          ['Szerokość', '3,0–3,5 m'],
           ['Wysokość pokładu', '0,8–1,4 m'],
         ],
       },
     ],
-    rysunekUwaga: 'Schematy są poglądowe, bez skali.',
-    standardTytul: 'Standardowy tabor',
-    std: [
-      ['Firanka / BDE', 'szer. 2,48 m, wys. 2,7 m'],
-      ['Mega', 'szer. 2,48 m, wys. 3,0 m'],
-      ['Firanka poszerzana', 'szer. 3,0 m, wys. 3,0 m'],
-      ['Platforma 13,6 m', 'szer. 2,48 m'],
-      ['Cysterna', 'szer. 2,48 m, wys. 2,7 m'],
-      ['Silos', 'szer. 2,48 m, wys. 2,7 m'],
-      ['Wywrotka', 'materiały sypkie'],
-    ],
-    pelnaLista: 'Pełną listę 16 zestawów podajemy w rozmowie albo w wycenie.',
   },
   zezwolenia: {
     tytul: 'Zezwolenia załatwiamy za Ciebie',
-    sub: 'Ładunek jest ponadgabarytowy, gdy przekracza którykolwiek z tych parametrów.',
+    sub: 'Od pierwszej analizy trasy po przejazd. Formalności i eskortę bierzemy na siebie.',
     zdjecie: '44',
     alt: 'Żółty samochód eskorty przy ciężarówce z zbiornikiem na tle gór',
-    granicaTytul: 'Kiedy ładunek jest ponadgabarytowy',
-    granice: [
-      ['Długość zestawu: ciągnik z naczepą', '16,5 m'],
-      ['Wysokość', '4 m'],
-      ['Szerokość', '2,55 m'],
-      ['Masa całkowita', '40 t'],
-    ],
     punktyTytul: 'Co załatwiamy',
     punkty: [
-      'Zezwolenia kategorii I–VII',
-      'Objazd i analiza trasy',
-      'Pilotowanie i eskorta',
-      'Załadunek i zabezpieczenie ładunku',
-      'Polska i cała Europa',
+      {
+        tytul: 'Zezwolenia kategorii I–VII',
+        opis: 'Zezwolenia na przejazd pojazdu nienormatywnego mają kategorie od I do VII. Kategoria zależy od wymiarów i masy zestawu oraz od dróg na trasie. Dobieramy właściwą i składamy komplet wniosków.',
+      },
+      {
+        tytul: 'Objazd i analiza trasy',
+        opis: 'Sprawdzamy trasę po kolei: wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Gdy na drodze jest przeszkoda, planujemy objazd.',
+      },
+      {
+        tytul: 'Pilotowanie i eskorta',
+        opis: 'Gdy przepisy tego wymagają, zapewniamy pilotów. Przy największych ładunkach organizujemy eskortę policji.',
+      },
+      {
+        tytul: 'Załadunek i zabezpieczenie ładunku',
+        opis: 'Każdy ładunek mocujemy według jego masy i kształtu – pasami, łańcuchami, klinami i podkładami. Delikatne elementy, jak jachty czy łopaty wiatraków, zabezpieczamy osobno.',
+      },
+      {
+        tytul: 'Polska i cała Europa',
+        opis: 'Załatwiamy zezwolenia i przejazdy w Polsce oraz w całej Europie. Za granicą działamy przez naszą sieć partnerów.',
+      },
     ],
-    uwaga1:
-      'W Polsce zestaw ciągnika z naczepą może mieć 16,5 m długości, a pojazd z przyczepą 18,75 m. Przed przejazdem weryfikujemy trasę: wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Gdy przepisy tego wymagają, zapewniamy pilotaż, a przy największych gabarytach – eskortę policji.',
     linkTekst: 'Podaj wymiary w formularzu',
     uwaga2: ', a sprawdzimy, czy ładunek wymaga zezwolenia.',
     zdjecie2: '43',
@@ -229,11 +234,6 @@ export const PL: Tresc = {
     tytul: 'Najczęstsze pytania',
     sub: 'Krótkie odpowiedzi. Po cenę napisz albo zadzwoń.',
     pozycje: [
-      {
-        pytanie: 'Kiedy ładunek jest ponadgabarytowy?',
-        odpowiedz:
-          'Gdy przekracza którykolwiek z parametrów: długość 16,5 m (ciągnik z naczepą), szerokość 2,55 m, wysokość 4 m lub masę całkowitą 40 t. Wtedy potrzebna jest specjalna naczepa i zezwolenia – i tym właśnie się zajmujemy.',
-      },
       {
         pytanie: 'Co przewozicie?',
         odpowiedz:
@@ -304,12 +304,13 @@ export const PL: Tresc = {
     wysylam: 'Wysyłam…',
     drobne: 'Wystarczy sam numer telefonu, resztę ustalimy w rozmowie. Wycena jest bezpłatna.',
   },
-  oddzwon: {
-    tekst: 'Wolisz rozmowę? Zostaw numer, oddzwonimy.',
-    opis: 'Prośba o oddzwonienie',
-    etykieta: 'Twój numer telefonu',
-    przycisk: 'Oddzwońcie',
-    aria: 'Zostaw numer, oddzwonimy',
+  kontakt: {
+    tytul: 'Kontakt',
+    tekst: 'Zadzwoń albo napisz. Wycena jest bezpłatna.',
+    telefon: 'Telefon',
+    mail: 'E-mail',
+    adres: 'Adres',
+    przycisk: 'Darmowa wycena',
   },
   sukces: {
     tytul: 'Dziękujemy!',

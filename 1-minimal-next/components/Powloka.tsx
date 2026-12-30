@@ -3,8 +3,7 @@ import type { ReactNode } from 'react';
 import type { Tresc } from '../lib/typy';
 import { PLIKI, ZAKLADKI, zakladkaDla, type Klucz } from '../lib/strony';
 import { USLUGI } from '../lib/uslugi';
-import { MAIL, TEL } from '../lib/wycena';
-import { CzyNumer } from './Formularze';
+import { MAIL, SIEDZIBA, TEL } from '../lib/wycena';
 
 export function Powloka({ t, klucz, children }: { t: Tresc; klucz: Klucz; children: ReactNode }) {
   const jezyk = t.lang;
@@ -51,7 +50,7 @@ export function Powloka({ t, klucz, children }: { t: Tresc; klucz: Klucz; childr
 
       <main id="glowna">{children}</main>
 
-      {klucz !== 'wycena' && <CzyNumer t={t} />}
+      <PasKontakt t={t} klucz={klucz} />
       <Stopka t={t} klucz={klucz} />
 
       <div className="w-pasek">
@@ -63,6 +62,43 @@ export function Powloka({ t, klucz, children }: { t: Tresc; klucz: Klucz; childr
         </a>
       </div>
     </>
+  );
+}
+
+// Pas kontaktu na każdej stronie, także na wycenie: telefon, e-mail, adres i przycisk do formularza.
+function PasKontakt({ t, klucz }: { t: Tresc; klucz: Klucz }) {
+  const jezyk = t.lang;
+  const k = t.kontakt;
+  return (
+    <section className="pas-kontakt" aria-labelledby="h-kontakt">
+      <div className="wrap pas-kontakt-in">
+        <div>
+          <h2 id="h-kontakt">{k.tytul}</h2>
+          <p>{k.tekst}</p>
+        </div>
+        <dl className="kontakt-dane">
+          <div>
+            <dt>{k.telefon}</dt>
+            <dd>
+              <a href={`tel:${TEL}`}>{t.telefon}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>{k.mail}</dt>
+            <dd>
+              <a href={`mailto:${MAIL}`}>{t.email}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>{k.adres}</dt>
+            <dd>{SIEDZIBA}</dd>
+          </div>
+        </dl>
+        <a className="kontakt-przycisk" href={klucz === 'wycena' ? '#formularz' : PLIKI.wycena[jezyk]}>
+          {k.przycisk}
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -95,6 +131,7 @@ function Stopka({ t, klucz }: { t: Tresc; klucz: Klucz }) {
           <h4>{t.stopka.kontakt}</h4>
           <a href={`tel:${TEL}`}>{t.telefon}</a>
           <a href={`mailto:${MAIL}`}>{t.email}</a>
+          <span className="stopka-adres">{SIEDZIBA}</span>
           <a href={PLIKI.wycena[jezyk]}>{t.stopka.wycena}</a>
           <h4 className="stopka-wersje">{t.stopka.wersje}</h4>
           <a href={PLIKI[klucz].pl} lang="pl">

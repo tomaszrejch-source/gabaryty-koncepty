@@ -78,7 +78,7 @@ export const EN: Tresc = {
       },
       {
         tytul: 'Specialised fleet',
-        opis: 'For years we have invested in our own fleet, from low-loaders to 300 t modular sets.',
+        opis: 'For years we have invested in our own fleet, from curtain-siders and flatbeds to 300 t modular sets.',
       },
       {
         tytul: 'Skilled crew',
@@ -144,83 +144,88 @@ export const EN: Tresc = {
   },
   tabor: {
     tytul: 'A trailer for every load',
-    sub: 'Four trailer types shown as diagrams. We match the trailer to the weight, dimensions and route.',
+    sub: 'Standard trailers and modular sets. We match them to the weight, dimensions and route.',
     zdjecie: '80',
     alt: 'White tank on a trailer by the road',
-    kartyTytul: 'Four types of trailers',
+    kartyTytul: 'Fleet and modular sets',
     karty: [
       {
-        typ: 'niskopodwozie',
-        nazwa: 'Low-loader',
+        typ: 'firanka',
+        nazwa: 'Curtain-sider / BDE',
         dane: [
-          ['Capacity', '32–70 t'],
-          ['Width', '2.5–3.0 m'],
-          ['Deck height', '0.9–1.25 m'],
+          ['Width', '2.48 m'],
+          ['Height', '2.7 m'],
         ],
       },
       {
-        typ: 'tiefbett',
-        nazwa: 'Tiefbett',
+        typ: 'mega',
+        nazwa: 'Mega',
         dane: [
-          ['Capacity', '48–75 t'],
-          ['Width', '2.75–3.84 m'],
-          ['Deck height', '0.9–1.0 m'],
+          ['Width', '2.48 m'],
+          ['Height', '3.0 m'],
         ],
       },
       {
-        typ: 'kesselbrucke',
-        nazwa: 'Kesselbrücke',
+        typ: 'firanka-poszerzana',
+        nazwa: 'Widened curtain-sider',
         dane: [
-          ['Capacity', 'up to 100 t'],
+          ['Width', '3.0 m'],
+          ['Height', '3.0 m'],
+        ],
+      },
+      {
+        typ: 'platforma',
+        nazwa: 'Flatbed 13.6 m',
+        dane: [['Width', '2.48 m']],
+      },
+      {
+        typ: 'modulowy-120',
+        nazwa: 'Modular set 120 t',
+        dane: [
+          ['Capacity', '120 t'],
           ['Width', '3.0–4.8 m'],
           ['Deck height', '0.8–1.4 m'],
         ],
       },
       {
-        typ: 'modulowy',
-        nazwa: 'Modular set',
+        typ: 'modulowy-300',
+        nazwa: 'Modular set 300 t',
         dane: [
-          ['Capacity', '120–300 t'],
-          ['Width', '3.0–4.8 m'],
+          ['Capacity', '300 t'],
+          ['Width', '3.0–3.5 m'],
           ['Deck height', '0.8–1.4 m'],
         ],
       },
     ],
-    rysunekUwaga: 'Schematics are illustrative, not to scale.',
-    standardTytul: 'Standard fleet',
-    std: [
-      ['Curtain-sider / BDE', 'width 2.48 m, height 2.7 m'],
-      ['Mega', 'width 2.48 m, height 3.0 m'],
-      ['Widened curtain-sider', 'width 3.0 m, height 3.0 m'],
-      ['Flatbed 13.6 m', 'width 2.48 m'],
-      ['Tanker', 'width 2.48 m, height 2.7 m'],
-      ['Silo', 'width 2.48 m, height 2.7 m'],
-      ['Tipper', 'bulk materials'],
-    ],
-    pelnaLista: 'We give the full list of 16 sets in a call or in the quote.',
   },
   zezwolenia: {
     tytul: 'We handle the permits',
-    sub: 'A load is oversize when it exceeds any of these limits.',
+    sub: 'From the first route survey to the move itself. We take the paperwork and the escort on ourselves.',
     zdjecie: '44',
     alt: 'Yellow escort car next to a truck with a tank against mountains',
-    granicaTytul: 'When a load is oversize',
-    granice: [
-      ['Length of truck and trailer', '16.5 m'],
-      ['Height', '4 m'],
-      ['Width', '2.55 m'],
-      ['Total weight', '40 t'],
-    ],
     punktyTytul: 'What we arrange',
     punkty: [
-      'Permits, categories I–VII',
-      'Route survey and analysis',
-      'Pilot vehicles and escort',
-      'Loading and securing the load',
-      'Poland and all of Europe',
+      {
+        tytul: 'Permits, categories I–VII',
+        opis: 'Permits for moving non-standard vehicles come in categories I to VII. The category depends on the dimensions and weight of the set and on the roads along the route. We choose the right one and prepare the full set of applications.',
+      },
+      {
+        tytul: 'Route survey and analysis',
+        opis: 'We check the route step by step: overpasses, bridges, roundabouts, narrow sections and axle load limits. If there is an obstacle on the road, we plan a detour.',
+      },
+      {
+        tytul: 'Pilot vehicles and escort',
+        opis: 'Where the rules require it, we provide pilot vehicles. For the largest loads we arrange a police escort.',
+      },
+      {
+        tytul: 'Loading and securing the load',
+        opis: 'We secure each load according to its weight and shape – with straps, chains, wedges and dunnage. Delicate parts, such as yachts or wind turbine blades, are secured separately.',
+      },
+      {
+        tytul: 'Poland and all of Europe',
+        opis: 'We arrange permits and moves in Poland and across Europe. Abroad we work through our network of partners.',
+      },
     ],
-    uwaga1:
-      'In Poland a truck with a trailer can be up to 16.5 m long, and a vehicle with a drawbar trailer up to 18.75 m. Before each move we check the route: overpasses, bridges, roundabouts, narrow sections and axle load limits. Where the rules require it, we provide pilot vehicles, and for the largest loads a police escort.',
     linkTekst: 'Enter the dimensions in the form',
     uwaga2: ' and we will check whether your load needs a permit.',
     zdjecie2: '43',
@@ -230,11 +235,6 @@ export const EN: Tresc = {
     tytul: 'Frequently asked questions',
     sub: 'Short answers. For a price, write to us or call.',
     pozycje: [
-      {
-        pytanie: 'When is a load oversize?',
-        odpowiedz:
-          'When it exceeds any of these: length 16.5 m (truck with trailer), width 2.55 m, height 4 m or total weight 40 t. Then a special trailer and permits are needed, and that is what we take care of.',
-      },
       {
         pytanie: 'What do you carry?',
         odpowiedz:
@@ -305,12 +305,13 @@ export const EN: Tresc = {
     wysylam: 'Sending…',
     drobne: 'Your phone number is enough. We will settle the details on the call. The quote is free.',
   },
-  oddzwon: {
-    tekst: 'Prefer a call? Leave your number and we will call you back.',
-    opis: 'Callback request',
-    etykieta: 'Your phone number',
-    przycisk: 'Call me back',
-    aria: 'Leave your number, we will call you back',
+  kontakt: {
+    tytul: 'Contact',
+    tekst: 'Call or write to us. The quote is free.',
+    telefon: 'Phone',
+    mail: 'E-mail',
+    adres: 'Address',
+    przycisk: 'Free quote',
   },
   sukces: {
     tytul: 'Thank you!',

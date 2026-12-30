@@ -1,7 +1,7 @@
 'use client';
 
-// Formularze: zapytanie o wycenę (na stronie Wycena) i prośba o oddzwonienie (pas na dole każdej strony).
-// Telefon sprawdza ta sama zasada co w wersji z wspolne/wycena.js. Wysyłka idzie pod adres wycena.php.
+// Formularz wyceny (strona Wycena). Telefon sprawdza ta sama zasada co w wersji z wspolne/wycena.js.
+// Wysyłka idzie pod adres wycena.php.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Tresc } from '../lib/typy';
 import {
@@ -236,92 +236,5 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
       <p className="w-drobne">{f.drobne}</p>
       {blad && <Wynik t={t} o={blad} en={en} />}
     </form>
-  );
-}
-
-// Prośba o oddzwonienie: sam numer telefonu.
-function FormularzOddzwon({ t }: { t: Tresc }) {
-  const en = t.lang === 'en';
-  const o = t.oddzwon;
-  const tel = useTelefon(en);
-  const [wysylanie, setWysylanie] = useState(false);
-  const [wyslanyTel, setWyslanyTel] = useState<string | null>(null);
-  const [blad, setBlad] = useState<Dane | null>(null);
-
-  async function wyslijOddzwon(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!tel.waliduj()) return;
-    const dane: Dane = { jezyk: en ? 'en' : 'pl', zrodlo: t.tytulStrony };
-    new FormData(e.currentTarget).forEach((v, k) => {
-      if (typeof v === 'string' && k !== 'submit') dane[k] = v;
-    });
-    dane.telefon = tel.wartosc;
-    setBlad(null);
-    setWysylanie(true);
-    const ok = await wyslij(dane);
-    setWysylanie(false);
-    if (ok) setWyslanyTel(dane.telefon);
-    else setBlad(dane);
-  }
-
-  if (wyslanyTel !== null) {
-    return (
-      <Sukces
-        t={t}
-        telefon={wyslanyTel}
-        onJeszcze={() => {
-          setWyslanyTel(null);
-          tel.reset();
-        }}
-      />
-    );
-  }
-
-  return (
-    <form className="w-form w-numer" onSubmit={wyslijOddzwon} noValidate aria-label={o.aria}>
-      <p className="w-numer-tyt">{o.tekst}</p>
-      <input type="hidden" name="opis" value={o.opis} />
-      <label className="w-pulapka" aria-hidden="true">
-        {t.form.pulapka}
-        <input name="www" tabIndex={-1} autoComplete="off" />
-      </label>
-      <label className="w-ukryj" htmlFor="k-tel">
-        {o.etykieta}
-      </label>
-      <div className="w-wiersz">
-        <input
-          id="k-tel"
-          ref={tel.ref}
-          name="telefon"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          required
-          value={tel.wartosc}
-          onChange={(e) => tel.zmien(e.target.value)}
-          onBlur={tel.opusc}
-          placeholder={o.etykieta}
-          className={tel.blad ? 'zle' : undefined}
-          aria-invalid={tel.blad ? true : undefined}
-          aria-describedby="k-tel-info"
-        />
-        <button className="w-wyslij" type="submit" disabled={wysylanie}>
-          {wysylanie ? t.form.wysylam : o.przycisk}
-        </button>
-      </div>
-      <Komunikat id="k-tel-info" tel={tel} />
-      {blad && <Wynik t={t} o={blad} en={en} />}
-    </form>
-  );
-}
-
-// Pas „Wolisz rozmowę?” pod każdą stroną (poza wyceną). Zawsze widać kontakt.
-export function CzyNumer({ t }: { t: Tresc }) {
-  return (
-    <section className="pas-numer" aria-label={t.oddzwon.aria}>
-      <div className="wrap">
-        <FormularzOddzwon t={t} />
-      </div>
-    </section>
   );
 }

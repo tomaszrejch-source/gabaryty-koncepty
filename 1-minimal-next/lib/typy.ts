@@ -1,8 +1,8 @@
 // Kształt treści i usług. Słowniki PL i EN (tresc-pl.ts, tresc-en.ts, uslugi-pl.ts, uslugi-en.ts) muszą mieć tę samą strukturę.
 import type { Jezyk, KluczUslugi, Zakladka } from './strony';
 
-// Cztery rysunki naczep w zakładce Tabor (schematy, bez skali).
-export type TypNaczepy = 'niskopodwozie' | 'tiefbett' | 'kesselbrucke' | 'modulowy';
+// Typy naczep w zakładce Tabor. Każdy ma ikonę w components/Ikony.tsx.
+export type TypNaczepy = 'firanka' | 'mega' | 'firanka-poszerzana' | 'platforma' | 'modulowy-120' | 'modulowy-300';
 
 export type Zdjecie = { plik: string; alt: string };
 
@@ -80,21 +80,14 @@ export type Tresc = {
     alt: string;
     kartyTytul: string;
     karty: { typ: TypNaczepy; nazwa: string; dane: [string, string][] }[];
-    rysunekUwaga: string;
-    standardTytul: string;
-    std: [string, string][];
-    pelnaLista: string;
   };
   zezwolenia: {
     tytul: string;
     sub: string;
     zdjecie: string;
     alt: string;
-    granicaTytul: string;
-    granice: [string, string][];
     punktyTytul: string;
-    punkty: string[];
-    uwaga1: string;
+    punkty: { tytul: string; opis: string }[];
     linkTekst: string;
     uwaga2: string;
     zdjecie2: string;
@@ -132,7 +125,7 @@ export type Tresc = {
     wysylam: string;
     drobne: string;
   };
-  oddzwon: { tekst: string; opis: string; etykieta: string; przycisk: string; aria: string };
+  kontakt: { tytul: string; tekst: string; telefon: string; mail: string; adres: string; przycisk: string };
   sukces: { tytul: string; tekst: string; tekstKoniec: string; jeszcze: string };
   blad: { tekst: string; mail: string; albo: string };
   stopka: {

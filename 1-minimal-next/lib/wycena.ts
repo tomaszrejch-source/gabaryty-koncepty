@@ -4,6 +4,8 @@
 export const ADRES = 'https://www.transportgabarytowy.pl/wycena.php';
 export const MAIL = 'biuro@transportgabarytowy.pl';
 export const TEL = '+48781654698';
+// Siedziba z obecnej strony firmy (lib/dane.ts w repozytorium strony). Kod pocztowy do sprawdzenia.
+export const SIEDZIBA = 'ul. Zawiła 65, 05-825 Kraków';
 
 export type Sprawdzenie = {
   ok: boolean;

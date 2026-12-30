@@ -4,7 +4,7 @@ import { PLIKI } from '../lib/strony';
 import { zdjecie } from '../lib/konfig';
 import { MAIL, TEL } from '../lib/wycena';
 import { FormularzWyceny } from './Formularze';
-import { Rysunek } from './Rysunki';
+import { Ikona } from './Ikony';
 import { Cta, PhProsty, PhStrony } from './Czesci';
 
 export function Realizacje({ t }: { t: Tresc }) {
@@ -42,7 +42,9 @@ export function Tabor({ t }: { t: Tresc }) {
           <div className="karty-tabor">
             {b.karty.map((k) => (
               <article className="karta" key={k.typ}>
-                <Rysunek typ={k.typ} opis={k.nazwa} />
+                <div className="karta-ikona">
+                  <Ikona typ={k.typ} />
+                </div>
                 <div className="karta-in">
                   <h3>{k.nazwa}</h3>
                   <dl>
@@ -57,23 +59,6 @@ export function Tabor({ t }: { t: Tresc }) {
               </article>
             ))}
           </div>
-          <p className="note">{b.rysunekUwaga}</p>
-        </div>
-      </section>
-      <section className="pas" aria-labelledby="h-standard">
-        <div className="wrap">
-          <div className="naglowek">
-            <h2 id="h-standard">{b.standardTytul}</h2>
-          </div>
-          <ul className="std">
-            {b.std.map(([n, o]) => (
-              <li key={n}>
-                <span>{n}</span>
-                <span>{o}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="note">{b.pelnaLista}</p>
         </div>
       </section>
       <Cta t={t} />
@@ -89,22 +74,15 @@ export function Zezwolenia({ t }: { t: Tresc }) {
       <section className="pas">
         <div className="wrap zez">
           <div>
-            <h2>{z.granicaTytul}</h2>
-            <dl className="granice">
-              {z.granice.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <h2 className="pod-h2">{z.punktyTytul}</h2>
-            <ul className="punkty">
+            <h2>{z.punktyTytul}</h2>
+            <ul className="punkty punkty-opis">
               {z.punkty.map((p) => (
-                <li key={p}>{p}</li>
+                <li key={p.tytul}>
+                  <b>{p.tytul}</b>
+                  <span>{p.opis}</span>
+                </li>
               ))}
             </ul>
-            <p className="note">{z.uwaga1}</p>
             <p className="note">
               <a href={PLIKI.wycena[t.lang]}>{z.linkTekst}</a>
               {z.uwaga2}

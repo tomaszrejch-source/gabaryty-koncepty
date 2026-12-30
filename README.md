@@ -8,7 +8,7 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
-| `1-minimal/` | Styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), realizacje, tabor ze schematami naczep, zezwolenia, pytania i wycena z formularzem. Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
+| `1-minimal/` | Styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), realizacje, tabor z ikonami naczep, zezwolenia, pytania i wycena z formularzem. Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
 | `2-kalkulator/` | Kalkulator wymiarów | Na starcie pytanie, czy ładunek jest ponadgabarytowy; wynik trafia do wyceny | Collett & Sons: bloki usług i wyraźne wezwanie do kontaktu |
 | `3-tabor/` | Tabor i zestawy | Szesnaście zestawów z ładownością, filtry grup, podgląd zdjęcia | Felbermayr: opis działu i szeroki pas zdjęcia |
 | `4-galeria/` | Ściana zdjęć | Realizacje w równej siatce, filtry, powiększanie ze strzałkami | Felbermayr: siatka realizacji i powiększanie; Sarens: lista usług |
@@ -32,7 +32,7 @@ W tym folderze uruchom `python3 -m http.server 8000`, a potem otwórz http://loc
 `1-minimal/` jest zbudowany z folderu `1-minimal-next/` (Next.js 16, eksport statyczny). Każda strona ma osobny plik HTML w katalogu `1-minimal/`, np. `maszyny-rolnicze.html`, a jej angielska wersja `agricultural-machinery.html`. Mapa nazw jest w `lib/strony.ts`. Źródła:
 
 - `app/(pl)/` i `app/(en)/`: po jednym pliku `page.tsx` na stronę, 30 stron, każda wywołuje ten sam widok,
-- `components/`: `Powloka.tsx` (nagłówek z zakładkami, stopka, pasek na telefonie), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, realizacje, tabor, zezwolenia, pytania, wycena), `Formularze.tsx` (formularz wyceny i numer do oddzwonienia), `Rysunki.tsx` (schematy naczep), `Pokaz.tsx` (zdjęcia na starcie),
+- `components/`: `Powloka.tsx` (nagłówek z zakładkami, pas kontaktu, stopka, pasek na telefonie), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, realizacje, tabor, zezwolenia, pytania, wycena), `Formularze.tsx` (formularz wyceny), `Ikony.tsx` (ikony naczep w zakładce tabor), `Pokaz.tsx` (zdjęcia na starcie),
 - `lib/`: treść w obu wersjach (`tresc-pl.ts`, `tresc-en.ts`), usługi (`uslugi-pl.ts`, `uslugi-en.ts`), sprawdzanie telefonu i adres (`wycena.ts`),
 - `styles/strona.css` i `styles/strona-tresc.css`.
 
@@ -48,16 +48,16 @@ Sprawdzono w Chromium: wszystkie 30 stron w sześciu szerokościach ekranu (320�
 ## Do sprawdzenia przed wyborem
 
 1. Prawa do zdjęć nie są potwierdzone. Trzeba ustalić, czy firma może je publikować.
-2. Adres w `lib/dane.ts` to ul. Zawiła 65, 05-825 Kraków. Kod 05-825 nie pasuje do Krakowa, bo kody Krakowa zaczynają się od 30 i 31. W konceptach adresu nie ma.
+2. Adres w `lib/wycena.ts` (`SIEDZIBA`) pochodzi z `lib/dane.ts` strony transportgabarytowy.pl: ul. Zawiła 65, 05-825 Kraków. Pokazują go pas kontaktu i stopka. Kod 05-825 nie pasuje do Krakowa, bo kody Krakowa zaczynają się od 30 i 31. Trzeba go sprawdzić przed publikacją.
 3. Harwester: karta na stronie podaje do 48 t, a tabela zestawów 45 t dla niskopodwozia 4-osiowego. Koncepty pokazują 45 t. Trzeba wybrać jedną wartość.
 4. Skrypt wyceny wymaga 9 cyfr w polskim numerze. Strona transportgabarytowy.pl ma inną regułę (7 cyfr). Trzeba je ujednolicić przed wdrożeniem.
-5. Granice zwykłego transportu (16,5 m, 2,55 m, 4 m, 40 t) są z danych firmy, według GDDKiA. Warto sprawdzić, czy są aktualne. Na stronie zezwoleń jest też 18,75 m dla pojazdu z przyczepą; to również warto sprawdzić.
-6. Progi pilotażu (23 m, 3,2 m, 4,5 m, 60 t) oraz to, kto wydaje zezwolenia, są z tekstów na stronie firmy. Przed publikacją sprawdzić z aktualnymi przepisami.
+5. Progi ponadgabarytu (16,5 m, 2,55 m, 4 m, 40 t, 18,75 m) usunięto z konceptu, także z FAQ i tekstów usług, bo uznano je za błędne. Przed ich powrotem trzeba je sprawdzić z aktualnymi przepisami.
+6. Opisy pięciu punktów na stronie Zezwolenia są napisane na podstawie tekstów firmy, a nie przepisów. Trzeba je sprawdzić z firmą i z aktualnymi przepisami.
 7. Wysyłka formularza nie była testowana na prawdziwym serwerze. Sprawdzono tylko walidację (błędny numer), bez wysyłania.
 8. Wersja angielska (`1-minimal/en.html` i 14 podstron) jest tłumaczeniem polskiej. Warto, żeby przeczytał ją ktoś, kto pisze po angielsku. Komunikaty formularza też są po angielsku, a w zgłoszeniu idzie `jezyk: en`.
 9. W zestawie zdjęć nie ma harwestera ani żadnej maszyny leśnej (sprawdzone na wszystkich 40 zdjęciach). Strona i kafel „Maszyny leśne” w `1-minimal/` pokazują zielony ciągnik gąsienicowy (zdjęcie 37). Potrzebne jest zdjęcie harwestera.
 10. Teksty nowych podstron usług (maszyny rolnicze, maszyny leśne, elementy wiatraków, zbiorniki i silosy, jachty i łodzie, domy modułowe, relokacja fabryk, maszyny budowlane) to szkice. Trzeba je sprawdzić z firmą: co dokładnie przewozi, jakie są kroki i uwagi.
-11. Schematy naczep na stronie taboru są poglądowe, bez skali. Wymiary pochodzą z tabeli zestawów. Lista standardowego taboru pokazuje 6 z 16 zestawów; pełną listę trzeba podać w rozmowie albo w wycenie.
+11. Ikony naczep na stronie taboru są poglądowe: przekrój od tyłu, bez skali. Wymiary pochodzą z tabeli zestawów. Strona pokazuje 6 z 16 zestawów (cztery standardowe i dwa modułowe); pełną listę trzeba podać w rozmowie albo w wycenie.
 
 ## Źródło treści
 
