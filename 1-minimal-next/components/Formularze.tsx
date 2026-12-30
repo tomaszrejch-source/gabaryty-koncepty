@@ -262,7 +262,7 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
               <WyIkona nazwa="waga" />
               {f.waga}
             </span>
-            <input name="waga" inputMode="decimal" placeholder={f.wymiarPodp} />
+            <input name="waga" inputMode="decimal" placeholder={f.wagaPodp} />
           </label>
           <label>
             <span className="wy-lab">
@@ -276,14 +276,14 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
               <WyIkona nazwa="wymiar" />
               {f.szerokosc}
             </span>
-            <input name="szerokosc" inputMode="decimal" placeholder={f.wymiarPodp} />
+            <input name="szerokosc" inputMode="decimal" placeholder={f.szerPodp} />
           </label>
           <label>
             <span className="wy-lab">
               <WyIkona nazwa="wymiar" />
               {f.wysokosc}
             </span>
-            <input name="wysokosc" inputMode="decimal" placeholder={f.wymiarPodp} />
+            <input name="wysokosc" inputMode="decimal" placeholder={f.szerPodp} />
           </label>
         </div>
         <label>

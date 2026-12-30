@@ -241,7 +241,6 @@ export function Wycena({ t }: { t: Tresc }) {
         <div className="wrap">
           <div className="naglowek">
             <h2 id="h-formularz">{w.formTytul}</h2>
-            <p className="sub">{w.formSub}</p>
           </div>
           <div className="wy-karta">
             <FormularzWyceny t={t} />

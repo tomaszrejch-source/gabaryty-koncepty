@@ -100,7 +100,6 @@ export type Tresc = {
     zdjecie: string;
     alt: string;
     formTytul: string;
-    formSub: string;
     dalejTytul: string;
     dalej: [string, string][];
     dalejPytanie: string;
@@ -123,7 +122,9 @@ export type Tresc = {
     dlugosc: string;
     szerokosc: string;
     wysokosc: string;
+    wagaPodp: string;
     wymiarPodp: string;
+    szerPodp: string;
     termin: string;
     terminPodp: string;
     uwagi: string;
