@@ -4,7 +4,7 @@
 export type Jezyk = 'pl' | 'en';
 
 // Zakładki w nagłówku, w tej kolejności.
-export const ZAKLADKI = ['uslugi', 'realizacje', 'tabor', 'zezwolenia', 'pytania', 'wycena'] as const;
+export const ZAKLADKI = ['uslugi', 'realizacje', 'tabor', 'zezwolenia', 'pytania', 'wycena', 'kontakt'] as const;
 export type Zakladka = (typeof ZAKLADKI)[number];
 
 // Osiem podstron z rodzajami ładunków (usługi).
@@ -38,6 +38,7 @@ export const PLIKI: Record<Klucz, Record<Jezyk, string>> = {
   zezwolenia: { pl: 'zezwolenia.html', en: 'permits.html' },
   pytania: { pl: 'pytania.html', en: 'faq.html' },
   wycena: { pl: 'wycena.html', en: 'quote.html' },
+  kontakt: { pl: 'kontakt.html', en: 'contact.html' },
 };
 
 export function jestUsluga(k: string): k is KluczUslugi {

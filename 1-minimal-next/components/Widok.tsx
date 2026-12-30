@@ -8,7 +8,7 @@ import { USLUGI } from '../lib/uslugi';
 import { Powloka } from './Powloka';
 import { Glowna } from './Glowna';
 import { IndeksUslug, StronaUslugi } from './Uslugi';
-import { Pytania, Realizacje, Tabor, Wycena, Zezwolenia } from './Podstrony';
+import { Kontakt, Pytania, Realizacje, Tabor, Wycena, Zezwolenia } from './Podstrony';
 
 // Tytuł i opis strony w wyszukiwarce (metadata Next).
 export function metaDla(jezyk: Jezyk, klucz: Klucz): Metadata {
@@ -41,5 +41,6 @@ function Zawartosc({ t, klucz }: { t: Tresc; klucz: Klucz }) {
   if (klucz === 'tabor') return <Tabor t={t} />;
   if (klucz === 'zezwolenia') return <Zezwolenia t={t} />;
   if (klucz === 'pytania') return <Pytania t={t} />;
+  if (klucz === 'kontakt') return <Kontakt t={t} />;
   return <Wycena t={t} />;
 }

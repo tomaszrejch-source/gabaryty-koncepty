@@ -50,7 +50,7 @@ export function Powloka({ t, klucz, children }: { t: Tresc; klucz: Klucz; childr
 
       <main id="glowna">{children}</main>
 
-      <PasKontakt t={t} klucz={klucz} />
+      {klucz !== 'kontakt' && <PasKontakt t={t} klucz={klucz} />}
       <Stopka t={t} klucz={klucz} />
 
       <div className="w-pasek">
@@ -65,7 +65,7 @@ export function Powloka({ t, klucz, children }: { t: Tresc; klucz: Klucz; childr
   );
 }
 
-// Pas kontaktu na każdej stronie, także na wycenie: telefon, e-mail, adres i przycisk do formularza.
+// Pas kontaktu na każdej stronie, także na wycenie (poza stroną Kontakt): telefon, e-mail, adres i przycisk do formularza.
 function PasKontakt({ t, klucz }: { t: Tresc; klucz: Klucz }) {
   const jezyk = t.lang;
   const k = t.kontakt;

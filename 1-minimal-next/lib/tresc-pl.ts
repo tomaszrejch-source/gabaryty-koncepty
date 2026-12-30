@@ -19,6 +19,7 @@ export const PL: Tresc = {
     zezwolenia: 'Zezwolenia',
     pytania: 'Pytania',
     wycena: 'Wycena',
+    kontakt: 'Kontakt',
   },
   pasek: { zadzwon: 'Zadzwoń', wycena: 'Darmowa wycena' },
   wspolne: {
@@ -311,6 +312,9 @@ export const PL: Tresc = {
     mail: 'E-mail',
     adres: 'Adres',
     przycisk: 'Darmowa wycena',
+    podTelefon: 'Zadzwoń, gdy chcesz szybko omówić ładunek i trasę.',
+    podMail: 'Napisz, co przewozisz i dokąd. Wymiary i masę podaj w wiadomości.',
+    podAdres: 'Adres siedziby firmy.',
   },
   sukces: {
     tytul: 'Dziękujemy!',

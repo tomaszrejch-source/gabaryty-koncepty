@@ -125,7 +125,17 @@ export type Tresc = {
     wysylam: string;
     drobne: string;
   };
-  kontakt: { tytul: string; tekst: string; telefon: string; mail: string; adres: string; przycisk: string };
+  kontakt: {
+    tytul: string;
+    tekst: string;
+    telefon: string;
+    mail: string;
+    adres: string;
+    przycisk: string;
+    podTelefon: string;
+    podMail: string;
+    podAdres: string;
+  };
   sukces: { tytul: string; tekst: string; tekstKoniec: string; jeszcze: string };
   blad: { tekst: string; mail: string; albo: string };
   stopka: {

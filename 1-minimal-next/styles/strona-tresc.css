@@ -151,6 +151,37 @@
 .karta dt { color: var(--muted); }
 .karta dd { font-weight: 700; text-align: right; color: var(--ink); }
 
+/* ——— strona kontakt: telefon, e-mail i adres w wierszach, duża czcionka ——— */
+.kontakt-lista { margin: 0; display: grid; }
+.kontakt-wiersz {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(28px, 3.5vw, 40px) 0;
+  border-top: 1px solid var(--line);
+}
+.kontakt-wiersz:last-child { border-bottom: 1px solid var(--line); }
+.kontakt-wiersz dt { padding-top: 10px; font-size: 16px; font-weight: 600; color: var(--muted); }
+.kontakt-wiersz dd { margin: 0; min-width: 0; }
+.kontakt-wartosc {
+  display: inline-block;
+  font-family: var(--head);
+  font-stretch: 108%;
+  font-weight: 800;
+  font-size: clamp(19px, 2.6vw, 34px);
+  line-height: 1.2;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+a.kontakt-wartosc {
+  text-decoration: none;
+  border-bottom: 3px solid var(--yellow);
+  transition: color 0.2s;
+}
+a.kontakt-wartosc:hover { color: var(--blue); }
+.kontakt-opis { margin: 14px 0 0; max-width: 56ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.kontakt-strona :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
 .note {
   margin-top: 22px;
   max-width: 70ch;
@@ -283,6 +314,11 @@
   .stopka-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* siedem zakładek w jednym wierszu także przy 1181–1240 px */
+@media (max-width: 1240px) {
+  .zakladki a { padding: 10px 8px; font-size: 14px; }
+}
+
 @media (max-width: 1100px) {
   .liczby { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
   .liczby > div { padding-bottom: 20px; }
@@ -343,6 +379,8 @@
   .stopka-in { grid-template-columns: minmax(0, 1fr); }
   .kontakt-dane > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .kontakt-przycisk { width: 100%; }
+  .kontakt-wiersz { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .kontakt-wiersz dt { padding-top: 0; }
   .przyciski .przycisk { width: 100%; }
   .cta .przyciski .przycisk { width: 100%; }
   .pas { padding: 64px 0; }

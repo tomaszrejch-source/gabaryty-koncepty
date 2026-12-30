@@ -20,6 +20,7 @@ export const EN: Tresc = {
     zezwolenia: 'Permits',
     pytania: 'Questions',
     wycena: 'Quote',
+    kontakt: 'Contact',
   },
   pasek: { zadzwon: 'Call', wycena: 'Free quote' },
   wspolne: {
@@ -312,6 +313,9 @@ export const EN: Tresc = {
     mail: 'E-mail',
     adres: 'Address',
     przycisk: 'Free quote',
+    podTelefon: 'Call if you want to talk through the load and the route.',
+    podMail: 'Write what you move and where. Put the dimensions and weight in the message.',
+    podAdres: 'Head office of the company.',
   },
   sukces: {
     tytul: 'Thank you!',

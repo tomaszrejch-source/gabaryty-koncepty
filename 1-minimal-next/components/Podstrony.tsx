@@ -1,8 +1,8 @@
-// Podstrony zakładek: realizacje, tabor, zezwolenia, pytania i wycena.
+// Podstrony zakładek: realizacje, tabor, zezwolenia, pytania, wycena i kontakt.
 import type { Tresc } from '../lib/typy';
 import { PLIKI } from '../lib/strony';
 import { zdjecie } from '../lib/konfig';
-import { MAIL, TEL } from '../lib/wycena';
+import { MAIL, SIEDZIBA, TEL } from '../lib/wycena';
 import { FormularzWyceny } from './Formularze';
 import { Ikona } from './Ikony';
 import { Cta, PhProsty, PhStrony } from './Czesci';
@@ -91,6 +91,49 @@ export function Zezwolenia({ t }: { t: Tresc }) {
           <figure className="zdj">
             <img src={zdjecie(z.zdjecie2)} alt={z.alt2} loading="lazy" />
           </figure>
+        </div>
+      </section>
+      <Cta t={t} />
+    </>
+  );
+}
+
+// Strona Kontakt: telefon, e-mail i adres w trzech wierszach, pod spodem wezwanie do wyceny.
+// Dolnego pasa kontaktu tu nie ma, bo ta strona sama jest kontaktem.
+export function Kontakt({ t }: { t: Tresc }) {
+  const k = t.kontakt;
+  return (
+    <>
+      <PhProsty tytul={k.tytul} sub={k.tekst} />
+      <section className="pas kontakt-strona">
+        <div className="wrap">
+          <dl className="kontakt-lista">
+            <div className="kontakt-wiersz">
+              <dt>{k.telefon}</dt>
+              <dd>
+                <a className="kontakt-wartosc" href={`tel:${TEL}`}>
+                  {t.telefon}
+                </a>
+                <p className="kontakt-opis">{k.podTelefon}</p>
+              </dd>
+            </div>
+            <div className="kontakt-wiersz">
+              <dt>{k.mail}</dt>
+              <dd>
+                <a className="kontakt-wartosc" href={`mailto:${MAIL}`}>
+                  {t.email}
+                </a>
+                <p className="kontakt-opis">{k.podMail}</p>
+              </dd>
+            </div>
+            <div className="kontakt-wiersz">
+              <dt>{k.adres}</dt>
+              <dd>
+                <span className="kontakt-wartosc">{SIEDZIBA}</span>
+                <p className="kontakt-opis">{k.podAdres}</p>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
       <Cta t={t} />

@@ -8,7 +8,7 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
-| `1-minimal/` | Styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), realizacje, tabor z ikonami naczep, zezwolenia, pytania i wycena z formularzem. Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
+| `1-minimal/` | Styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), realizacje, tabor z ikonami naczep, zezwolenia, pytania, wycena z formularzem i kontakt (telefon, e-mail, adres). Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
 | `2-kalkulator/` | Kalkulator wymiarów | Na starcie pytanie, czy ładunek jest ponadgabarytowy; wynik trafia do wyceny | Collett & Sons: bloki usług i wyraźne wezwanie do kontaktu |
 | `3-tabor/` | Tabor i zestawy | Szesnaście zestawów z ładownością, filtry grup, podgląd zdjęcia | Felbermayr: opis działu i szeroki pas zdjęcia |
 | `4-galeria/` | Ściana zdjęć | Realizacje w równej siatce, filtry, powiększanie ze strzałkami | Felbermayr: siatka realizacji i powiększanie; Sarens: lista usług |
@@ -31,8 +31,8 @@ W tym folderze uruchom `python3 -m http.server 8000`, a potem otwórz http://loc
 
 `1-minimal/` jest zbudowany z folderu `1-minimal-next/` (Next.js 16, eksport statyczny). Każda strona ma osobny plik HTML w katalogu `1-minimal/`, np. `maszyny-rolnicze.html`, a jej angielska wersja `agricultural-machinery.html`. Mapa nazw jest w `lib/strony.ts`. Źródła:
 
-- `app/(pl)/` i `app/(en)/`: po jednym pliku `page.tsx` na stronę, 30 stron, każda wywołuje ten sam widok,
-- `components/`: `Powloka.tsx` (nagłówek z zakładkami, pas kontaktu, stopka, pasek na telefonie), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, realizacje, tabor, zezwolenia, pytania, wycena), `Formularze.tsx` (formularz wyceny), `Ikony.tsx` (ikony naczep w zakładce tabor), `Pokaz.tsx` (zdjęcia na starcie),
+- `app/(pl)/` i `app/(en)/`: po jednym pliku `page.tsx` na stronę, 32 strony, każda wywołuje ten sam widok,
+- `components/`: `Powloka.tsx` (nagłówek z zakładkami, pas kontaktu poza stroną Kontakt, stopka, pasek na telefonie), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, realizacje, tabor, zezwolenia, pytania, wycena, kontakt), `Formularze.tsx` (formularz wyceny), `Ikony.tsx` (ikony naczep w zakładce tabor), `Pokaz.tsx` (zdjęcia na starcie),
 - `lib/`: treść w obu wersjach (`tresc-pl.ts`, `tresc-en.ts`), usługi (`uslugi-pl.ts`, `uslugi-en.ts`), sprawdzanie telefonu i adres (`wycena.ts`),
 - `styles/strona.css` i `styles/strona-tresc.css`.
 
@@ -43,21 +43,23 @@ Jak przebudować (w folderze `1-minimal-next/`, najpierw `npm install`):
 
 Zmienna `KONCEPCJA_BAZA` mówi, skąd brać zdjęcia, czcionki i `wycena.css`: `'../'` dla repozytorium, pusta wartość dla artefaktu (wtedy pliki leżą obok HTML). Artefakt nie przyjmuje nazw zaczynających się od `_`, więc wersja do artefaktu ma folder `next/` i manifesty bez podkreślnika. Plik `.nojekyll` w głównym folderze musi zostać, żeby GitHub Pages nie pomijał folderu `_next`.
 
-Sprawdzono w Chromium: wszystkie 30 stron w sześciu szerokościach ekranu (320–1920 px), zakładki, przełącznik języka, zdjęcia, linki i walidację telefonu w formularzu. Formularz nie był wysyłany na prawdziwy serwer.
+Sprawdzono w Chromium: wszystkie 32 strony w sześciu szerokościach ekranu (320–1920 px), zakładki (menu mieści się w jednym wierszu od 1181 px), przełącznik języka, zdjęcia, linki, pas kontaktu, strona Kontakt i walidację telefonu w formularzu. Formularz nie był wysyłany na prawdziwy serwer.
 
 ## Do sprawdzenia przed wyborem
 
 1. Prawa do zdjęć nie są potwierdzone. Trzeba ustalić, czy firma może je publikować.
-2. Adres w `lib/wycena.ts` (`SIEDZIBA`) pochodzi z `lib/dane.ts` strony transportgabarytowy.pl: ul. Zawiła 65, 05-825 Kraków. Pokazują go pas kontaktu i stopka. Kod 05-825 nie pasuje do Krakowa, bo kody Krakowa zaczynają się od 30 i 31. Trzeba go sprawdzić przed publikacją.
+2. Adres w `lib/wycena.ts` (`SIEDZIBA`) pochodzi z `lib/dane.ts` strony transportgabarytowy.pl: ul. Zawiła 65, 05-825 Kraków. Pokazują go strona Kontakt, pas kontaktu i stopka. Kod 05-825 nie pasuje do Krakowa, bo kody Krakowa zaczynają się od 30 i 31. Trzeba go sprawdzić przed publikacją.
 3. Harwester: karta na stronie podaje do 48 t, a tabela zestawów 45 t dla niskopodwozia 4-osiowego. Koncepty pokazują 45 t. Trzeba wybrać jedną wartość.
 4. Skrypt wyceny wymaga 9 cyfr w polskim numerze. Strona transportgabarytowy.pl ma inną regułę (7 cyfr). Trzeba je ujednolicić przed wdrożeniem.
 5. Progi ponadgabarytu (16,5 m, 2,55 m, 4 m, 40 t, 18,75 m) usunięto z konceptu, także z FAQ i tekstów usług, bo uznano je za błędne. Przed ich powrotem trzeba je sprawdzić z aktualnymi przepisami.
 6. Opisy pięciu punktów na stronie Zezwolenia są napisane na podstawie tekstów firmy, a nie przepisów. Trzeba je sprawdzić z firmą i z aktualnymi przepisami.
 7. Wysyłka formularza nie była testowana na prawdziwym serwerze. Sprawdzono tylko walidację (błędny numer), bez wysyłania.
-8. Wersja angielska (`1-minimal/en.html` i 14 podstron) jest tłumaczeniem polskiej. Warto, żeby przeczytał ją ktoś, kto pisze po angielsku. Komunikaty formularza też są po angielsku, a w zgłoszeniu idzie `jezyk: en`.
+8. Wersja angielska (`1-minimal/en.html` i 15 podstron) jest tłumaczeniem polskiej. Warto, żeby przeczytał ją ktoś, kto pisze po angielsku. Komunikaty formularza też są po angielsku, a w zgłoszeniu idzie `jezyk: en`.
 9. W zestawie zdjęć nie ma harwestera ani żadnej maszyny leśnej (sprawdzone na wszystkich 40 zdjęciach). Strona i kafel „Maszyny leśne” w `1-minimal/` pokazują zielony ciągnik gąsienicowy (zdjęcie 37). Potrzebne jest zdjęcie harwestera.
 10. Teksty nowych podstron usług (maszyny rolnicze, maszyny leśne, elementy wiatraków, zbiorniki i silosy, jachty i łodzie, domy modułowe, relokacja fabryk, maszyny budowlane) to szkice. Trzeba je sprawdzić z firmą: co dokładnie przewozi, jakie są kroki i uwagi.
 11. Ikony naczep na stronie taboru są poglądowe: przekrój od tyłu, bez skali. Wymiary pochodzą z tabeli zestawów. Strona pokazuje 6 z 16 zestawów (cztery standardowe i dwa modułowe); pełną listę trzeba podać w rozmowie albo w wycenie.
+12. Strona Kontakt: krótkie opisy pod telefonem, e-mailem i adresem (np. „Adres siedziby firmy.”) są nowe. Trzeba je przeczytać razem z firmą.
+13. Teksty o oddzwanianiu zostały na stronie głównej, w wycenie i w komunikacie po wysłaniu formularza. Nie zmieniano ich, bo nie były w ostatniej prośbie. Trzeba zdecydować, czy zostają.
 
 ## Źródło treści
 
