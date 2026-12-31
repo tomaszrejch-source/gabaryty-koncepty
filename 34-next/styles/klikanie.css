@@ -1,0 +1,74 @@
+/* Podświetlanie: każdy klikany element wyraźnie zmienia kolor po najechaniu myszką i po naciśnięciu.
+   --n-* to najechanie, --k-* naciśnięcie. Bez wpisu poniżej element robi się niebieski z białym napisem,
+   a po naciśnięciu prawie czarny. Najechanie działa tylko z myszką, więc na telefonie kolor nie zostaje po dotknięciu. */
+:root {
+  --n-tlo: var(--niebieski);
+  --n-tekst: var(--biel);
+  --n-halo: 5px; /* o ile kolor wystaje poza napis */
+  --k-tlo: var(--noc);
+  --k-tekst: var(--biel);
+  --n-dotyk: rgba(109, 139, 255, 0.4);
+}
+/* na ciemnym tle najechanie jest białe, a naciśnięcie jasnoniebieskie */
+:is(.naglowek, .hero, .panel, .cta-tekst, .stopka, .szuflada) :is(a, button), .plyw-tel, .do-gory, .podstrony a[aria-current], .burger {
+  --n-tlo: var(--biel);
+  --n-tekst: var(--noc);
+  --k-tlo: var(--blekit-jasny);
+  --k-tekst: var(--noc);
+}
+/* niebieskie przyciski na jasnym tle robią się prawie czarne */
+.p--pelny, .plyw-numer { --n-tlo: var(--noc); --n-tekst: var(--biel); --k-tlo: var(--blekit-jasny); --k-tekst: var(--noc); }
+:is(.naglowek, .hero, .panel, .cta-tekst, .szuflada) .p--pelny, .plyw-numer { --n-tlo: var(--biel); --n-tekst: var(--noc); }
+.podstrony a[aria-current] { --n-tlo: var(--noc); --n-tekst: var(--biel); }
+/* biały przycisk zamykania menu po naciśnięciu robi się niebieski */
+.szuflada-gora button { --n-tlo: var(--niebieski); --n-tekst: var(--biel); --k-tlo: var(--niebieski); --k-tekst: var(--biel); }
+
+/* elementy z własnym tłem albo ramką: bez rozlewania koloru na boki */
+.p, .menu a, .jezyk, .burger, .szuflada-gora button, .szuflada nav a, .szuflada-dol .rzad, .plywajace a, .do-gory, .okno-zamknij,
+.podstrony a, .zakladki-karta button, .karuzela-strzalki button, .cta-tel { --n-halo: 0px; }
+.tekstowy, .blad a, .stopka a { --n-halo: 4px; }
+
+a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
+:root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, outline-color 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
+
+:root :is(a, button):not(.bez-tla, :disabled):active {
+  background-color: var(--k-tlo);
+  border-color: var(--k-tlo);
+  color: var(--k-tekst);
+  text-decoration-color: transparent;
+  box-shadow: 0 0 0 var(--n-halo) var(--k-tlo);
+  opacity: 1;
+  transform: scale(0.97);
+  transition-duration: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root :is(a, button):not(.bez-tla, :disabled):hover:not(:active) {
+    background-color: var(--n-tlo);
+    border-color: var(--n-tlo);
+    color: var(--n-tekst);
+    text-decoration-color: transparent;
+    box-shadow: 0 0 0 var(--n-halo) var(--n-tlo);
+    opacity: 1;
+  }
+  .logo:hover { color: var(--blekit); }
+  .karta:hover .karta-foto::after { border-width: 4px; }
+  .karta:hover img, .kafel:hover img { transform: scale(1.05); }
+  .karta:hover .karta-wiecej { background: var(--niebieski); color: var(--biel); }
+  .kafel:hover::before { border-width: 4px; }
+  .kafel:hover .kafel-nazwa { background: var(--biel); color: var(--noc); }
+  .pole input:hover:not(:focus, [aria-invalid]) { border-color: var(--niebieski); }
+}
+/* ikony w podświetlonym albo naciśniętym elemencie biorą kolor napisu */
+:is(.szuflada nav a, .szuflada-dol .rzad, .cta-tel):is(:hover, :active) .ikona { color: inherit; }
+.menu a:is(:hover, :active)::after { opacity: 0; }
+
+/* logo, karty i kafle podświetlają się ramką, a plakietka kolorem */
+.logo:active { color: var(--blekit-jasny); transform: scale(0.97); }
+.karta img, .kafel img { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.karta-wiecej, .kafel-nazwa { transition: background-color 0.15s, color 0.15s; }
+.karta:active .karta-foto::after { border-width: 5px; border-color: var(--noc); }
+.karta:active { transform: scale(0.985); }
+.karta:active .karta-wiecej { background: var(--noc); color: var(--biel); }
+.kafel:active { transform: scale(0.98); }
+.kafel:active::before { border-width: 5px; border-color: var(--blekit); }
+.kafel:active .kafel-nazwa { background: var(--blekit-jasny); color: var(--noc); }

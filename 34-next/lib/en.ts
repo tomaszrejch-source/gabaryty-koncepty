@@ -1,0 +1,258 @@
+// Treść strony nr 34 po angielsku (brytyjska odmiana). Te same pola co w pl.ts, pilnuje tego typ Tresc.
+import type { Tresc } from './pl.ts';
+import { PRZEJETE_EN } from './przejete-en.ts';
+
+export const EN: Tresc = {
+  lang: 'en',
+  nazwa: 'Transport Gabarytowy',
+  meta: {
+    tytul: 'Transport Gabarytowy: abnormal load transport in Poland and Europe',
+    opis: 'Since 2007 we have moved machinery, tanks, yachts, modular homes and wind turbine parts. Sets for up to 300 t, permits and escorts on us. Leave your number and we will call back.',
+  },
+  pomin: 'Skip to content',
+  doGory: 'Back to top',
+  menu: 'Menu',
+  menuOtworz: 'Open the menu',
+  menuZamknij: 'Close the menu',
+  podstrony: 'Pages in this section',
+  jezyk: { etykieta: 'Wersja polska', skrot: 'PL' },
+  zakladki: {
+    home: 'Home',
+    firma: 'About us',
+    uslugi: 'Services',
+    flota: 'Fleet',
+    zezwolenia: 'Permits',
+    kontakt: 'Contact',
+  },
+  start: 'Home',
+  zadzwon: 'Call us',
+  zostawNumer: 'Request a call',
+  wiecej: 'More',
+
+  home: {
+    nadtytul: 'Abnormal load transport',
+    tytul: ['We move what', 'does not fit the limits.'],
+    lead: 'Since 2007 we have moved machinery, tanks, yachts, modular homes and wind turbine parts. Sets for up to 300 t, permits and escorts on us.',
+    foto: '35',
+    fotoAlt: 'A huge steel tank on a low trailer at night, a worker in a hi-vis vest beside it',
+    drugi: 'See what we move',
+    uslugi: {
+      nadtytul: 'What we move',
+      tytul: ['Eight types of load,', 'each with its own plan.'],
+      tekst: 'For each one we choose the trailer, the route, the permits and the way we secure it.',
+      przycisk: 'All services',
+      karuzela: 'Types of load',
+      poprzednie: 'Scroll left',
+      nastepne: 'Scroll right',
+    },
+    jak: {
+      nadtytul: 'How we work',
+      tytul: ['From a phone call', 'to unloading', 'in six steps.'],
+      tekst: 'One person looks after the job from the first call to unloading.',
+      przycisk: 'See all the steps',
+      rzedy: [
+        { ikona: 'telefon', tytul: 'Quote', opis: 'You leave your number. We call back, ask about the size, the weight and the route, and then give you a firm price.' },
+        { ikona: 'dokument', tytul: 'Paperwork', opis: 'We apply for the permits, check the route and book the escorts.' },
+        { ikona: 'naczepa', tytul: 'Transport', opis: 'We secure the load, drive and keep you posted at every stage.' },
+      ],
+    },
+    wiecej: {
+      nadtytul: 'Good to know',
+      tytul: ['Fleet, permits', 'and answers to questions.'],
+      karty: [
+        { klucz: 'flota', foto: '8', tytul: 'Fleet', opis: 'Sixteen types of sets, from a curtainsider to the Kesselbrücke.' },
+        { klucz: 'zezwolenia', foto: '44', tytul: 'Permits and escort', opis: 'Five permit categories and the limits above which an escort drives.' },
+        { klucz: 'pytania', foto: '26', tytul: 'Questions and answers', opis: 'Price, permits, transport and jobs abroad. Short and to the point.' },
+      ],
+    },
+  },
+
+  cta: {
+    tytul: 'Got something big to move?',
+    tekst: 'Leave your number. We will call back and price the transport for free.',
+    foto: '13',
+  },
+
+  firmaStrona: {
+    nazwa: 'About us',
+    nadtytul: 'Who we are',
+    tytul: ['Since 2007 we have moved', 'abnormal loads.'],
+    lead: 'Machinery, tanks, yachts, modular homes and wind turbine parts. In Poland and all over Europe.',
+    foto: '43',
+    fotoAlt: 'A yellow escort van leading a set with a tank at sunset',
+    firma: {
+      nadtytul: 'The company',
+      tytul: ['Transport', 'Gabarytowy'],
+      podNadtytul: 'What we do',
+      podTytul: 'Transport planned from start to finish',
+      akapity: [
+        'Transport Gabarytowy is a transport company. Our speciality is abnormal loads: larger or heavier than the ordinary rules allow.',
+        'We plan the transport from start to finish, together with the paperwork: permits, a route survey, a police escort and bridge assessments.',
+        'We work for large companies and for individual customers. We also work with carriers in Poland and abroad.',
+      ],
+      foto: '6',
+      fotoAlt: 'Grey tank behind a white and navy truck on a wet street',
+    },
+    filary: {
+      nadtytul: 'What we rely on',
+      tytul: ['Experience,', 'our own fleet', 'and constant contact.'],
+      tekst: 'Six things that are part of every job we do.',
+      rzedy: [
+        { ikona: 'kalendarz', tytul: 'Experience', opis: 'Since 2007. Every job like this is different, so each one gets its own plan.' },
+        { ikona: 'naczepa', tytul: 'Our own fleet', opis: 'We have been investing in our own trailers for years, from curtainsiders to tiefbett trailers and the Kesselbrücke.' },
+        { ikona: 'kierownica', tytul: 'Oversize drivers', opis: 'They specialise in loads that go beyond the standard limits.' },
+        { ikona: 'dokument', tytul: 'Paperwork on us', opis: 'Permits, a route survey, a police escort and bridge assessments.' },
+        { ikona: 'rozmowa', tytul: 'Constant contact', opis: 'One person looks after your job. You know what is happening, from loading to unloading.' },
+        { ikona: 'swiat', tytul: 'Partner network', opis: 'It lets us drive all over Europe.' },
+      ],
+    },
+    formalnosci: {
+      nadtytul: 'Permits and escorts',
+      tytul: ['We take the paperwork', 'off your hands.'],
+      tekst: 'We match the permit to the size, the weight and the roads on the route. You do not visit a single office.',
+      przycisk: 'Permits and escort',
+      lista: [
+        { ikona: 'dokument', tytul: 'Applications and permits', opis: 'We file all the applications, also in every country on the route.' },
+        { ikona: 'trasa', tytul: 'Route check and survey', opis: 'Bridges, roundabouts, narrow sections and axle load limits.' },
+        { ikona: 'pilot', tytul: 'Escort vehicles', opis: 'One or two, depending on the size and weight of the set.' },
+        { ikona: 'tarcza', tytul: 'Police escort', opis: 'For the largest loads.' },
+        { ikona: 'most', tytul: 'Bridge assessment', opis: 'When the set is too heavy for an ordinary crossing.' },
+      ],
+    },
+    kierunki: {
+      nadtytul: 'Where we drive',
+      tytul: ['Poland', 'and all of Europe.'],
+      tekst: 'We regularly bring machines from England, Germany, Scandinavia and the East.',
+    },
+  },
+
+  jakNaglowek: {
+    nadtytul: 'How we work',
+    tytul: ['From the first call', 'to unloading.'],
+    foto: '22',
+    fotoAlt: 'White tower section on a multi-axle trailer',
+    krokiNadtytul: 'Step by step',
+    krokiTytul: ['Six steps', 'in order.'],
+    przygotujNadtytul: 'Before the call',
+  },
+
+  pytaniaNaglowek: {
+    nadtytul: 'Questions and answers',
+    tytul: ['Answers', 'to common questions.'],
+    foto: '20',
+    fotoAlt: 'Two white tanks and an escort van at the roadside',
+    sekcjaNadtytul: 'Topics',
+    sekcjaTytul: ['Choose the topic', 'you are interested in.'],
+    zakladki: 'Question topics',
+    brak: 'Is your question missing? Call us or leave your number.',
+  },
+
+  uslugiStrona: {
+    nadtytul: 'Services',
+    tytul: ['Every load', 'gets its own plan.'],
+    lead: 'The trailer, the route, the permits and the way we secure it. Choose a type of load.',
+    foto: '25',
+    fotoAlt: 'Huge mining truck on a multi-axle trailer',
+    wszystkie: 'All services',
+    lista: {
+      nadtytul: 'What we move',
+      tytul: ['Eight types', 'of load.'],
+    },
+    wKazdym: {
+      nadtytul: 'Part of every job',
+      tytul: ['Six things', 'we always do.'],
+      tekst: 'Whether we carry an excavator, a yacht or a tower section.',
+      przycisk: 'Permits and escort',
+      lista: [
+        { ikona: 'naczepa', tytul: 'Choosing the trailer', opis: 'Matched to the weight, the size and the access.' },
+        { ikona: 'trasa', tytul: 'Route check', opis: 'Bridges, roundabouts and narrow sections.' },
+        { ikona: 'dokument', tytul: 'Permits', opis: 'In Poland and in every country on the route.' },
+        { ikona: 'pilot', tytul: 'Escorts', opis: 'And a police escort for the largest loads.' },
+        { ikona: 'lancuch', tytul: 'Securing and loading', opis: 'We secure the load and help with loading.' },
+        { ikona: 'rozmowa', tytul: 'One contact person', opis: 'Looks after the job from start to finish.' },
+      ],
+    },
+  },
+
+  ladunekStrona: {
+    nadtytul: 'Services',
+    coTytul: 'What we carry',
+    jakNadtytul: 'How we do it',
+    jakTytul: ['How', 'we do it', 'step by step.'],
+    fotoNadtytul: 'Photos',
+    fotoTytul: ['This is how it looks', 'on the road.'],
+    pytaniaNadtytul: 'Questions',
+    inneNadtytul: 'Other loads',
+    inneTytul: ['We also move', 'other loads.'],
+  },
+
+  flotaStrona: {
+    nadtytul: 'Fleet',
+    tytul: ['Sixteen types of sets,', 'from a curtainsider to the Kesselbrücke.'],
+    lead: 'We match the trailer to the weight, the size and the route.',
+    foto: '28',
+    fotoAlt: 'A convoy of sets with a nacelle and tower sections',
+    sekcjaNadtytul: 'Trailers',
+    sekcjaTytul: ['Five groups,', 'one matched to your load.'],
+    zakladki: 'Trailer groups',
+    grupy: [
+      { id: 'standardowe', nazwa: 'Standard trailers', opis: 'Three curtain trailers and an open flatbed. When the load fits the standard limits or sticks out only a little.', rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'], zestawy: [] },
+      { id: 'niskopodwozia', nazwa: 'Low loaders', opis: 'A low deck and ramps. The machine drives on under its own power.', rodziny: ['niskopodwozie'], zestawy: ['semi-2', 'nisko-3', 'nisko-4', 'semi-4', 'nisko-5', 'nisko-6'] },
+      { id: 'vario', nazwa: 'Vario trailers', opis: 'A wide, extending deck for heavy and wide loads.', rodziny: ['vario'], zestawy: ['vario-5', 'vario-6'] },
+      { id: 'tiefbetty', nazwa: 'Tiefbett trailers', opis: 'A deck lowered between the axles. For tall loads, when every centimetre counts.', rodziny: ['tiefbett'], zestawy: ['tief-4', 'tief-r', 'tief-w'] },
+      { id: 'kesselbrucke', nazwa: 'Kesselbrücke', opis: 'The tank sits between the beams of the trailer, just above the road.', rodziny: ['kesselbrucke'], zestawy: ['kessel'] },
+    ],
+    osie: 'Axles',
+    uwaga: 'Heavier loads, up to 300 t, are priced individually.',
+    nieWiesz: 'Not sure which trailer fits? Leave your number and we will choose it for you.',
+  },
+
+  zezwoleniaStrona: {
+    nazwa: 'Permits and escort',
+    nadtytul: 'Permits and escort',
+    tytul: ['Applications, route and escorts', 'are on us.'],
+    lead: 'We match the permit to the size, the weight and the roads on the route.',
+    foto: '44',
+    fotoAlt: 'Escort van following a set with a tank on a bend in the road',
+    wstepNadtytul: 'How it works',
+    wstepTytul: 'We file all the applications for you',
+    akapity: [
+      'We match the permit to the size, the weight and the roads on the route. We file all the applications, also in every country the set drives through.',
+      'For simpler jobs it usually takes a few days. The largest loads need more time, so it pays to get in touch early.',
+    ],
+    foto2: '20',
+    foto2Alt: 'Two white tanks and an escort van at the roadside',
+    sekcjaNadtytul: 'The rules in brief',
+    sekcjaTytul: ['Five permit categories', 'and the limits for escorts.'],
+    zakladki: {
+      etykieta: 'Topics',
+      kategorie: 'Permit categories',
+      piloci: 'When an escort drives',
+      co: 'What we arrange',
+    },
+    pilociUwaga: 'What counts is the size and weight of the whole set, trailer included.',
+    co: [
+      { ikona: 'dokument', tytul: 'Applications and permits', opis: 'In Poland and in every country on the route.' },
+      { ikona: 'trasa', tytul: 'Route check and survey', opis: 'Bridges, roundabouts, narrow sections and axle load limits.' },
+      { ikona: 'pilot', tytul: 'Escort vehicles', opis: 'One or two, depending on the size and weight of the set.' },
+      { ikona: 'tarcza', tytul: 'Police escort', opis: 'For the largest loads.' },
+      { ikona: 'most', tytul: 'Bridge assessment', opis: 'When the set is too heavy for an ordinary crossing.' },
+    ],
+  },
+
+  kontaktNaglowek: {
+    nadtytul: 'Contact',
+    tytul: ['Let’s talk', 'about your load.'],
+  },
+
+  stopka: {
+    oFirmie: 'About us',
+    oFirmieTekst: 'Transport Gabarytowy is a transport company. Since 2007 we have moved abnormal loads in Poland and all over Europe.',
+    skroty: 'Quick links',
+    uslugi: 'Services',
+    kontakt: 'Contact',
+    prawa: 'Trial site no. 34.',
+  },
+
+  ...PRZEJETE_EN,
+};

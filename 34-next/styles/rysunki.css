@@ -1,0 +1,46 @@
+/* Rysunki pojazdów na białym tle: granatowy ciągnik (p-), niebieska naczepa (n-), ładunek w szarościach (l-). */
+.rysunek { display: block; width: 100%; height: auto; overflow: visible; }
+.rysunek .ziemia { fill: none; stroke: #C3C9D2; stroke-width: 1.6; stroke-linecap: round; }
+
+.p-kabina { fill: #0B1530; }
+.p-rama, .p-zderzak, .p-lusterko, .p-opona { fill: #1B1F26; }
+.p-szyba, .l-szyba { fill: #CFE0EE; }
+.p-zbiornik, .p-piasta { fill: #7B8592; }
+.p-felga { fill: #D5DAE1; }
+.p-swiatlo { fill: #FFE9A6; }
+.p-kogut { fill: #F59E0B; }
+.p-kreska { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1; }
+.p-blotnik { fill: none; stroke: #1B1F26; stroke-width: 2.2; }
+
+.n-rama, .n-najazd, .n-plandeka { fill: #1F49D8; }
+.n-falda { fill: none; stroke: rgba(2, 6, 23, .26); stroke-width: 1.4; }
+.n-napinacz { fill: none; stroke: #C7D2FE; stroke-width: 1.5; }
+.n-napis { fill: #FFFFFF; font-family: var(--txt); font-weight: 700; font-size: 19px; letter-spacing: .08em; }
+.n-wnetrze { fill: #E0E7FF; }
+.n-slupek { fill: none; stroke: #1638B0; stroke-width: 2.6; }
+.n-noga { fill: none; stroke: #2B313B; stroke-width: 2.4; }
+.n-oslona { fill: none; stroke: #A7AFBA; stroke-width: 2; }
+.n-wysuw { fill: none; stroke: #1638B0; stroke-width: 1.8; }
+.n-swiatlo { fill: #D92B2B; }
+
+.l-zolte { fill: #8893A1; }
+.l-kadlub { fill: #F4F6F8; stroke: #3C4553; stroke-width: 1; }
+.l-pas-kadluba { fill: #0B1530; }
+.l-nadbudowka { fill: #5B6573; }
+.l-ciemne, .l-gasienica, .l-lyzka { fill: #3C4553; }
+.l-cien { fill: rgba(20, 28, 44, .2); }
+.l-linia { fill: none; stroke: #8893A1; stroke-width: 3.4; }
+.l-linia-cienka { fill: none; stroke: #8893A1; stroke-width: 2.2; stroke-linejoin: round; }
+.l-kreska { fill: none; stroke: rgba(20, 28, 44, .4); stroke-width: 1.2; }
+.l-pas { fill: none; stroke: #1B1F26; stroke-width: 1.8; }
+.l-rura, .l-stojak { fill: none; stroke: #3C4553; stroke-width: 2.4; }
+.l-ramie { fill: none; stroke: #5B6573; stroke-width: 4; }
+.l-silownik { fill: none; stroke: #B4BCC7; stroke-width: 2.4; }
+.l-wozek { fill: #5B6573; }
+.l-kolko { fill: #C3CAD3; }
+.l-jasne { fill: #F4F6F8; stroke: #3C4553; stroke-width: 1.1; }
+.l-izolator { fill: #A7B4C6; }
+.l-rama { fill: #D5DAE1; }
+.l-deski { fill: none; stroke: rgba(20, 28, 44, .18); stroke-width: 1; }
+.l-polysk { fill: rgba(255, 255, 255, .22); }
+.l-pas-jasny { fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: 1.6; }

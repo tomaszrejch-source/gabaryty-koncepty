@@ -1,0 +1,60 @@
+/* Pole na numer telefonu, podziękowanie i okienko „Zadzwonimy do Ciebie”. */
+.karta-formularza, .cta-form { padding: clamp(22px, 2.8vw, 32px); border-radius: var(--r-duzy); background: var(--biel); color: var(--tekst); box-shadow: 0 24px 60px rgba(2, 6, 23, 0.18); }
+.karta-formularza { border: 1px solid var(--linia); }
+.numer-karta > :is(h2, h3) { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
+.numer-karta > :is(h2, h3) + p { margin: 8px 0 18px; color: var(--szary); }
+.cta-form > h3 { margin-bottom: 16px; }
+.formularz { display: grid; gap: 14px; }
+.pole { display: grid; min-width: 0; }
+.pole label { margin-bottom: 7px; font-weight: 600; line-height: 1.35; }
+.pole-numer { position: relative; }
+.pole-numer input {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 58px 10px 18px;
+  border: 2px solid #b6c0cf;
+  border-radius: 14px;
+  background: var(--biel);
+  color: var(--tekst);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.3;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pole-numer input::placeholder { color: #64748b; font-weight: 400; font-size: 18px; opacity: 1; }
+.pole-numer input:focus { outline: 0; border-color: var(--niebieski); box-shadow: 0 0 0 4px rgba(31, 73, 216, 0.25); }
+.pole-numer input[aria-invalid] { border-color: var(--blad); }
+.pole-numer span { position: absolute; top: 0; right: 18px; bottom: 0; display: grid; place-items: center; color: var(--szary); font-size: 14.5px; pointer-events: none; }
+.pole-numer .ikona { width: 25px; height: 25px; stroke-width: 3; color: #15803d; }
+.pole-blad { margin-top: 7px; color: var(--blad); font-size: 15.5px; font-weight: 500; line-height: 1.4; }
+.pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.blad { padding: 14px 16px; border-left: 5px solid var(--blad); border-radius: 0 12px 12px 0; background: #fbe9e7; color: #5c1410; line-height: 1.5; }
+.blad a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.blad a[href^='tel'] { white-space: nowrap; }
+.formularz > .p { width: 100%; min-height: 56px; }
+
+.dzieki { display: grid; justify-items: start; gap: 14px; outline: 0; }
+.dzieki-znak { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--niebieski); color: var(--biel); animation: wskok 0.32s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.dzieki-znak .ikona { width: 28px; height: 28px; stroke-width: 3; }
+@keyframes wskok { from { transform: scale(0.3); } }
+.dzieki b { display: block; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+.dzieki p { margin-top: 4px; font-size: 18px; line-height: 1.45; }
+/* po wysłaniu znika też nagłówek karty: zostaje samo podziękowanie */
+.numer-karta:has(.dzieki) > :is(h2, h3, p) { display: none; }
+
+/* okienko, które otwierają przyciski „Zostaw numer”; na telefonie stoi wysoko, żeby nie zasłoniła go klawiatura */
+.okno { width: min(450px, 100vw - 24px); max-width: none; margin: auto; padding: 0; border: 0; border-radius: var(--r-duzy); background: var(--biel); color: var(--tekst); box-shadow: 0 30px 80px rgba(2, 6, 23, 0.55); }
+.okno[open] { animation: okno 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes okno { from { opacity: 0; transform: translateY(14px); } }
+.okno::backdrop { background: rgba(2, 6, 23, 0.72); }
+.okno-in { position: relative; padding: 30px 30px 32px; }
+.okno h2 { padding-right: 56px; }
+.okno-zamknij { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--mgla-2); color: var(--tekst); cursor: pointer; }
+.okno-zamknij .ikona { width: 22px; height: 22px; }
+@media (max-width: 760px) {
+  .okno { margin-top: calc(var(--naglowek) + var(--gora) + 10px); }
+  .okno-in { padding: 22px 18px 22px; }
+  .numer-karta > :is(h2, h3) { font-size: 23px; }
+}
+@media (max-width: 760px) and (max-height: 620px) { .okno { margin-top: 10px; } }
+@media (max-width: 1099px) { html:has(.okno[open]) { overflow: hidden; } }

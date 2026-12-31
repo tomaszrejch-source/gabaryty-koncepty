@@ -1,6 +1,6 @@
 # Transport Gabarytowy – wersje strony
 
-Osiem wersji strony do wyboru. Nr 30, 31, 32 i 33 działają też pod własnymi adresami: https://30.frachty.com/, https://31.frachty.com/, https://32.frachty.com/ i https://33.frachty.com/ Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
+Dziewięć wersji strony do wyboru. Nr 30, 31, 32, 33 i 34 działają też pod własnymi adresami: https://30.frachty.com/, https://31.frachty.com/, https://32.frachty.com/, https://33.frachty.com/ i https://34.frachty.com/ Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
 
 Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/gabaryty-koncepty/
 
@@ -8,6 +8,7 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
+| `34/` | Nr 34: ciemna góra i niebieski akcent | Każda strona zaczyna się ciemną górą ze zdjęciem, małym niebieskim napisem i tytułem, w którym część jest niebieska. Menu (Start, O firmie, Usługi, Flota, Zezwolenia, Kontakt) wisi nad treścią w zaokrąglonym, ciemnym pasku. Na starcie cztery liczby w jednej ramce, przesuwany rząd ośmiu ładunków, ciemny panel „Jak pracujemy” i trzy karty ze zdjęciem. Flota, zezwolenia i pytania mają zakładki w białej karcie z boku. Pod górą stron o firmie i usługach jest pasek pigułek z sąsiednimi stronami. Jedno pole na numer telefonu zamiast formularza. Po polsku i po angielsku, 32 strony | J.R. Company (jrcompany.net.br/sobre/): pismo DM Sans, granat i jeden niebieski akcent, pływający pasek z menu, ciemna góra ze zdjęciem, liczby w zaokrąglonej ramce, ciemny zaokrąglony panel z dużym napisem wersalikami i rzędami z ikoną, stos kart z ikoną, zakładki w karcie z lewej i karty ze zdjęciem z prawej, przesuwany rząd wysokich kafli, pas ze zdjęciem i granatowa stopka w kolumnach. Teksty, zdjęcia, znak i rysunki są własne |
 | `33/` | Nr 33: biel, granat i żółty | Start z pokazem pięciu zdjęć, pod nim pasek z faktami o firmie i rząd dziewięciu rysunków usług, który jest na każdej stronie. Na starcie cztery kolorowe zakładki (co wozimy, jak pracujemy, szybki kontakt, pytania). Pięć zakładek w menu: Firma (o firmie, jak pracujemy, pytania), Flota (pięć grup naczep z rysunkami i tabelami), Usługi (osiem stron ładunków, zezwolenia i pilotaż), Galeria (wybór rodzaju ładunku i powiększanie zdjęć) i Kontakt. Jedno pole na numer telefonu zamiast formularza. Po polsku i po angielsku, 34 strony | Bedmet (bedmet.pl): biała strona z granatem i żółtym, wąskie pismo wersalikami, szary pasek z językami nad nagłówkiem, pokaz zdjęć, żółta etykieta z przesuwanym paskiem, rząd rysunków usług pod nagłówkiem, kolorowe zakładki nad ciemnym polem z kartami, granatowe belki na stronie floty, szara stopka. Teksty, zdjęcia i rysunki są własne |
 | `32/` | Nr 32: czerń i zdjęcia na cały ekran | Start z pięciu zdjęć na cały ekran. Pięć zakładek: Transport (pięć stron naczep z rysunkiem i tabelą zestawów), Ładunki (osiem stron), Serwis (doradztwo, zezwolenia, trasa, pilotaż, załadunek), Firma (jak pracujemy, pytania) i Kontakt. Pod nagłówkiem pasek podzakładek. Jedno pole na numer telefonu zamiast formularza. Po polsku i po angielsku, 52 strony | Starlink: czarne tło, zdjęcia na cały ekran, nagłówki wersalikami, prostokątne przyciski z cienką ramką, tabele z cienkimi liniami. Baumann (baumann-move.com): zakładki z podzakładkami i przegląd każdej zakładki (hasło, krótki wstęp, listy, wejścia do podstron). Teksty, zdjęcia i rysunki są własne |
 | `31/` | Nr 31: nocny przejazd | Start ze zdjęciem na cały ekran, konfigurator dobierający naczepę, zezwolenie i pilota do wymiarów ładunku, osiem podstron ładunków z galerią i policzonym przykładem, naczepy, zezwolenia, jak pracujemy, pytania i kontakt. Zamiast formularza wyceny jest jedno pole na numer telefonu. Po polsku i po angielsku, 30 stron | tinyvans.eu: układ i nastrój (jasny nagłówek, pigułki, duże zdjęcie o zmierzchu, piaskowe i ciemne pasy, karty). Kolory, znak, rysunki, zdjęcia i teksty są własne |
@@ -120,6 +121,29 @@ Strona ma `noindex`, bo jest próbna.
 
 Czego na niej nie ma, choć jest we wzorze układu: transportu morskiego, kolejowego i śródlądowego, przeładunków, magazynowania ani platform samojezdnych (SPMT). Firma nie potwierdziła, że je wykonuje. Nie ma też aktualności, bo firma ich nie prowadzi; w miejscu paska „news” są stałe fakty o firmie.
 
+## Strona nr 34 (`34-next/` → `34/`)
+
+Next.js 16, eksport statyczny, React 19, TypeScript. Czcionka DM Sans (OFL) w jednym pliku o płynnej grubości, w podzbiorach po polsku i angielsku (`fonts/dm-sans-pl/`, razem 23 KB). Ikony lucide-react (ISC) i cztery własne.
+
+- `lib/strony.ts`: mapa 16 stron w każdym języku. `rodzenstwo()` podaje strony, które stoją obok siebie na pasku pigułek (trzy strony o firmie albo usługi z ośmioma ładunkami). Pliki `app/(pl)/…` i `app/(en)/…` tworzy `tools/strony.mjs`.
+- `lib/pl.ts`, `lib/en.ts`: teksty napisane dla tej strony. Tytuły są zapisane w dwóch częściach (druga jest niebieska), a w ciemnych panelach w trzech. `lib/przejete-*.ts` i `lib/uslugi-*.ts`: teksty wspólne ze stronami nr 31–33 (dane naczep, kategorie zezwoleń, pytania, formularz, osiem stron ładunków).
+- `components/Czesci.tsx`: części wspólne. `Hero` (góra strony), `Podstrony` (pasek pigułek), `Naglowek` (nagłówek sekcji), `Liczby` (cztery fakty w ramce), `Panel` (ciemny panel), `Stos` (karty z ikoną), `Karta` (karta ze zdjęciem), `Kafel` (wysoki kafel ładunku).
+- `components/Karuzela.tsx`: przesuwany rząd kafli. Przesuwa się palcem, kółkiem i strzałkami; strzałka gaśnie na końcu rzędu. `components/Zakladki.tsx`: zakładki w karcie z boku (na telefonie rząd przycisków nad treścią), z obsługą strzałek, Home i End.
+- `components/Uklad.tsx`: pasek z menu (`position: fixed`), menu na telefonie jako okno na cały ekran, pas kontaktu ze zdjęciem i stopka w czterech kolumnach.
+- `components/strony/`: `Start`, `Firma`, `JakPracujemy`, `Pytania`, `Uslugi`, `StronaLadunku`, `Flota`, `Zezwolenia`, `Kontakt`.
+- `components/rysunki/`: te same rysunki zestawów co na stronach nr 31–33, w kolorach strony (`styles/rysunki.css`): granatowy ciągnik, niebieska naczepa, szary ładunek.
+- `components/FormularzTelefonu.tsx`: jedyny formularz, samo pole na numer. Jest w pasie na końcu każdej strony, na stronie Kontakt i w okienku (`OknoNumeru.tsx`), które otwierają przyciski „Zostaw numer”. Do biura idzie też nazwa strony, z której przyszła prośba. Odbiera je `wycena.php` na transportgabarytowy.pl (`lib/kontakt.ts`).
+- `styles/klikanie.css`: po najechaniu element robi się niebieski z białym napisem, po naciśnięciu prawie czarny. Na ciemnym tle odwrotnie: biały i jasnoniebieski. Karty i kafle dostają ramkę nad zdjęciem.
+- Czcionka: `tools/czcionki.py`. Ustawienia serwera: `tools/htaccess.txt`.
+
+Budowanie w `34-next/`: `npm install`, `npm test`, potem `KONCEPCJA_BAZA='../' npx next build` (repozytorium) albo `KONCEPCJA_BAZA='' npx next build` (serwer: obok HTML leżą `img/`, `fonts/` i `.htaccess`). Z `out/` nie są potrzebne pliki `*.txt`, `404.html` i `_not-found.html`.
+
+Sprawdzono w Chromium: 32 strony w 21 szerokościach (320–1920 px), 706 linków, dostępność (axe-core, bez uwag), kolory po najechaniu i naciśnięciu ponad 3200 elementów, strzałkę do góry na każdej stronie, przesuwany rząd kafli, zakładki, menu na telefonie i prośbę o telefon z przechwyconą wysyłką (278 sprawdzeń na telefonie i komputerze). Na prawdziwy serwer nic nie wysłano. Telefon sprawdzono w emulatorze. Pomiar na telefonie przy wolnym 4G (lokalnie): pierwszy obraz po 0,8–0,9 s, zdjęcie na górze strony po 1,3–2,1 s, Lighthouse 93–97 punktów.
+
+Strona ma `noindex`, bo jest próbna.
+
+Czego na niej nie ma, choć jest we wzorze układu: własnych dźwigów i podnoszenia ładunków, linii osi modułowych, certyfikatu ISO, realizacji, ofert pracy ani magazynu. Firma nie potwierdziła, że je ma. W miejscu bloku z certyfikatem jest blok o formalnościach (zezwolenia, trasa, piloci, eskorta policji, ekspertyza mostu).
+
 ## Do sprawdzenia przed wyborem
 
 1. Prawa do zdjęć nie są potwierdzone. Trzeba ustalić, czy firma może je publikować.
@@ -139,6 +163,7 @@ Czego na niej nie ma, choć jest we wzorze układu: transportu morskiego, kolejo
 
 15. Strona nr 32: teksty przeglądów zakładek i stron serwisu (doradztwo, trasa, pilotaż, załadunek) są nowe. Powstały z tych samych faktów co reszta, ale firma ich jeszcze nie czytała. Hasła zakładek („Ciężkie ładunki, prosta droga.”, „Każdy centymetr policzony.”, „Sam przejazd to dopiero połowa roboty.”) to propozycje.
 16. Strona nr 33: teksty strony „O firmie” i fakty na pasku pod nagłówkiem (zestawy do 300 t, ładunki do 6,5 m szerokości, 16 typów zestawów, od 2007 roku) pochodzą z transportgabarytowy.pl. Firma powinna je przeczytać w nowym układzie. Zdanie „Od lat inwestujemy we własne naczepy” jest wzięte z wartości firmy na tamtej stronie.
+17. Strona nr 34: tytuły sekcji z niebieską częścią („Przewozimy to, co nie mieści się w normie.”, „Formalności bierzemy na siebie.”, „Od telefonu do rozładunku w sześciu krokach.”) to propozycje. Fakty w nich pochodzą z transportgabarytowy.pl, ale firma powinna je przeczytać.
 
 ## Źródło treści
 
