@@ -3,18 +3,8 @@ import '../../styles/strona.css';
 import '../../styles/strona-tresc.css';
 import '../../styles/strona-wycena.css';
 import '../../styles/strona-klikanie.css';
-import { BAZA } from '../../lib/konfig';
+import { Korzen } from '../../components/Korzen';
 
-// Korzeń wersji polskiej (lang="pl"). Wersja angielska ma osobny korzeń w app/(en)/layout.tsx.
-export default function KorzenPl({ children }: { children: ReactNode }) {
-  return (
-    <html lang="pl">
-      <head>
-        <link rel="stylesheet" href={`${BAZA}fonts/archivo-pl/fonts.css`} />
-        <link rel="stylesheet" href={`${BAZA}fonts/instrument-sans-pl/fonts.css`} />
-        <link rel="stylesheet" href={`${BAZA}wspolne/wycena.css`} />
-      </head>
-      <body>{children}</body>
-    </html>
-  );
+export default function KorzenStrony({ children }: { children: ReactNode }) {
+  return <Korzen jezyk="pl">{children}</Korzen>;
 }

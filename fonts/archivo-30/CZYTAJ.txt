@@ -1,0 +1,2 @@
+Archivo dla strony nr 30: te same znaki co w fonts/archivo-pl, ale tylko używane grubości (700–800) i szerokości (66–125%).
+Powstaje z fonts/archivo-pl poleceniem fontTools varLib.instancer (wght 700:800, wdth 66:125). Licencja OFL, patrz LICENSE.txt.

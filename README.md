@@ -33,7 +33,7 @@ W tym folderze uruchom `python3 -m http.server 8000`, a potem otwórz http://loc
 `1-minimal/` jest zbudowany z folderu `1-minimal-next/` (Next.js 16, eksport statyczny). Każda strona ma osobny plik HTML w katalogu `1-minimal/`, np. `maszyny-rolnicze.html`, a jej angielska wersja `agricultural-machinery.html`. Mapa nazw jest w `lib/strony.ts`. Źródła:
 
 - `app/(pl)/` i `app/(en)/`: po jednym pliku `page.tsx` na stronę, 30 stron, każda wywołuje ten sam widok,
-- `components/`: `Powloka.tsx` (nagłówek z zakładkami, pas kontaktu poza stroną Kontakt, stopka, pasek na telefonie), `DoGory.tsx` (strzałka do góry), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, tabor, zezwolenia, pytania, wycena, kontakt), `Formularze.tsx` (formularz wyceny), `Pojazd.tsx` (ciągnik, koła, niskopodwozie i koparka, wspólne dla rysunków), `Ikony.tsx` (zestawy w zakładce tabor), `RysunekLadunku.tsx` (rysunek na stronie wyceny), `Pokaz.tsx` (zdjęcia na starcie), `Obraz.tsx` (zdjęcie w WebP z wariantami),
+- `components/`: `Korzen.tsx` (korzeń dokumentu z czcionkami i stylami formularza), `Powloka.tsx` (nagłówek z zakładkami, pas kontaktu poza stroną Kontakt, stopka, pasek na telefonie), `DoGory.tsx` (strzałka do góry), `Glowna.tsx`, `Uslugi.tsx` i `Podstrony.tsx` (usługi, tabor, zezwolenia, pytania, wycena, kontakt), `Formularze.tsx` (formularz wyceny), `Pojazd.tsx` (ciągnik, koła, niskopodwozie i koparka, wspólne dla rysunków), `Ikony.tsx` (zestawy w zakładce tabor), `RysunekLadunku.tsx` (rysunek na stronie wyceny), `Pokaz.tsx` (zdjęcia na starcie), `Obraz.tsx` (zdjęcie w WebP z wariantami),
 - `lib/`: treść w obu wersjach (`tresc-pl.ts`, `tresc-en.ts`), usługi (`uslugi-pl.ts`, `uslugi-en.ts`), sprawdzanie telefonu i adres (`wycena.ts`), zdjęcia w wariantach (`zdjecia.ts`; wymiary w `obrazy.ts` tworzy skrypt),
 - `styles/strona.css`, `styles/strona-tresc.css`, `styles/strona-wycena.css` (tylko strona wyceny) i `styles/strona-klikanie.css` (kolory po najechaniu i po naciśnięciu dla wszystkich linków i przycisków oraz strzałka do góry).
 
@@ -42,13 +42,17 @@ Jak przebudować (w folderze `1-minimal-next/`, najpierw `npm install`):
 1. `rm -rf .next out && KONCEPCJA_BAZA='../' npx next build`
 2. Z folderu `out/` skopiować do `1-minimal/` wszystkie pliki `*.html` oprócz `404.html` i `_not-found.html`, a folder `_next/` zastąpić nowym. Pliki `*.txt` i foldery z nazwami stron (np. `en/`, `services/`) nie są potrzebne.
 
-Zmienna `KONCEPCJA_BAZA` mówi, skąd brać zdjęcia, czcionki i `wycena.css`: `'../'` dla repozytorium, pusta wartość dla artefaktu (wtedy pliki leżą obok HTML). Artefakt nie przyjmuje nazw zaczynających się od `_`, więc wersja do artefaktu ma folder `next/` i manifesty bez podkreślnika. Plik `.nojekyll` w głównym folderze musi zostać, żeby GitHub Pages nie pomijał folderu `_next`.
+Zmienna `KONCEPCJA_BAZA` mówi, skąd brać zdjęcia i czcionki: `'../'` dla repozytorium, pusta wartość dla artefaktu (wtedy pliki leżą obok HTML). Artefakt nie przyjmuje nazw zaczynających się od `_`, więc wersja do artefaktu ma folder `next/` i manifesty bez podkreślnika. Plik `.nojekyll` w głównym folderze musi zostać, żeby GitHub Pages nie pomijał folderu `_next`.
 
 ### Szybkość
 
 - Zdjęcia są w WebP, w trzech rozmiarach: 480 px, 960 px i największym. Przeglądarka wybiera wariant pod szerokość ekranu (`components/Obraz.tsx`, `lib/zdjecia.ts`).
 - Zdjęcia poniżej ekranu ładują się przy przewijaniu. Zdjęcie główne na starcie ma priorytet. Taśma na stronie wyceny ładuje się od razu, bo leży w przesuwanym, obciętym pasie, gdzie leniwe ładowanie nie działa.
 - Pokaz na starcie (`components/Pokaz.tsx`) pobiera tylko zdjęcie aktywne i następne.
+- Czcionki i style formularza są wpisane w każdą stronę (`components/Korzen.tsx`), więc przeglądarka nie czeka na trzy osobne pliki CSS. Archivo jest przycięte do używanych grubości i szerokości (`fonts/archivo-30/`, 82 KB → 54 KB), wygląd liter się nie zmienia.
+- Kafle ładunków na telefonie biorą zdjęcie 480 px zamiast 960 px, a zdjęcie pod nagłówkiem podstrony mniejszy wariant (na gęstych ekranach nadal 960 px).
+- Chrome wczytuje kolejną zakładkę zawczasu, gdy ktoś najedzie na link albo go dotknie.
+- Pomiar z 31.12.2026 na telefonie przy wolnym 4G, przed → po: strona główna 994 KB → 524 KB, całość 5,5 s → 3,1 s. Zdjęcie pod nagłówkiem podstrony 1,8–2,8 s → 0,75–1,0 s. Lighthouse (telefon, lokalnie): 95–96 punktów dla strony głównej nr 30 i nr 31.
 - Pomiar w Chromium na artefakcie (serwer bez kompresji), przed → po: start strony głównej na komputerze 3682 KB → 1166 KB, zdjęcia 2943 KB → 423 KB. Na telefonie LCP 7,0 s → 0,9 s, wczytanie całej strony 19,1 s → 5,1 s. Zostają JavaScript (459 KB) i czcionki (212 KB).
 
 Sprawdzono w Chromium: wszystkie 30 stron w sześciu szerokościach ekranu (320–1920 px), zakładki (menu mieści się w jednym wierszu od 1181 px), przełącznik języka, zdjęcia, linki, pas kontaktu, strona Kontakt i walidację telefonu w formularzu. Formularz nie był wysyłany na prawdziwy serwer.

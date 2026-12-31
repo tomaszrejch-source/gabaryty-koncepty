@@ -26,7 +26,7 @@ export function PhStrony({
 }) {
   return (
     <section className="ph">
-      <Obraz className="ph-tlo" plik={plik} alt={alt} sizes="100vw" priorytet />
+      <Obraz className="ph-tlo" plik={plik} alt={alt} sizes="(max-width: 760px) 60vw, 100vw" priorytet />
       <div className="ph-in wrap">
         {okruch && (
           <nav aria-label={t.wspolne.okruch}>
@@ -67,7 +67,7 @@ export function Kafle({ t }: { t: Tresc }) {
       {USLUGI[jezyk].map((u) => (
         <a className="kafel" key={u.klucz} href={PLIKI[u.klucz][jezyk]}>
           <div className="foto">
-            <Obraz plik={u.kafelFoto} alt={u.kafelAlt} sizes="(max-width: 760px) 100vw, 25vw" />
+            <Obraz plik={u.kafelFoto} alt={u.kafelAlt} sizes="(max-width: 760px) 50vw, 25vw" />
             <h3>{u.nazwa}</h3>
           </div>
           <p>{u.kafel}</p>
