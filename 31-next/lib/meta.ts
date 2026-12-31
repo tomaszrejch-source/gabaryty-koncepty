@@ -25,6 +25,8 @@ function opisStrony(t: Tresc, klucz: Klucz): { title: string; description: strin
       return pod(t.jakStrona.tytul, t.jakStrona.lead);
     case 'pytania':
       return pod(t.pytaniaStrona.tytul, t.pytaniaStrona.lead);
+    case 'wycena':
+      return pod(t.wycenaStrona.tytul, `${t.wycenaStrona.lead} ${t.wycena.drobne}`);
     case 'kontakt':
       return pod(t.zakladki.kontakt, t.kontaktStrona.lead);
     default:

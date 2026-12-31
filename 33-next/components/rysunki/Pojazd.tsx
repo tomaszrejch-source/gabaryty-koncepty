@@ -1,6 +1,6 @@
 // Wspólne części rysunków: ciągnik, koła, niskie podwozie i koparka (własna grafika, ta sama co na stronie 30).
 // Skala: 20 jednostek = 1 m. Przód pojazdu jest zawsze z lewej strony, naczepa za kabiną.
-// Kolory są w styles/rysunki.css: ciągnik ciemny (p-), naczepa żółta (n-), ładunek (l-).
+// Kolory są w styles/rysunki.css: ciągnik ciemny (p-), naczepa czerwona (n-), ładunek (l-).
 
 export const ZIEMIA = 92; // linia jezdni
 

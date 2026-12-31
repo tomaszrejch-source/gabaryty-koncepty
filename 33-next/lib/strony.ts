@@ -1,9 +1,9 @@
 // Mapa stron. Każdy klucz to jedna strona HTML; PLIKI podaje nazwę pliku w wersji PL i EN.
-// Pięć zakładek głównych jak w menu: Firma, Flota, Usługi, Galeria i Kontakt. Wszystkie pliki leżą w jednym folderze.
+// Sześć zakładek głównych jak w menu: Firma, Flota, Usługi, Galeria, Wycena i Kontakt. Wszystkie pliki leżą w jednym folderze.
 
 export type Jezyk = 'pl' | 'en';
 
-export const ZAKLADKI = ['firma', 'flota', 'uslugi', 'galeria', 'kontakt'] as const;
+export const ZAKLADKI = ['firma', 'flota', 'uslugi', 'galeria', 'wycena', 'kontakt'] as const;
 export type Zakladka = (typeof ZAKLADKI)[number];
 
 export const KLUCZE_USLUG = ['budowlane', 'rolnicze', 'zbiorniki', 'wiatraki', 'jachty', 'domy', 'fabryki', 'lesne'] as const;
@@ -36,6 +36,7 @@ export const PLIKI: Record<Klucz, Record<Jezyk, string>> = {
   lesne: { pl: 'maszyny-lesne.html', en: 'forestry-machinery.html' },
   zezwolenia: { pl: 'zezwolenia-i-pilotaz.html', en: 'permits-and-escort.html' },
   galeria: { pl: 'galeria.html', en: 'gallery.html' },
+  wycena: { pl: 'wycena.html', en: 'quote.html' },
   kontakt: { pl: 'kontakt.html', en: 'contact.html' },
 };
 

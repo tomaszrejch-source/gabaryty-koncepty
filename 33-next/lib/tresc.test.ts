@@ -27,15 +27,15 @@ test('PL i EN mają te same pola i tyle samo pozycji na listach', () => {
   USLUGI_PL.forEach((u, i) => assert.deepEqual(ksztalt(USLUGI_EN[i]), ksztalt(u), u.klucz));
 });
 
-test('mapa stron: 17 stron w każdym języku, nazwy plików się nie powtarzają', () => {
+test('mapa stron: 18 stron w każdym języku, nazwy plików się nie powtarzają', () => {
   const klucze = Object.keys(PLIKI) as Klucz[];
-  assert.equal(klucze.length, 17);
+  assert.equal(klucze.length, 18);
   const wszystkie = klucze.flatMap((k) => [PLIKI[k].pl, PLIKI[k].en]);
-  assert.equal(new Set(wszystkie).size, 34);
+  assert.equal(new Set(wszystkie).size, 36);
   assert.ok(wszystkie.every((n) => /^[a-z-]+\.html$/.test(n)), wszystkie.join());
 });
 
-test('każda strona należy do jednej z pięciu zakładek', () => {
+test('każda strona należy do jednej z sześciu zakładek', () => {
   assert.equal(zakladkaDla('home'), null);
   for (const z of ZAKLADKI) assert.equal(zakladkaDla(z), z);
   for (const k of KLUCZE_USLUG) assert.equal(zakladkaDla(k), 'uslugi');
@@ -141,4 +141,15 @@ test('opisy stron dla wyszukiwarki: całe zdania, od 40 do 200 znaków, tytuły 
       tytuly.add(String(m.title));
     }
   }
+});
+
+test('wycena: trzy kroki po wysłaniu, te same w obu językach, i zakładka w menu przed Kontaktem', () => {
+  for (const t of [PL, EN]) {
+    assert.equal(t.wycena.dalej.length, 3);
+    assert.ok(t.wycena.oddzwonimy.includes('{tel}'));
+    assert.ok(t.wycena.drobne.length > 20 && t.wycena.wyslij.length > 3 && t.wycenaStrona.lead.length > 20);
+    assert.deepEqual(Object.keys(t.zakladki), [...ZAKLADKI]);
+  }
+  assert.deepEqual(ZAKLADKI.slice(-2), ['wycena', 'kontakt']);
+  assert.deepEqual([PLIKI.wycena.pl, PLIKI.wycena.en], ['wycena.html', 'quote.html']);
 });

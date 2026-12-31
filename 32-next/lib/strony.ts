@@ -1,11 +1,11 @@
 // Mapa stron. Każdy klucz to jedna strona HTML; PLIKI podaje nazwę pliku w wersji PL i EN.
-// Cztery zakładki główne mają podzakładki (osobne strony), piąta to Kontakt. Wszystkie pliki leżą w jednym folderze.
+// Cztery zakładki główne mają podzakładki (osobne strony), piąta to Wycena, szósta Kontakt. Wszystkie pliki leżą w jednym folderze.
 
 export type Jezyk = 'pl' | 'en';
 
 export const SEKCJE = ['transport', 'ladunki', 'serwis', 'firma'] as const;
 export type Sekcja = (typeof SEKCJE)[number];
-export const ZAKLADKI = [...SEKCJE, 'kontakt'] as const;
+export const ZAKLADKI = [...SEKCJE, 'wycena', 'kontakt'] as const;
 export type Zakladka = (typeof ZAKLADKI)[number];
 
 export const KLUCZE_NACZEP = ['standardowe', 'niskopodwozia', 'vario', 'tiefbetty', 'kesselbrucke'] as const;
@@ -57,6 +57,7 @@ export const PLIKI: Record<Klucz, Record<Jezyk, string>> = {
   firma: { pl: 'firma.html', en: 'company.html' },
   jak: { pl: 'jak-pracujemy.html', en: 'how-we-work.html' },
   pytania: { pl: 'pytania.html', en: 'faq.html' },
+  wycena: { pl: 'wycena.html', en: 'quote.html' },
   kontakt: { pl: 'kontakt.html', en: 'contact.html' },
 };
 
@@ -67,6 +68,6 @@ export function jestSekcja(k: string): k is Sekcja {
 // Zakładka główna, do której należy strona. Strona startowa nie należy do żadnej.
 export function sekcjaDla(k: Klucz): Zakladka | null {
   if (k === 'home') return null;
-  if (k === 'kontakt' || jestSekcja(k)) return k;
+  if (k === 'kontakt' || k === 'wycena' || jestSekcja(k)) return k;
   return SEKCJE.find((s) => (PODSTRONY[s] as readonly string[]).includes(k)) ?? null;
 }

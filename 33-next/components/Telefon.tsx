@@ -48,11 +48,15 @@ export function useTelefon(en: boolean) {
 }
 export type Telefon = ReturnType<typeof useTelefon>;
 
-export function PoleTelefonu({ tel, etykieta, podp }: { tel: Telefon; etykieta: string; podp: string }) {
+// dopisek: krótkie słowo przy etykiecie, np. „wymagany” w formularzu wyceny, gdzie reszta pól jest dobrowolna.
+export function PoleTelefonu({ tel, etykieta, podp, dopisek }: { tel: Telefon; etykieta: string; podp: string; dopisek?: string }) {
   const id = useId();
   return (
     <div className="pole">
-      <label htmlFor={id}>{etykieta}</label>
+      <label htmlFor={id}>
+        {etykieta}
+        {dopisek && <i> {dopisek}</i>}
+      </label>
       <div className="pole-numer">
         <input
           id={id}

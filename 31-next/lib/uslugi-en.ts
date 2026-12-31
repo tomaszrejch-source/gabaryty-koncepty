@@ -9,12 +9,10 @@ export const USLUGI_EN: Usluga[] = [
     opis: 'Excavators, loaders, bulldozers, rollers, cranes and crushers.',
     lead: 'Between sites, from a dealer or straight from a seller abroad. The machine drives onto a low trailer and goes to your site.',
     zdjecia: [
-      { plik: '81', alt: 'Yellow tracked excavator on a low trailer' },
       { plik: '60', alt: 'Red truck carrying an excavator with a long arm' },
-      { plik: '91', alt: 'Yellow articulated dump truck on a red trailer' },
-      { plik: '25', alt: 'Huge mining truck on a multi-axle trailer' },
-      { plik: '57', alt: 'Folded crane on a low trailer' },
-      { plik: '5', alt: 'Two mining trucks moving one behind the other' },
+      { plik: '87', alt: 'Yellow backhoe loader on a yellow trailer with ramps' },
+      { plik: '30', alt: 'Crane lattice sections on a yellow trailer, seen from behind' },
+      { plik: '72', alt: 'Blue aerial work platforms on a trailer behind a white and blue truck' },
     ],
     dane: [
       ['Trailer', 'low loader or tiefbett'],
@@ -49,12 +47,10 @@ export const USLUGI_EN: Usluga[] = [
     opis: 'Combines, forage harvesters, tractors, sprayers and seeders.',
     lead: 'From a dealer, a farm or abroad. Also at the height of the season, when every day counts.',
     zdjecia: [
-      { plik: '63', alt: 'Green combine on a low trailer with its header behind' },
+      { plik: '50', alt: 'Green tractor on a low trailer at sunset' },
       { plik: '69', alt: 'Yellow and blue combine behind a red truck' },
-      { plik: '59', alt: 'Two tractors on one trailer' },
-      { plik: '49', alt: 'Orange farm machine on a red trailer' },
-      { plik: '40', alt: 'Large green harvester on a low trailer' },
       { plik: '75', alt: 'Slurry tanker on a low trailer with ramps' },
+      { plik: '86', alt: 'Red farm machine on a trailer behind a black truck' },
     ],
     dane: [
       ['Trailer', 'low loader or tiefbett'],
@@ -89,12 +85,8 @@ export const USLUGI_EN: Usluga[] = [
     opis: 'Tanks, silos, tankers, columns and heat exchangers.',
     lead: 'Large, but often light and delicate. We carry them as close to the road as possible, so they fit under bridges.',
     zdjecia: [
-      { plik: '80', alt: 'Silver tank on a low trailer, seen from above' },
+      { plik: '35', alt: 'A huge steel tank on a low trailer at night, a worker in a hi-vis vest beside it' },
       { plik: '43', alt: 'Yellow escort van leading a set with a tank at sunset' },
-      { plik: '6', alt: 'Grey tank behind a white and navy truck on a wet street' },
-      { plik: '76', alt: 'White silo with a cone on a red trailer' },
-      { plik: '20', alt: 'Two white tanks and an escort van at the roadside' },
-      { plik: '8', alt: 'Two long tanks on two sets' },
     ],
     dane: [
       ['Trailer', 'Kesselbrücke or tiefbett'],
@@ -128,12 +120,8 @@ export const USLUGI_EN: Usluga[] = [
     opis: 'Blades, tower sections, nacelles and hubs.',
     lead: 'From the manufacturer or the port right to the assembly site. Blades are now tens of metres long, so we check every bend.',
     zdjecia: [
-      { plik: '23', alt: 'Wind turbine tower section on a narrow road between fields' },
-      { plik: '13', alt: 'Wind turbine blade on a red set in winter' },
-      { plik: '22', alt: 'White tower section on a multi-axle trailer' },
-      { plik: '14', alt: 'Long turbine blade passing between stone houses' },
-      { plik: '19', alt: 'Blade raised on a special frame next to a building' },
-      { plik: '28', alt: 'Column of sets with a nacelle and tower sections' },
+      { plik: '24', alt: 'Wind turbine part in a blue cover on a multi-axle trailer in autumn' },
+      { plik: '108', alt: 'Wind turbine blade root in an orange frame on a trailer' },
     ],
     dane: [
       ['Trailer', 'extending, with a frame'],
@@ -161,10 +149,8 @@ export const USLUGI_EN: Usluga[] = [
     opis: 'Sailing and motor yachts, catamarans, workboats.',
     lead: 'From the shipyard, from the harbour or to winter storage. A yacht is tall, wide and sensitive to every knock, so we drive it with care.',
     zdjecia: [
-      { plik: '67', alt: 'White and navy motor yacht on a red trailer' },
-      { plik: '71', alt: 'Sailing yacht on a blue trailer in a harbour' },
-      { plik: '94', alt: 'Workboat behind a red truck' },
-      { plik: '33', alt: 'Boat on a long set on a motorway, seen from above' },
+      { plik: '66', alt: 'Wooden motor yacht on a low trailer' },
+      { plik: '107', alt: 'Boat under white film on a trailer behind a white truck' },
     ],
     dane: [
       ['Trailer', 'low loader or tiefbett'],
@@ -193,7 +179,6 @@ export const USLUGI_EN: Usluga[] = [
     lead: 'From the manufacturer straight to your plot. With a permit, an escort and a plan for the drive up to the gate.',
     zdjecia: [
       { plik: '42', alt: 'White house on a low trailer turning at a roundabout at sunset' },
-      { plik: '26', alt: 'Grey house behind a blue truck on a motorway, with an escort van alongside' },
     ],
     dane: [
       ['Trailer', 'tiefbett or low loader'],
@@ -221,10 +206,9 @@ export const USLUGI_EN: Usluga[] = [
     opis: 'Production lines, presses, machine tools and transformers.',
     lead: 'Moving a plant means dozens of loads of different sizes. We plan it as a whole, to keep the downtime as short as possible.',
     zdjecia: [
-      { plik: '89', alt: 'Blue industrial machine with a huge wheel on a long trailer' },
-      { plik: '15', alt: 'Transformer on a multi-axle trailer' },
-      { plik: '90', alt: 'Long steel beam on a red trailer' },
-      { plik: '10', alt: 'Huge wooden crate behind a white truck' },
+      { plik: '34', alt: 'Grey industrial unit on a red trailer behind a white truck' },
+      { plik: '27', alt: 'Black steel machine on a low trailer behind a white truck' },
+      { plik: '38', alt: 'Steel girder on a red trailer, seen from behind' },
     ],
     dane: [
       ['Trailer', 'chosen for each machine'],
@@ -257,7 +241,9 @@ export const USLUGI_EN: Usluga[] = [
     h1: 'Forestry machinery transport',
     opis: 'Harvesters, forwarders, skidders and chippers.',
     lead: 'We collect them straight from the forest, from a workshop or from Scandinavia. First we check that the set can get there.',
-    zdjecia: [{ plik: '37', alt: 'Green tracked tractor on a trailer behind a grey truck in the evening' }],
+    zdjecia: [
+      { plik: '73', alt: 'Green harvester on a blue trailer with a forest behind' },
+    ],
     dane: [
       ['Trailer', 'low loader or tiefbett'],
       ['Loading', 'up the ramps'],

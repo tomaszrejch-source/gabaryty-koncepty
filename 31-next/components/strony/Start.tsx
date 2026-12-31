@@ -30,8 +30,8 @@ export function Start({ t }: { t: Tresc }) {
           </h1>
           <p className="start-lead">{h.lead}</p>
           <div className="przyciski">
-            <a className="p p--zolty" href="#numer">
-              {t.zostawNumer}
+            <a className="p p--zolty" href={PLIKI.wycena[j]}>
+              {t.wycena.przycisk}
             </a>
             <a className="p p--szklo" href={PLIKI.naczepy[j]}>
               {h.naczepy}

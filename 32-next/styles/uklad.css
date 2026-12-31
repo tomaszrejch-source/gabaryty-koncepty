@@ -21,7 +21,7 @@
 }
 .ruszone .naglowek::before { opacity: 1; }
 .naglowek-znak { position: absolute; top: 0; left: 0; width: 1px; height: 10px; pointer-events: none; }
-.naglowek-in { display: flex; align-items: center; gap: 24px; height: 100%; }
+.naglowek-in { display: flex; align-items: center; gap: 18px; height: 100%; }
 
 .logo {
   display: inline-flex;
@@ -31,7 +31,7 @@
   font-weight: 700;
   font-size: 14.5px;
   line-height: 1.2;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -43,7 +43,7 @@
 .menu a {
   position: relative;
   display: block;
-  padding: 11px 12px;
+  padding: 11px 9px;
   border-radius: var(--r);
   font-weight: 700;
   font-size: 13.5px;
@@ -53,9 +53,9 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.menu a[aria-current]::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: currentColor; }
+.menu a[aria-current]::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 4px; height: 2px; background: currentColor; }
 
-.naglowek-prawa { display: flex; align-items: center; gap: 8px; }
+.naglowek-prawa { display: flex; align-items: center; gap: 6px; }
 .jezyk, .tel-pigulka {
   display: inline-flex;
   align-items: center;
@@ -71,14 +71,16 @@
   white-space: nowrap;
 }
 .jezyk .ikona, .tel-pigulka .ikona { width: 18px; height: 18px; }
-.naglowek-prawa > .p { min-height: 44px; padding: 8px 20px; font-size: 13.5px; }
+/* sześć zakładek, język, telefon i przycisk mają zostać w jednym wierszu */
+.naglowek-prawa > .p { min-height: 44px; padding: 8px 16px; font-size: 13.5px; white-space: nowrap; }
+.jezyk, .tel-pigulka { padding-inline: 10px; }
 .burger { display: none; }
 
-@media (min-width: 1100px) and (max-width: 1279px) {
+@media (min-width: 1100px) and (max-width: 1299px) {
   .tel-pigulka { width: 44px; padding: 0; justify-content: center; }
   .tel-pigulka span { display: none; }
   .logo-napis span { display: block; }
-  .naglowek-in { gap: 18px; }
+  .naglowek-in { gap: 14px; }
 }
 @media (max-width: 1099px) {
   .menu, .tel-pigulka, .naglowek-prawa > .p { display: none; }
@@ -174,9 +176,17 @@ html:has(.szuflada[open]) { overflow: hidden; }
 }
 .szuflada-dol .rzad .ikona { color: var(--kogut); }
 .szuflada-dol .p { width: 100%; margin-top: 12px; }
-@media (max-height: 620px) {
+/* niższe ekrany: sześć zakładek, telefon, e-mail i przycisk mają się zmieścić bez przewijania */
+@media (max-height: 720px) {
   .szuflada nav { margin: 8px 0 14px; }
-  .szuflada nav a { min-height: 52px; font-size: 24px; }
+  .szuflada nav a { min-height: 52px; font-size: 25px; }
+}
+@media (max-height: 620px) {
+  .szuflada nav { margin: 4px 0 10px; }
+  .szuflada nav a { min-height: 45px; padding-block: 4px; font-size: 22px; }
+  .szuflada-dol { gap: 0; }
+  .szuflada-dol .rzad { min-height: 42px; padding-block: 4px; font-size: 17px; }
+  .szuflada-dol .p { margin-top: 8px; }
 }
 
 /* stopka */

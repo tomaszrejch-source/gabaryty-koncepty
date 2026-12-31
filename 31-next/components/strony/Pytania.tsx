@@ -6,7 +6,7 @@ export function Pytania({ t }: { t: Tresc }) {
   const p = t.pytaniaStrona;
   return (
     <>
-      <Baner t={t} tytul={p.tytul} lead={p.lead} foto="23" punkt="40% 55%">
+      <Baner t={t} tytul={p.tytul} lead={p.lead} foto="27" punkt="50% 60%">
         <ul className="skoki">
           {p.grupy.map((g, i) => (
             <li key={g.nazwa}>

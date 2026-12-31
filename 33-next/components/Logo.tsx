@@ -1,4 +1,4 @@
-// Znak: trzy pasy jak pokład naczepy widziany z boku i żółty kogut pilota, obok nazwa firmy.
+// Znak: trzy pasy jak pokład naczepy widziany z boku i czerwony kogut pilota, obok nazwa firmy.
 export function Logo({ href, dokad }: { href: string; dokad: string }) {
   return (
     <a className="logo bez-tla" href={href}>

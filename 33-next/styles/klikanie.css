@@ -1,32 +1,37 @@
 /* Podświetlanie: każdy klikany element wyraźnie zmienia kolor po najechaniu myszką i po naciśnięciu.
-   --n-* to najechanie, --k-* naciśnięcie. Bez wpisu poniżej element robi się granatowy z białym napisem,
-   a po naciśnięciu żółty. Najechanie działa tylko z myszką, więc na telefonie kolor nie zostaje po dotknięciu. */
+   --n-* to najechanie, --k-* naciśnięcie. Bez wpisu poniżej element robi się grafitowy z białym napisem,
+   a po naciśnięciu czerwony. Najechanie działa tylko z myszką, więc na telefonie kolor nie zostaje po dotknięciu. */
 :root {
-  --n-tlo: var(--granat);
+  --n-tlo: var(--grafit);
   --n-tekst: var(--biel);
   --n-halo: 5px; /* o ile kolor wystaje poza napis */
-  --k-tlo: var(--zolty);
-  --k-tekst: var(--tekst);
-  --n-dotyk: rgba(255, 214, 10, 0.45);
+  --k-tlo: var(--czerwien);
+  --k-tekst: var(--biel);
+  --n-dotyk: rgba(210, 35, 42, 0.35);
 }
-/* na granatowym i ciemnym tle najechanie jest żółte, a naciśnięcie białe */
-:is(.jezyki, .tasma, .cta, .karty-pole, .blok--ciemny, .szuflada, .belki, .powiekszenie, .pokaz) :is(a, button), .odsylacz, .burger, .plyw-tel, .do-gory, .filtry [aria-pressed='true'] {
-  --n-tlo: var(--zolty);
-  --n-tekst: var(--tekst);
+/* na grafitowym i ciemnym tle najechanie jest czerwone, a naciśnięcie białe */
+:is(.jezyki, .tasma, .cta, .karty-pole, .blok--ciemny, .szuflada, .belki, .powiekszenie, .pokaz, .wycena-bok) :is(a, button), .odsylacz, .burger, .plyw-tel, .do-gory, .filtry [aria-pressed='true'] {
+  --n-tlo: var(--czerwien);
+  --n-tekst: var(--biel);
   --k-tlo: var(--biel);
   --k-tekst: var(--tekst);
 }
-/* żółte przyciski robią się granatowe; w białej karcie na granatowym pasie też */
-.p--pelny, .plyw-numer, :is(.cta, .karty-pole) .p--pelny { --n-tlo: var(--granat-2); --n-tekst: var(--biel); --k-tlo: var(--tekst); --k-tekst: var(--zolty); }
-:is(.cta, .karty-pole) :is(.cta-form, .karta-formularza) :is(a, button):not(.p--pelny) { --n-tlo: var(--granat); --n-tekst: var(--biel); --k-tlo: var(--zolty); --k-tekst: var(--tekst); }
-.uslugi-pasek a { --n-tlo: var(--zolty); --n-tekst: var(--tekst); --k-tlo: var(--zolty-2); }
+/* czerwone przyciski robią się prawie czarne; w białej karcie na grafitowym pasie też */
+.p--pelny, .plyw-numer, :is(.cta, .karty-pole) .p--pelny { --n-tlo: var(--grafit-2); --n-tekst: var(--biel); --k-tlo: var(--stal); --k-tekst: var(--biel); }
+/* czerwony przycisk na zdjęciu, w menu na telefonie i w ciemnym polu: po najechaniu biały */
+:is(.pokaz, .szuflada, .wycena-bok) .p--pelny { --n-tlo: var(--biel); --n-tekst: var(--tekst); --k-tlo: var(--stal); --k-tekst: var(--biel); }
+:is(.cta, .karty-pole) :is(.cta-form, .karta-formularza) :is(a, button):not(.p--pelny) { --n-tlo: var(--grafit); --n-tekst: var(--biel); --k-tlo: var(--czerwien); --k-tekst: var(--biel); }
+/* rząd rysunków: kafel robi się grafitowy, żeby czerwona naczepa została na nim widoczna */
+.uslugi-pasek a { --n-tlo: var(--grafit); --n-tekst: var(--biel); --k-tlo: var(--czerwien-2); --k-tekst: var(--biel); }
 /* kolorowa zakładka po najechaniu ciemnieje jak pole pod nią */
-.karta-guzik { --n-tlo: #15181d; --n-tekst: var(--biel); --k-tlo: #000; --k-tekst: var(--zolty); }
+.karta-guzik { --n-tlo: #000; --n-tekst: var(--biel); --k-tlo: var(--biel); --k-tekst: var(--tekst); }
+/* jasna zakładka po naciśnięciu robi się czerwona */
+.karta-guzik--pytania { --k-tlo: var(--czerwien); --k-tekst: var(--biel); }
 
 /* elementy z własnym tłem albo ramką: bez rozlewania koloru na boki */
 .p, .menu a, .jezyki a, .burger, .szuflada-gora button, .szuflada nav a, .szuflada-dol .rzad, .plywajace a, .do-gory, .okno-zamknij,
 .podzakladki a, .uslugi-pasek a, .tasma-stop, .pokaz-strzalka, .kropki button, .karta-guzik, .belka, .odsylacz, .filtry button, .powiekszenie button { --n-halo: 0px; }
-.okruchy a, .zrodlo a, .blad a, .stopka a { --n-halo: 4px; }
+.okruchy a, .zrodlo a, .blad a, .stopka a, .cta-wycena a, .szybki-wycena a { --n-halo: 4px; }
 
 a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
 :root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, outline-color 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
@@ -50,27 +55,27 @@ a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
     box-shadow: 0 0 0 var(--n-halo) var(--n-tlo);
     opacity: 1;
   }
-  .logo:hover { color: var(--tekst); }
-  .szuflada .logo:hover { color: var(--zolty); }
-  .ladunek:hover .ladunek-foto, .galeria button:hover { outline: 4px solid var(--zolty); }
-  :is(.ladunki--jasne, .blok:not(.blok--ciemny)) .ladunek:hover .ladunek-foto { outline-color: var(--granat); }
+  .logo:hover { color: var(--czerwien); }
+  .szuflada .logo:hover { color: var(--czerwien-jasna); }
+  .ladunek:hover .ladunek-foto, .galeria button:hover { outline: 4px solid var(--czerwien); }
+  :is(.ladunki--jasne, .blok:not(.blok--ciemny)) .ladunek:hover .ladunek-foto { outline-color: var(--grafit); }
   .ladunek:hover img, .galeria button:hover img { transform: scale(1.05); }
-  .ladunek:hover .kolko { background: var(--biel); padding-left: 28px; }
-  :is(.ladunki--jasne, .blok:not(.blok--ciemny)) .ladunek:hover .kolko { background: var(--granat); color: var(--biel); }
-  .pole input:hover:not(:focus, [aria-invalid]) { border-color: var(--granat); }
-  /* w podświetlonym kaflu usług oba wiersze nazwy są ciemne */
+  .ladunek:hover .kolko { background: var(--biel); color: var(--tekst); padding-left: 28px; }
+  :is(.ladunki--jasne, .blok:not(.blok--ciemny)) .ladunek:hover .kolko { background: var(--grafit); color: var(--biel); }
+  .pole :is(input, textarea):hover:not(:focus, [aria-invalid]) { border-color: var(--grafit); }
+  /* w podświetlonym kaflu usług oba wiersze nazwy są białe */
   .uslugi-pasek a:hover b { color: inherit; }
   .kropki button:hover span { background: var(--tekst); border-color: var(--tekst); }
 }
 /* ikony i kropki w podświetlonym albo naciśniętym elemencie biorą kolor napisu */
-:is(.szuflada nav a, .szuflada-dol .rzad, .tasma-stop, .odsylacz, .cta-tel, .szybki-tel a):is(:hover, :active) .ikona { color: inherit; }
+:is(.szuflada nav a, .szuflada-dol .rzad, .tasma-stop, .odsylacz, .cta-tel, .szybki-tel a, .p):is(:hover, :active) .ikona { color: inherit; }
 .uslugi-pasek a:active b { color: inherit; }
 
 /* logo, karty ładunków i zdjęcia w galerii podświetlają się ramką, a plakietka kolorem */
-.logo:active { color: var(--zolty-2); transform: scale(0.97); }
+.logo:active { color: var(--czerwien-2); transform: scale(0.97); }
 .kolko { transition: background-color 0.15s, color 0.15s, padding 0.2s; }
 .ladunek img, .galeria img { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.ladunek:active .ladunek-foto, .galeria button:active { outline: 5px solid var(--zolty-2); }
+.ladunek:active .ladunek-foto, .galeria button:active { outline: 5px solid var(--czerwien-2); }
 .ladunek:active { transform: scale(0.985); }
-.ladunek:active .kolko { background: var(--tekst); color: var(--zolty); }
+.ladunek:active .kolko { background: var(--tekst); color: var(--biel); }
 .galeria button:active { transform: scale(0.97); }

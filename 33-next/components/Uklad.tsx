@@ -1,4 +1,4 @@
-// Ramka każdej strony: szary pasek z językami, biały nagłówek z pięcioma zakładkami, pasek z faktami, rząd rysunków usług,
+// Ramka każdej strony: szary pasek z językami, biały nagłówek z sześcioma zakładkami, pasek z faktami, rząd rysunków usług,
 // treść, pas kontaktu, stopka, pływające przyciski, strzałka i okienko z polem na numer.
 import type { ReactNode } from 'react';
 import type { Tresc } from '../lib/tresc.ts';
@@ -143,7 +143,7 @@ export function Uklad({ t, klucz, start, children }: { t: Tresc; klucz: Klucz; s
         {children}
       </main>
 
-      {klucz !== 'kontakt' && <Cta t={t} temat={temat} />}
+      {klucz !== 'kontakt' && klucz !== 'wycena' && <Cta t={t} temat={temat} />}
 
       <footer className="stopka">
         <div className="w stopka-in">
@@ -176,6 +176,9 @@ export function Uklad({ t, klucz, start, children }: { t: Tresc; klucz: Klucz; s
               </li>
               <li>
                 <a href={PLIKI.galeria[j]}>{t.zakladki.galeria}</a>
+              </li>
+              <li>
+                <a href={PLIKI.wycena[j]}>{t.wycenaStrona.tytul}</a>
               </li>
               <li>
                 <a href={PLIKI.kontakt[j]}>{t.zakladki.kontakt}</a>

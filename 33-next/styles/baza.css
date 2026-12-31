@@ -1,11 +1,12 @@
-/* Podstawy: biel, granat i żółty jak kogut pilota. Nagłówki i menu wąskim Oswaldem, tekst Schibsted Grotesk. */
+/* Podstawy: biel, grafit i czerwień jak na tablicach za szerokim ładunkiem. Nagłówki i menu wąskim Oswaldem, tekst Schibsted Grotesk. */
 :root {
-  --granat: #1d3a8a;
-  --granat-2: #15296a;
-  --niebieski: #3d5fc4;
-  --zolty: #ffd60a;
-  --zolty-2: #e6bd00;
-  --czerwony: #c62828;
+  --grafit: #1b1e23; /* belki, paski i pas kontaktu */
+  --grafit-2: #0d0f12;
+  --stal: #4a515b;
+  --czerwien: #d2232a; /* przyciski, etykiety i znaczniki; napis na niej jest biały */
+  --czerwien-2: #a3171e;
+  --czerwien-jasna: #ff7a70; /* czerwień na ciemnym tle: ikony i zaznaczenia */
+  --bordo: #7d1218;
   --ciemny: #23272e;
   --ciemny-2: #30353e;
   --tekst: #1d2127;
@@ -53,14 +54,14 @@ p { text-wrap: pretty; }
 img, svg { display: block; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 table { border-collapse: collapse; width: 100%; }
-::selection { background: var(--zolty); color: var(--tekst); }
+::selection { background: var(--czerwien); color: var(--biel); }
 
 .w { width: min(100% - 2 * var(--brzeg), 1200px); margin-inline: auto; }
 .ikona { width: 1.3em; height: 1.3em; flex: none; stroke-width: 2; }
 
-/* przyciski: prostokąt bez zaokrągleń, żółty to ten najważniejszy */
+/* przyciski: prostokąt bez zaokrągleń, czerwony to ten najważniejszy */
 .p {
   display: inline-flex;
   align-items: center;
@@ -68,9 +69,9 @@ table { border-collapse: collapse; width: 100%; }
   gap: 10px;
   min-height: 50px;
   padding: 8px 26px;
-  border: 2px solid var(--granat);
+  border: 2px solid var(--grafit);
   background: transparent;
-  color: var(--granat);
+  color: var(--grafit);
   font-family: var(--nag);
   font-weight: 500;
   font-size: 18px;
@@ -81,7 +82,7 @@ table { border-collapse: collapse; width: 100%; }
   text-decoration: none;
   cursor: pointer;
 }
-.p--pelny { border-color: var(--zolty); background: var(--zolty); color: var(--tekst); }
+.p--pelny { border-color: var(--czerwien); background: var(--czerwien); color: var(--biel); }
 .p .ikona { width: 19px; height: 19px; stroke-width: 2.2; }
 :is(.cta, .karty-pole, .blok--ciemny) .p--kontur { border-color: var(--biel); color: var(--biel); }
 
@@ -99,14 +100,14 @@ table { border-collapse: collapse; width: 100%; }
   top: -80px;
   z-index: 100;
   padding: 12px 20px;
-  background: var(--zolty);
-  color: var(--tekst);
+  background: var(--czerwien);
+  color: var(--biel);
   font-weight: 700;
 }
 .pomin:focus { top: 12px; }
 
-:focus-visible { outline: 3px solid var(--granat); outline-offset: 3px; }
-:is(.cta, .karty-pole, .blok--ciemny, .tasma, .pokaz, .jezyki, .powiekszenie, .belki, .szuflada) :focus-visible { outline-color: var(--zolty); }
+:focus-visible { outline: 3px solid var(--grafit); outline-offset: 3px; }
+:is(.cta, .karty-pole, .blok--ciemny, .tasma, .pokaz, .jezyki, .powiekszenie, .belki, .szuflada, .wycena-bok) :focus-visible { outline-color: var(--biel); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

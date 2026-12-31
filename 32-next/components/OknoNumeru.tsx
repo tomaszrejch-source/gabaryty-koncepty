@@ -48,18 +48,36 @@ export function OknoNumeru({ zamknij, children }: { zamknij: string; children: R
     });
     document.querySelectorAll('.cta-form, .karta-formularza, main .p--pelny').forEach((x) => obserwator.observe(x));
     // Na telefonie pływające przyciski i strzałka chowają się, gdy widać sporą część karty z polem na numer.
+    const duze = new Set<Element>();
     const karty = new IntersectionObserver(
       (zmiany) => {
-        for (const x of zmiany) document.documentElement.classList.toggle('pole-widac', x.intersectionRatio >= 0.4);
+        for (const x of zmiany) {
+          if (x.intersectionRatio >= 0.4) duze.add(x.target);
+          else duze.delete(x.target);
+        }
+        document.documentElement.classList.toggle('pole-widac', duze.size > 0);
       },
       { threshold: [0.4] },
     );
-    document.querySelectorAll('.cta-form, .karta-formularza').forEach((x) => karty.observe(x));
+    document.querySelectorAll('.cta-form, .karta-formularza:not(.wycena-karta)').forEach((x) => karty.observe(x));
+    // Karta wyceny jest wyższa niż ekran telefonu, więc liczy się to, czy zajmuje środek ekranu.
+    const srodek = new IntersectionObserver(
+      (zmiany) => {
+        for (const x of zmiany) {
+          if (x.isIntersecting) duze.add(x.target);
+          else duze.delete(x.target);
+        }
+        document.documentElement.classList.toggle('pole-widac', duze.size > 0);
+      },
+      { rootMargin: '-30% 0px -30% 0px' },
+    );
+    document.querySelectorAll('.wycena-karta').forEach((x) => srodek.observe(x));
 
     return () => {
       document.removeEventListener('click', klik);
       obserwator.disconnect();
       karty.disconnect();
+      srodek.disconnect();
     };
   }, []);
 

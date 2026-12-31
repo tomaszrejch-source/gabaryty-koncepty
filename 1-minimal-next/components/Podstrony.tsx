@@ -142,8 +142,8 @@ export function Pytania({ t }: { t: Tresc }) {
   );
 }
 
-// Zdjęcia z taśmy na dole strony: te same, co na podstronach koncepcji.
-const WYCENA_ZDJECIA = ['59', '25', '80', '44', '23'];
+// Zdjęcia z taśmy na dole strony: te same, co na podstronach tej strony.
+const WYCENA_ZDJECIA = ['59', '111', '80', '16', '89'];
 
 // Wycena: ciemny nagłówek z rysunkiem, trzy kroki, formularz w karcie i taśma zdjęć.
 export function Wycena({ t }: { t: Tresc }) {

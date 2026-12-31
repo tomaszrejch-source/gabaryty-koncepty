@@ -4,7 +4,7 @@
 export type Jezyk = 'pl' | 'en';
 
 // Zakładki w nagłówku i w menu na telefonie, w tej kolejności. Obok jest żółty przycisk „Zostaw numer”.
-export const ZAKLADKI = ['przewozimy', 'naczepy', 'zezwolenia', 'jak', 'pytania', 'kontakt'] as const;
+export const ZAKLADKI = ['przewozimy', 'naczepy', 'zezwolenia', 'jak', 'pytania', 'wycena', 'kontakt'] as const;
 export type Zakladka = (typeof ZAKLADKI)[number];
 
 export const KLUCZE_USLUG = [
@@ -36,6 +36,7 @@ export const PLIKI: Record<Klucz, Record<Jezyk, string>> = {
   zezwolenia: { pl: 'zezwolenia.html', en: 'permits.html' },
   jak: { pl: 'jak-pracujemy.html', en: 'how-we-work.html' },
   pytania: { pl: 'pytania.html', en: 'faq.html' },
+  wycena: { pl: 'wycena.html', en: 'quote.html' },
   kontakt: { pl: 'kontakt.html', en: 'contact.html' },
 };
 

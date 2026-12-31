@@ -85,7 +85,7 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
 
       <main id="tresc">{children}</main>
 
-      {klucz !== 'kontakt' && <Cta t={t} temat={temat} />}
+      {klucz !== 'kontakt' && klucz !== 'wycena' && <Cta t={t} temat={temat} />}
 
       <footer className="stopka">
         <div className="w stopka-in">

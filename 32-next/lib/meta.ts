@@ -19,6 +19,7 @@ function opisStrony(t: Tresc, klucz: Klucz): { title: string; description: strin
   const pod = (tytul: string, ...opis: string[]) => ({ title: `${tytul} | ${t.nazwa}`, description: zdania(...opis) });
   if (klucz === 'home') return { title: t.meta.tytul, description: t.meta.opis };
   if (klucz === 'kontakt') return pod(t.zakladki.kontakt, t.kontaktStrona.tytul + '.', t.kontaktStrona.lead);
+  if (klucz === 'wycena') return pod(t.wycenaStrona.tytul, t.wycenaStrona.haslo, t.wycena.drobne);
   if (klucz === 'jak') return pod(t.jakStrona.tytul, t.jakStrona.lead, t.jakStrona.kroki[0].opis);
   if (klucz === 'pytania') return pod(t.pytaniaStrona.tytul, t.pytaniaStrona.lead, t.pytaniaStrona.grupy[0].lista[0].o);
   if (jestSekcja(klucz)) {

@@ -37,6 +37,8 @@ function opisStrony(t: Tresc, klucz: Klucz): { title: string; description: strin
       return pod(t.zakladki.uslugi, `${t.uslugiStrona.tytul.join(' ')}`, t.uslugiStrona.lead);
     case 'zezwolenia':
       return pod(t.zezwoleniaStrona.nazwa, ...t.zezwoleniaStrona.akapity);
+    case 'wycena':
+      return pod(t.wycena.nazwa, `${t.wycenaStrona.tytul.join(' ')}`, t.wycenaStrona.lead, t.wycena.drobne);
     case 'kontakt':
       return pod(t.zakladki.kontakt, t.kontaktStrona.tytul + '.', t.kontaktStrona.lead);
     default:

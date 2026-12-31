@@ -8,6 +8,7 @@ import { jestSekcja, KLUCZE_NACZEP, KLUCZE_SERWISU, KLUCZE_USLUG, PLIKI } from '
 function komponentDla(klucz) {
   if (klucz === 'home') return ['Start', ''];
   if (klucz === 'kontakt') return ['Kontakt', ''];
+  if (klucz === 'wycena') return ['Wycena', ''];
   if (klucz === 'jak') return ['JakPracujemy', ''];
   if (klucz === 'pytania') return ['Pytania', ''];
   if (jestSekcja(klucz)) return ['Przeglad', ` sekcja="${klucz}"`];

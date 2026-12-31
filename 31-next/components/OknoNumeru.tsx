@@ -47,10 +47,19 @@ export function OknoNumeru({ zamknij, children }: { zamknij: string; children: R
       document.documentElement.classList.toggle('numer-widac', naEkranie.size > 0);
     });
     document.querySelectorAll('.pas-in, .konf-koniec, .cta-form, .karta-formularza, .skrot > .p--zolty, .zacheta .p').forEach((x) => obserwator.observe(x));
+    // Karta wyceny jest wyższa niż ekran telefonu. Gdy zajmuje środek ekranu, chowają się też telefon i strzałka do góry.
+    const srodek = new IntersectionObserver(
+      (zmiany) => {
+        for (const x of zmiany) document.documentElement.classList.toggle('pole-widac', x.isIntersecting);
+      },
+      { rootMargin: '-30% 0px -30% 0px' },
+    );
+    document.querySelectorAll('.wycena-karta').forEach((x) => srodek.observe(x));
 
     return () => {
       document.removeEventListener('click', klik);
       obserwator.disconnect();
+      srodek.disconnect();
     };
   }, []);
 

@@ -1,31 +1,31 @@
-/* Rysunki pojazdów na białym tle: granatowy ciągnik (p-), żółta naczepa (n-), ładunek w szarościach (l-). */
+/* Rysunki pojazdów na białym tle: grafitowy ciągnik (p-), czerwona naczepa (n-), ładunek w szarościach (l-). */
 .rysunek { display: block; width: 100%; height: auto; overflow: visible; }
 .rysunek .ziemia { fill: none; stroke: #C3C9D2; stroke-width: 1.6; stroke-linecap: round; }
 
-.p-kabina { fill: #1D3A8A; }
-.p-rama, .p-zderzak, .p-lusterko, .p-opona { fill: #1B1F26; }
-.p-szyba, .l-szyba { fill: #CFE0EE; }
+.p-kabina { fill: #2E333B; }
+.p-rama, .p-zderzak, .p-lusterko, .p-opona { fill: #14171B; }
+.p-szyba, .l-szyba { fill: #D6DEE6; }
 .p-zbiornik, .p-piasta { fill: #7B8592; }
 .p-felga { fill: #D5DAE1; }
 .p-swiatlo { fill: #FFE9A6; }
 .p-kogut { fill: #FF9D0A; }
 .p-kreska { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1; }
-.p-blotnik { fill: none; stroke: #1B1F26; stroke-width: 2.2; }
+.p-blotnik { fill: none; stroke: #14171B; stroke-width: 2.2; }
 
-.n-rama, .n-najazd, .n-plandeka { fill: #F5C400; }
-.n-falda { fill: none; stroke: rgba(80, 58, 0, .22); stroke-width: 1.4; }
-.n-napinacz { fill: none; stroke: #FFF6CC; stroke-width: 1.5; }
-.n-napis { fill: #1D2127; font-family: var(--nag); font-weight: 600; font-size: 21px; letter-spacing: .06em; }
-.n-wnetrze { fill: #FBF3D0; }
-.n-slupek { fill: none; stroke: #C79F00; stroke-width: 2.6; }
+.n-rama, .n-najazd, .n-plandeka { fill: #D2232A; }
+.n-falda { fill: none; stroke: rgba(70, 0, 0, .3); stroke-width: 1.4; }
+.n-napinacz { fill: none; stroke: #F7BDB9; stroke-width: 1.5; }
+.n-napis { fill: #FFFFFF; font-family: var(--nag); font-weight: 600; font-size: 21px; letter-spacing: .06em; }
+.n-wnetrze { fill: #F8DEDC; }
+.n-slupek { fill: none; stroke: #9C1A20; stroke-width: 2.6; }
 .n-noga { fill: none; stroke: #2B313B; stroke-width: 2.4; }
 .n-oslona { fill: none; stroke: #A7AFBA; stroke-width: 2; }
-.n-wysuw { fill: none; stroke: #8A6C00; stroke-width: 1.8; }
-.n-swiatlo { fill: #D92B2B; }
+.n-wysuw { fill: none; stroke: #7D1218; stroke-width: 1.8; }
+.n-swiatlo { fill: #FFC83D; }
 
 .l-zolte { fill: #8893A1; }
 .l-kadlub { fill: #F4F6F8; stroke: #3C4553; stroke-width: 1; }
-.l-pas-kadluba { fill: #1D3A8A; }
+.l-pas-kadluba { fill: #2E333B; }
 .l-nadbudowka { fill: #5B6573; }
 .l-ciemne, .l-gasienica, .l-lyzka { fill: #3C4553; }
 .l-cien { fill: rgba(20, 28, 44, .2); }

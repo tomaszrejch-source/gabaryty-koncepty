@@ -13,6 +13,7 @@ const KOMPONENTY = {
   uslugi: 'Uslugi',
   zezwolenia: 'Zezwolenia',
   galeria: 'GaleriaStrona',
+  wycena: 'Wycena',
   kontakt: 'Kontakt',
 };
 

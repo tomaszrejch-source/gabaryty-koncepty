@@ -27,15 +27,15 @@ test('PL i EN mają te same pola i tyle samo pozycji na listach', () => {
   USLUGI_PL.forEach((u, i) => assert.deepEqual(ksztalt(USLUGI_EN[i]), ksztalt(u), u.klucz));
 });
 
-test('mapa stron: 16 stron w każdym języku, nazwy plików się nie powtarzają', () => {
+test('mapa stron: 17 stron w każdym języku, nazwy plików się nie powtarzają', () => {
   const klucze = Object.keys(PLIKI) as Klucz[];
-  assert.equal(klucze.length, 16);
+  assert.equal(klucze.length, 17);
   const wszystkie = klucze.flatMap((k) => [PLIKI[k].pl, PLIKI[k].en]);
-  assert.equal(new Set(wszystkie).size, 32);
+  assert.equal(new Set(wszystkie).size, 34);
   assert.ok(wszystkie.every((n) => /^[a-z-]+\.html$/.test(n)), wszystkie.join());
 });
 
-test('każda strona należy do jednej z pięciu zakładek, a pasek pod górą strony ma jej sąsiadów', () => {
+test('każda strona należy do jednej z sześciu zakładek, a pasek pod górą strony ma jej sąsiadów', () => {
   assert.equal(zakladkaDla('home'), null);
   for (const z of ZAKLADKI) assert.equal(zakladkaDla(z), z);
   for (const k of KLUCZE_USLUG) assert.equal(zakladkaDla(k), 'uslugi');
@@ -43,12 +43,12 @@ test('każda strona należy do jednej z pięciu zakładek, a pasek pod górą st
   assert.equal(zakladkaDla('pytania'), 'firma');
   for (const k of KLUCZE_FIRMY) assert.deepEqual(rodzenstwo(k), [...KLUCZE_FIRMY]);
   for (const k of ['uslugi', ...KLUCZE_USLUG] as const) assert.deepEqual(rodzenstwo(k), ['uslugi', ...KLUCZE_USLUG]);
-  for (const k of ['home', 'flota', 'zezwolenia', 'kontakt'] as const) assert.deepEqual(rodzenstwo(k), []);
+  for (const k of ['home', 'flota', 'zezwolenia', 'wycena', 'kontakt'] as const) assert.deepEqual(rodzenstwo(k), []);
 });
 
-test('nagłówki z niebieską częścią: dwie albo trzy niepuste części, w menu sześć pozycji', () => {
+test('nagłówki z niebieską częścią: dwie albo trzy niepuste części, w menu siedem pozycji', () => {
   for (const t of [PL, EN]) {
-    const dwie = [t.home.tytul, t.home.uslugi.tytul, t.home.wiecej.tytul, t.firmaStrona.tytul, t.firmaStrona.firma.tytul, t.firmaStrona.formalnosci.tytul, t.firmaStrona.kierunki.tytul, t.jakNaglowek.tytul, t.jakNaglowek.krokiTytul, t.pytaniaNaglowek.tytul, t.pytaniaNaglowek.sekcjaTytul, t.uslugiStrona.tytul, t.uslugiStrona.lista.tytul, t.uslugiStrona.wKazdym.tytul, t.ladunekStrona.fotoTytul, t.ladunekStrona.inneTytul, t.flotaStrona.tytul, t.flotaStrona.sekcjaTytul, t.zezwoleniaStrona.tytul, t.zezwoleniaStrona.sekcjaTytul, t.kontaktNaglowek.tytul];
+    const dwie = [t.home.tytul, t.home.uslugi.tytul, t.home.wiecej.tytul, t.firmaStrona.tytul, t.firmaStrona.firma.tytul, t.firmaStrona.formalnosci.tytul, t.firmaStrona.kierunki.tytul, t.jakNaglowek.tytul, t.jakNaglowek.krokiTytul, t.pytaniaNaglowek.tytul, t.pytaniaNaglowek.sekcjaTytul, t.uslugiStrona.tytul, t.uslugiStrona.lista.tytul, t.uslugiStrona.wKazdym.tytul, t.ladunekStrona.fotoTytul, t.ladunekStrona.inneTytul, t.flotaStrona.tytul, t.flotaStrona.sekcjaTytul, t.zezwoleniaStrona.tytul, t.zezwoleniaStrona.sekcjaTytul, t.wycenaStrona.tytul, t.kontaktNaglowek.tytul];
     for (const x of dwie) assert.ok(x.length === 2 && x.every((c) => c.trim().length > 1), x.join('|'));
     for (const x of [t.home.jak.tytul, t.firmaStrona.filary.tytul, t.ladunekStrona.jakTytul]) assert.ok(x.length === 3 && x.every((c) => c.trim().length > 1), x.join('|'));
     assert.deepEqual(Object.keys(t.zakladki), ['home', ...ZAKLADKI]);
@@ -74,7 +74,7 @@ test('flota: każda rodzina naczep i każdy zestaw jest w dokładnie jednej grup
 });
 
 test('każde zdjęcie użyte na stronie istnieje i jest to samo w obu językach', () => {
-  const zdjecia = (t: typeof PL) => [t.home.foto, t.cta.foto, t.firmaStrona.foto, t.firmaStrona.firma.foto, t.jakNaglowek.foto, t.pytaniaNaglowek.foto, t.uslugiStrona.foto, t.flotaStrona.foto, t.zezwoleniaStrona.foto, t.zezwoleniaStrona.foto2, ...t.home.wiecej.karty.map((k) => k.foto)];
+  const zdjecia = (t: typeof PL) => [t.home.foto, t.cta.foto, t.firmaStrona.foto, t.firmaStrona.firma.foto, t.jakNaglowek.foto, t.pytaniaNaglowek.foto, t.uslugiStrona.foto, t.flotaStrona.foto, t.zezwoleniaStrona.foto, t.zezwoleniaStrona.foto2, t.wycenaStrona.foto, ...t.home.wiecej.karty.map((k) => k.foto)];
   for (const p of [...zdjecia(PL), ...USLUGI_PL.flatMap((u) => u.zdjecia.map((z) => z.plik))]) assert.ok(OBRAZY[p], `brak zdjęcia ${p}`);
   assert.deepEqual(zdjecia(EN), zdjecia(PL));
   assert.deepEqual(EN.home.wiecej.karty.map((k) => k.klucz), PL.home.wiecej.karty.map((k) => k.klucz));
@@ -144,4 +144,14 @@ test('opisy stron dla wyszukiwarki: całe zdania, od 40 do 200 znaków, tytuły 
       tytuly.add(String(m.title));
     }
   }
+});
+
+test('wycena: trzy kroki po wysłaniu, te same w obu językach, i zakładka w menu przed Kontaktem', () => {
+  for (const t of [PL, EN]) {
+    assert.equal(t.wycena.dalej.length, 3);
+    assert.ok(t.wycena.oddzwonimy.includes('{tel}'));
+    assert.ok(t.wycena.drobne.length > 20 && t.wycena.wyslij.length > 3);
+  }
+  assert.deepEqual(ZAKLADKI.slice(-2), ['wycena', 'kontakt']);
+  assert.deepEqual([PLIKI.wycena.pl, PLIKI.wycena.en], ['wycena.html', 'quote.html']);
 });

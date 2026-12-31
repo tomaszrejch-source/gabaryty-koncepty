@@ -6,40 +6,50 @@
 .gora-kontakt { display: flex; align-items: center; gap: 22px; }
 .gora-kontakt a { display: inline-flex; align-items: center; gap: 7px; padding: 4px 0; color: #3b424c; font-weight: 500; text-decoration: none; }
 .gora-kontakt .ikona { width: 16px; height: 16px; }
-.jezyki { display: flex; background: var(--granat); color: var(--biel); font-family: var(--nag); font-weight: 500; font-size: 15px; letter-spacing: 0.04em; }
+.jezyki { display: flex; background: var(--grafit); color: var(--biel); font-family: var(--nag); font-weight: 500; font-size: 15px; letter-spacing: 0.04em; }
 .jezyki li + li { border-left: 1px solid rgba(255, 255, 255, 0.28); }
 .jezyki :is(a, span) { display: grid; place-items: center; min-width: 46px; height: 100%; padding: 0 12px; text-decoration: none; }
-.jezyki span { background: var(--granat-2); color: var(--zolty); }
+.jezyki span { background: var(--czerwien); color: var(--biel); }
 @media (max-width: 700px) { .gora-kontakt a + a { display: none; } }
 
 /* szary pasek odjeżdża ze stroną, biały nagłówek zostaje przy górnej krawędzi */
 .glowa { position: sticky; top: calc(-1 * var(--gora)); z-index: 50; }
 .naglowek { height: var(--naglowek); border-bottom: 1px solid var(--linia); background: var(--biel); transition: box-shadow 0.2s; }
-.ruszone .naglowek { box-shadow: 0 6px 22px rgba(20, 30, 60, 0.14); }
+.ruszone .naglowek { box-shadow: 0 6px 22px rgba(15, 18, 24, 0.16); }
 .naglowek-znak { position: absolute; top: 0; left: 0; width: 1px; height: 60px; pointer-events: none; }
 .naglowek-in { display: flex; align-items: center; gap: 22px; height: 100%; }
 
-.logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--granat); font-family: var(--nag); font-weight: 600; font-size: 22px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--grafit); font-family: var(--nag); font-weight: 600; font-size: 22px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .logo svg { width: 44px; height: 35px; flex: none; }
 .logo-pasy { fill: none; stroke: currentColor; stroke-width: 4.6; }
-.logo-kogut { fill: var(--zolty); stroke: var(--tekst); stroke-width: 1.4; }
+.logo-kogut { fill: var(--czerwien); stroke: var(--tekst); stroke-width: 1.4; }
 
 .menu { margin-left: auto; }
 .menu ul { display: flex; }
 .menu li + li { border-left: 1px solid #9aa3af; }
 .menu li { padding: 0 6px; }
 .menu a { position: relative; display: block; padding: 7px 12px; font-family: var(--nag); font-weight: 400; font-size: 19px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
-.menu a[aria-current] { color: var(--granat); font-weight: 500; }
-.menu a[aria-current]::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; background: var(--zolty); }
+.menu a[aria-current] { color: var(--grafit); font-weight: 500; }
+.menu a[aria-current]::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; background: var(--czerwien); }
 .naglowek-prawa { display: flex; align-items: center; gap: 10px; }
 .naglowek-prawa > .p { min-height: 46px; padding: 6px 22px; font-size: 17px; }
 .burger { display: none; }
+/* sześć zakładek i przycisk: na węższym komputerze nagłówek jest ciaśniejszy, żeby wszystko zostało w jednym wierszu */
+.naglowek-prawa > .p { white-space: nowrap; }
+@media (max-width: 1239px) {
+  .naglowek-in { gap: 14px; }
+  .logo { gap: 10px; font-size: 20px; }
+  .menu li { padding: 0 3px; }
+  .menu a { padding: 7px 9px; font-size: 17.5px; }
+  .menu a[aria-current]::after { left: 9px; right: 9px; }
+  .naglowek-prawa > .p { padding: 6px 16px; font-size: 16px; }
+}
 @media (max-width: 1099px) {
   .menu, .naglowek-prawa > .p { display: none; }
   .naglowek-prawa { margin-left: auto; }
   .logo { font-size: 19px; }
   .logo svg { width: 38px; height: 30px; }
-  .burger { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; background: var(--granat); color: var(--biel); cursor: pointer; }
+  .burger { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; background: var(--grafit); color: var(--biel); cursor: pointer; }
   .burger .ikona { width: 26px; height: 26px; }
 }
 @media (max-width: 360px) { .logo { font-size: 17px; gap: 9px; } }
@@ -50,10 +60,10 @@
 }
 
 /* menu na telefonie: prawdziwe okno dialogowe na cały ekran, więc Esc i zaznaczanie klawiaturą działają same */
-.szuflada { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--granat); color: var(--biel); overflow-y: auto; overscroll-behavior: contain; opacity: 0; transition: opacity 0.18s, overlay 0.18s allow-discrete, display 0.18s allow-discrete; }
+.szuflada { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--grafit); color: var(--biel); overflow-y: auto; overscroll-behavior: contain; opacity: 0; transition: opacity 0.18s, overlay 0.18s allow-discrete, display 0.18s allow-discrete; }
 .szuflada[open] { opacity: 1; }
 @starting-style { .szuflada[open] { opacity: 0; } }
-.szuflada::backdrop { background: var(--granat); }
+.szuflada::backdrop { background: var(--grafit); }
 html:has(.szuflada[open]) { overflow: hidden; }
 .szuflada-in { display: flex; flex-direction: column; min-height: 100%; padding: 0 var(--brzeg) max(22px, env(safe-area-inset-bottom)); }
 .szuflada-gora { display: flex; align-items: center; justify-content: space-between; height: var(--naglowek); }
@@ -64,28 +74,37 @@ html:has(.szuflada[open]) { overflow: hidden; }
 .szuflada nav li { border-top: 1px solid rgba(255, 255, 255, 0.24); }
 .szuflada nav li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
 .szuflada nav a { display: flex; align-items: center; justify-content: space-between; min-height: 62px; padding: 8px 12px; margin-inline: -12px; font-family: var(--nag); font-weight: 500; font-size: clamp(25px, 7.4vw, 32px); line-height: 1.1; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; }
-.szuflada nav .ikona { width: 22px; height: 22px; color: var(--zolty); }
-.szuflada nav a[aria-current] { color: var(--zolty); }
+.szuflada nav .ikona { width: 22px; height: 22px; color: var(--czerwien-jasna); }
+.szuflada nav a[aria-current] { color: var(--czerwien-jasna); }
 .szuflada-dol { display: grid; gap: 4px; margin-top: auto; }
 .szuflada-dol .rzad { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; margin-inline: -12px; font-weight: 600; font-size: 18px; text-decoration: none; overflow-wrap: anywhere; }
-.szuflada-dol .rzad .ikona { color: var(--zolty); }
+.szuflada-dol .rzad .ikona { color: var(--czerwien-jasna); }
 .szuflada-dol .p { width: 100%; margin-top: 12px; }
+/* niski albo wąski ekran: sześć zakładek, telefon, e-mail i przycisk mają się zmieścić bez przewijania */
+@media (max-height: 720px) {
+  .szuflada nav { margin: 8px 0 14px; }
+  .szuflada nav a { min-height: 54px; font-size: 25px; }
+}
+@media (max-height: 650px) {
+  .szuflada nav a { min-height: 50px; font-size: 24px; }
+}
 @media (max-height: 620px) {
   .szuflada nav { margin: 6px 0 12px; }
-  .szuflada nav a { min-height: 50px; font-size: 23px; }
+  .szuflada nav a { min-height: 45px; font-size: 22px; }
 }
+@media (max-width: 360px) { .szuflada-dol .rzad { gap: 10px; font-size: 16px; } }
 
-/* pasek z faktami: żółta etykieta, granatowe okno z napisami, które powoli jadą w lewo, i przycisk zatrzymania */
-.tasma { display: flex; align-items: stretch; height: 48px; background: var(--granat); color: var(--biel); font-family: var(--nag); text-transform: uppercase; }
-.tasma-etykieta { display: grid; place-items: center; flex: none; padding: 0 clamp(18px, 3.4vw, 44px); background: var(--zolty); color: var(--tekst); font-weight: 500; font-size: 18px; letter-spacing: 0.03em; }
+/* pasek z faktami: czerwona etykieta, grafitowe okno z napisami, które powoli jadą w lewo, i przycisk zatrzymania */
+.tasma { display: flex; align-items: stretch; height: 48px; background: var(--grafit); color: var(--biel); font-family: var(--nag); text-transform: uppercase; }
+.tasma-etykieta { display: grid; place-items: center; flex: none; padding: 0 clamp(18px, 3.4vw, 44px); background: var(--czerwien); color: var(--biel); font-weight: 500; font-size: 18px; letter-spacing: 0.03em; }
 .tasma-okno { flex: 1; min-width: 0; overflow: hidden; }
 .tasma-tor { display: flex; width: max-content; height: 100%; animation: tasma 60s linear infinite; }
 .tasma-tor ul { display: flex; align-items: center; gap: 34px; padding-left: 34px; }
 .tasma-tor li { display: flex; align-items: center; gap: 8px; font-size: 16.5px; letter-spacing: 0.03em; white-space: nowrap; }
-.tasma-tor .ikona { width: 18px; height: 18px; color: var(--zolty); stroke-width: 3; }
+.tasma-tor .ikona { width: 18px; height: 18px; color: var(--czerwien-jasna); stroke-width: 3; }
 @keyframes tasma { to { transform: translateX(-50%); } }
 .tasma--stoi .tasma-tor, .tasma-okno:hover .tasma-tor { animation-play-state: paused; }
-.tasma-stop { display: grid; place-items: center; flex: none; width: 48px; padding: 0; border: 0; background: var(--granat-2); color: var(--biel); cursor: pointer; }
+.tasma-stop { display: grid; place-items: center; flex: none; width: 48px; padding: 0; border: 0; background: var(--grafit-2); color: var(--biel); cursor: pointer; }
 .tasma-stop .ikona { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: reduce) {
   /* bez ruchu: pasek stoi i przesuwa się palcem, druga kopia napisów i przycisk nie są potrzebne */
@@ -102,8 +121,8 @@ html:has(.szuflada[open]) { overflow: hidden; }
 .uslugi-pasek .rysunek { width: auto; max-width: min(100%, 96px); max-height: 52px; }
 .uslugi-pasek span { align-self: start; }
 .uslugi-pasek b { display: block; color: var(--tekst); font-weight: 500; }
-.uslugi-pasek a[aria-current]::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: 0; height: 4px; background: var(--zolty); }
-.uslugi-pasek a[aria-current] b { color: var(--granat); }
+.uslugi-pasek a[aria-current]::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: 0; height: 4px; background: var(--czerwien); }
+.uslugi-pasek a[aria-current] b { color: var(--czerwien-2); }
 .uslugi-pasek--duzy a { grid-template-rows: 78px auto; gap: 16px; padding: 38px 4px 34px; font-size: 17px; }
 .uslugi-pasek--duzy .rysunek { max-width: min(100%, 124px); max-height: 78px; }
 @media (max-width: 1099px) {
@@ -124,8 +143,8 @@ html:has(.szuflada[open]) { overflow: hidden; }
 .podzakladki ul { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .podzakladki ul::-webkit-scrollbar { display: none; }
 .podzakladki a { position: relative; display: flex; align-items: center; height: 52px; padding: 0 16px; font-family: var(--nag); font-size: 17px; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--szary); }
-.podzakladki a[aria-current] { color: var(--granat); font-weight: 500; }
-.podzakladki a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--granat); }
+.podzakladki a[aria-current] { color: var(--grafit); font-weight: 500; }
+.podzakladki a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--czerwien); }
 
 /* stopka: jasnoszara, dane firmy i odnośniki w kolumnach */
 .stopka { background: var(--popiel); padding: clamp(40px, 5vw, 60px) 0 22px; font-size: 15.5px; }
@@ -134,7 +153,7 @@ html:has(.szuflada[open]) { overflow: hidden; }
 .stopka-dane b { font-family: var(--nag); font-weight: 500; font-size: 18px; letter-spacing: 0.03em; text-transform: uppercase; }
 .stopka a { display: inline-block; padding: 4px 0; text-decoration: none; }
 .stopka .logo { display: inline-flex; }
-.stopka nav a, .stopka-dol a { color: var(--granat); font-weight: 500; }
+.stopka nav a, .stopka-dol a { color: var(--grafit); font-weight: 500; }
 .stopka nav a { min-width: 44px; }
 .stopka-dwie { columns: 2; column-gap: 28px; }
 .stopka-dwie li { break-inside: avoid; }
@@ -150,9 +169,9 @@ html:has(.szuflada[open]) { overflow: hidden; }
 
 /* pływające przyciski na telefonie i tablecie */
 .plywajace { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; display: none; align-items: center; gap: 8px; }
-.plywajace a { display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 8px 22px rgba(15, 25, 55, 0.34); }
-.plyw-numer { opacity: 0; visibility: hidden; transform: translateX(12px); height: 54px; padding: 0 20px; background: var(--zolty); color: var(--tekst); font-family: var(--nag); font-weight: 500; font-size: 17px; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
-.plyw-tel { width: 54px; height: 54px; background: var(--granat); color: var(--biel); }
+.plywajace a { display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32); }
+.plyw-numer { opacity: 0; visibility: hidden; transform: translateX(12px); height: 54px; padding: 0 20px; background: var(--czerwien); color: var(--biel); font-family: var(--nag); font-weight: 500; font-size: 17px; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.plyw-tel { width: 54px; height: 54px; background: var(--grafit); color: var(--biel); }
 .plyw-tel .ikona { width: 24px; height: 24px; stroke-width: 2.2; }
 /* „Zostaw numer” pokazuje się po przewinięciu i ustępuje, gdy na ekranie jest już pole na numer albo taki sam przycisk */
 .przewiniete:not(.numer-widac) .plyw-numer { opacity: 1; visibility: visible; transform: none; }
@@ -165,7 +184,7 @@ html:has(.szuflada[open]) { overflow: hidden; }
 /* strzałka do góry: na każdej stronie, pojawia się po przewinięciu */
 /* strzałka pojawia się po przewinięciu o 70% ekranu, ale nie później niż po 420 px: krótka strona też ją ma */
 .do-gory-znak { position: absolute; top: 0; left: 0; width: 1px; height: min(70vh, 420px); pointer-events: none; }
-.do-gory { position: fixed; right: clamp(14px, 2.4vw, 32px); bottom: 28px; z-index: 41; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 2px solid var(--biel); background: var(--granat); color: var(--biel); box-shadow: 0 8px 22px rgba(15, 25, 55, 0.34); cursor: pointer; opacity: 0; visibility: hidden; }
+.do-gory { position: fixed; right: clamp(14px, 2.4vw, 32px); bottom: 28px; z-index: 41; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 2px solid var(--biel); background: var(--grafit); color: var(--biel); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32); cursor: pointer; opacity: 0; visibility: hidden; }
 .do-gory.widac { opacity: 1; visibility: visible; }
 .do-gory svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 1099px) { .do-gory { right: auto; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } }

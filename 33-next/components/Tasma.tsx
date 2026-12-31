@@ -1,6 +1,6 @@
 'use client';
 
-// Pasek pod nagłówkiem: żółta etykieta i fakty o firmie, które powoli przesuwają się w lewo.
+// Pasek pod nagłówkiem: czerwona etykieta i fakty o firmie, które powoli przesuwają się w lewo.
 // Ruch zatrzymuje przycisk, najechanie myszką albo ustawienie „ogranicz ruch” w systemie (wtedy pasek stoi i przesuwa się palcem).
 import { useEffect, useState } from 'react';
 import { ChevronRight, Pause, Play } from 'lucide-react';

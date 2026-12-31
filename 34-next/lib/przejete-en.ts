@@ -388,6 +388,58 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "blad": "It could not be sent. Check your internet connection and try again or",
     "bladMail": "send it by e-mail"
   },
+  "wycena": {
+    "zakladka": "Quote",
+    "nazwa": "Transport quote",
+    "przycisk": "Free quote",
+    "formTytul": "Quote request",
+    "ladunekTytul": "Load",
+    "trasaTytul": "Route",
+    "kontaktTytul": "Contact",
+    "opis": "Cargo",
+    "opisPodp": "e.g. excavator, tank, yacht",
+    "waga": "Weight (t)",
+    "wagaPodp": "e.g. 20",
+    "dlugosc": "Length (m)",
+    "dlugoscPodp": "e.g. 12.5",
+    "szerokosc": "Width (m)",
+    "szerokoscPodp": "e.g. 3",
+    "wysokosc": "Height (m)",
+    "wysokoscPodp": "e.g. 3.2",
+    "zaladunek": "From",
+    "rozladunek": "To",
+    "miejscePodp": "country, postcode, city",
+    "termin": "Loading date",
+    "terminPodp": "e.g. 15.01.2027",
+    "imie": "Full name",
+    "firma": "Company",
+    "email": "E-mail",
+    "wymagany": "required",
+    "uwagi": "Additional notes",
+    "uwagiPodp": "e.g. difficult access, loading hours",
+    "wyslij": "Send request",
+    "drobne": "Your phone number is enough. We will settle the details on the call. The quote is free.",
+    "oddzwonimy": "We will call you back on {tel} with the quote.",
+    "jeszcze": "Send another request",
+    "dalejTytul": "What happens next?",
+    "dalej": [
+      {
+        "tytul": "We call back",
+        "opis": "We ask about the load and the route."
+      },
+      {
+        "tytul": "We choose the set",
+        "opis": "Trailer, permits, escort and route."
+      },
+      {
+        "tytul": "We give the price",
+        "opis": "A specific amount. The quote costs nothing."
+      }
+    ],
+    "wolisz": "Prefer to talk right away?",
+    "linkWPasie": "Prefer to give dimensions and the route?",
+    "linkWPasieNapis": "Fill in the quote form"
+  },
   "usluga": {
     "skrot": "At a glance",
     "przewozimy": "What we carry",

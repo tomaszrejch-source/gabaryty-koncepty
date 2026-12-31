@@ -10,7 +10,7 @@
   --n-dotyk: rgba(109, 139, 255, 0.4);
 }
 /* na ciemnym tle najechanie jest białe, a naciśnięcie jasnoniebieskie */
-:is(.naglowek, .hero, .panel, .cta-tekst, .stopka, .szuflada) :is(a, button), .plyw-tel, .do-gory, .podstrony a[aria-current], .burger {
+:is(.naglowek, .hero, .panel, .cta-tekst, .wycena-bok, .stopka, .szuflada) :is(a, button), .plyw-tel, .do-gory, .podstrony a[aria-current], .burger {
   --n-tlo: var(--biel);
   --n-tekst: var(--noc);
   --k-tlo: var(--blekit-jasny);
@@ -26,7 +26,7 @@
 /* elementy z własnym tłem albo ramką: bez rozlewania koloru na boki */
 .p, .menu a, .jezyk, .burger, .szuflada-gora button, .szuflada nav a, .szuflada-dol .rzad, .plywajace a, .do-gory, .okno-zamknij,
 .podstrony a, .zakladki-karta button, .karuzela-strzalki button, .cta-tel { --n-halo: 0px; }
-.tekstowy, .blad a, .stopka a { --n-halo: 4px; }
+.tekstowy, .blad a, .stopka a, .cta-wycena a { --n-halo: 4px; }
 
 a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
 :root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, outline-color 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
@@ -56,7 +56,7 @@ a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
   .karta:hover .karta-wiecej { background: var(--niebieski); color: var(--biel); }
   .kafel:hover::before { border-width: 4px; }
   .kafel:hover .kafel-nazwa { background: var(--biel); color: var(--noc); }
-  .pole input:hover:not(:focus, [aria-invalid]) { border-color: var(--niebieski); }
+  .pole :is(input, textarea):hover:not(:focus, [aria-invalid]) { border-color: var(--niebieski); }
 }
 /* ikony w podświetlonym albo naciśniętym elemencie biorą kolor napisu */
 :is(.szuflada nav a, .szuflada-dol .rzad, .cta-tel):is(:hover, :active) .ikona { color: inherit; }

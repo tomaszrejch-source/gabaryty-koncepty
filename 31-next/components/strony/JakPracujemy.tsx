@@ -8,7 +8,7 @@ export function JakPracujemy({ t }: { t: Tresc }) {
   const s = t.jakStrona;
   return (
     <>
-      <Baner t={t} tytul={s.tytul} lead={s.lead} foto="80" punkt="50% 46%">
+      <Baner t={t} tytul={s.tytul} lead={s.lead} foto="36" punkt="60% 62%">
         <Ptaszki lista={s.plakietki} className="baner-punkty" />
       </Baner>
       <section className="sekcja sekcja--gora">

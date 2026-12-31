@@ -10,7 +10,7 @@ import { Ikona } from '../Ikona';
 import { Pokaz } from '../Pokaz';
 import { Zakladki } from '../Zakladki';
 
-// Zdjęcia na całą szerokość ze strzałkami i kropkami, z nazwą tego, co robimy.
+// Zdjęcia na całą szerokość ze strzałkami i kropkami, z nazwą tego, co robimy, i przyciskiem do wyceny.
 export function StartPokaz({ t }: { t: Tresc }) {
   const h = t.home;
   return (
@@ -18,6 +18,10 @@ export function StartPokaz({ t }: { t: Tresc }) {
       <div className="w">
         <h1>{h.h1}</h1>
         <p>{h.lead}</p>
+        <a className="p p--pelny" href={PLIKI.wycena[t.lang]}>
+          {t.wycena.przycisk}
+          <Ikona nazwa="dalej" />
+        </a>
       </div>
     </Pokaz>
   );
@@ -62,6 +66,9 @@ export function Start({ t }: { t: Tresc }) {
                 <Ikona nazwa="telefon" />
                 {TEL_NAPIS}
               </a>
+            </p>
+            <p className="szybki-wycena">
+              {t.wycena.linkWPasie} <a href={PLIKI.wycena[j]}>{t.wycena.linkWPasieNapis}</a>
             </p>
           </div>
           <div className="karta-formularza numer-karta">

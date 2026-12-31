@@ -32,6 +32,7 @@ export const PL = {
     flota: 'Flota',
     uslugi: 'Usługi',
     galeria: 'Galeria',
+    wycena: 'Wycena',
     kontakt: 'Kontakt',
   },
   start: 'Start',
@@ -79,10 +80,10 @@ export const PL = {
     poprzednie: 'Poprzednie zdjęcie',
     nastepne: 'Następne zdjęcie',
     zdjecia: [
-      { plik: '23', alt: 'Segment wieży wiatraka jedzie wąską drogą między polami', punkt: '40% 62%' },
       { plik: '44', alt: 'Samochód pilota jedzie za zestawem ze zbiornikiem na łuku drogi', punkt: '60% 50%' },
-      { plik: '25', alt: 'Wielka wywrotka kopalniana na wieloosiowej naczepie', punkt: '45% 50%' },
-      { plik: '42', alt: 'Biały dom na niskiej naczepie skręca na rondzie o zachodzie słońca', punkt: '55% 50%' },
+      { plik: '14', alt: 'Długa łopata wiatraka przejeżdża między kamiennymi domami', punkt: '50% 60%' },
+      { plik: '4', alt: 'Parowóz na niskiej naczepie za zielono-niebieską ciężarówką', punkt: '55% 55%' },
+      { plik: '51', alt: 'Żółta koparka na niskiej naczepie za zieloną ciężarówką', punkt: '50% 60%' },
       { plik: '67', alt: 'Biało-granatowa motorówka na czerwonej naczepie', punkt: '50% 45%' },
     ],
     // Cztery kolorowe zakładki nad ciemnym polem.
@@ -106,6 +107,11 @@ export const PL = {
     tekst: 'Zostaw numer. Oddzwonimy i policzymy przewóz za darmo.',
   },
 
+  wycenaStrona: {
+    tytul: 'Wycena transportu',
+    lead: 'Opisz ładunek i trasę, a policzymy przewóz za darmo. Wystarczy sam numer telefonu.',
+  },
+
   firmaStrona: {
     nazwa: 'O firmie', // na pasku podzakładek
     tytul: 'O firmie',
@@ -115,8 +121,8 @@ export const PL = {
       'Przewóz planujemy od początku do końca, razem z formalnościami: zezwoleniami, objazdem trasy, eskortą policji i ekspertyzami mostów.',
       'Pracują z nami duże firmy i klienci indywidualni. Współpracujemy też z przewoźnikami krajowymi i zagranicznymi.',
     ],
-    foto: '6',
-    fotoAlt: 'Szary zbiornik za biało-granatową ciężarówką na mokrej ulicy',
+    foto: '83',
+    fotoAlt: 'Biało-czerwony autobus na czerwonej niskiej naczepie',
     wartosciTytul: 'Na czym się opieramy',
     wartosci: [
       { ikona: 'kalendarz', tytul: 'Doświadczenie', opis: 'Od 2007 roku. Każdy taki przewóz jest inny, dlatego do każdego robimy osobny plan.' },
@@ -179,8 +185,8 @@ export const PL = {
     ],
     pilociTytul: 'Kiedy jedzie pilot',
     pilociUwaga: 'Liczą się wymiary i masa całego zestawu, razem z naczepą.',
-    foto: '20',
-    fotoAlt: 'Dwa białe zbiorniki i samochód pilota na poboczu',
+    foto: '44',
+    fotoAlt: 'Samochód pilota jedzie za zestawem ze zbiornikiem na łuku drogi',
   },
 
   ladunekStrona: { foto: 'Zdjęcia', naczepa: 'Naczepa', inne: 'Pozostałe ładunki' },

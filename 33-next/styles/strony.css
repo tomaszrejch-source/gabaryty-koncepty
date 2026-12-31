@@ -1,20 +1,21 @@
 /* Treść stron: pokaz zdjęć, kolorowe zakładki, tytuł podstrony, bloki, karty ładunków, flota, galeria i kontakt. */
 
-/* pokaz zdjęć na starcie: strzałki po bokach, kropki na dole, nazwa na granatowym polu */
+/* pokaz zdjęć na starcie: strzałki po bokach, kropki na dole, nazwa na grafitowym polu */
 .pokaz { position: relative; height: clamp(340px, 60vh, 620px); overflow: hidden; background: var(--ciemny); isolation: isolate; }
 .pokaz-zdjecia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s; }
 .pokaz-zdjecia img.aktywne { opacity: 1; }
-.pokaz-napis { position: absolute; inset: auto 0 0; padding-bottom: clamp(48px, 7vh, 72px); background: linear-gradient(to top, rgba(10, 18, 40, 0.72), rgba(10, 18, 40, 0)); padding-top: 90px; }
-.pokaz-napis h1 { display: inline; padding: 6px 16px; background: var(--granat); color: var(--biel); box-decoration-break: clone; -webkit-box-decoration-break: clone; line-height: 1.34; }
-.pokaz-napis p { width: fit-content; margin-top: 12px; padding: 5px 16px; background: var(--zolty); color: var(--tekst); font-family: var(--nag); font-size: clamp(17px, 1.8vw, 21px); letter-spacing: 0.02em; text-transform: uppercase; }
-.pokaz-strzalka { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; padding: 0; border: 0; background: rgba(10, 18, 40, 0.46); color: var(--biel); cursor: pointer; }
+.pokaz-napis { position: absolute; inset: auto 0 0; padding-bottom: clamp(48px, 7vh, 72px); background: linear-gradient(to top, rgba(13, 15, 18, 0.74), rgba(13, 15, 18, 0)); padding-top: 90px; }
+.pokaz-napis h1 { display: inline; padding: 6px 16px; background: var(--grafit); color: var(--biel); box-decoration-break: clone; -webkit-box-decoration-break: clone; line-height: 1.34; }
+.pokaz-napis p { width: fit-content; margin-top: 12px; padding: 5px 16px; background: var(--czerwien); color: var(--biel); font-family: var(--nag); font-size: clamp(17px, 1.8vw, 21px); letter-spacing: 0.02em; text-transform: uppercase; }
+.pokaz-napis .p { margin-top: 14px; min-height: 52px; }
+.pokaz-strzalka { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; padding: 0; border: 0; background: rgba(13, 15, 18, 0.52); color: var(--biel); cursor: pointer; }
 .pokaz-strzalka .ikona { width: 34px; height: 34px; stroke-width: 1.8; }
 .pokaz-strzalka--lewa { left: clamp(8px, 2vw, 28px); }
 .pokaz-strzalka--prawa { right: clamp(8px, 2vw, 28px); }
 .kropki { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 2; display: flex; justify-content: center; gap: 2px; }
 .kropki button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
 .kropki span { width: 13px; height: 13px; border: 2px solid var(--biel); border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
-.kropki [aria-pressed='true'] span { background: var(--zolty); border-color: var(--zolty); }
+.kropki [aria-pressed='true'] span { background: var(--czerwien); border-color: var(--czerwien); }
 @media (max-width: 760px) {
   .pokaz { height: clamp(320px, 56vh, 480px); }
   .pokaz-strzalka { top: 38%; width: 44px; height: 44px; }
@@ -24,10 +25,10 @@
 /* kolorowe zakładki na starcie: cztery przyciski, pod nimi ciemne pole z jedną treścią */
 .karty-pasek { display: flex; flex-wrap: wrap; width: min(100% - 2 * var(--brzeg), 1200px); margin-inline: auto; }
 .karta-guzik { position: relative; min-height: 58px; padding: 10px clamp(18px, 2.6vw, 34px); border: 0; font-family: var(--nag); font-weight: 400; font-size: 19px; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; cursor: pointer; }
-.karta-guzik--wozimy { --kolor: var(--zolty); background: var(--zolty); color: var(--tekst); }
-.karta-guzik--jak { --kolor: var(--czerwony); background: var(--czerwony); color: var(--biel); }
-.karta-guzik--numer { --kolor: var(--granat); background: var(--granat); color: var(--biel); }
-.karta-guzik--pytania { --kolor: var(--niebieski); background: var(--niebieski); color: var(--biel); }
+.karta-guzik--wozimy { --kolor: var(--czerwien); background: var(--czerwien); color: var(--biel); }
+.karta-guzik--jak { --kolor: var(--bordo); background: var(--bordo); color: var(--biel); }
+.karta-guzik--numer { --kolor: var(--stal); background: var(--stal); color: var(--biel); }
+.karta-guzik--pytania { --kolor: var(--popiel); background: var(--popiel); color: var(--tekst); }
 /* wybrana zakładka ma pod sobą trójkąt w swoim kolorze, który wchodzi w ciemne pole */
 .karta-guzik[aria-selected='true'] { font-weight: 500; }
 .karta-guzik[aria-selected='true']::after { content: ''; position: absolute; left: 50%; top: 100%; z-index: 1; margin-left: -12px; border: 12px solid transparent; border-top-color: var(--kolor); border-bottom: 0; }
@@ -40,14 +41,14 @@
   .karta-guzik[aria-selected='true'] { box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.34); }
 }
 
-/* karty ładunków: tytuł, zdanie i zdjęcie z żółtą plakietką */
+/* karty ładunków: tytuł, zdanie i zdjęcie z czerwoną plakietką */
 .ladunki { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
 .ladunek { display: grid; grid-template-rows: auto 1fr; gap: 16px; text-decoration: none; color: inherit; }
 .ladunek :is(h2, h3) { font-size: 21px; line-height: 1.2; font-weight: 400; }
 .ladunek p { margin-top: 8px; color: var(--szary-noc); font-size: 15.5px; line-height: 1.45; }
 .ladunek-foto { position: relative; align-self: end; overflow: hidden; aspect-ratio: 3 / 2; background: var(--ciemny-2); outline: 0 solid transparent; outline-offset: -4px; }
 .ladunek-foto img { width: 100%; height: 100%; object-fit: cover; }
-.kolko { position: absolute; left: 0; bottom: 14px; padding: 7px 20px; background: var(--zolty); color: var(--tekst); font-family: var(--nag); font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
+.kolko { position: absolute; left: 0; bottom: 14px; padding: 7px 20px; background: var(--czerwien); color: var(--biel); font-family: var(--nag); font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
 .ladunki--jasne .ladunek p { color: var(--szary); }
 @media (max-width: 1099px) { .ladunki { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
@@ -58,12 +59,12 @@
   .kolko { bottom: 10px; padding: 5px 12px; font-size: 14px; }
 }
 
-/* góra podstrony: ścieżka, tytuł z żółtą kreską i jedno zdanie */
+/* góra podstrony: ścieżka, tytuł z czerwoną kreską i jedno zdanie */
 .tytul { padding: clamp(30px, 4vw, 52px) 0 0; }
 .okruchy { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; color: var(--szary); font-size: 14.5px; }
 .okruchy a { padding: 4px 0; text-decoration: none; }
 .okruchy .ikona { width: 15px; height: 15px; }
-.tytul h1::before { content: ''; display: block; width: 64px; height: 6px; margin-bottom: 14px; background: var(--zolty); }
+.tytul h1::before { content: ''; display: block; width: 64px; height: 6px; margin-bottom: 14px; background: var(--czerwien); }
 .tytul p { max-width: 62ch; margin-top: 14px; color: var(--szary); font-size: clamp(18px, 1.6vw, 20px); line-height: 1.5; }
 
 /* bloki treści */
@@ -84,10 +85,10 @@
 .foto--szerokie { aspect-ratio: 21 / 9; object-fit: cover; }
 @media (max-width: 760px) { .foto--szerokie { aspect-ratio: 3 / 2; } }
 
-/* lista z żółtymi kwadratami */
+/* lista z czerwonymi kwadratami */
 .lista { display: grid; gap: 10px; }
 .lista li { position: relative; padding-left: 28px; }
-.lista li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 12px; height: 12px; background: var(--zolty); border: 1px solid var(--zolty-2); }
+.lista li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 12px; height: 12px; background: var(--czerwien); border: 1px solid var(--czerwien-2); }
 
 /* pary „nazwa: wartość” */
 .dane > div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--linia); line-height: 1.4; }
@@ -95,7 +96,7 @@
 .dane dd { font-weight: 600; text-align: right; }
 
 /* „W skrócie” na stronie ładunku */
-.skrot { display: grid; gap: 14px; padding: 24px clamp(18px, 2.4vw, 28px) 26px; border: 1px solid var(--linia); border-top: 6px solid var(--zolty); background: var(--biel); }
+.skrot { display: grid; gap: 14px; padding: 24px clamp(18px, 2.4vw, 28px) 26px; border: 1px solid var(--linia); border-top: 6px solid var(--czerwien); background: var(--biel); }
 .skrot h2 { margin-bottom: 0; font-size: 24px; }
 .skrot-uwaga { color: var(--szary); }
 .skrot-uwaga b { display: block; color: var(--tekst); }
@@ -103,7 +104,7 @@
 
 /* kroki po kolei */
 .kroki { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
-.kroki i { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; background: var(--zolty); color: var(--tekst); font-family: var(--nag); font-style: normal; font-weight: 500; font-size: 23px; }
+.kroki i { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; background: var(--czerwien); color: var(--biel); font-family: var(--nag); font-style: normal; font-weight: 500; font-size: 23px; }
 .kroki :is(h2, h3) { font-size: 20px; line-height: 1.25; }
 .kroki p { margin-top: 8px; color: var(--szary); }
 .karty-pole .kroki p, .blok--ciemny .kroki p { color: var(--szary-noc); }
@@ -123,8 +124,8 @@
 .blok--grupa .pytania > div:nth-child(-n + 2) { border-top: 0; }
 @media (max-width: 760px) { .blok--grupa .pytania > div:nth-child(2) { border-top: 1px solid var(--linia); } }
 
-/* granatowa belka: nagłówek grupy i odnośnik do niej */
-.belka { display: flex; align-items: center; gap: 12px; padding: 15px 22px; background: var(--granat); color: var(--biel); font-family: var(--nag); font-weight: 500; font-size: 21px; line-height: 1.2; letter-spacing: 0.01em; text-transform: none; text-decoration: none; }
+/* grafitowa belka: nagłówek grupy i odnośnik do niej */
+.belka { display: flex; align-items: center; gap: 12px; padding: 15px 22px; background: var(--grafit); color: var(--biel); font-family: var(--nag); font-weight: 500; font-size: 21px; line-height: 1.2; letter-spacing: 0.01em; text-transform: none; text-decoration: none; }
 h2.belka { margin-bottom: 22px; }
 .belki li + li { border-top: 1px solid rgba(255, 255, 255, 0.3); }
 .belki .ikona { width: 20px; height: 20px; transform: rotate(90deg); }
@@ -138,7 +139,7 @@ h2.belka { margin-bottom: 22px; }
 .tabela thead th:first-child { width: 38%; }
 .tabela thead th:last-child { width: 9%; }
 .tabela th, .tabela td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--linia); text-align: left; vertical-align: baseline; }
-.tabela thead th { padding-block: 8px; border-bottom: 2px solid var(--granat); color: var(--szary); font-family: var(--nag); font-weight: 400; font-size: 15px; letter-spacing: 0.03em; text-transform: uppercase; }
+.tabela thead th { padding-block: 8px; border-bottom: 2px solid var(--grafit); color: var(--szary); font-family: var(--nag); font-weight: 400; font-size: 15px; letter-spacing: 0.03em; text-transform: uppercase; }
 .tabela tbody th { font-weight: 600; }
 .tabela td { white-space: nowrap; }
 @media (max-width: 760px) {
@@ -162,29 +163,29 @@ h2.belka { margin-bottom: 22px; }
 
 /* firma: wartości, liczby, kierunki */
 .wartosci { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 36px; }
-.znak { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 14px; background: var(--granat); color: var(--biel); }
+.znak { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 14px; background: var(--grafit); color: var(--biel); }
 .znak .ikona { width: 26px; height: 26px; stroke-width: 1.8; }
 .wartosci p { margin-top: 6px; color: var(--szary); }
 @media (max-width: 899px) { .wartosci { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .wartosci { grid-template-columns: 1fr; gap: 26px; } }
 .liczby { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
-.liczby dt { color: var(--granat); font-family: var(--nag); font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1; white-space: nowrap; }
-.liczby dt::after { content: ''; display: block; width: 44px; height: 5px; margin-top: 12px; background: var(--zolty); }
+.liczby dt { color: var(--grafit); font-family: var(--nag); font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1; white-space: nowrap; }
+.liczby dt::after { content: ''; display: block; width: 44px; height: 5px; margin-top: 12px; background: var(--czerwien); }
 .liczby dd { margin-top: 10px; color: var(--szary); line-height: 1.4; }
 @media (max-width: 760px) { .liczby { grid-template-columns: 1fr 1fr; } }
 .kierunki { display: flex; flex-wrap: wrap; gap: 10px; }
-.kierunki li { padding: 8px 16px; border: 2px solid var(--granat); background: var(--biel); color: var(--granat); font-family: var(--nag); font-size: 17px; letter-spacing: 0.03em; text-transform: uppercase; }
+.kierunki li { padding: 8px 16px; border: 2px solid var(--grafit); background: var(--biel); color: var(--grafit); font-family: var(--nag); font-size: 17px; letter-spacing: 0.03em; text-transform: uppercase; }
 .blok .kierunki + .kroki { margin-top: clamp(30px, 4vw, 44px); }
 
 /* duży odnośnik do zezwoleń */
-.odsylacz { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 760px; margin-top: 30px; padding: 20px 24px; background: var(--granat); color: var(--biel); text-decoration: none; }
+.odsylacz { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 760px; margin-top: 30px; padding: 20px 24px; background: var(--grafit); color: var(--biel); text-decoration: none; }
 .odsylacz b { display: block; font-family: var(--nag); font-weight: 500; font-size: 22px; letter-spacing: 0.01em; text-transform: uppercase; }
-.odsylacz .ikona { width: 28px; height: 28px; color: var(--zolty); }
+.odsylacz .ikona { width: 28px; height: 28px; color: var(--czerwien-jasna); }
 
 /* zezwolenia: pięć kategorii i progi pilotów */
 .kategorie li { display: grid; grid-template-columns: 60px minmax(0, 1fr) minmax(0, 400px); gap: 12px 26px; align-items: start; padding: 22px 0; border-top: 1px solid var(--linia); }
 .kategorie li:last-child { border-bottom: 1px solid var(--linia); }
-.kategorie i { display: grid; place-items: center; min-width: 50px; height: 46px; padding: 0 8px; background: var(--granat); color: var(--biel); font-family: var(--nag); font-style: normal; font-weight: 500; font-size: 22px; }
+.kategorie i { display: grid; place-items: center; min-width: 50px; height: 46px; padding: 0 8px; background: var(--grafit); color: var(--biel); font-family: var(--nag); font-style: normal; font-weight: 500; font-size: 22px; }
 .kategorie p { max-width: 52ch; margin-top: 6px; color: var(--szary); }
 .kategorie .dane > div:first-child { padding-top: 0; }
 .kategorie .dane > div:last-child { border-bottom: 0; }
@@ -194,9 +195,9 @@ h2.belka { margin-bottom: 22px; }
   .kategorie .dane { grid-column: 2; }
 }
 .zrodlo { margin-top: 20px; color: var(--szary); font-size: 15.5px; }
-.zrodlo a { color: var(--granat); font-weight: 600; text-underline-offset: 3px; }
+.zrodlo a { color: var(--grafit); font-weight: 600; text-underline-offset: 3px; }
 .piloci { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(28px, 5vw, 72px); }
-.piloci > div { padding: 22px 24px 12px; border-top: 6px solid var(--zolty); background: var(--biel); }
+.piloci > div { padding: 22px 24px 12px; border-top: 6px solid var(--czerwien); background: var(--biel); }
 .piloci p { margin: 6px 0 14px; color: var(--szary); }
 .piloci .dane > div:last-child { border-bottom: 0; }
 @media (max-width: 760px) { .piloci { grid-template-columns: 1fr; } }
@@ -215,8 +216,8 @@ h2.belka { margin-bottom: 22px; }
 
 /* galeria: wybór rodzaju ładunku, siatka zdjęć i powiększenie */
 .filtry { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
-.filtry button { min-height: 44px; padding: 6px 16px; border: 2px solid var(--granat); background: var(--biel); color: var(--granat); font-family: var(--nag); font-size: 16.5px; letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; }
-.filtry [aria-pressed='true'] { background: var(--granat); color: var(--biel); }
+.filtry button { min-height: 44px; padding: 6px 16px; border: 2px solid var(--grafit); background: var(--biel); color: var(--grafit); font-family: var(--nag); font-size: 16.5px; letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; }
+.filtry [aria-pressed='true'] { background: var(--grafit); color: var(--biel); }
 .galeria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .galeria button { display: block; width: 100%; padding: 0; border: 0; overflow: hidden; aspect-ratio: 4 / 3; background: var(--popiel); cursor: zoom-in; outline: 0 solid transparent; outline-offset: -4px; }
 .galeria img { width: 100%; height: 100%; object-fit: cover; }
@@ -228,7 +229,7 @@ html:has(.powiekszenie[open]) { overflow: hidden; }
 .powiekszenie figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; padding: 64px clamp(8px, 6vw, 84px) 18px; }
 .powiekszenie img { width: 100%; height: 100%; object-fit: contain; }
 .powiekszenie figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 22px; padding-top: 14px; text-align: center; }
-.powiekszenie figcaption a { color: var(--zolty); font-weight: 600; text-underline-offset: 3px; }
+.powiekszenie figcaption a { color: var(--biel); font-weight: 600; text-underline-offset: 3px; }
 .powiekszenie-licznik { color: var(--szary-noc); font-family: var(--nag); letter-spacing: 0.04em; }
 .powiekszenie button { position: absolute; display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 2px solid var(--biel); background: rgba(15, 18, 24, 0.7); color: var(--biel); cursor: pointer; }
 .powiekszenie-zamknij { top: 8px; right: 8px; }
@@ -247,22 +248,25 @@ html:has(.powiekszenie[open]) { overflow: hidden; }
 .kontakt-rzedy { margin-top: 6px; }
 .kontakt-rzedy > div { padding: 16px 0 18px; border-bottom: 1px solid var(--linia); }
 .kontakt-rzedy dt { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; color: var(--szary); font-family: var(--nag); font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; }
-.kontakt-rzedy dt .ikona { width: 18px; height: 18px; color: var(--granat); }
+.kontakt-rzedy dt .ikona { width: 18px; height: 18px; color: var(--czerwien); }
 .kontakt-rzedy dd { font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
-.kontakt-rzedy a { display: inline-block; padding: 3px 0; color: var(--granat); font-weight: 600; text-decoration: none; }
+.kontakt-rzedy a { display: inline-block; padding: 3px 0; color: var(--grafit); font-weight: 600; text-decoration: none; }
 .kontakt-rzedy .duzy { font-family: var(--nag); font-weight: 500; font-size: clamp(36px, 5.4vw, 56px); line-height: 1.05; letter-spacing: 0.01em; white-space: nowrap; }
 
 /* szybki kontakt w zakładce na starcie */
 .szybki { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px clamp(28px, 5vw, 72px); align-items: start; }
 .szybki p { max-width: 46ch; margin-top: 12px; color: var(--szary-noc); font-size: 18px; }
-.szybki-tel a { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; padding: 2px 0; color: var(--zolty); font-family: var(--nag); font-size: 24px; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
+.szybki-tel a { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; padding: 2px 0; color: var(--biel); font-family: var(--nag); font-size: 24px; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
 @media (max-width: 899px) { .szybki { grid-template-columns: 1fr; } }
 
-/* granatowy pas kontaktu na końcu każdej zakładki */
-.cta { background: var(--granat); color: var(--biel); }
+/* grafitowy pas kontaktu na końcu każdej zakładki */
+.cta { background: var(--grafit); color: var(--biel); }
 .cta-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: 30px clamp(28px, 5vw, 72px); padding-block: clamp(40px, 5.4vw, 64px); }
 .cta h2 { font-size: clamp(27px, 3.2vw, 40px); }
-.cta-tekst p { max-width: 44ch; margin-top: 10px; color: #dfe5f4; font-size: 18px; }
-.cta-tel { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 4px 0; color: var(--zolty); font-family: var(--nag); font-weight: 500; font-size: clamp(28px, 3.4vw, 38px); letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
-.cta-tel .ikona { width: 28px; height: 28px; }
+.cta-tekst p { max-width: 44ch; margin-top: 10px; color: #e2e5e9; font-size: 18px; }
+.cta-tel { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 4px 0; color: var(--biel); font-family: var(--nag); font-weight: 500; font-size: clamp(28px, 3.4vw, 38px); letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
+.cta-tel .ikona { width: 28px; height: 28px; color: var(--czerwien-jasna); }
+.cta-tekst .cta-wycena { max-width: none; margin-top: 10px; font-size: 16.5px; }
+:is(.cta-wycena, .szybki-wycena) a { color: var(--biel); font-weight: 600; text-underline-offset: 3px; }
+.szybki .szybki-wycena { font-size: 16.5px; }
 @media (max-width: 899px) { .cta-in { grid-template-columns: 1fr; } }

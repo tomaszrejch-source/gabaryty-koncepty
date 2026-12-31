@@ -42,3 +42,9 @@ test('wymiary przykładu przechodzą w adresie do konfiguratora bez zmian', asyn
   assert.equal(zAdresu(''), null);
   assert.equal(zAdresu('?dl=abc&szer=3&wys=3&masa=2'), null);
 });
+
+test('mail awaryjny z wyceny: trasa i kontakt, a gdy nie ma opisu ładunku, temat mówi, o co chodzi', () => {
+  const m = new URL(mailto({ jezyk: 'pl', www: '', telefon: '600 100 200', opis: '', zaladunek: 'Kraków', rozladunek: 'Hamburg', termin: '15.01.2027', imie: 'Jan Kowalski', email: 'jan@firma.pl', waga: '20', uwagi: 'Wysłano ze strony x' }));
+  assert.equal(m.searchParams.get('subject'), 'Zapytanie o wycenę');
+  assert.equal(m.searchParams.get('body'), 'Telefon: 600 100 200\nImię i nazwisko: Jan Kowalski\nE-mail: jan@firma.pl\nSkąd: Kraków\nDokąd: Hamburg\nData załadunku: 15.01.2027\nMasa (t): 20\nWysłano ze strony x');
+});

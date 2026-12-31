@@ -13,8 +13,8 @@ export function Start({ t }: { t: Tresc }) {
         <h1>{t.home.h1}</h1>
         <p>{t.home.lead}</p>
         <div className="przyciski">
-          <a className="p p--pelny" href="#numer">
-            {t.zostawNumer}
+          <a className="p p--pelny" href={PLIKI.wycena[j]}>
+            {t.wycena.przycisk}
           </a>
           <a className="p p--kontur" href={`tel:${TEL}`}>
             <Ikona nazwa="telefon" />

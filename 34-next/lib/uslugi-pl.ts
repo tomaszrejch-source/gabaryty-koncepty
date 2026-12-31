@@ -24,11 +24,10 @@ export const USLUGI_PL: Usluga[] = [
     opis: 'Koparki, ładowarki, spycharki, walce, żurawie i kruszarki.',
     lead: 'Między budowami, z salonu albo prosto od sprzedawcy za granicą. Maszyna wjeżdża na niską naczepę i jedzie na plac.',
     zdjecia: [
-      { plik: '81', alt: 'Żółta koparka gąsienicowa na niskiej naczepie' },
-      { plik: '60', alt: 'Czerwona ciężarówka wiezie koparkę z długim ramieniem' },
       { plik: '91', alt: 'Żółte wozidło przegubowe na czerwonej naczepie' },
-      { plik: '25', alt: 'Wielka wywrotka kopalniana na wieloosiowej naczepie' },
-      { plik: '57', alt: 'Złożony żuraw na niskiej naczepie' },
+      { plik: '17', alt: 'Ciężka maszyna budowlana na wieloosiowej naczepie za białą ciężarówką' },
+      { plik: '92', alt: 'Szara maszyna drogowa na czerwonej naczepie za białą ciężarówką' },
+      { plik: '79', alt: 'Dwa terenowe wózki widłowe na czerwonej naczepie, zimą' },
       { plik: '5', alt: 'Dwie wywrotki kopalniane jadą jedna za drugą' },
     ],
     dane: [
@@ -63,12 +62,9 @@ export const USLUGI_PL: Usluga[] = [
     opis: 'Kombajny, sieczkarnie, ciągniki, opryskiwacze i siewniki.',
     lead: 'Od dealera, z gospodarstwa albo z zagranicy. Także w szczycie sezonu, gdy liczy się każdy dzień.',
     zdjecia: [
-      { plik: '63', alt: 'Zielony kombajn na niskiej naczepie, za nim heder' },
-      { plik: '69', alt: 'Żółto-niebieski kombajn za czerwoną ciężarówką' },
-      { plik: '59', alt: 'Dwa ciągniki rolnicze na jednej naczepie' },
-      { plik: '49', alt: 'Pomarańczowa maszyna rolnicza na czerwonej naczepie' },
-      { plik: '40', alt: 'Duża zielona maszyna do zbiorów na niskiej naczepie' },
-      { plik: '75', alt: 'Wóz asenizacyjny na niskiej naczepie z najazdami' },
+      { plik: '64', alt: 'Zielony kombajn na naczepie z opuszczonymi najazdami' },
+      { plik: '62', alt: 'Zielony ciągnik na naczepie za czerwoną ciężarówką' },
+      { plik: '61', alt: 'Jasnozielony kombajn na niebieskiej naczepie' },
     ],
     dane: [
       ['Naczepa', 'niskopodwozie albo tiefbett'],
@@ -102,12 +98,9 @@ export const USLUGI_PL: Usluga[] = [
     opis: 'Zbiorniki, silosy, cysterny, kolumny i wymienniki ciepła.',
     lead: 'Duże, ale często lekkie i delikatne. Wieziemy je jak najniżej nad drogą, żeby zmieściły się pod wiaduktami.',
     zdjecia: [
-      { plik: '80', alt: 'Srebrny zbiornik na niskiej naczepie, widok z góry' },
-      { plik: '43', alt: 'Żółty samochód pilota prowadzi zestaw ze zbiornikiem o zachodzie słońca' },
+      { plik: '106', alt: 'Dwa niebieskie zbiorniki na czerwonych naczepach' },
       { plik: '6', alt: 'Szary zbiornik za biało-granatową ciężarówką na mokrej ulicy' },
-      { plik: '76', alt: 'Biały silos z lejem na czerwonej naczepie' },
       { plik: '20', alt: 'Dwa białe zbiorniki i samochód pilota na poboczu' },
-      { plik: '8', alt: 'Dwa długie zbiorniki na dwóch zestawach' },
     ],
     dane: [
       ['Naczepa', 'Kesselbrücke albo tiefbett'],
@@ -140,12 +133,8 @@ export const USLUGI_PL: Usluga[] = [
     opis: 'Łopaty, segmenty wież, gondole i piasty.',
     lead: 'Od producenta albo z portu aż na plac montażowy. Łopaty mają dziś kilkadziesiąt metrów, więc sprawdzamy każdy zakręt.',
     zdjecia: [
-      { plik: '23', alt: 'Segment wieży wiatraka jedzie wąską drogą między polami' },
-      { plik: '13', alt: 'Łopata wiatraka na czerwonym zestawie zimą' },
-      { plik: '22', alt: 'Biały segment wieży na wieloosiowej naczepie' },
-      { plik: '14', alt: 'Długa łopata wiatraka przejeżdża między kamiennymi domami' },
       { plik: '19', alt: 'Łopata uniesiona na specjalnym stelażu obok budynku' },
-      { plik: '28', alt: 'Kolumna zestawów z gondolą i segmentami wieży' },
+      { plik: '102', alt: 'Łopata wiatraka za zieloną ciężarówką na łuku drogi' },
     ],
     dane: [
       ['Naczepa', 'rozsuwana, ze stelażem'],
@@ -172,10 +161,8 @@ export const USLUGI_PL: Usluga[] = [
     opis: 'Jachty żaglowe i motorowe, katamarany, łodzie robocze.',
     lead: 'Ze stoczni, z portu albo na zimowanie. Jacht jest wysoki, szeroki i wrażliwy na każde uderzenie, więc wieziemy go ostrożnie.',
     zdjecia: [
-      { plik: '67', alt: 'Biało-granatowa motorówka na czerwonej naczepie' },
-      { plik: '71', alt: 'Jacht żaglowy na niebieskiej naczepie w porcie' },
-      { plik: '94', alt: 'Łódź robocza za czerwoną ciężarówką' },
-      { plik: '33', alt: 'Łódź na długim zestawie na drodze szybkiego ruchu, widok z góry' },
+      { plik: '55', alt: 'Jacht żaglowy na czerwonej wieloosiowej naczepie' },
+      { plik: '104', alt: 'Łódź owinięta białą folią na przyczepie' },
     ],
     dane: [
       ['Naczepa', 'niskopodwozie albo tiefbett'],
@@ -208,8 +195,7 @@ export const USLUGI_PL: Usluga[] = [
     opis: 'Domy modułowe i mobilne, kontenery biurowe, moduły hal.',
     lead: 'Od producenta prosto na działkę. Z zezwoleniem, pilotem i planem dojazdu pod samą bramę.',
     zdjecia: [
-      { plik: '42', alt: 'Biały dom na niskiej naczepie skręca na rondzie o zachodzie słońca' },
-      { plik: '26', alt: 'Szary dom za niebieską ciężarówką na autostradzie, obok samochód pilota' },
+      { plik: '1', alt: 'Duży ładunek pod folią i siatką na niskiej naczepie za czarną ciężarówką' },
     ],
     dane: [
       ['Naczepa', 'tiefbett albo niskopodwozie'],
@@ -236,10 +222,9 @@ export const USLUGI_PL: Usluga[] = [
     opis: 'Linie produkcyjne, prasy, obrabiarki i transformatory.',
     lead: 'Przeniesienie zakładu to dziesiątki ładunków o różnych wymiarach. Planujemy całość tak, żeby przestój trwał jak najkrócej.',
     zdjecia: [
-      { plik: '89', alt: 'Niebieska maszyna przemysłowa z wielkim kołem na długiej naczepie' },
-      { plik: '15', alt: 'Transformator na wieloosiowej naczepie' },
-      { plik: '90', alt: 'Długa stalowa belka na czerwonej naczepie' },
-      { plik: '10', alt: 'Wielka drewniana skrzynia za białą ciężarówką' },
+      { plik: '12', alt: 'Szerokie płyty na rozsuwanej naczepie za czarno-czerwoną ciężarówką' },
+      { plik: '82', alt: 'Biała stalowa rama na czerwonej naczepie za białą ciężarówką' },
+      { plik: '9', alt: 'Czerwona ciężarówka z długim, niskim zestawem przy trawniku' },
     ],
     dane: [
       ['Naczepa', 'dobierana do każdej maszyny'],
@@ -271,7 +256,9 @@ export const USLUGI_PL: Usluga[] = [
     h1: 'Przewóz maszyn leśnych',
     opis: 'Harwestery, forwardery, skidery i rębaki.',
     lead: 'Odbieramy je prosto z lasu, z serwisu albo ze Skandynawii. Wcześniej sprawdzamy, czy zestaw tam dojedzie.',
-    zdjecia: [{ plik: '37', alt: 'Zielony ciągnik gąsienicowy na naczepie za szarą ciężarówką, wieczorem' }],
+    zdjecia: [
+      { plik: '110', alt: 'Harwester przy pracy w lesie' },
+    ],
     dane: [
       ['Naczepa', 'niskopodwozie albo tiefbett'],
       ['Załadunek', 'po najazdach'],

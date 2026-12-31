@@ -1,4 +1,4 @@
-// Ramka każdej strony: nagłówek z pięcioma zakładkami, menu na cały ekran na telefonie, treść, pas kontaktu,
+// Ramka każdej strony: nagłówek z sześcioma zakładkami, menu na cały ekran na telefonie, treść, pas kontaktu,
 // stopka, pływające przyciski, strzałka i okienko z polem na numer.
 import type { ReactNode } from 'react';
 import type { Tresc } from '../lib/tresc.ts';
@@ -21,7 +21,7 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
   const logo = <Logo href={PLIKI.home[j]} dokad={t.start} />;
   // Czego dotyczy prośba o telefon. Dla biura, zawsze po polsku i ze zwykłymi spacjami.
   const nazwaStrony = () => (aktywna === klucz ? TRESC.pl.zakladki[aktywna] : nazwaPodstrony(TRESC.pl, USLUGI.pl, klucz));
-  const temat = klucz === 'home' || klucz === 'kontakt' ? undefined : nazwaStrony().replace(/\u00a0/g, ' ');
+  const temat = klucz === 'home' || klucz === 'kontakt' ? undefined : klucz === 'wycena' ? TRESC.pl.wycenaStrona.tytul : nazwaStrony().replace(/\u00a0/g, ' ');
 
   return (
     <>
@@ -87,7 +87,7 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
 
       <main id="tresc">{children}</main>
 
-      {klucz !== 'kontakt' && <Cta t={t} temat={temat} />}
+      {klucz !== 'kontakt' && klucz !== 'wycena' && <Cta t={t} temat={temat} />}
 
       <footer className="stopka">
         <div className="w stopka-in">
@@ -120,6 +120,7 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
             <a href={MAPA} target="_blank" rel="noopener">
               {SIEDZIBA}
             </a>
+            <a href={PLIKI.wycena[j]}>{t.wycenaStrona.tytul}</a>
             <a href={PLIKI[klucz][inny]} lang={inny} hrefLang={inny}>
               {t.jezyk.etykieta}
             </a>

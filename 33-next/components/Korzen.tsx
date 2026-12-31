@@ -37,7 +37,7 @@ export function Korzen({ jezyk, children }: { jezyk: Jezyk; children: ReactNode 
         ))}
         <style dangerouslySetInnerHTML={{ __html: CZCIONKI + PRZEJSCIE }} />
         <link rel="icon" href="ikona.svg" type="image/svg+xml" />
-        <meta name="theme-color" content="#1d3a8a" />
+        <meta name="theme-color" content="#1b1e23" />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: ZAWCZASU }} />
       </head>
       <body>{children}</body>

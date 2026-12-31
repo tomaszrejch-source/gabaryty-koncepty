@@ -62,7 +62,7 @@ export const EN: Tresc = {
     ],
     pokaz: [
       { plik: '22', alt: 'White wind turbine tower section against a blue sky' },
-      { plik: '28', alt: 'Large white tanks in a green field' },
+      { plik: '28', alt: 'Column of sets with a nacelle and tower sections in a green field' },
       { plik: '40', alt: 'Green combine harvester on a low-loader against the sky' },
     ],
     pokazEtykieta: 'Background photos',
@@ -123,14 +123,14 @@ export const EN: Tresc = {
     tytul: 'What we move',
     sub: 'Eight types of load. For each one we explain what we move and what to watch for.',
     siatkaTytul: 'Choose a type of load',
-    zdjecie: '59',
-    alt: 'Two tractors on a low-loader',
+    zdjecie: '74',
+    alt: 'White city bus on a red trailer',
   },
   tabor: {
     tytul: 'A trailer for every load',
     sub: 'Standard trailers, low-loaders and Tiefbett trailers. We match them to the weight, dimensions and route.',
-    zdjecie: '80',
-    alt: 'White tank on a trailer by the road',
+    zdjecie: '57',
+    alt: 'Folded crane on a low trailer',
     kartyTytul: 'Our fleet',
     karty: [
       {
@@ -185,8 +185,8 @@ export const EN: Tresc = {
   zezwolenia: {
     tytul: 'We handle the permits',
     sub: 'From the first route survey to the move itself. We take the paperwork and the escort on ourselves.',
-    zdjecie: '44',
-    alt: 'Yellow escort car next to a truck with a tank against mountains',
+    zdjecie: '26',
+    alt: 'Grey house behind a blue truck on a motorway, with an escort van alongside',
     punktyTytul: 'What we arrange',
     punkty: [
       {
@@ -212,8 +212,8 @@ export const EN: Tresc = {
     ],
     linkTekst: 'Enter the dimensions in the form',
     uwaga2: ' and we will check whether your load needs a permit.',
-    zdjecie2: '43',
-    alt2: 'Escort cars beside a tank on the road',
+    zdjecie2: '105',
+    alt2: 'Machines wrapped in white film on a red multi-axle trailer',
   },
   pytania: {
     tytul: 'Frequently asked questions',
@@ -282,7 +282,7 @@ export const EN: Tresc = {
   wycena: {
     tytul: 'Transport quote and contact',
     sub: 'We start with the dimensions and weight of the load and the loading and unloading addresses. Your phone number is enough.',
-    zdjecie: '23',
+    zdjecie: '57',
     alt: 'Technical drawing: an excavator on a low-loader with length and height marked',
     wymiary: { dlugosc: 'length', wysokosc: 'height' },
     formTytul: 'Quote request',

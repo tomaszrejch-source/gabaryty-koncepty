@@ -14,8 +14,8 @@ export function Start({ t }: { t: Tresc }) {
     <>
       <Hero duzy nadtytul={h.nadtytul} tytul={h.tytul} lead={h.lead} foto={h.foto} fotoAlt={h.fotoAlt}>
         <div className="hero-przyciski">
-          <a className="p p--pelny" href="#numer">
-            {t.zostawNumer}
+          <a className="p p--pelny" href={PLIKI.wycena[j]}>
+            {t.wycena.przycisk}
           </a>
           <a className="p p--duch" href={PLIKI.uslugi[j]}>
             {h.drugi}

@@ -5,7 +5,7 @@ import { PL } from './pl.ts';
 import { EN } from './en.ts';
 import { USLUGI_PL } from './uslugi-pl.ts';
 import { USLUGI_EN } from './uslugi-en.ts';
-import { KLUCZE_USLUG, PLIKI } from './strony.ts';
+import { KLUCZE_USLUG, PLIKI, ZAKLADKI } from './strony.ts';
 import { RODZINY, ZESTAWY } from './zestawy.ts';
 
 type Drzewo = unknown;
@@ -74,4 +74,22 @@ test('twarde spacje: krótkie słowa i jednostki nie zostają na końcu wiersza'
   assert.equal(twarde('2,48 × 2,7 m'), '2,48\u00a0×\u00a02,7\u00a0m');
   assert.equal(twarde('300 ton to dużo'), '300\u00a0ton to dużo');
   assert.equal(twarde('4 metry i 5 minut'), '4 metry i\u00a05 minut');
+});
+
+test('mapa stron: 16 stron w każdym języku, nazwy plików się nie powtarzają', () => {
+  const klucze = Object.keys(PLIKI);
+  assert.equal(klucze.length, 16);
+  const wszystkie = Object.values(PLIKI).flatMap((p) => [p.pl, p.en]);
+  assert.equal(new Set(wszystkie).size, 32);
+});
+
+test('wycena: zakładka w menu przed Kontaktem, trzy kroki po wysłaniu i te same pola w obu językach', () => {
+  assert.deepEqual(ZAKLADKI.slice(-2), ['wycena', 'kontakt']);
+  assert.deepEqual([PLIKI.wycena.pl, PLIKI.wycena.en], ['wycena.html', 'quote.html']);
+  for (const t of [PL, EN]) {
+    assert.deepEqual(Object.keys(t.zakladki), [...ZAKLADKI]);
+    assert.equal(t.wycena.dalej.length, 3);
+    assert.ok(t.wycena.oddzwonimy.includes('{tel}'));
+    assert.ok(t.wycena.drobne.length > 20 && t.wycena.wyslij.length > 3 && t.wycenaStrona.lead.length > 20);
+  }
 });

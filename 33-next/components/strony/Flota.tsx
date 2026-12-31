@@ -1,4 +1,4 @@
-// Flota: pięć granatowych belek z grupami naczep. Belki na górze prowadzą do grup niżej, a każda grupa jest od razu rozwinięta.
+// Flota: pięć grafitowych belek z grupami naczep. Belki na górze prowadzą do grup niżej, a każda grupa jest od razu rozwinięta.
 import type { Tresc } from '../../lib/tresc.ts';
 import { liczba, zakres } from '../../lib/liczby.ts';
 import { zestaw } from '../../lib/zestawy.ts';

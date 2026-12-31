@@ -16,6 +16,7 @@ export function nazwaStrony(t: Tresc, uslugi: Usluga[], k: Klucz): string {
   if (k === 'jak') return t.jakStrona.tytul;
   if (k === 'pytania') return t.pytaniaStrona.tytul;
   if (k === 'zezwolenia') return t.zezwoleniaStrona.nazwa;
+  if (k === 'wycena') return t.wycena.nazwa;
   if (k === 'home' || k === 'flota' || k === 'uslugi' || k === 'kontakt') return t.zakladki[k];
   const u = uslugi.find((x) => x.klucz === k);
   if (!u) throw new Error(`Brak nazwy strony ${k}`);

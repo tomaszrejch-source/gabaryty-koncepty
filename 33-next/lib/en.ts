@@ -21,6 +21,7 @@ export const EN: Tresc = {
     flota: 'Fleet',
     uslugi: 'Services',
     galeria: 'Gallery',
+    wycena: 'Quote',
     kontakt: 'Contact',
   },
   start: 'Home',
@@ -66,10 +67,10 @@ export const EN: Tresc = {
     poprzednie: 'Previous photo',
     nastepne: 'Next photo',
     zdjecia: [
-      { plik: '23', alt: 'Wind turbine tower section on a narrow road between fields', punkt: '40% 62%' },
       { plik: '44', alt: 'Escort van following a set with a tank on a bend in the road', punkt: '60% 50%' },
-      { plik: '25', alt: 'Huge mining truck on a multi-axle trailer', punkt: '45% 50%' },
-      { plik: '42', alt: 'White house on a low trailer turning at a roundabout at sunset', punkt: '55% 50%' },
+      { plik: '14', alt: 'Long turbine blade passing between stone houses', punkt: '50% 60%' },
+      { plik: '4', alt: 'Steam locomotive on a low trailer behind a green and blue truck', punkt: '55% 55%' },
+      { plik: '51', alt: 'Yellow excavator on a low trailer behind a green truck', punkt: '50% 60%' },
       { plik: '67', alt: 'White and navy motor yacht on a red trailer', punkt: '50% 45%' },
     ],
     zakladki: {
@@ -92,6 +93,11 @@ export const EN: Tresc = {
     tekst: 'Leave your number. We will call back and price the transport for free.',
   },
 
+  wycenaStrona: {
+    tytul: 'Transport quote',
+    lead: 'Describe the load and the route and we will price the transport for free. A phone number is enough.',
+  },
+
   firmaStrona: {
     nazwa: 'About us',
     tytul: 'About us',
@@ -101,8 +107,8 @@ export const EN: Tresc = {
       'We plan the transport from start to finish, together with the paperwork: permits, a route survey, a police escort and bridge assessments.',
       'We work for large companies and for individual customers. We also work with carriers in Poland and abroad.',
     ],
-    foto: '6',
-    fotoAlt: 'Grey tank behind a white and navy truck on a wet street',
+    foto: '83',
+    fotoAlt: 'White and red bus on a red low trailer',
     wartosciTytul: 'What we rely on',
     wartosci: [
       { ikona: 'kalendarz', tytul: 'Experience', opis: 'Since 2007. Every job like this is different, so each one gets its own plan.' },
@@ -165,8 +171,8 @@ export const EN: Tresc = {
     ],
     pilociTytul: 'When an escort drives with us',
     pilociUwaga: 'What counts is the size and weight of the whole set, trailer included.',
-    foto: '20',
-    fotoAlt: 'Two white tanks and an escort van at the roadside',
+    foto: '44',
+    fotoAlt: 'Escort van following a set with a tank on a bend in the road',
   },
 
   ladunekStrona: { foto: 'Photos', naczepa: 'Trailer', inne: 'Other loads' },

@@ -51,7 +51,7 @@ ul, ol { padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 h1, h2, h3 { font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
 p { text-wrap: pretty; }
 [hidden] { display: none !important; }
@@ -114,7 +114,7 @@ p { text-wrap: pretty; }
 .pomin:focus { top: 12px; }
 
 :focus-visible { outline: 3px solid var(--niebieski); outline-offset: 3px; }
-:is(.naglowek, .hero, .panel, .cta-tekst, .stopka, .szuflada) :focus-visible { outline-color: var(--biel); }
+:is(.naglowek, .hero, .panel, .cta-tekst, .wycena-bok, .stopka, .szuflada) :focus-visible { outline-color: var(--biel); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

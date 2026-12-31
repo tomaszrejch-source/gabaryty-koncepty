@@ -12,6 +12,7 @@ export function nazwaStrony(t: Tresc, uslugi: Usluga[], k: Klucz): string {
   if (k === 'pytania') return t.pytaniaStrona.tytul;
   if (k === 'zezwolenia') return t.zezwoleniaStrona.tytul;
   if (k === 'home') return t.start;
+  if (k === 'wycena') return t.wycenaStrona.tytul;
   if (k === 'flota' || k === 'uslugi' || k === 'galeria' || k === 'kontakt') return t.zakladki[k];
   const u = uslugi.find((x) => x.klucz === k);
   if (!u) throw new Error(`Brak nazwy strony ${k}`);
@@ -40,7 +41,7 @@ export function Tytul({ t, klucz, tytul, lead }: { t: Tresc; klucz: Klucz; tytul
   );
 }
 
-// Karta ładunku: tytuł, jedno zdanie i zdjęcie z żółtą plakietką „Więcej”.
+// Karta ładunku: tytuł, jedno zdanie i zdjęcie z czerwoną plakietką „Więcej”.
 export function KartaLadunku({ t, u, naglowek: H = 'h3', sizes = '(max-width: 600px) 100vw, (max-width: 1099px) 50vw, 290px' }: { t: Tresc; u: Usluga; naglowek?: 'h2' | 'h3'; sizes?: string }) {
   return (
     <a className="ladunek bez-tla" href={PLIKI[u.klucz][t.lang]}>
@@ -69,7 +70,7 @@ export function Blok({ id, tytul, wstep, klasa, children }: { id: string; tytul:
   );
 }
 
-// Lista z żółtymi znacznikami.
+// Lista z czerwonymi znacznikami.
 export function Lista({ pozycje }: { pozycje: string[] }) {
   return (
     <ul className="lista">
@@ -94,7 +95,7 @@ export function Dane({ pary }: { pary: [string, string][] }) {
   );
 }
 
-// Kroki po kolei: numer w żółtym polu, tytuł i zdanie albo dwa.
+// Kroki po kolei: numer w czerwonym polu, tytuł i zdanie albo dwa.
 export function Kroki({ lista, naglowek: H = 'h3' }: { lista: { tytul: string; opis: string }[]; naglowek?: 'h2' | 'h3' }) {
   return (
     <ol className="kroki">

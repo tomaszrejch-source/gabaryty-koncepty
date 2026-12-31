@@ -48,7 +48,7 @@ p { text-wrap: pretty; }
 img, svg { display: block; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 table { border-collapse: collapse; width: 100%; }
 ::selection { background: var(--kogut); color: #000; }
 

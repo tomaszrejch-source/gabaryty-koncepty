@@ -69,6 +69,12 @@ export function licznik(v: string, en: boolean): string {
 // Link awaryjny: gdy wysyłka nie wyjdzie, prośbę można wysłać mailem.
 const NAZWY: Record<string, string> = {
   telefon: 'Telefon: ',
+  imie: 'Imię i nazwisko: ',
+  firma: 'Firma: ',
+  email: 'E-mail: ',
+  zaladunek: 'Skąd: ',
+  rozladunek: 'Dokąd: ',
+  termin: 'Data załadunku: ',
   dlugosc: 'Długość (m): ',
   szerokosc: 'Szerokość (m): ',
   wysokosc: 'Wysokość (m): ',
@@ -77,7 +83,9 @@ const NAZWY: Record<string, string> = {
 };
 export function mailto(o: Record<string, string>): string {
   const linie = Object.entries(NAZWY).flatMap(([pole, nazwa]) => (o[pole] ? [nazwa + o[pole]] : []));
-  return `mailto:${MAIL}?subject=${encodeURIComponent(o.opis)}&body=${encodeURIComponent(linie.join('\n'))}`;
+  // Zapytanie o wycenę może nie mieć opisu ładunku. Wtedy temat mówi tylko, o co chodzi.
+  const temat = o.opis || 'Zapytanie o wycenę';
+  return `mailto:${MAIL}?subject=${encodeURIComponent(temat)}&body=${encodeURIComponent(linie.join('\n'))}`;
 }
 
 // no-cors: przeglądarka nie pokazuje odpowiedzi serwera, więc błąd widać tylko przy braku połączenia.

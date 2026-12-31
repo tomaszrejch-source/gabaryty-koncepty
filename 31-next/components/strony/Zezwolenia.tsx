@@ -9,7 +9,7 @@ export function Zezwolenia({ t }: { t: Tresc }) {
   const p = z.piloci;
   return (
     <>
-      <Baner t={t} tytul={z.tytul} lead={z.lead} foto="44" punkt="70% 60%" />
+      <Baner t={t} tytul={z.tytul} lead={z.lead} foto="24" punkt="40% 55%" />
       <section className="sekcja sekcja--gora" aria-labelledby="h-zakres">
         <div className="w">
           <Nag tytul={z.zakres.tytul} id="h-zakres" />

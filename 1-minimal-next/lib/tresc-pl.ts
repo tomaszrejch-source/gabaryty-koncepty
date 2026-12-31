@@ -61,7 +61,7 @@ export const PL: Tresc = {
     ],
     pokaz: [
       { plik: '22', alt: 'Biały segment wieży wiatraka na tle nieba' },
-      { plik: '28', alt: 'Duże białe zbiorniki na zielonym polu' },
+      { plik: '28', alt: 'Kolumna zestawów z gondolą i segmentami wieży na zielonym polu' },
       { plik: '40', alt: 'Zielony kombajn na niskopodwoziu na tle nieba' },
     ],
     pokazEtykieta: 'Zdjęcia w tle',
@@ -122,14 +122,14 @@ export const PL: Tresc = {
     tytul: 'Co przewozimy',
     sub: 'Osiem rodzajów ładunków. Przy każdym opisujemy, co przewozimy i na co uważać.',
     siatkaTytul: 'Wybierz rodzaj ładunku',
-    zdjecie: '59',
-    alt: 'Ciągniki rolnicze na niskopodwoziu',
+    zdjecie: '74',
+    alt: 'Biały autobus miejski na czerwonej naczepie',
   },
   tabor: {
     tytul: 'Naczepa do każdego ładunku',
     sub: 'Standardowe naczepy, niskopodwozia i tiefbetty. Dobieramy je do masy, wymiarów i trasy.',
-    zdjecie: '80',
-    alt: 'Biały zbiornik na naczepie przy drodze',
+    zdjecie: '57',
+    alt: 'Złożony żuraw na niskiej naczepie',
     kartyTytul: 'Nasz tabor',
     karty: [
       {
@@ -184,8 +184,8 @@ export const PL: Tresc = {
   zezwolenia: {
     tytul: 'Zezwolenia załatwiamy za Ciebie',
     sub: 'Od pierwszej analizy trasy po przejazd. Formalności i eskortę bierzemy na siebie.',
-    zdjecie: '44',
-    alt: 'Żółty samochód eskorty przy ciężarówce z zbiornikiem na tle gór',
+    zdjecie: '26',
+    alt: 'Szary dom za niebieską ciężarówką na autostradzie, obok samochód pilota',
     punktyTytul: 'Co załatwiamy',
     punkty: [
       {
@@ -211,8 +211,8 @@ export const PL: Tresc = {
     ],
     linkTekst: 'Podaj wymiary w formularzu',
     uwaga2: ', a sprawdzimy, czy ładunek wymaga zezwolenia.',
-    zdjecie2: '43',
-    alt2: 'Samochody eskorty przy zbiorniku na drodze',
+    zdjecie2: '105',
+    alt2: 'Maszyny owinięte białą folią na czerwonej wieloosiowej naczepie',
   },
   pytania: {
     tytul: 'Najczęstsze pytania',
@@ -281,7 +281,7 @@ export const PL: Tresc = {
   wycena: {
     tytul: 'Wycena transportu i kontakt',
     sub: 'Zaczynamy od wymiarów i masy ładunku oraz adresów załadunku i rozładunku. Wystarczy sam numer telefonu.',
-    zdjecie: '23',
+    zdjecie: '57',
     alt: 'Rysunek techniczny: koparka na niskopodwoziu z zaznaczoną długością i wysokością',
     wymiary: { dlugosc: 'dł.', wysokosc: 'wys.' },
     formTytul: 'Zapytanie o wycenę',

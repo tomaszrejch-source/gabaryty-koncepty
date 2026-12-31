@@ -1,4 +1,4 @@
-// Ramka każdej strony: ciemny nagłówek, który wisi nad treścią, treść, pas kontaktu ze zdjęciem, granatowa stopka,
+// Ramka każdej strony: ciemny nagłówek, który wisi nad treścią, treść, pas kontaktu ze zdjęciem (poza Wyceną i Kontaktem), granatowa stopka,
 // pływające przyciski, strzałka do góry i okienko z polem na numer.
 import type { ReactNode } from 'react';
 import type { Tresc } from '../lib/tresc.ts';
@@ -87,7 +87,7 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
 
       <main id="tresc">{children}</main>
 
-      {klucz !== 'kontakt' && <Cta t={t} temat={temat} />}
+      {klucz !== 'kontakt' && klucz !== 'wycena' && <Cta t={t} temat={temat} />}
 
       <footer className="stopka">
         <div className="w stopka-in">
@@ -103,7 +103,7 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
                   <a href={PLIKI[k][j]}>{nazwa(k)}</a>
                 </li>
               ))}
-              {(['flota', 'zezwolenia', 'kontakt'] as const).map((k) => (
+              {(['flota', 'zezwolenia', 'wycena', 'kontakt'] as const).map((k) => (
                 <li key={k}>
                   <a href={PLIKI[k][j]}>{nazwa(k)}</a>
                 </li>

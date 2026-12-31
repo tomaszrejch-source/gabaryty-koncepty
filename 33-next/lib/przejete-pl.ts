@@ -387,6 +387,58 @@ export const PRZEJETE_PL = {
     "blad": "Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz albo",
     "bladMail": "wyślij e-mailem"
   },
+  "wycena": {
+    "zakladka": "Wycena",
+    "nazwa": "Wycena transportu",
+    "przycisk": "Darmowa wycena",
+    "formTytul": "Zapytanie o wycenę",
+    "ladunekTytul": "Ładunek",
+    "trasaTytul": "Trasa",
+    "kontaktTytul": "Kontakt",
+    "opis": "Przewożony towar",
+    "opisPodp": "np. koparka, zbiornik, jacht",
+    "waga": "Waga (t)",
+    "wagaPodp": "np. 20",
+    "dlugosc": "Długość (m)",
+    "dlugoscPodp": "np. 12,5",
+    "szerokosc": "Szerokość (m)",
+    "szerokoscPodp": "np. 3",
+    "wysokosc": "Wysokość (m)",
+    "wysokoscPodp": "np. 3,2",
+    "zaladunek": "Skąd",
+    "rozladunek": "Dokąd",
+    "miejscePodp": "kraj, kod, miasto",
+    "termin": "Data załadunku",
+    "terminPodp": "np. 15.01.2027",
+    "imie": "Imię i nazwisko",
+    "firma": "Firma",
+    "email": "E-mail",
+    "wymagany": "wymagany",
+    "uwagi": "Dodatkowe uwagi",
+    "uwagiPodp": "np. trudny dojazd, godziny załadunku",
+    "wyslij": "Wyślij zapytanie",
+    "drobne": "Wystarczy sam numer telefonu, resztę ustalimy w rozmowie. Wycena jest bezpłatna.",
+    "oddzwonimy": "Oddzwonimy z wyceną na numer {tel}.",
+    "jeszcze": "Wyślij kolejne zapytanie",
+    "dalejTytul": "Co dalej?",
+    "dalej": [
+      {
+        "tytul": "Oddzwaniamy",
+        "opis": "Dopytamy o ładunek i trasę."
+      },
+      {
+        "tytul": "Dobieramy zestaw",
+        "opis": "Naczepa, zezwolenia, piloci i trasa przejazdu."
+      },
+      {
+        "tytul": "Podajemy cenę",
+        "opis": "Konkretna kwota. Za wycenę nic nie płacisz."
+      }
+    ],
+    "wolisz": "Wolisz od razu porozmawiać?",
+    "linkWPasie": "Wolisz podać wymiary i trasę?",
+    "linkWPasieNapis": "Wypełnij formularz wyceny"
+  },
   "usluga": {
     "skrot": "W skrócie",
     "przewozimy": "Co wozimy",

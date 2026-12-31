@@ -23,7 +23,7 @@
 .plyw-tel { --n-tlo: #fff; --k-tlo: #ffe3b0; }
 .przyklady button[aria-pressed='true'], .menu a[aria-current] { --n-tekst: var(--atrament); }
 .plywajace a, .do-gory, .galeria-w, .burger, .suwak-liczba button, .okno-zamknij { --n-obwodka: rgba(246, 166, 35, 0.42); }
-.zrodlo a, .blad a, .okruchy a { --n-halo: 4px; }
+.zrodlo a, .blad a, .okruchy a, .cta-wycena a { --n-halo: 4px; }
 
 a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
 :root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
@@ -57,7 +57,7 @@ a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
   a.naczepa:hover h3 { color: var(--zmierzch); }
   .ladunek:hover img { transform: scale(1.05); }
   .ladunek:hover .kolko { background: var(--kogut); transform: translateX(4px); }
-  .pole input:hover:not(:focus, [aria-invalid]) { border-color: var(--zmierzch); }
+  .pole :is(input, textarea):hover:not(:focus, [aria-invalid]) { border-color: var(--zmierzch); }
   .suwak input[type='range']:hover::-webkit-slider-thumb { background: var(--kogut-2); transform: scale(1.12); }
   .suwak input[type='range']:hover::-moz-range-thumb { background: var(--kogut-2); transform: scale(1.12); }
   .paski button:hover span { background: #fff; }

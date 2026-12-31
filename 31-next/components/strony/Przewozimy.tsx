@@ -7,7 +7,7 @@ export function Przewozimy({ t }: { t: Tresc }) {
   const p = t.przewozimyStrona;
   return (
     <>
-      <Baner t={t} tytul={p.tytul} lead={p.lead} foto="13" punkt="70% 40%" />
+      <Baner t={t} tytul={p.tytul} lead={p.lead} foto="108" punkt="50% 50%" />
       <section className="sekcja sekcja--gora">
         <div className="w siatka-ladunkow">
           {USLUGI[t.lang].map((u) => (

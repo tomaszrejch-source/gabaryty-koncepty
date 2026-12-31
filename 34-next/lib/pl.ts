@@ -23,7 +23,7 @@ export const PL = {
   nazwa: 'Transport Gabarytowy',
   meta: {
     tytul: 'Transport Gabarytowy: przewozy ponadnormatywne w Polsce i w Europie',
-    opis: 'Od 2007 roku wozimy maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. Zestawy do 300 t, zezwolenia i piloci po naszej stronie. Zostaw numer, oddzwonimy.',
+    opis: 'Od 2007 roku wozimy maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. Zestawy do 300 t, zezwolenia i piloci po naszej stronie. Wycena jest bezpłatna.',
   },
   pomin: 'Przejdź do treści',
   doGory: 'Do góry',
@@ -38,6 +38,7 @@ export const PL = {
     uslugi: 'Usługi',
     flota: 'Flota',
     zezwolenia: 'Zezwolenia',
+    wycena: 'Wycena',
     kontakt: 'Kontakt',
   },
   start: 'Start',
@@ -49,8 +50,8 @@ export const PL = {
     nadtytul: 'Transport ponadgabarytowy',
     tytul: ['Przewozimy to, co', 'nie mieści się w normie.'] as Dwie,
     lead: 'Od 2007 roku wozimy maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. Zestawy do 300 t, zezwolenia i piloci po naszej stronie.',
-    foto: '35',
-    fotoAlt: 'Wielki stalowy zbiornik na niskiej naczepie nocą, obok pracownik w kamizelce',
+    foto: '6',
+    fotoAlt: 'Szary zbiornik za biało-granatową ciężarówką na mokrej ulicy',
     drugi: 'Zobacz, co przewozimy',
     uslugi: {
       nadtytul: 'Co przewozimy',
@@ -67,7 +68,7 @@ export const PL = {
       tekst: 'Jeden opiekun prowadzi zlecenie od pierwszej rozmowy do rozładunku.',
       przycisk: 'Zobacz wszystkie kroki',
       rzedy: [
-        { ikona: 'telefon', tytul: 'Wycena', opis: 'Zostawiasz numer. Oddzwaniamy, pytamy o wymiary, masę i trasę, a potem podajemy konkretną kwotę.' },
+        { ikona: 'telefon', tytul: 'Wycena', opis: 'Wypełniasz formularz albo zostawiasz sam numer. Oddzwaniamy, pytamy o resztę i podajemy konkretną kwotę.' },
         { ikona: 'dokument', tytul: 'Formalności', opis: 'Składamy wnioski o zezwolenia, sprawdzamy trasę i umawiamy pilotów.' },
         { ikona: 'naczepa', tytul: 'Przewóz', opis: 'Mocujemy ładunek, jedziemy i dajemy Ci znać na każdym etapie.' },
       ] as Rzad[],
@@ -76,9 +77,9 @@ export const PL = {
       nadtytul: 'Warto wiedzieć',
       tytul: ['Flota, zezwolenia', 'i odpowiedzi na pytania.'] as Dwie,
       karty: [
-        { klucz: 'flota', foto: '8', tytul: 'Flota', opis: 'Szesnaście typów zestawów, od firanki po Kesselbrücke.' },
-        { klucz: 'zezwolenia', foto: '44', tytul: 'Zezwolenia i pilotaż', opis: 'Pięć kategorii zezwoleń i progi, od których jedzie pilot.' },
-        { klucz: 'pytania', foto: '26', tytul: 'Pytania i odpowiedzi', opis: 'Cena, zezwolenia, przewóz i zagranica. Krótko i konkretnie.' },
+        { klucz: 'flota', foto: '17', tytul: 'Flota', opis: 'Szesnaście typów zestawów, od firanki po Kesselbrücke.' },
+        { klucz: 'zezwolenia', foto: '20', tytul: 'Zezwolenia i pilotaż', opis: 'Pięć kategorii zezwoleń i progi, od których jedzie pilot.' },
+        { klucz: 'pytania', foto: '7', tytul: 'Pytania i odpowiedzi', opis: 'Cena, zezwolenia, przewóz i zagranica. Krótko i konkretnie.' },
       ] as { klucz: 'flota' | 'zezwolenia' | 'pytania'; foto: string; tytul: string; opis: string }[],
     },
   },
@@ -87,7 +88,17 @@ export const PL = {
   cta: {
     tytul: 'Masz coś dużego do przewiezienia?',
     tekst: 'Zostaw numer. Oddzwonimy i policzymy przewóz za darmo.',
-    foto: '13', // zdjęcie w tle, ozdobne
+    foto: '102', // zdjęcie w tle, ozdobne
+  },
+
+  wycenaStrona: {
+    nadtytul: 'Wycena transportu',
+    tytul: ['Opisz ładunek,', 'policzymy przewóz za darmo.'] as Dwie,
+    lead: 'Wystarczy numer telefonu. Im więcej podasz, tym szybciej dostaniesz cenę.',
+    foto: '92',
+    fotoAlt: 'Szara maszyna drogowa na czerwonej naczepie za białą ciężarówką',
+    formNadtytul: 'Formularz',
+    dalejNadtytul: 'Po wysłaniu',
   },
 
   firmaStrona: {
@@ -95,8 +106,8 @@ export const PL = {
     nadtytul: 'Kim jesteśmy',
     tytul: ['Od 2007 roku wozimy', 'ładunki ponadnormatywne.'] as Dwie,
     lead: 'Maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. W Polsce i w całej Europie.',
-    foto: '43',
-    fotoAlt: 'Żółty samochód pilota prowadzi zestaw ze zbiornikiem o zachodzie słońca',
+    foto: '19',
+    fotoAlt: 'Łopata uniesiona na specjalnym stelażu obok budynku',
     firma: {
       nadtytul: 'Firma',
       tytul: ['Transport', 'Gabarytowy'] as Dwie,
@@ -107,8 +118,8 @@ export const PL = {
         'Przewóz planujemy od początku do końca, razem z formalnościami: zezwoleniami, objazdem trasy, eskortą policji i ekspertyzami mostów.',
         'Pracują z nami duże firmy i klienci indywidualni. Współpracujemy też z przewoźnikami krajowymi i zagranicznymi.',
       ],
-      foto: '6',
-      fotoAlt: 'Szary zbiornik za biało-granatową ciężarówką na mokrej ulicy',
+      foto: '9',
+      fotoAlt: 'Czerwona ciężarówka z długim, niskim zestawem przy trawniku',
     },
     filary: {
       nadtytul: 'Na czym się opieramy',
@@ -146,8 +157,8 @@ export const PL = {
   jakNaglowek: {
     nadtytul: 'Jak pracujemy',
     tytul: ['Od pierwszego telefonu', 'do rozładunku.'] as Dwie,
-    foto: '22',
-    fotoAlt: 'Biały segment wieży na wieloosiowej naczepie',
+    foto: '102',
+    fotoAlt: 'Łopata wiatraka za zieloną ciężarówką na łuku drogi',
     krokiNadtytul: 'Krok po kroku',
     krokiTytul: ['Sześć kroków', 'po kolei.'] as Dwie,
     przygotujNadtytul: 'Przed rozmową',
@@ -156,8 +167,8 @@ export const PL = {
   pytaniaNaglowek: {
     nadtytul: 'Pytania i odpowiedzi',
     tytul: ['Odpowiedzi', 'na najczęstsze pytania.'] as Dwie,
-    foto: '20',
-    fotoAlt: 'Dwa białe zbiorniki i samochód pilota na poboczu',
+    foto: '7',
+    fotoAlt: 'Niebieski tramwaj na naczepie za zieloną ciężarówką',
     sekcjaNadtytul: 'Tematy',
     sekcjaTytul: ['Wybierz temat,', 'który Cię interesuje.'] as Dwie,
     zakladki: 'Tematy pytań',
@@ -168,8 +179,8 @@ export const PL = {
     nadtytul: 'Usługi',
     tytul: ['Do każdego ładunku', 'robimy osobny plan.'] as Dwie,
     lead: 'Naczepa, trasa, zezwolenia i sposób mocowania. Wybierz rodzaj ładunku.',
-    foto: '25',
-    fotoAlt: 'Wielka wywrotka kopalniana na wieloosiowej naczepie',
+    foto: '91',
+    fotoAlt: 'Żółte wozidło przegubowe na czerwonej naczepie',
     wszystkie: 'Wszystkie usługi',
     lista: {
       nadtytul: 'Co przewozimy',
@@ -207,8 +218,8 @@ export const PL = {
     nadtytul: 'Flota',
     tytul: ['Szesnaście typów zestawów,', 'od firanki po Kesselbrücke.'] as Dwie,
     lead: 'Naczepę dobieramy do masy, wymiarów i trasy.',
-    foto: '28',
-    fotoAlt: 'Kolumna zestawów z gondolą i segmentami wieży',
+    foto: '17',
+    fotoAlt: 'Ciężka maszyna budowlana na wieloosiowej naczepie za białą ciężarówką',
     sekcjaNadtytul: 'Naczepy',
     sekcjaTytul: ['Pięć grup,', 'jedna dobrana do ładunku.'] as Dwie,
     zakladki: 'Grupy naczep',
@@ -229,16 +240,16 @@ export const PL = {
     nadtytul: 'Zezwolenia i pilotaż',
     tytul: ['Wnioski, trasa i piloci', 'są po naszej stronie.'] as Dwie,
     lead: 'Zezwolenie dobieramy do wymiarów, masy i dróg na trasie.',
-    foto: '44',
-    fotoAlt: 'Samochód pilota jedzie za zestawem ze zbiornikiem na łuku drogi',
+    foto: '20',
+    fotoAlt: 'Dwa białe zbiorniki i samochód pilota na poboczu',
     wstepNadtytul: 'Jak to wygląda',
     wstepTytul: 'Komplet wniosków składamy za Ciebie',
     akapity: [
       'Zezwolenie dobieramy do wymiarów, masy i dróg na trasie. Składamy komplet wniosków, także w każdym kraju, przez który jedzie zestaw.',
       'Przy prostszych przejazdach to zwykle kilka dni. Największe gabaryty wymagają więcej czasu, dlatego warto odezwać się wcześniej.',
     ],
-    foto2: '20',
-    foto2Alt: 'Dwa białe zbiorniki i samochód pilota na poboczu',
+    foto2: '12',
+    foto2Alt: 'Szerokie płyty na rozsuwanej naczepie za czarno-czerwoną ciężarówką',
     sekcjaNadtytul: 'Przepisy w skrócie',
     sekcjaTytul: ['Pięć kategorii zezwoleń', 'i progi dla pilotów.'] as Dwie,
     zakladki: {

@@ -5,7 +5,7 @@ import { EN } from './en.ts';
 import { USLUGI_PL } from './uslugi-pl.ts';
 import { USLUGI_EN } from './uslugi-en.ts';
 import { OBRAZY } from './obrazy.ts';
-import { KLUCZE_NACZEP, KLUCZE_SERWISU, KLUCZE_USLUG, PLIKI, PODSTRONY, SEKCJE, sekcjaDla, type Klucz } from './strony.ts';
+import { KLUCZE_NACZEP, KLUCZE_SERWISU, KLUCZE_USLUG, PLIKI, PODSTRONY, SEKCJE, ZAKLADKI, sekcjaDla, type Klucz } from './strony.ts';
 import { RODZINY, ZESTAWY, zestaw } from './zestawy.ts';
 
 type Drzewo = unknown;
@@ -27,16 +27,16 @@ test('PL i EN mają te same pola i tyle samo pozycji na listach', () => {
   USLUGI_PL.forEach((u, i) => assert.deepEqual(ksztalt(USLUGI_EN[i]), ksztalt(u), u.klucz));
 });
 
-test('mapa stron: 26 stron w każdym języku, nazwy plików się nie powtarzają', () => {
+test('mapa stron: 27 stron w każdym języku, nazwy plików się nie powtarzają', () => {
   const klucze = Object.keys(PLIKI) as Klucz[];
-  assert.equal(klucze.length, 26);
+  assert.equal(klucze.length, 27);
   for (const j of ['pl', 'en'] as const) {
     const nazwy = klucze.map((k) => PLIKI[k][j]);
     assert.equal(new Set(nazwy).size, nazwy.length);
     assert.ok(nazwy.every((n) => /^[a-z-]+\.html$/.test(n)), nazwy.join());
   }
   const wszystkie = klucze.flatMap((k) => [PLIKI[k].pl, PLIKI[k].en]);
-  assert.equal(new Set(wszystkie).size, 52);
+  assert.equal(new Set(wszystkie).size, 54);
 });
 
 test('każda podstrona należy do jednej zakładki', () => {
@@ -111,6 +111,7 @@ test('każde zdjęcie użyte na stronie istnieje', () => {
     ...KLUCZE_SERWISU.map((k) => PL.serwis[k].foto),
     PL.firmaStrona.jak.foto,
     PL.firmaStrona.pytania.foto,
+    PL.wycenaStrona.foto,
     ...USLUGI_PL.flatMap((u) => u.zdjecia.map((z) => z.plik)),
   ];
   for (const p of pliki) assert.ok(OBRAZY[p], `brak zdjęcia ${p}`);
@@ -177,4 +178,16 @@ test('opisy stron dla wyszukiwarki: całe zdania, od 40 do 200 znaków, tytuły 
       tytuly.add(String(m.title));
     }
   }
+});
+
+test('wycena: trzy kroki po wysłaniu, te same w obu językach, i zakładka w menu przed Kontaktem', () => {
+  for (const t of [PL, EN]) {
+    assert.equal(t.wycena.dalej.length, 3);
+    assert.ok(t.wycena.oddzwonimy.includes('{tel}'));
+    assert.ok(t.wycena.drobne.length > 20 && t.wycena.wyslij.length > 3 && t.wycenaStrona.haslo.length > 20);
+    assert.deepEqual(Object.keys(t.zakladki), [...ZAKLADKI]);
+  }
+  assert.deepEqual([EN.wycenaStrona.foto, EN.wycenaStrona.punkt], [PL.wycenaStrona.foto, PL.wycenaStrona.punkt]);
+  assert.deepEqual(ZAKLADKI.slice(-2), ['wycena', 'kontakt']);
+  assert.deepEqual([PLIKI.wycena.pl, PLIKI.wycena.en], ['wycena.html', 'quote.html']);
 });

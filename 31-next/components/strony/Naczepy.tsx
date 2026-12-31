@@ -13,7 +13,7 @@ export function Naczepy({ t }: { t: Tresc }) {
   const j = t.lang;
   return (
     <>
-      <Baner t={t} tytul={n.tytul} lead={n.lead} foto="22" punkt="60% 60%" />
+      <Baner t={t} tytul={n.tytul} lead={n.lead} foto="30" punkt="50% 62%" />
       <section className="sekcja sekcja--gora" aria-labelledby="h-spec">
         <div className="w">
           <Nag tytul={n.specjalne} id="h-spec" />

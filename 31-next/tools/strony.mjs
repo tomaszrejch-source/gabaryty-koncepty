@@ -11,6 +11,7 @@ const KOMPONENTY = {
   zezwolenia: 'Zezwolenia',
   jak: 'JakPracujemy',
   pytania: 'Pytania',
+  wycena: 'Wycena',
   kontakt: 'Kontakt',
 };
 

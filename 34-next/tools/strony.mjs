@@ -12,6 +12,7 @@ const KOMPONENTY = {
   uslugi: 'Uslugi',
   flota: 'Flota',
   zezwolenia: 'Zezwolenia',
+  wycena: 'Wycena',
   kontakt: 'Kontakt',
 };
 

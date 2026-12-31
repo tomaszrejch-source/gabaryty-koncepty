@@ -168,7 +168,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .pomin:focus { top: 12px; }
 
 :focus-visible { outline: 3px solid var(--zmierzch); outline-offset: 3px; border-radius: 8px; }
-:is(.start, .baner, .sekcja--noc, .stopka, .cta-tekst, .szuflada, .pas) :focus-visible { outline-color: var(--kogut); }
+:is(.start, .baner, .sekcja--noc, .stopka, .cta-tekst, .szuflada, .pas, .wycena-bok) :focus-visible { outline-color: var(--kogut); }
 .p:focus-visible, .kolko:focus-visible { border-radius: 999px; }
 
 @media (prefers-reduced-motion: reduce) {

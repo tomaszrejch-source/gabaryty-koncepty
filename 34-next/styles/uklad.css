@@ -38,7 +38,15 @@
 .jezyk { display: grid; place-items: center; min-width: 46px; height: 46px; padding: 0 10px; border: 1.5px solid rgba(255, 255, 255, 0.32); border-radius: 999px; color: var(--biel); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-decoration: none; }
 .naglowek-prawa > .p { min-height: 46px; padding: 10px 22px; box-shadow: none; }
 .burger { display: none; }
-@media (max-width: 1179px) { .menu a { padding-inline: 10px; font-size: 15.5px; } .menu a[aria-current]::after { left: 10px; right: 10px; } }
+/* siedem pozycji w menu: na węższym komputerze pasek jest ciaśniejszy, żeby wszystko zostało w jednym wierszu */
+.naglowek-prawa > .p { white-space: nowrap; }
+@media (max-width: 1279px) {
+  .naglowek-in { gap: 10px; }
+  .logo { gap: 10px; font-size: 17.5px; }
+  .menu a { padding-inline: 9px; font-size: 15.5px; }
+  .menu a[aria-current]::after { left: 9px; right: 9px; }
+  .naglowek-prawa > .p { padding-inline: 16px; font-size: 12.5px; }
+}
 @media (max-width: 1099px) {
   .menu, .naglowek-prawa > .p { display: none; }
   .naglowek-prawa { margin-left: auto; gap: 8px; }
@@ -74,9 +82,14 @@
 .szuflada-dol .rzad { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 14px; border-radius: 12px; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
 .szuflada-dol .rzad .ikona { color: var(--blekit); }
 .szuflada-dol .p { min-height: 54px; margin-top: 8px; }
+/* niski ekran: siedem pozycji menu, telefon, język i przycisk mają się zmieścić bez przewijania */
+@media (max-height: 720px) {
+  .szuflada nav a { min-height: 50px; font-size: 20.5px; }
+}
 @media (max-height: 640px) {
-  .szuflada nav a { min-height: 46px; font-size: 19px; }
-  .szuflada-dol .rzad { min-height: 42px; }
+  .szuflada nav a { min-height: 42px; font-size: 18.5px; }
+  .szuflada-dol { padding-top: 10px; }
+  .szuflada-dol .rzad { min-height: 40px; }
   .szuflada-dol .p { min-height: 50px; }
 }
 
@@ -89,6 +102,8 @@
 .cta-tekst p { max-width: 30em; margin-top: 16px; color: rgba(226, 232, 240, 0.9); font-size: 18px; }
 .cta-tel { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 6px 10px 6px 4px; border-radius: 12px; color: var(--biel); font-weight: 700; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; letter-spacing: -0.02em; text-decoration: none; }
 .cta-tel .ikona { width: 28px; height: 28px; color: var(--blekit); }
+.cta-tekst .cta-wycena { margin-top: 12px; font-size: 16.5px; }
+.cta-wycena a { border-radius: 6px; color: var(--biel); font-weight: 700; text-underline-offset: 3px; }
 @media (max-width: 899px) {
   .cta-in { grid-template-columns: 1fr; }
   .cta::before { background: rgba(2, 6, 23, 0.86); }

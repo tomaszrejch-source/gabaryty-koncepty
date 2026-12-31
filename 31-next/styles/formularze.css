@@ -1,4 +1,4 @@
-/* Pole na numer telefonu, podziękowanie i okienko „Zadzwonimy do Ciebie”. */
+/* Pole na numer telefonu, podziękowanie, formularz wyceny i okienko „Zadzwonimy do Ciebie”. */
 .formularz { display: grid; gap: 14px; }
 .pole { display: grid; min-width: 0; }
 .pole label { margin-bottom: 7px; font-weight: 600; line-height: 1.35; }
@@ -37,6 +37,52 @@
 @media (min-width: 641px) {
   :is(.pas, .konf-koniec) .dzieki { grid-template-columns: auto auto auto; justify-content: start; gap: 18px; }
   :is(.pas, .konf-koniec) .dzieki .p { grid-column: auto; margin-left: 10px; }
+}
+
+/* Wycena transportu: trzy grupy pól w piaskowej karcie, obok nocny panel „Co dalej?”. Obowiązkowy jest tylko numer. */
+.wycena-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: clamp(24px, 3.6vw, 48px); align-items: start; }
+.wycena-karta > h2 { margin-bottom: clamp(18px, 2.4vw, 26px); }
+.wycena { display: grid; gap: clamp(22px, 2.8vw, 30px); }
+.wycena legend { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 14px; font: 700 21px/1.2 var(--nag); }
+.wycena legend::after { content: ''; flex: 1; height: 2px; border-radius: 1px; background: var(--linia); }
+.pola { display: grid; gap: 14px; }
+.pola--dwie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pola--trzy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pola--cztery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pole--cale { grid-column: 1 / -1; }
+.wycena .pole { align-content: start; }
+.wycena .pole > :is(input, textarea) { width: 100%; min-height: 58px; padding: 10px 16px; border: 2px solid #c9c8bf; border-radius: 15px; background: #fff; color: var(--atrament); font: 500 18px/1.4 var(--txt); transition: border-color 0.15s, box-shadow 0.15s; }
+.wycena textarea { min-height: 112px; resize: vertical; }
+.wycena .pole > :is(input, textarea)::placeholder { font-weight: 400; color: #66757c; opacity: 1; }
+.wycena .pole > :is(input, textarea):focus { outline: 0; border-color: var(--zmierzch); box-shadow: 0 0 0 4px rgba(30, 70, 80, 0.18); }
+/* „wymagany” przy numerze telefonu */
+.pole label i { display: inline-block; margin-left: 4px; padding: 1px 9px; border-radius: 999px; background: var(--kogut); color: var(--atrament); font-style: normal; font-weight: 700; font-size: 12.5px; line-height: 1.5; vertical-align: 1px; }
+.wycena-koniec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 22px; align-items: center; }
+.wycena-koniec .p { min-height: 60px; padding-inline: 34px; }
+.drobne { color: var(--mgla); font-size: 15.5px; line-height: 1.5; }
+
+.wycena-bok { position: sticky; top: calc(var(--naglowek) + 20px); padding: clamp(24px, 2.6vw, 30px); border-radius: 28px; background: var(--noc); color: #fff; }
+.wycena-bok h2 { font-size: clamp(25px, 2.4vw, 30px); }
+.wycena-bok ol { display: grid; margin-top: 16px; }
+.wycena-bok li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--linia-noc); }
+.wycena-bok li i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--kogut); color: var(--atrament); font: 800 20px/1 var(--nag); }
+.wycena-bok h3 { font-size: 19px; }
+.wycena-bok li p { margin-top: 3px; color: var(--mgla-noc); font-size: 16px; line-height: 1.5; }
+.wycena-wolisz { margin: 8px 0 12px; padding-top: 18px; border-top: 1px solid var(--linia-noc); color: var(--mgla-noc); }
+.wycena-bok .p { width: 100%; }
+@media (max-width: 999px) {
+  .wycena-uklad { grid-template-columns: minmax(0, 1fr); }
+  .wycena-bok { position: static; }
+}
+@media (max-width: 760px) {
+  .pola--trzy, .pola--cztery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pola--trzy .pole:last-child { grid-column: 1 / -1; }
+  .wycena-koniec { grid-template-columns: minmax(0, 1fr); }
+  .wycena-koniec .p { width: 100%; }
+}
+@media (max-width: 560px) { .wycena-bok { margin-inline: calc(-1 * var(--brzeg) + 8px); padding: 24px 18px; } }
+@media (max-width: 460px) {
+  .pola--dwie, .pola--trzy { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* okienko, które otwierają przyciski „Zostaw numer”; na telefonie stoi wysoko, żeby nie zasłoniła go klawiatura */
