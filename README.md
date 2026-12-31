@@ -1,6 +1,6 @@
 # Transport Gabarytowy – wersje strony
 
-Sześć wersji strony do wyboru. Nr 30 i 31 działają też pod własnymi adresami: https://30.frachty.com/ i https://31.frachty.com/ Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
+Siedem wersji strony do wyboru. Nr 30, 31 i 32 działają też pod własnymi adresami: https://30.frachty.com/, https://31.frachty.com/ i https://32.frachty.com/ Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
 
 Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/gabaryty-koncepty/
 
@@ -8,6 +8,7 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
+| `32/` | Nr 32: czerń i zdjęcia na cały ekran | Start z pięciu zdjęć na cały ekran. Pięć zakładek: Transport (pięć stron naczep z rysunkiem i tabelą zestawów), Ładunki (osiem stron), Serwis (doradztwo, zezwolenia, trasa, pilotaż, załadunek), Firma (jak pracujemy, pytania) i Kontakt. Pod nagłówkiem pasek podzakładek. Jedno pole na numer telefonu zamiast formularza. Po polsku i po angielsku, 52 strony | Starlink: czarne tło, zdjęcia na cały ekran, nagłówki wersalikami, prostokątne przyciski z cienką ramką, tabele z cienkimi liniami. Baumann (baumann-move.com): zakładki z podzakładkami i przegląd każdej zakładki (hasło, krótki wstęp, listy, wejścia do podstron). Teksty, zdjęcia i rysunki są własne |
 | `31/` | Nr 31: nocny przejazd | Start ze zdjęciem na cały ekran, konfigurator dobierający naczepę, zezwolenie i pilota do wymiarów ładunku, osiem podstron ładunków z galerią i policzonym przykładem, naczepy, zezwolenia, jak pracujemy, pytania i kontakt. Zamiast formularza wyceny jest jedno pole na numer telefonu. Po polsku i po angielsku, 30 stron | tinyvans.eu: układ i nastrój (jasny nagłówek, pigułki, duże zdjęcie o zmierzchu, piaskowe i ciemne pasy, karty). Kolory, znak, rysunki, zdjęcia i teksty są własne |
 | `1-minimal/` | Nr 30: styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), tabor z rysunkami zestawów, zezwolenia, pytania, wycena (ciemny nagłówek z rysunkiem naczepy, trzy kroki, formularz z wymiarami i masą) i kontakt (telefon, e-mail, adres). Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
 | `2-kalkulator/` | Kalkulator wymiarów | Na starcie pytanie, czy ładunek jest ponadgabarytowy; wynik trafia do wyceny | Collett & Sons: bloki usług i wyraźne wezwanie do kontaktu |
@@ -75,6 +76,27 @@ Sprawdzono w Chromium: 32 strony w 17 szerokościach (320–1920 px), 716 linkó
 
 Strona ma `noindex`, bo jest próbna. Siedziba jest podana bez kodu pocztowego (patrz punkt 2 niżej).
 
+## Strona nr 32 (`32-next/` → `32/`)
+
+Next.js 16, eksport statyczny, React 19, TypeScript. Czcionka Barlow (OFL) w dwóch grubościach, w podzbiorach po polsku i angielsku (`fonts/barlow-pl/`, razem 48 KB). Ikony lucide-react (ISC) i cztery własne.
+
+- `lib/strony.ts`: mapa 26 stron w każdym języku. Cztery zakładki główne mają podzakładki (`PODSTRONY`), piąta to Kontakt. Pliki `app/(pl)/…` i `app/(en)/…` tworzy `tools/strony.mjs`.
+- `lib/pl.ts`, `lib/en.ts`: teksty napisane dla tej strony (start, przeglądy zakładek, strony naczep i serwisu). `lib/przejete-pl.ts`, `lib/przejete-en.ts`: teksty wspólne ze stroną nr 31 (dane naczep, kategorie zezwoleń, pytania, formularz). `lib/uslugi-pl.ts`, `lib/uslugi-en.ts`: osiem stron ładunków.
+- `components/Czesci.tsx`: części wspólne. `Panel` to zdjęcie na cały ekran z tekstem na dole, `Hero` to góra podstrony, `Podzakladki` to pasek przyklejony pod nagłówkiem (na telefonie przesuwa się palcem i sam ustawia się na bieżącej pozycji, `Pasek.tsx`).
+- `components/strony/`: `Start`, `Przeglad` (cztery zakładki główne), `StronaNaczep`, `StronaLadunku`, `StronaSerwisu`, `JakPracujemy`, `Pytania`, `Kontakt`.
+- `components/rysunki/`: te same rysunki zestawów co na stronie nr 31, w kolorach na czarne tło (`styles/rysunki.css`): jasny ciągnik, naczepa w kolorze koguta, szary ładunek.
+- `components/FormularzTelefonu.tsx`: jedyny formularz, samo pole na numer. Jest w pasie na końcu każdej zakładki, na stronie Kontakt i w okienku (`OknoNumeru.tsx`), które otwierają przyciski „Zostaw numer”. Do biura idzie też nazwa strony, z której przyszła prośba. Odbiera je `wycena.php` na transportgabarytowy.pl (`lib/kontakt.ts`).
+- `styles/klikanie.css`: po najechaniu element robi się biały z czarnym napisem, po naciśnięciu dostaje kolor koguta.
+- Czcionki: `tools/czcionki.py`. Ustawienia serwera: `tools/htaccess.txt`.
+
+Budowanie w `32-next/`: `npm install`, `npm test`, potem `KONCEPCJA_BAZA='../' npx next build` (repozytorium) albo `KONCEPCJA_BAZA='' npx next build` (serwer: obok HTML leżą `img/`, `fonts/` i `.htaccess`). Z `out/` nie są potrzebne pliki `*.txt`, `404.html` i `_not-found.html`.
+
+Sprawdzono w Chromium: 52 strony w 21 szerokościach (320–1920 px), 1666 linków, dostępność (axe-core, bez uwag), kolory po najechaniu i naciśnięciu ponad 6200 elementów, strzałkę do góry na każdej stronie, menu na telefonie, pasek podzakładek i prośbę o telefon z przechwyconą wysyłką (145 sprawdzeń na telefonie i komputerze). Na prawdziwy serwer nic nie wysłano. Telefon sprawdzono w emulatorze. Pomiar na telefonie przy wolnym 4G (lokalnie): pierwszy obraz po 0,8 s, Lighthouse 92–96 punktów.
+
+Strona ma `noindex`, bo jest próbna.
+
+Czego na niej nie ma, choć jest we wzorze układu: montażu, dźwigów i magazynowania jako osobnych usług. Firma nie potwierdziła, że je wykonuje. O dźwigu strona mówi tylko tyle, co dotychczasowe teksty firmy: organizujemy go, gdy jest potrzebny.
+
 ## Do sprawdzenia przed wyborem
 
 1. Prawa do zdjęć nie są potwierdzone. Trzeba ustalić, czy firma może je publikować.
@@ -91,6 +113,8 @@ Strona ma `noindex`, bo jest próbna. Siedziba jest podana bez kodu pocztowego (
 12. Strona Kontakt: krótkie opisy pod telefonem, e-mailem i adresem (np. „Adres siedziby firmy.”) są nowe. Trzeba je przeczytać razem z firmą.
 13. Teksty o oddzwanianiu zostały na stronie głównej, w wycenie i w komunikacie po wysłaniu formularza. Nie zmieniano ich, bo nie były w ostatniej prośbie. Trzeba zdecydować, czy zostają. Pasa „Zostaw numer” nie ma na stronie wyceny.
 14. Nagłówek wyceny i rysunek naczepy z wymiarami są własną grafiką, nie zdjęciem ani rysunkiem z gabaryty.net. Taśma na dole strony wyceny używa zdjęć z podstron. Trzeba ocenić, czy wygląd pasuje do firmy.
+
+15. Strona nr 32: teksty przeglądów zakładek i stron serwisu (doradztwo, trasa, pilotaż, załadunek) są nowe. Powstały z tych samych faktów co reszta, ale firma ich jeszcze nie czytała. Hasła zakładek („Ciężkie ładunki, prosta droga.”, „Każdy centymetr policzony.”, „Sam przejazd to dopiero połowa roboty.”) to propozycje.
 
 ## Źródło treści
 

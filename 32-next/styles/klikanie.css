@@ -1,0 +1,58 @@
+/* Podświetlanie: każdy klikany element wyraźnie zmienia kolor po najechaniu myszką i po naciśnięciu.
+   --n-* to najechanie, --k-* naciśnięcie. Bez wpisu poniżej element robi się biały z czarnym napisem,
+   a po naciśnięciu dostaje kolor koguta. Najechanie działa tylko z myszką, więc na telefonie kolor nie zostaje po dotknięciu. */
+:root {
+  --n-tlo: var(--biel);
+  --n-tekst: #000;
+  --n-halo: 5px; /* o ile kolor wystaje poza napis */
+  --k-tlo: var(--kogut);
+  --k-tekst: #000;
+  --n-dotyk: rgba(246, 166, 35, 0.4);
+}
+/* biały przycisk nie ma jak zbieleć, więc od razu bierze kolor koguta */
+.p--pelny, .plyw-numer { --n-tlo: var(--kogut); --k-tlo: var(--kogut-2); }
+
+/* elementy z własnym tłem albo ramką: bez rozlewania koloru na boki */
+.p, .menu a, .jezyk, .tel-pigulka, .burger, .szuflada-gora button, .szuflada nav a, .szuflada-dol .rzad,
+.plywajace a, .do-gory, .okno-zamknij, .podzakladki a, .odnosniki a { --n-halo: 0px; }
+.okruchy a, .zrodlo a, .blad a { --n-halo: 4px; }
+
+a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
+:root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, outline-color 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
+
+:root :is(a, button):not(.bez-tla, :disabled):active {
+  background-color: var(--k-tlo);
+  border-color: var(--k-tlo);
+  color: var(--k-tekst);
+  text-decoration-color: transparent;
+  box-shadow: 0 0 0 var(--n-halo) var(--k-tlo);
+  opacity: 1;
+  transform: scale(0.97);
+  transition-duration: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root :is(a, button):not(.bez-tla, :disabled):hover:not(:active) {
+    background-color: var(--n-tlo);
+    border-color: var(--n-tlo);
+    color: var(--n-tekst);
+    text-decoration-color: transparent;
+    box-shadow: 0 0 0 var(--n-halo) var(--n-tlo);
+    opacity: 1;
+  }
+  .logo:hover { color: var(--kogut); }
+  .ladunek:hover { outline: 3px solid var(--biel); }
+  .ladunek:hover img { transform: scale(1.05); }
+  .ladunek:hover .kolko, .naczepa:hover .kolko { border-color: var(--biel); background: var(--biel); color: #000; transform: translateX(3px); }
+  .naczepa:hover { box-shadow: inset 0 0 0 2px var(--biel); }
+  .pole input:hover:not(:focus, [aria-invalid]) { border-color: var(--biel); }
+}
+/* ikony w podświetlonym wierszu biorą kolor napisu */
+:is(.szuflada nav a, .szuflada-dol .rzad):is(:hover, :active) .ikona { color: inherit; }
+
+/* logo, kafle i wiersze naczep podświetlają się ramką, a strzałka kolorem */
+.logo:active { color: var(--kogut-2); transform: scale(0.97); }
+.ladunek .kolko, .naczepa .kolko { transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.2s; }
+.ladunek img { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ladunek:active { outline: 4px solid var(--kogut); transform: scale(0.985); }
+.naczepa:active { box-shadow: inset 0 0 0 3px var(--kogut); transform: scale(0.99); }
+:is(.ladunek, .naczepa):active .kolko { border-color: var(--kogut); background: var(--kogut); color: #000; }
