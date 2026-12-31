@@ -30,6 +30,7 @@ export type Tresc = {
   telefon: string;
   email: string;
   pomin: string;
+  doGory: string;
   nawZakladki: string;
   nawJezyk: string;
   zakladki: Record<Zakladka, string>;

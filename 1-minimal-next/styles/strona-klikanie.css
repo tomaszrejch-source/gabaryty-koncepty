@@ -1,0 +1,192 @@
+/* Klikane elementy na całej stronie: kolor po najechaniu myszką i po naciśnięciu. Jedno miejsce dla wszystkich.
+   - link, telefon i e-mail: żółte tło, jak od zakreślacza,
+   - przycisk na jasnym tle: granatowy z żółtym napisem,
+   - przycisk na zdjęciu, granacie i żółtym pasie: biały z granatowym napisem.
+   Najechanie jest tylko dla myszki. Na telefonie działa naciśnięcie, więc kolor nie zostaje po dotknięciu.
+
+   --n-* to kolory po najechaniu, --k-* po kliknięciu myszką. Bez wpisu poniżej element jest „zakreślany”. */
+
+:root {
+  --n-tlo: var(--yellow);
+  --n-tekst: var(--navy);
+  --n-halo: 4px; /* o ile kolor wystaje poza napis */
+  --n-dotyk: rgba(255, 201, 60, 0.45); /* mignięcie przy dotknięciu na telefonie */
+}
+
+/* przyciski na jasnym tle */
+.zakladki a,
+.jezyk a,
+.tel,
+.pigulka,
+.przycisk.kontur-ciemny,
+.w-wyslij,
+.w-jeszcze {
+  --n-tlo: var(--navy);
+  --n-tekst: var(--yellow);
+  --n-halo: 0px;
+  --n-dotyk: rgba(11, 42, 74, 0.3);
+  --k-obwodka: rgba(255, 201, 60, 0.6);
+}
+
+/* kliknięta zakładka od razu wygląda jak bieżąca strona; obwódki nie ma, bo menu by ją ucięło */
+.zakladki a { --k-tlo: var(--yellow); --k-tekst: var(--navy); --k-obwodka: transparent; }
+.w-wyslij { --k-skala: 0.985; } /* bardzo szeroki przycisk, wystarczy lekkie wciśnięcie */
+
+/* przyciski na zdjęciu, na granacie i na żółtym pasie */
+.przycisk.zolty,
+.przycisk.kontur,
+.przycisk.ciemny,
+.kontakt-przycisk {
+  --n-tlo: #fff;
+  --n-halo: 0px;
+  --n-dotyk: rgba(255, 255, 255, 0.4);
+  --k-obwodka: rgba(255, 201, 60, 0.6);
+}
+.przycisk.ciemny { --n-ramka: var(--navy); }
+.cta .przycisk { --k-obwodka: rgba(11, 42, 74, 0.35); }
+
+/* dolny pasek na telefonie, strzałka do góry i kropki pokazu zdjęć */
+.w-pasek a,
+.do-gory { --n-halo: 0px; --k-obwodka: rgba(255, 201, 60, 0.6); }
+.do-gory { --n-ramka: var(--navy); }
+.kropki button { --n-tlo: #fff; }
+
+/* telefon i e-mail: większy napis, więc i większe zakreślenie */
+.kontakt-wartosc { --n-halo: 10px; --k-skala: 0.98; }
+.wy-kontakt a,
+.kontakt-dane a { --n-halo: 6px; }
+.note a,
+.w-wynik a { --n-halo: 2px; } /* w środku zdania, żeby nie zakrywać przecinka obok */
+
+/* kliknięty link odwraca kolory: na jasnym tle na granat, na ciemnym na biel */
+.kontakt-wartosc,
+.wy-kontakt a,
+.note a,
+.w-wynik a { --k-tlo: var(--navy); --k-tekst: var(--yellow); }
+.kontakt-dane a,
+.stopka a,
+.okruch a { --k-tlo: #fff; }
+
+/* ——— wspólne zachowanie ——— */
+a,
+button { -webkit-tap-highlight-color: var(--n-dotyk); }
+:root :is(a, button) {
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s,
+    opacity 0.15s, visibility 0.15s;
+}
+
+/* naciśnięcie: na telefonie i na komputerze */
+:root :is(a, button):not(.logo, .kafel, .pomin, :disabled):active {
+  background-color: var(--n-tlo);
+  border-color: var(--n-ramka, var(--n-tlo));
+  color: var(--n-tekst);
+  text-decoration-color: transparent;
+  box-shadow: 0 0 0 var(--n-halo) var(--n-tlo), 0 0 0 5px var(--k-obwodka, transparent);
+  opacity: 1;
+  transform: scale(var(--k-skala, 0.96));
+  transition-duration: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root :is(a, button):not(.logo, .kafel, .pomin, :disabled):hover {
+    background-color: var(--n-tlo);
+    border-color: var(--n-ramka, var(--n-tlo));
+    color: var(--n-tekst);
+    text-decoration-color: transparent;
+    box-shadow: 0 0 0 var(--n-halo) var(--n-tlo);
+    opacity: 1;
+  }
+  :root :is(a, button):not(.logo, .kafel, .pomin, :disabled):hover:active {
+    background-color: var(--k-tlo, var(--n-tlo));
+    border-color: var(--n-ramka, var(--k-tlo, var(--n-tlo)));
+    color: var(--k-tekst, var(--n-tekst));
+    box-shadow: 0 0 0 var(--n-halo) var(--k-tlo, var(--n-tlo)), 0 0 0 5px var(--k-obwodka, transparent);
+  }
+
+  .logo:hover i { background: var(--navy); color: var(--yellow); }
+
+  .kafel:hover img { transform: scale(1.05); }
+  .kafel:hover .foto::after { box-shadow: inset 0 0 0 6px var(--yellow); }
+  .kafel:hover .foto h3 { color: var(--yellow); }
+  .kafel:hover .wiecej { background: var(--yellow); color: var(--navy); box-shadow: 0 0 0 6px var(--yellow); }
+
+  .w-form :is(input, textarea):hover:not(:focus, .zle) {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(15, 90, 168, 0.16);
+  }
+}
+
+/* logo i kafle usług: podświetla się część w środku, a nie cały element */
+.logo i { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+.logo:active i { background: var(--navy); color: var(--yellow); transform: scale(0.92); }
+.kafel .foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-shadow: inset 0 0 0 0 var(--yellow);
+  pointer-events: none;
+  transition: box-shadow 0.15s;
+}
+.kafel .foto h3 { transition: color 0.15s; }
+.kafel .wiecej { transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; }
+.kafel:active { transform: scale(0.985); }
+.kafel:active .foto::after { box-shadow: inset 0 0 0 6px var(--yellow); }
+.kafel:active .foto h3 { color: var(--yellow); }
+.kafel:active .wiecej { background: var(--yellow); color: var(--navy); box-shadow: 0 0 0 6px var(--yellow); }
+
+/* przycisk wysyłania: bez rozjaśniania i podskoku ze wspólnego stylu formularzy */
+.wy-karta .w-form .w-wyslij:hover { filter: none; }
+@media (hover: hover) and (pointer: fine) {
+  .wy-karta .w-form .w-wyslij:hover:not(:active) { transform: none; }
+}
+
+/* kropki są małe, więc klikalne pole jest większe niż sama kropka */
+.kropki button { position: relative; }
+.kropki button::before { content: ""; position: absolute; inset: -14px -5px; }
+
+/* przejście klawiaturą na ciemnym tle: żółta obwódka zamiast granatowej */
+:is(.hero, .ph, .w-pasek) :focus-visible { outline-color: var(--yellow); }
+
+/* ——— strzałka do góry: na każdej stronie, pojawia się po przewinięciu ——— */
+.do-gory-znak { position: absolute; top: 0; left: 0; width: 1px; height: 70vh; pointer-events: none; }
+.do-gory {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 32px);
+  bottom: 28px;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 2px solid var(--yellow);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--yellow);
+  filter: drop-shadow(0 6px 10px rgba(8, 34, 62, 0.35));
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+}
+.do-gory.widac { opacity: 1; visibility: visible; }
+.do-gory svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* na telefonie nad dolnym paskiem z telefonem i wyceną */
+@media (max-width: 760px) {
+  .do-gory { bottom: 86px; width: 48px; height: 48px; }
+  /* aktywny język jest tu granatowy, więc po naciśnięciu robi się żółty */
+  .jezyk a[aria-current="true"] { --n-tlo: var(--yellow); --n-tekst: var(--navy); --n-dotyk: rgba(255, 201, 60, 0.45); }
+}
+/* najwęższe telefony: napisy w dolnym pasku mieszczą się w jednej linii, więc strzałka na niego nie nachodzi */
+@media (max-width: 360px) {
+  .w-pasek a.w-pasek-tel,
+  .w-pasek a.w-pasek-wyc { padding-inline: 6px; font-size: 14px; white-space: nowrap; }
+}

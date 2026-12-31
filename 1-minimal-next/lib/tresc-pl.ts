@@ -10,6 +10,7 @@ export const PL: Tresc = {
   telefon: '+48 781 654 698',
   email: 'biuro@transportgabarytowy.pl',
   pomin: 'Przejdź do treści',
+  doGory: 'Do góry',
   nawZakladki: 'Zakładki strony',
   nawJezyk: 'Wersja językowa',
   zakladki: {

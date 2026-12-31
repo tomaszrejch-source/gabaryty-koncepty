@@ -1,8 +1,8 @@
-:HL["./_next/static/chunks/2i9z1un4cl27h.css","style"]
+:HL["./_next/static/chunks/3a0je6rnaw594.css","style"]
 :HL["../fonts/archivo-pl/fonts.css","style"]
 :HL["../fonts/instrument-sans-pl/fonts.css","style"]
 :HL["../wspolne/wycena.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"contact","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":112,"c":"$Q2"}]]
-0:{"b":"QryJAagjqtBoC-HDm-HVH","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"dIETPn5upGasNnGpJ1cGV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

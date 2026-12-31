@@ -1,9 +1,10 @@
-// Ramka każdej strony: nagłówek z zakładkami, treść, pas z kontaktem, stopka i pasek na telefonie.
+// Ramka każdej strony: nagłówek z zakładkami, treść, pas z kontaktem, stopka, strzałka do góry i pasek na telefonie.
 import type { ReactNode } from 'react';
 import type { Tresc } from '../lib/typy';
 import { PLIKI, ZAKLADKI, zakladkaDla, type Klucz } from '../lib/strony';
 import { USLUGI } from '../lib/uslugi';
 import { MAIL, SIEDZIBA, TEL } from '../lib/wycena';
+import { DoGory } from './DoGory';
 
 export function Powloka({ t, klucz, children }: { t: Tresc; klucz: Klucz; children: ReactNode }) {
   const jezyk = t.lang;
@@ -52,6 +53,7 @@ export function Powloka({ t, klucz, children }: { t: Tresc; klucz: Klucz; childr
 
       {klucz !== 'kontakt' && <PasKontakt t={t} klucz={klucz} />}
       <Stopka t={t} klucz={klucz} />
+      <DoGory etykieta={t.doGory} />
 
       <div className="w-pasek">
         <a className="w-pasek-tel" href={`tel:${TEL}`}>

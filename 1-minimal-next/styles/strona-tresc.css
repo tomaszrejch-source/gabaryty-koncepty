@@ -42,9 +42,7 @@
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
 }
-.stopka a:hover { border-bottom-color: var(--yellow); }
 .stopka :focus-visible { outline-color: var(--yellow); }
 
 /* ——— pas kontaktu (na każdej stronie, także na wycenie) ——— */
@@ -85,9 +83,7 @@
   color: #fff;
   text-decoration: none;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
 }
-.kontakt-dane a:hover { border-bottom-color: var(--yellow); }
 .kontakt-przycisk {
   display: inline-flex;
   align-items: center;
@@ -102,9 +98,7 @@
   font-size: 17px;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.2s;
 }
-.kontakt-przycisk:hover { background: #fff; }
 .pas-kontakt :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 
 /* ——— tabor: karty z ikonami naczep ——— */
@@ -221,9 +215,7 @@
 a.kontakt-wartosc {
   text-decoration: none;
   border-bottom: 3px solid var(--yellow);
-  transition: color 0.2s;
 }
-a.kontakt-wartosc:hover { color: var(--blue); }
 .kontakt-opis { margin: 14px 0 0; max-width: 56ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .kontakt-strona :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
@@ -382,7 +374,6 @@ a.kontakt-wartosc:hover { color: var(--blue); }
   .kontakt-przycisk { justify-self: start; }
   .zez .zdj { position: static; }
   .zez .zdj img { aspect-ratio: 4 / 3; }
-  .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   main .w-uklad { grid-template-columns: minmax(0, 1fr); }
   main .w-uklad > * { min-width: 0; }
 }
@@ -430,7 +421,6 @@ a.kontakt-wartosc:hover { color: var(--blue); }
   .kierunki li { font-size: 16px; }
   .kroki { grid-template-columns: minmax(0, 1fr); }
   .liczby { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .galeria { grid-template-columns: minmax(0, 1fr); }
   .stopka-in { grid-template-columns: minmax(0, 1fr); }
   .kontakt-dane > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .kontakt-przycisk { width: 100%; }
@@ -455,6 +445,10 @@ a.kontakt-wartosc:hover { color: var(--blue); }
 @media (max-width: 400px) {
   .hero h1 { font-size: 22px; }
 }
+/* najwęższe telefony: e-mail w jednej linii */
+@media (max-width: 350px) {
+  .kontakt-wartosc { font-size: 17px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -465,6 +459,5 @@ a.kontakt-wartosc:hover { color: var(--blue); }
     scroll-behavior: auto !important;
   }
   .pokaz img { transform: none !important; }
-  .kafel img,
-  .galeria img { transition: none !important; }
+  .kafel img { transition: none !important; }
 }
