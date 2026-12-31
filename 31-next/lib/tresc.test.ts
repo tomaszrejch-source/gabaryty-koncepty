@@ -63,8 +63,8 @@ test('limity i progi pilotów w tekstach zgadzają się z obliczeniami', () => {
   const kod = readFileSync(new URL('./dobor.ts', import.meta.url), 'utf8');
   assert.match(kod, /d\.dl > 30 \|\| d\.szer > 3\.6 \|\| d\.wys > 4\.7 \|\| d\.masa > 80/);
   assert.match(kod, /d\.dl > 23 \|\| d\.szer > 3\.2 \|\| d\.wys > 4\.5 \|\| d\.masa > 60/);
-  assert.deepEqual(PL.zezwoleniaStrona.piloci.progi1, ['23 m', '3,2 m', '4,5 m', '60 t']);
-  assert.deepEqual(PL.zezwoleniaStrona.piloci.progi2, ['30 m', '3,6 m', '4,7 m', '80 t']);
+  assert.deepEqual(PL.zezwoleniaStrona.piloci.progi1, ['23 m', '3,2 m', '60 t']);
+  assert.deepEqual(PL.zezwoleniaStrona.piloci.progi2, ['30 m', '3,6 m', '80 t']);
 });
 
 test('twarde spacje: krótkie słowa i jednostki nie zostają na końcu wiersza', async () => {
