@@ -1,0 +1,82 @@
+/* Podświetlanie: każdy klikany element wyraźnie zmienia kolor po najechaniu myszką i po naciśnięciu.
+   --n-* to najechanie, --k-* naciśnięcie. Bez wpisu poniżej element dostaje żółte tło jak od zakreślacza.
+   Najechanie działa tylko z myszką, więc na telefonie kolor nie zostaje po dotknięciu. */
+:root {
+  --n-tlo: var(--kogut);
+  --n-tekst: var(--atrament);
+  --n-halo: 6px; /* o ile kolor wystaje poza napis */
+  --k-tlo: var(--kogut-2);
+  --k-tekst: var(--atrament);
+  --n-dotyk: rgba(246, 166, 35, 0.4);
+}
+
+/* żółte przyciski: na jasnym tle ciemnieją, na ciemnym bieleją */
+.p--zolty { --n-tlo: var(--noc); --n-tekst: var(--kogut); --k-tlo: var(--noc-2); --k-tekst: #ffd58c; --n-halo: 0px; --n-obwodka: rgba(17, 39, 45, 0.22); }
+:is(.start, .cta-tekst, .szuflada, .zacheta) .p--zolty { --n-tlo: #fff; --n-tekst: var(--atrament); --k-tlo: #ffe3b0; --k-tekst: var(--atrament); --n-obwodka: rgba(255, 255, 255, 0.35); }
+/* pozostałe przyciski robią się żółte */
+.p--ciemny, .p--bialy, .p--szklo, .p--kontur { --n-halo: 0px; --n-obwodka: rgba(246, 166, 35, 0.42); }
+
+/* elementy z własnym tłem: bez rozlewania koloru na boki */
+.menu a, .jezyk, .tel-pigulka, .burger, .szuflada-gora button, .szuflada nav a, .szuflada-dol .rzad,
+.plywajace a, .do-gory, .galeria-w, .miniatury button, .skoki a, .przyklady button, .suwak-liczba button,
+.kroki-pasek button, .podsumowanie button, .kontakt-rzedy a { --n-halo: 0px; }
+.plyw-tel { --n-tlo: #fff; --k-tlo: #ffe3b0; }
+.przyklady button[aria-pressed='true'], .menu a[aria-current] { --n-tekst: var(--atrament); }
+.plywajace a, .do-gory, .galeria-w, .burger, .suwak-liczba button { --n-obwodka: rgba(246, 166, 35, 0.42); }
+.zrodlo a, .blad a, .okruchy a, .wolisz a { --n-halo: 4px; }
+/* żółta słuchawka w nagłówku na wycenie (telefon) po naciśnięciu ciemnieje */
+@media (max-width: 1099px) { .naglowek--tel .tel-pigulka { --n-tlo: #fff; --k-tlo: var(--noc); --k-tekst: var(--kogut); } }
+
+a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
+:root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
+
+:root :is(a, button):not(.bez-tla, .paski button, :disabled):active {
+  background-color: var(--k-tlo);
+  border-color: var(--k-tlo);
+  color: var(--k-tekst);
+  text-decoration-color: transparent;
+  box-shadow: 0 0 0 var(--n-halo) var(--k-tlo), 0 0 0 6px var(--n-obwodka, transparent);
+  opacity: 1;
+  transform: scale(0.96);
+  transition-duration: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root :is(a, button):not(.bez-tla, .paski button, :disabled):hover:not(:active) {
+    background-color: var(--n-tlo);
+    border-color: var(--n-tlo);
+    color: var(--n-tekst);
+    text-decoration-color: transparent;
+    box-shadow: 0 0 0 var(--n-halo) var(--n-tlo), 0 0 0 5px var(--n-obwodka, transparent);
+    opacity: 1;
+  }
+  .kontakt-rzedy a:hover span > span, .menu a:hover::after { color: inherit; background-color: currentColor; }
+  .kontakt-rzedy a:hover span > span { background: none; }
+  .logo:hover svg { color: var(--kogut); }
+  .logo:hover { color: var(--zmierzch); }
+  :is(.stopka, .szuflada) .logo:hover { color: var(--kogut); }
+  .ladunek:hover { box-shadow: inset 0 0 0 3px var(--kogut), 0 14px 34px rgba(17, 39, 45, 0.16); }
+  a.naczepa:hover { box-shadow: 0 0 0 3px var(--kogut), 0 14px 34px rgba(17, 39, 45, 0.16); }
+  a.naczepa:hover h3 { color: var(--zmierzch); }
+  .ladunek:hover img { transform: scale(1.05); }
+  .ladunek:hover .kolko { background: var(--kogut); transform: translateX(4px); }
+  .pole :is(input, textarea):hover:not(:focus, [aria-invalid]) { border-color: var(--zmierzch); }
+  .pory label:hover input:not(:checked) + span { border-color: var(--kogut); background: var(--kogut); }
+  .suwak input[type='range']:hover::-webkit-slider-thumb { background: var(--kogut-2); transform: scale(1.12); }
+  .suwak input[type='range']:hover::-moz-range-thumb { background: var(--kogut-2); transform: scale(1.12); }
+  .paski button:hover span { background: #fff; }
+}
+:is(.szuflada nav a, .szuflada-dol .rzad):active .ikona, :is(.szuflada nav a, .szuflada-dol .rzad):hover .ikona { color: inherit; opacity: 1; }
+.kontakt-rzedy a:active span > span { color: inherit; }
+.pory label:active span { border-color: var(--kogut-2); background: var(--kogut-2); color: var(--atrament); }
+.paski button:active span { background: var(--kogut); }
+.suwak input[type='range']:active::-webkit-slider-thumb { background: var(--kogut-2); transform: scale(1.18); box-shadow: 0 0 0 8px rgba(246, 166, 35, 0.32); }
+.suwak input[type='range']:active::-moz-range-thumb { background: var(--kogut-2); transform: scale(1.18); box-shadow: 0 0 0 8px rgba(246, 166, 35, 0.32); }
+
+/* logo i karty ładunków podświetlają się w środku */
+.logo:active { color: var(--kogut-2); transform: scale(0.96); }
+.ladunek .kolko { transition: background-color 0.15s, transform 0.2s; }
+.ladunek img { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ladunek:active { box-shadow: inset 0 0 0 4px var(--kogut-2); transform: scale(0.985); }
+.ladunek:active .kolko { background: var(--kogut-2); }
+a.naczepa:active { box-shadow: 0 0 0 4px var(--kogut-2); transform: scale(0.985); }
+.miniatury button:active { transform: scale(0.94); }

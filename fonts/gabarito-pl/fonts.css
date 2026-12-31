@@ -1,0 +1,19 @@
+/* Gabarito: podzbiór do polskiego i angielskiego tekstu, grubości 500-800. Źródło: @fontsource-variable, licencja OFL (LICENSE.txt). */
+
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 800;
+  src: url(./gabarito-lacina.woff2) format('woff2');
+  unicode-range: U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2192,U+2212;
+}
+
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 800;
+  src: url(./gabarito-polskie.woff2) format('woff2');
+  unicode-range: U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C;
+}

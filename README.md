@@ -1,6 +1,6 @@
-# Transport Gabarytowy – 5 koncepcji strony
+# Transport Gabarytowy – wersje strony
 
-Pięć wersji strony do wyboru. Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
+Sześć wersji strony do wyboru. Nr 30 i 31 działają też pod własnymi adresami: https://30.frachty.com/ i https://31.frachty.com/ Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
 
 Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/gabaryty-koncepty/
 
@@ -8,7 +8,8 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
-| `1-minimal/` | Styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), tabor z rysunkami zestawów, zezwolenia, pytania, wycena (ciemny nagłówek z rysunkiem naczepy, trzy kroki, formularz z wymiarami i masą) i kontakt (telefon, e-mail, adres). Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
+| `31/` | Nr 31: nocny przejazd | Start ze zdjęciem na cały ekran, konfigurator dobierający naczepę, zezwolenie i pilota do wymiarów ładunku, osiem podstron ładunków z galerią i policzonym przykładem, naczepy, zezwolenia, jak pracujemy, pytania, wycena w trzech krokach i kontakt z prośbą o telefon. Po polsku i po angielsku, 32 strony | tinyvans.eu: układ i nastrój (jasny nagłówek, pigułki, duże zdjęcie o zmierzchu, piaskowe i ciemne pasy, karty). Kolory, znak, rysunki, zdjęcia i teksty są własne |
+| `1-minimal/` | Nr 30: styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), tabor z rysunkami zestawów, zezwolenia, pytania, wycena (ciemny nagłówek z rysunkiem naczepy, trzy kroki, formularz z wymiarami i masą) i kontakt (telefon, e-mail, adres). Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
 | `2-kalkulator/` | Kalkulator wymiarów | Na starcie pytanie, czy ładunek jest ponadgabarytowy; wynik trafia do wyceny | Collett & Sons: bloki usług i wyraźne wezwanie do kontaktu |
 | `3-tabor/` | Tabor i zestawy | Szesnaście zestawów z ładownością, filtry grup, podgląd zdjęcia | Felbermayr: opis działu i szeroki pas zdjęcia |
 | `4-galeria/` | Ściana zdjęć | Realizacje w równej siatce, filtry, powiększanie ze strzałkami | Felbermayr: siatka realizacji i powiększanie; Sarens: lista usług |
@@ -51,6 +52,23 @@ Zmienna `KONCEPCJA_BAZA` mówi, skąd brać zdjęcia, czcionki i `wycena.css`: `
 - Pomiar w Chromium na artefakcie (serwer bez kompresji), przed → po: start strony głównej na komputerze 3682 KB → 1166 KB, zdjęcia 2943 KB → 423 KB. Na telefonie LCP 7,0 s → 0,9 s, wczytanie całej strony 19,1 s → 5,1 s. Zostają JavaScript (459 KB) i czcionki (212 KB).
 
 Sprawdzono w Chromium: wszystkie 30 stron w sześciu szerokościach ekranu (320–1920 px), zakładki (menu mieści się w jednym wierszu od 1181 px), przełącznik języka, zdjęcia, linki, pas kontaktu, strona Kontakt i walidację telefonu w formularzu. Formularz nie był wysyłany na prawdziwy serwer.
+
+## Strona nr 31 (`31-next/` → `31/`)
+
+Next.js 16, eksport statyczny, React 19, TypeScript. Czcionki Gabarito i Figtree (OFL) w podzbiorach po polsku i angielsku, ikony lucide-react (ISC) i cztery własne.
+
+- `lib/strony.ts`: mapa stron. Pliki `app/(pl)/…/page.tsx` i `app/(en)/…/page.tsx` tworzy `tools/strony.mjs`. Każda strona importuje tylko swój komponent, więc przeglądarka nie pobiera kodu pozostałych zakładek.
+- `lib/pl.ts`, `lib/en.ts`, `lib/uslugi-pl.ts`, `lib/uslugi-en.ts`: treść. Typ i testy pilnują, żeby obie wersje miały te same pola. `lib/spacje.ts` dokłada twarde spacje.
+- `lib/dobor.ts`: konfigurator. Dobiera naczepę z `lib/zestawy.ts` i podaje kategorię zezwolenia (tabela GDDKiA I–V) oraz pilotów (Dz.U. 2023 poz. 2487, § 2). Masa własna i długość zestawu są przybliżone, dlatego wynik jest opisany jako wstępny.
+- `components/rysunki/`: rysunki pojazdów w skali 20 jednostek = 1 m. `Zestaw.tsx` rysuje zestaw z ładunkiem w podanych wymiarach.
+- `styles/klikanie.css`: kolory po najechaniu i naciśnięciu dla każdego klikanego elementu.
+- Miniatury galerii: `python3 tools/miniatury.py`. Czcionki: `tools/czcionki.py`. Ustawienia serwera: `tools/htaccess.txt`.
+
+Budowanie w `31-next/`: `npm install`, `npm test`, potem `KONCEPCJA_BAZA='../' npx next build` (repozytorium) albo `KONCEPCJA_BAZA='' npx next build` (serwer: obok HTML leżą `img/`, `fonts/` i `.htaccess`). Z `out/` nie są potrzebne pliki `*.txt`, `404.html` i `_not-found.html`.
+
+Sprawdzono w Chromium: 32 strony w 17 szerokościach (320–1920 px), 716 linków, dostępność (axe-core, bez uwag), kolory po najechaniu i naciśnięciu 3034 elementów, strzałkę do góry na każdej stronie, wycenę i prośbę o telefon z przechwyconą wysyłką. Na prawdziwy serwer nic nie wysłano. Telefon sprawdzono w emulatorze.
+
+Strona ma `noindex`, bo jest próbna. Siedziba jest podana bez kodu pocztowego (patrz punkt 2 niżej).
 
 ## Do sprawdzenia przed wyborem
 

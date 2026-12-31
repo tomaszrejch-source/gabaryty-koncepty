@@ -1,0 +1,61 @@
+/* Rysunki pojazdów: ciągnik (p-), naczepa (n-), ładunek (l-). Czarny ciągnik i żółta naczepa. */
+.rysunek { display: block; width: 100%; height: auto; overflow: visible; }
+.rysunek .ziemia { fill: none; stroke: #C9CFC9; stroke-width: 1.6; stroke-linecap: round; }
+
+.p-kabina { fill: #222C30; }
+.p-rama, .p-zderzak, .p-lusterko, .p-opona { fill: #12191B; }
+.p-szyba, .l-szyba { fill: #BFDDE3; }
+.p-zbiornik, .p-piasta { fill: #7D8B8E; }
+.p-felga { fill: #D3DBDA; }
+.p-swiatlo { fill: #FFE3A6; }
+.p-kogut { fill: #FF8A1F; }
+.p-kreska { fill: none; stroke: rgba(255, 255, 255, .24); stroke-width: 1; }
+.p-blotnik { fill: none; stroke: #12191B; stroke-width: 2.2; }
+
+.n-rama, .n-najazd, .n-plandeka { fill: #F6A623; }
+.n-falda { fill: none; stroke: rgba(74, 42, 0, .2); stroke-width: 1.4; }
+.n-napinacz { fill: none; stroke: #FFF3D9; stroke-width: 1.5; }
+.n-napis { fill: #1A1408; font-family: var(--nag); font-weight: 800; font-size: 20px; letter-spacing: .06em; }
+.n-wnetrze { fill: #FBF1DC; }
+.n-slupek { fill: none; stroke: #D9B36B; stroke-width: 2.6; }
+.n-noga { fill: none; stroke: #2B3639; stroke-width: 2.4; }
+.n-oslona { fill: none; stroke: #A9B4B3; stroke-width: 2; }
+.n-wysuw { fill: none; stroke: #8A5605; stroke-width: 1.8; }
+.n-swiatlo { fill: #E5383B; }
+
+.l-zolte, .l-kadlub { fill: #2E7583; }
+.l-kadlub { fill: #F4F1E8; stroke: #22525C; stroke-width: 1; }
+.l-pas-kadluba { fill: #2E7583; }
+.l-nadbudowka { fill: #22525C; }
+.l-ciemne, .l-gasienica, .l-lyzka { fill: #16383F; }
+.l-cien { fill: rgba(6, 30, 36, .22); }
+.l-linia { fill: none; stroke: #2E7583; stroke-width: 3.4; }
+.l-linia-cienka { fill: none; stroke: #2E7583; stroke-width: 2.2; stroke-linejoin: round; }
+.l-kreska { fill: none; stroke: rgba(8, 30, 36, .42); stroke-width: 1.2; }
+.l-pas { fill: none; stroke: #12191B; stroke-width: 1.8; }
+.l-rura, .l-stojak { fill: none; stroke: #16383F; stroke-width: 2.4; }
+.l-ramie { fill: none; stroke: #22525C; stroke-width: 4; }
+.l-silownik { fill: none; stroke: #A9B4B3; stroke-width: 2.4; }
+.l-wozek { fill: #35606A; }
+.l-kolko { fill: #A7C3C8; }
+.l-jasne { fill: #FBFAF5; stroke: #22525C; stroke-width: 1.1; }
+.l-izolator { fill: #7FA6AE; }
+.l-rama { fill: #D9E4E4; }
+.l-deski { fill: none; stroke: rgba(8, 30, 36, .2); stroke-width: 1; }
+.l-polysk { fill: rgba(255, 255, 255, .16); }
+.l-pas-jasny { fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: 1.6; }
+.n-kreski { stroke-dasharray: 12 8; }
+.n-zarys { fill: rgba(246, 166, 35, .2); stroke: #B97406; stroke-width: 1.8; stroke-dasharray: 6 4.4; }
+
+/* Rysunek zestawu z wymiarami. Grubości i napisy przeliczane przez --f, żeby na ekranie miały stały rozmiar. */
+.zestaw { display: block; width: 100%; height: auto; }
+.z-droga { fill: none; stroke: #8E9A9A; stroke-width: calc(var(--f) * 1.8px); }
+.z-wiadukt rect { fill: #D5D9D4; transition: fill .2s; }
+.z-wiadukt path { fill: none; stroke: #B7BDB7; stroke-width: calc(var(--f) * 1.6px); transition: stroke .2s; }
+.zestaw--wysoki .z-wiadukt rect { fill: #F3B8AC; }
+.zestaw--wysoki .z-wiadukt path { stroke: #D9553D; }
+.z-znak circle { fill: #fff; stroke: #D8232A; stroke-width: 4.4px; }
+.z-znak text { font-family: var(--nag); font-weight: 800; font-size: 12.5px; fill: #162024; letter-spacing: -.02em; }
+.z-znak tspan { font-size: 8.5px; }
+.z-wymiar path { fill: none; stroke: #162024; stroke-width: calc(var(--f) * 1.3px); stroke-linecap: round; stroke-linejoin: round; }
+.z-wymiar text { font-family: var(--nag); font-weight: 700; font-size: calc(var(--f) * 13px); fill: #162024; }
