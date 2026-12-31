@@ -1,0 +1,120 @@
+/* Podstawy: biel, granat i żółty jak kogut pilota. Nagłówki i menu wąskim Oswaldem, tekst Schibsted Grotesk. */
+:root {
+  --granat: #1d3a8a;
+  --granat-2: #15296a;
+  --niebieski: #3d5fc4;
+  --zolty: #ffd60a;
+  --zolty-2: #e6bd00;
+  --czerwony: #c62828;
+  --ciemny: #23272e;
+  --ciemny-2: #30353e;
+  --tekst: #1d2127;
+  --szary: #59616c;
+  --szary-noc: #b9c0ca; /* tekst drugiego planu na ciemnym polu */
+  --jasny: #f1f3f6;
+  --popiel: #e6e9ee;
+  --linia: #d8dce3;
+  --biel: #fff;
+  --blad: #b3261e;
+  --nag: 'Oswald', 'Oswald zapas', 'Arial Narrow', sans-serif;
+  --txt: 'Schibsted Grotesk', system-ui, 'Segoe UI', Arial, sans-serif;
+  --brzeg: clamp(16px, 4vw, 40px);
+  --odstep: clamp(44px, 6vw, 72px);
+  --naglowek: 84px;
+  --gora: 38px;
+}
+@media (max-width: 1099px) { :root { --naglowek: 64px; } }
+
+/* Zapasowe pismo o szerokości zbliżonej do Oswalda: gdy właściwe dojdzie, nagłówki prawie się nie przesuwają. */
+@font-face { font-family: 'Oswald zapas'; src: local('Arial Narrow'), local('Arial'); size-adjust: 82%; ascent-override: 118%; descent-override: 30%; line-gap-override: 0%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--naglowek) + 16px);
+}
+body {
+  margin: 0;
+  background: var(--biel);
+  color: var(--tekst);
+  font: 400 17px/1.6 var(--txt);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--nag); font-weight: 500; text-transform: uppercase; text-wrap: balance; }
+h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.1; letter-spacing: 0.005em; }
+h2 { font-size: clamp(25px, 2.7vw, 34px); line-height: 1.15; letter-spacing: 0.01em; }
+h3 { font-size: 20px; line-height: 1.25; letter-spacing: 0.01em; }
+p { text-wrap: pretty; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+table { border-collapse: collapse; width: 100%; }
+::selection { background: var(--zolty); color: var(--tekst); }
+
+.w { width: min(100% - 2 * var(--brzeg), 1200px); margin-inline: auto; }
+.ikona { width: 1.3em; height: 1.3em; flex: none; stroke-width: 2; }
+
+/* przyciski: prostokąt bez zaokrągleń, żółty to ten najważniejszy */
+.p {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 26px;
+  border: 2px solid var(--granat);
+  background: transparent;
+  color: var(--granat);
+  font-family: var(--nag);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.p--pelny { border-color: var(--zolty); background: var(--zolty); color: var(--tekst); }
+.p .ikona { width: 19px; height: 19px; stroke-width: 2.2; }
+:is(.cta, .karty-pole, .blok--ciemny) .p--kontur { border-color: var(--biel); color: var(--biel); }
+
+.czytnik {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pomin {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--zolty);
+  color: var(--tekst);
+  font-weight: 700;
+}
+.pomin:focus { top: 12px; }
+
+:focus-visible { outline: 3px solid var(--granat); outline-offset: 3px; }
+:is(.cta, .karty-pole, .blok--ciemny, .tasma, .pokaz, .jezyki, .powiekszenie, .belki, .szuflada) :focus-visible { outline-color: var(--zolty); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* miękkie przejście między zakładkami (Chrome i Safari), włączone w Korzen.tsx; nagłówek stoi wtedy w miejscu */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; }
+  .glowa { view-transition-name: naglowek; }
+}

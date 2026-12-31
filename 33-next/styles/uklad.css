@@ -1,0 +1,177 @@
+/* Szary pasek z językami, biały nagłówek, menu na telefonie, pasek z faktami, rząd rysunków usług, stopka i przyciski pływające. */
+
+/* szary pasek na samej górze: telefon i e-mail z lewej, języki z prawej */
+.gora { background: var(--popiel); font-size: 14.5px; }
+.gora-in { display: flex; align-items: stretch; justify-content: space-between; height: var(--gora); }
+.gora-kontakt { display: flex; align-items: center; gap: 22px; }
+.gora-kontakt a { display: inline-flex; align-items: center; gap: 7px; padding: 4px 0; color: #3b424c; font-weight: 500; text-decoration: none; }
+.gora-kontakt .ikona { width: 16px; height: 16px; }
+.jezyki { display: flex; background: var(--granat); color: var(--biel); font-family: var(--nag); font-weight: 500; font-size: 15px; letter-spacing: 0.04em; }
+.jezyki li + li { border-left: 1px solid rgba(255, 255, 255, 0.28); }
+.jezyki :is(a, span) { display: grid; place-items: center; min-width: 46px; height: 100%; padding: 0 12px; text-decoration: none; }
+.jezyki span { background: var(--granat-2); color: var(--zolty); }
+@media (max-width: 700px) { .gora-kontakt a + a { display: none; } }
+
+/* szary pasek odjeżdża ze stroną, biały nagłówek zostaje przy górnej krawędzi */
+.glowa { position: sticky; top: calc(-1 * var(--gora)); z-index: 50; }
+.naglowek { height: var(--naglowek); border-bottom: 1px solid var(--linia); background: var(--biel); transition: box-shadow 0.2s; }
+.ruszone .naglowek { box-shadow: 0 6px 22px rgba(20, 30, 60, 0.14); }
+.naglowek-znak { position: absolute; top: 0; left: 0; width: 1px; height: 60px; pointer-events: none; }
+.naglowek-in { display: flex; align-items: center; gap: 22px; height: 100%; }
+
+.logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--granat); font-family: var(--nag); font-weight: 600; font-size: 22px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.logo svg { width: 44px; height: 35px; flex: none; }
+.logo-pasy { fill: none; stroke: currentColor; stroke-width: 4.6; }
+.logo-kogut { fill: var(--zolty); stroke: var(--tekst); stroke-width: 1.4; }
+
+.menu { margin-left: auto; }
+.menu ul { display: flex; }
+.menu li + li { border-left: 1px solid #9aa3af; }
+.menu li { padding: 0 6px; }
+.menu a { position: relative; display: block; padding: 7px 12px; font-family: var(--nag); font-weight: 400; font-size: 19px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.menu a[aria-current] { color: var(--granat); font-weight: 500; }
+.menu a[aria-current]::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; background: var(--zolty); }
+.naglowek-prawa { display: flex; align-items: center; gap: 10px; }
+.naglowek-prawa > .p { min-height: 46px; padding: 6px 22px; font-size: 17px; }
+.burger { display: none; }
+@media (max-width: 1099px) {
+  .menu, .naglowek-prawa > .p { display: none; }
+  .naglowek-prawa { margin-left: auto; }
+  .logo { font-size: 19px; }
+  .logo svg { width: 38px; height: 30px; }
+  .burger { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; background: var(--granat); color: var(--biel); cursor: pointer; }
+  .burger .ikona { width: 26px; height: 26px; }
+}
+@media (max-width: 360px) { .logo { font-size: 17px; gap: 9px; } }
+@media (max-width: 340px) {
+  .logo { font-size: 15.5px; gap: 8px; }
+  .logo svg { width: 32px; height: 26px; }
+  .naglowek-in { gap: 12px; }
+}
+
+/* menu na telefonie: prawdziwe okno dialogowe na cały ekran, więc Esc i zaznaczanie klawiaturą działają same */
+.szuflada { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--granat); color: var(--biel); overflow-y: auto; overscroll-behavior: contain; opacity: 0; transition: opacity 0.18s, overlay 0.18s allow-discrete, display 0.18s allow-discrete; }
+.szuflada[open] { opacity: 1; }
+@starting-style { .szuflada[open] { opacity: 0; } }
+.szuflada::backdrop { background: var(--granat); }
+html:has(.szuflada[open]) { overflow: hidden; }
+.szuflada-in { display: flex; flex-direction: column; min-height: 100%; padding: 0 var(--brzeg) max(22px, env(safe-area-inset-bottom)); }
+.szuflada-gora { display: flex; align-items: center; justify-content: space-between; height: var(--naglowek); }
+.szuflada .logo { color: var(--biel); }
+.szuflada-gora button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 2px solid var(--biel); background: transparent; color: var(--biel); cursor: pointer; }
+.szuflada-gora .ikona { width: 24px; height: 24px; }
+.szuflada nav { margin: 14px 0 22px; }
+.szuflada nav li { border-top: 1px solid rgba(255, 255, 255, 0.24); }
+.szuflada nav li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+.szuflada nav a { display: flex; align-items: center; justify-content: space-between; min-height: 62px; padding: 8px 12px; margin-inline: -12px; font-family: var(--nag); font-weight: 500; font-size: clamp(25px, 7.4vw, 32px); line-height: 1.1; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; }
+.szuflada nav .ikona { width: 22px; height: 22px; color: var(--zolty); }
+.szuflada nav a[aria-current] { color: var(--zolty); }
+.szuflada-dol { display: grid; gap: 4px; margin-top: auto; }
+.szuflada-dol .rzad { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; margin-inline: -12px; font-weight: 600; font-size: 18px; text-decoration: none; overflow-wrap: anywhere; }
+.szuflada-dol .rzad .ikona { color: var(--zolty); }
+.szuflada-dol .p { width: 100%; margin-top: 12px; }
+@media (max-height: 620px) {
+  .szuflada nav { margin: 6px 0 12px; }
+  .szuflada nav a { min-height: 50px; font-size: 23px; }
+}
+
+/* pasek z faktami: żółta etykieta, granatowe okno z napisami, które powoli jadą w lewo, i przycisk zatrzymania */
+.tasma { display: flex; align-items: stretch; height: 48px; background: var(--granat); color: var(--biel); font-family: var(--nag); text-transform: uppercase; }
+.tasma-etykieta { display: grid; place-items: center; flex: none; padding: 0 clamp(18px, 3.4vw, 44px); background: var(--zolty); color: var(--tekst); font-weight: 500; font-size: 18px; letter-spacing: 0.03em; }
+.tasma-okno { flex: 1; min-width: 0; overflow: hidden; }
+.tasma-tor { display: flex; width: max-content; height: 100%; animation: tasma 60s linear infinite; }
+.tasma-tor ul { display: flex; align-items: center; gap: 34px; padding-left: 34px; }
+.tasma-tor li { display: flex; align-items: center; gap: 8px; font-size: 16.5px; letter-spacing: 0.03em; white-space: nowrap; }
+.tasma-tor .ikona { width: 18px; height: 18px; color: var(--zolty); stroke-width: 3; }
+@keyframes tasma { to { transform: translateX(-50%); } }
+.tasma--stoi .tasma-tor, .tasma-okno:hover .tasma-tor { animation-play-state: paused; }
+.tasma-stop { display: grid; place-items: center; flex: none; width: 48px; padding: 0; border: 0; background: var(--granat-2); color: var(--biel); cursor: pointer; }
+.tasma-stop .ikona { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  /* bez ruchu: pasek stoi i przesuwa się palcem, druga kopia napisów i przycisk nie są potrzebne */
+  .tasma-okno { overflow-x: auto; scrollbar-width: none; }
+  .tasma-okno::-webkit-scrollbar { display: none; }
+  .tasma-tor ul + ul, .tasma-stop { display: none; }
+  .tasma-tor ul { padding-right: 34px; }
+}
+
+/* rząd rysunków usług: na każdej stronie pod paskiem, prowadzi do ośmiu ładunków i zezwoleń */
+.uslugi-pasek { border-bottom: 1px solid var(--linia); background: linear-gradient(var(--biel) 30%, var(--jasny)); }
+.uslugi-pasek ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.uslugi-pasek a { position: relative; display: grid; grid-template-rows: 52px auto; justify-items: center; align-items: end; gap: 10px; height: 100%; padding: 18px 4px 16px; font-family: var(--nag); font-size: 15px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; text-decoration: none; color: var(--szary); }
+.uslugi-pasek .rysunek { width: auto; max-width: min(100%, 96px); max-height: 52px; }
+.uslugi-pasek span { align-self: start; }
+.uslugi-pasek b { display: block; color: var(--tekst); font-weight: 500; }
+.uslugi-pasek a[aria-current]::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: 0; height: 4px; background: var(--zolty); }
+.uslugi-pasek a[aria-current] b { color: var(--granat); }
+.uslugi-pasek--duzy a { grid-template-rows: 78px auto; gap: 16px; padding: 38px 4px 34px; font-size: 17px; }
+.uslugi-pasek--duzy .rysunek { max-width: min(100%, 124px); max-height: 78px; }
+@media (max-width: 1099px) {
+  /* na telefonie i tablecie rząd przesuwa się palcem; na stronie startowej robi się z niego siatka po trzy */
+  .uslugi-pasek ul { display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: calc(var(--brzeg) - 8px); }
+  .uslugi-pasek ul::-webkit-scrollbar { display: none; }
+  .uslugi-pasek li { flex: 0 0 104px; }
+  .uslugi-pasek a { grid-template-rows: 40px auto; gap: 8px; padding: 12px 2px 12px; font-size: 13.5px; }
+  .uslugi-pasek .rysunek { max-width: 76px; max-height: 40px; }
+  .uslugi-pasek--duzy ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-inline: 0; width: min(100% - 2 * var(--brzeg), 1200px); }
+  .uslugi-pasek--duzy li { flex: none; }
+  .uslugi-pasek--duzy a { grid-template-rows: 56px auto; gap: 10px; padding: 22px 2px 18px; font-size: 14.5px; }
+  .uslugi-pasek--duzy .rysunek { max-width: min(100%, 96px); max-height: 56px; }
+}
+
+/* podzakładki zakładki Firma */
+.podzakladki { border-bottom: 1px solid var(--linia); background: var(--biel); }
+.podzakladki ul { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.podzakladki ul::-webkit-scrollbar { display: none; }
+.podzakladki a { position: relative; display: flex; align-items: center; height: 52px; padding: 0 16px; font-family: var(--nag); font-size: 17px; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--szary); }
+.podzakladki a[aria-current] { color: var(--granat); font-weight: 500; }
+.podzakladki a[aria-current]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--granat); }
+
+/* stopka: jasnoszara, dane firmy i odnośniki w kolumnach */
+.stopka { background: var(--popiel); padding: clamp(40px, 5vw, 60px) 0 22px; font-size: 15.5px; }
+.stopka-in { display: grid; grid-template-columns: auto 1.2fr 0.8fr 1.7fr; gap: 32px clamp(28px, 4vw, 60px); align-items: start; }
+.stopka-dane p + p { margin-top: 14px; }
+.stopka-dane b { font-family: var(--nag); font-weight: 500; font-size: 18px; letter-spacing: 0.03em; text-transform: uppercase; }
+.stopka a { display: inline-block; padding: 4px 0; text-decoration: none; }
+.stopka .logo { display: inline-flex; }
+.stopka nav a, .stopka-dol a { color: var(--granat); font-weight: 500; }
+.stopka nav a { min-width: 44px; }
+.stopka-dwie { columns: 2; column-gap: 28px; }
+.stopka-dwie li { break-inside: avoid; }
+.stopka-dol { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 34px; padding-top: 16px; border-top: 1px solid #c3c9d2; color: var(--szary); font-size: 14.5px; }
+@media (max-width: 1099px) {
+  .stopka { padding-bottom: 96px; }
+  .stopka-in { grid-template-columns: 1fr 1fr; }
+  .stopka-znak { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .stopka-in { grid-template-columns: 1fr; gap: 26px; }
+}
+
+/* pływające przyciski na telefonie i tablecie */
+.plywajace { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; display: none; align-items: center; gap: 8px; }
+.plywajace a { display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 8px 22px rgba(15, 25, 55, 0.34); }
+.plyw-numer { opacity: 0; visibility: hidden; transform: translateX(12px); height: 54px; padding: 0 20px; background: var(--zolty); color: var(--tekst); font-family: var(--nag); font-weight: 500; font-size: 17px; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.plyw-tel { width: 54px; height: 54px; background: var(--granat); color: var(--biel); }
+.plyw-tel .ikona { width: 24px; height: 24px; stroke-width: 2.2; }
+/* „Zostaw numer” pokazuje się po przewinięciu i ustępuje, gdy na ekranie jest już pole na numer albo taki sam przycisk */
+.przewiniete:not(.numer-widac) .plyw-numer { opacity: 1; visibility: visible; transform: none; }
+@media (max-width: 1099px) {
+  .plywajace { display: flex; transition: opacity 0.15s, visibility 0.15s; }
+  /* gdy na ekranie jest pole na numer, pływające przyciski i strzałka ustępują, żeby go nie zasłaniać */
+  html.pole-widac :is(.plywajace, .do-gory) { opacity: 0; visibility: hidden; }
+}
+
+/* strzałka do góry: na każdej stronie, pojawia się po przewinięciu */
+/* strzałka pojawia się po przewinięciu o 70% ekranu, ale nie później niż po 420 px: krótka strona też ją ma */
+.do-gory-znak { position: absolute; top: 0; left: 0; width: 1px; height: min(70vh, 420px); pointer-events: none; }
+.do-gory { position: fixed; right: clamp(14px, 2.4vw, 32px); bottom: 28px; z-index: 41; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 2px solid var(--biel); background: var(--granat); color: var(--biel); box-shadow: 0 8px 22px rgba(15, 25, 55, 0.34); cursor: pointer; opacity: 0; visibility: hidden; }
+.do-gory.widac { opacity: 1; visibility: visible; }
+.do-gory svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1099px) { .do-gory { right: auto; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } }
+@media (max-width: 370px) {
+  .do-gory { left: 10px; width: 50px; height: 50px; }
+  .plywajace { right: 10px; gap: 6px; }
+  .plyw-numer { height: 50px; padding: 0 14px; font-size: 16px; }
+  .plyw-tel { width: 50px; height: 50px; }
+}

@@ -1,6 +1,6 @@
 # Transport Gabarytowy – wersje strony
 
-Siedem wersji strony do wyboru. Nr 30, 31 i 32 działają też pod własnymi adresami: https://30.frachty.com/, https://31.frachty.com/ i https://32.frachty.com/ Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
+Osiem wersji strony do wyboru. Nr 30, 31, 32 i 33 działają też pod własnymi adresami: https://30.frachty.com/, https://31.frachty.com/, https://32.frachty.com/ i https://33.frachty.com/ Każda ma zakładki na wszystkich podstronach. Nie ma menu rozwijanych ani harmonijek.
 
 Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/gabaryty-koncepty/
 
@@ -8,6 +8,7 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
+| `33/` | Nr 33: biel, granat i żółty | Start z pokazem pięciu zdjęć, pod nim pasek z faktami o firmie i rząd dziewięciu rysunków usług, który jest na każdej stronie. Na starcie cztery kolorowe zakładki (co wozimy, jak pracujemy, szybki kontakt, pytania). Pięć zakładek w menu: Firma (o firmie, jak pracujemy, pytania), Flota (pięć grup naczep z rysunkami i tabelami), Usługi (osiem stron ładunków, zezwolenia i pilotaż), Galeria (wybór rodzaju ładunku i powiększanie zdjęć) i Kontakt. Jedno pole na numer telefonu zamiast formularza. Po polsku i po angielsku, 34 strony | Bedmet (bedmet.pl): biała strona z granatem i żółtym, wąskie pismo wersalikami, szary pasek z językami nad nagłówkiem, pokaz zdjęć, żółta etykieta z przesuwanym paskiem, rząd rysunków usług pod nagłówkiem, kolorowe zakładki nad ciemnym polem z kartami, granatowe belki na stronie floty, szara stopka. Teksty, zdjęcia i rysunki są własne |
 | `32/` | Nr 32: czerń i zdjęcia na cały ekran | Start z pięciu zdjęć na cały ekran. Pięć zakładek: Transport (pięć stron naczep z rysunkiem i tabelą zestawów), Ładunki (osiem stron), Serwis (doradztwo, zezwolenia, trasa, pilotaż, załadunek), Firma (jak pracujemy, pytania) i Kontakt. Pod nagłówkiem pasek podzakładek. Jedno pole na numer telefonu zamiast formularza. Po polsku i po angielsku, 52 strony | Starlink: czarne tło, zdjęcia na cały ekran, nagłówki wersalikami, prostokątne przyciski z cienką ramką, tabele z cienkimi liniami. Baumann (baumann-move.com): zakładki z podzakładkami i przegląd każdej zakładki (hasło, krótki wstęp, listy, wejścia do podstron). Teksty, zdjęcia i rysunki są własne |
 | `31/` | Nr 31: nocny przejazd | Start ze zdjęciem na cały ekran, konfigurator dobierający naczepę, zezwolenie i pilota do wymiarów ładunku, osiem podstron ładunków z galerią i policzonym przykładem, naczepy, zezwolenia, jak pracujemy, pytania i kontakt. Zamiast formularza wyceny jest jedno pole na numer telefonu. Po polsku i po angielsku, 30 stron | tinyvans.eu: układ i nastrój (jasny nagłówek, pigułki, duże zdjęcie o zmierzchu, piaskowe i ciemne pasy, karty). Kolory, znak, rysunki, zdjęcia i teksty są własne |
 | `1-minimal/` | Nr 30: styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), tabor z rysunkami zestawów, zezwolenia, pytania, wycena (ciemny nagłówek z rysunkiem naczepy, trzy kroki, formularz z wymiarami i masą) i kontakt (telefon, e-mail, adres). Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
@@ -97,6 +98,28 @@ Strona ma `noindex`, bo jest próbna.
 
 Czego na niej nie ma, choć jest we wzorze układu: montażu, dźwigów i magazynowania jako osobnych usług. Firma nie potwierdziła, że je wykonuje. O dźwigu strona mówi tylko tyle, co dotychczasowe teksty firmy: organizujemy go, gdy jest potrzebny.
 
+## Strona nr 33 (`33-next/` → `33/`)
+
+Next.js 16, eksport statyczny, React 19, TypeScript. Czcionki Oswald (nagłówki) i Schibsted Grotesk (tekst), obie na licencji OFL, w podzbiorach po polsku i angielsku (`fonts/oswald-pl/`, `fonts/schibsted-pl/`, razem 60 KB). Ikony lucide-react (ISC) i cztery własne.
+
+- `lib/strony.ts`: mapa 17 stron w każdym języku. Zakładka Firma ma trzy podstrony, rząd rysunków usług prowadzi do ośmiu stron ładunków i do strony o zezwoleniach. Pliki `app/(pl)/…` i `app/(en)/…` tworzy `tools/strony.mjs`.
+- `lib/pl.ts`, `lib/en.ts`: teksty napisane dla tej strony. `lib/przejete-pl.ts`, `lib/przejete-en.ts`, `lib/uslugi-pl.ts`, `lib/uslugi-en.ts`: teksty wspólne ze stronami nr 31 i 32 (dane naczep, kategorie zezwoleń, pytania, formularz, osiem stron ładunków).
+- `components/Uklad.tsx`: ramka strony. Szary pasek z telefonem i językami odjeżdża przy przewijaniu, biały nagłówek zostaje przy górnej krawędzi. Pod nim `Tasma.tsx` (pasek z faktami: przycisk go zatrzymuje, najechanie myszką też, a przy systemowym „ogranicz ruch” pasek stoi i przesuwa się palcem) i rząd rysunków usług (`Przewijany.tsx` ustawia go na bieżącej pozycji).
+- `components/Pokaz.tsx`: zdjęcia na starcie zmieniają się co 6 sekund, są strzałki i kropki. Po ręcznym wyborze automat się wyłącza. `components/Zakladki.tsx`: cztery kolorowe zakładki (prawdziwe zakładki z obsługą strzałek na klawiaturze). `components/Galeria.tsx`: siatka zdjęć, wybór rodzaju ładunku i powiększenie w okienku (strzałki, klawiatura, przesunięcie palcem, Esc).
+- `components/strony/`: `Start`, `Firma`, `JakPracujemy`, `Pytania`, `Flota`, `Uslugi`, `StronaLadunku`, `Zezwolenia`, `GaleriaStrona`, `Kontakt`.
+- `components/rysunki/`: rysunki zestawów i ładunków w kolorach strony (`styles/rysunki.css`): granatowy ciągnik, żółta naczepa, szary ładunek.
+- `components/FormularzTelefonu.tsx`: jedyny formularz, samo pole na numer. Jest w pasie na końcu każdej strony, w zakładce „Szybki kontakt” na starcie, na stronie Kontakt i w okienku (`OknoNumeru.tsx`), które otwierają przyciski „Zostaw numer”. Do biura idzie też nazwa strony, z której przyszła prośba. Odbiera je `wycena.php` na transportgabarytowy.pl (`lib/kontakt.ts`).
+- `styles/klikanie.css`: po najechaniu element robi się granatowy z białym napisem, po naciśnięciu żółty. Na granatowym tle odwrotnie: żółty i biały.
+- Czcionki: `tools/czcionki.py`. Ustawienia serwera: `tools/htaccess.txt`.
+
+Budowanie w `33-next/`: `npm install`, `npm test`, potem `KONCEPCJA_BAZA='../' npx next build` (repozytorium) albo `KONCEPCJA_BAZA='' npx next build` (serwer: obok HTML leżą `img/`, `fonts/` i `.htaccess`). Z `out/` nie są potrzebne pliki `*.txt`, `404.html` i `_not-found.html`.
+
+Sprawdzono w Chromium: 34 strony w 21 szerokościach (320–1920 px), 794 linki, dostępność (axe-core, bez uwag), kolory po najechaniu i naciśnięciu ponad 3900 elementów, strzałkę do góry na każdej stronie, pokaz zdjęć, pasek z faktami, zakładki, galerię, menu na telefonie i prośbę o telefon z przechwyconą wysyłką (312 sprawdzeń na telefonie i komputerze). Na prawdziwy serwer nic nie wysłano. Telefon sprawdzono w emulatorze. Pomiar na telefonie przy wolnym 4G (lokalnie): pierwszy obraz po 0,9 s, zdjęcie na starcie po 2,5 s, Lighthouse 94 punkty.
+
+Strona ma `noindex`, bo jest próbna.
+
+Czego na niej nie ma, choć jest we wzorze układu: transportu morskiego, kolejowego i śródlądowego, przeładunków, magazynowania ani platform samojezdnych (SPMT). Firma nie potwierdziła, że je wykonuje. Nie ma też aktualności, bo firma ich nie prowadzi; w miejscu paska „news” są stałe fakty o firmie.
+
 ## Do sprawdzenia przed wyborem
 
 1. Prawa do zdjęć nie są potwierdzone. Trzeba ustalić, czy firma może je publikować.
@@ -115,6 +138,7 @@ Czego na niej nie ma, choć jest we wzorze układu: montażu, dźwigów i magazy
 14. Nagłówek wyceny i rysunek naczepy z wymiarami są własną grafiką, nie zdjęciem ani rysunkiem z gabaryty.net. Taśma na dole strony wyceny używa zdjęć z podstron. Trzeba ocenić, czy wygląd pasuje do firmy.
 
 15. Strona nr 32: teksty przeglądów zakładek i stron serwisu (doradztwo, trasa, pilotaż, załadunek) są nowe. Powstały z tych samych faktów co reszta, ale firma ich jeszcze nie czytała. Hasła zakładek („Ciężkie ładunki, prosta droga.”, „Każdy centymetr policzony.”, „Sam przejazd to dopiero połowa roboty.”) to propozycje.
+16. Strona nr 33: teksty strony „O firmie” i fakty na pasku pod nagłówkiem (zestawy do 300 t, ładunki do 6,5 m szerokości, 16 typów zestawów, od 2007 roku) pochodzą z transportgabarytowy.pl. Firma powinna je przeczytać w nowym układzie. Zdanie „Od lat inwestujemy we własne naczepy” jest wzięte z wartości firmy na tamtej stronie.
 
 ## Źródło treści
 
