@@ -128,7 +128,7 @@
 }
 .ikona {
   display: block;
-  width: min(100%, 240px);
+  width: min(100%, 300px);
   height: auto;
 }
 .ikona .ziemia { fill: none; stroke: #B7C6D6; stroke-width: 1.6; stroke-linecap: round; }
@@ -356,7 +356,17 @@ a.kontakt-wartosc:hover { color: var(--blue); }
   .logo { font-size: 12px; }
   .logo i { width: 32px; height: 32px; }
   .zakladki a { padding: 9px 10px; font-size: 14px; }
-  .jezyk a { padding: 6px 7px; }
+  /* przełącznik języka: aktywny język to pełny granatowy przycisk, drugi jest obrysowany */
+  .jezyk { gap: 6px; }
+  .jezyk a {
+    padding: 7px 12px;
+    border: 1.5px solid var(--navy);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy);
+    opacity: 1;
+  }
+  .jezyk a[aria-current="true"] { background: var(--navy); color: #fff; }
   .hero,
   .ph { min-height: 0; }
   .hero-in { padding-top: 64px; padding-bottom: 88px; }

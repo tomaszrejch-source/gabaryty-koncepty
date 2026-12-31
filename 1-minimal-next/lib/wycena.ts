@@ -80,7 +80,7 @@ export function mailto(o: Record<string, string>, en: boolean): string {
     .map((k) => `${k}: ${o[k]}`);
   return (
     'mailto:' + MAIL +
-    '?subject=' + encodeURIComponent((en ? 'Quote: ' : 'Wycena: ') + (o.opis || o.rodzaj || o.telefon)) +
+    '?subject=' + encodeURIComponent((en ? 'Quote: ' : 'Wycena: ') + (o.opis || o.telefon)) +
     '&body=' + encodeURIComponent(linie.join('\n'))
   );
 }

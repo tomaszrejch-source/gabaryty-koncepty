@@ -1,0 +1,24 @@
+/* Archivo – podzbiór do polskiego tekstu: łacina z interpunkcją i same polskie litery.
+   Oś szerokości i wagi zostają, bo strona ich używa. Źródło: @fontsource, licencja OFL (LICENSE.txt). */
+
+/* archivo-lacina */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(./archivo-lacina.woff2) format('woff2-variations');
+  unicode-range: U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2212;
+}
+
+/* archivo-polskie */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(./archivo-polskie.woff2) format('woff2-variations');
+  unicode-range: U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C;
+}

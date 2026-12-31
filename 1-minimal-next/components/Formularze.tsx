@@ -2,7 +2,7 @@
 
 // Formularz wyceny (strona Wycena). Telefon sprawdza ta sama zasada co w wersji z wspolne/wycena.js.
 // Wysyłka idzie pod adres wycena.php; nazwy pól są te same co w $pola w tym pliku.
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import type { Tresc } from '../lib/typy';
 import {
   bladTekst,
@@ -154,8 +154,22 @@ function Komunikat({ id, tel }: { id: string; tel: Telefon }) {
 }
 
 function Sukces({ t, telefon, onJeszcze }: { t: Tresc; telefon: string; onJeszcze: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Komunikat zastępuje formularz w tym samym miejscu. Strona się wtedy skraca, a widok zostaje tam,
+  // gdzie był formularz – komunikat wypada poza ekran. Dlatego od razu przesuwamy go do kadru,
+  // bez animacji (przeglądarka przewija wtedy płynnie, a tu ma być od razu).
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const html = document.documentElement;
+    const plynnie = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    el.scrollIntoView({ block: 'center' });
+    html.style.scrollBehavior = plynnie;
+    el.focus({ preventScroll: true });
+  }, []);
   return (
-    <div className="w-dzieki" role="status">
+    <div ref={ref} className="w-dzieki" role="status" tabIndex={-1}>
       <b>{t.sukces.tytul}</b>
       <p>
         {t.sukces.tekst} <strong>{telefon}</strong> {t.sukces.tekstKoniec}
@@ -176,21 +190,14 @@ function Wynik({ t, o, en }: { t: Tresc; o: Dane; en: boolean }) {
   );
 }
 
-// Zapytanie o wycenę: rodzaj ładunku, opis, wymiary i masa, trasa i kontakt. Wymagany jest tylko telefon.
-// Link z podstrony usługi (wycena.html#rolnicze) od razu zaznacza rodzaj ładunku.
+// Zapytanie o wycenę: opis ładunku, wymiary i masa, trasa i kontakt. Wymagany jest tylko telefon.
 export function FormularzWyceny({ t }: { t: Tresc }) {
   const en = t.lang === 'en';
   const f = t.form;
   const tel = useTelefon(en);
-  const [rodzaj, setRodzaj] = useState('');
   const [wysylanie, setWysylanie] = useState(false);
   const [wyslanyTel, setWyslanyTel] = useState<string | null>(null);
   const [blad, setBlad] = useState<Dane | null>(null);
-
-  useEffect(() => {
-    const klucz = window.location.hash.replace('#', '');
-    if (f.rodzaje.some((r) => r.klucz === klucz)) setRodzaj(klucz);
-  }, [f.rodzaje]);
 
   async function wyslijFormularz(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -215,7 +222,6 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
         telefon={wyslanyTel}
         onJeszcze={() => {
           setWyslanyTel(null);
-          setRodzaj('');
           tel.reset();
         }}
       />
@@ -228,24 +234,6 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
         {f.pulapka}
         <input name="www" tabIndex={-1} autoComplete="off" />
       </label>
-
-      <fieldset className="w-sekcja">
-        <legend>{f.rodzajEtykieta}</legend>
-        <div className="w-chipy">
-          {f.rodzaje.map((r) => (
-            <label className="w-chip" key={r.klucz}>
-              <input
-                type="radio"
-                name="rodzaj"
-                value={r.etykieta}
-                checked={rodzaj === r.klucz}
-                onChange={() => setRodzaj(r.klucz)}
-              />
-              <span>{r.etykieta}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <fieldset className="w-sekcja">
         <legend>{f.wymiaryTytul}</legend>

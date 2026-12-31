@@ -1,55 +1,66 @@
-// Ikony naczep w zakładce Tabor: przekrój od tyłu, więc szerokość i wysokość są w tych samych proporcjach,
-// co w karcie. Bez skali i bez zdjęć. Ikona jest ozdobna (aria-hidden), bo nazwa i wymiary są obok.
+// Ikony naczep w zakładce Tabor: przekrój od tyłu, wszystkie w tej samej skali (1 m = 16 jednostek),
+// więc szerokość i wysokość na ikonach są w tych samych proporcjach co w karcie. Bez zdjęć.
+// Ikona jest ozdobna (aria-hidden), bo nazwa i wymiary są obok.
 import type { ReactElement } from 'react';
 import type { TypNaczepy } from '../lib/typy';
 
-const PODLOGA = 64; // linia podłoża
-const PROMIEN = 6; // promień koła
-const RAMA_Y = 46; // górna krawędź ramy przy naczepach z burtami
+const G = 82; // linia podłoża (viewBox 160 × 96)
+const KOLO = 7; // promień koła, ok. 0,45 m
+const POKLAD = 64; // góra ramy, 18 jednostek nad podłożem (ok. 1,1 m)
+const RAMA = 4; // grubość ramy
+const SRODEK = 80; // środek ikony w poziomie
 
 function Kola({ xs }: { xs: number[] }) {
   return (
     <>
       {xs.map((x) => (
         <g key={x}>
-          <circle className="kolo" cx={x} cy={PODLOGA - PROMIEN} r={PROMIEN} />
-          <circle className="piasta" cx={x} cy={PODLOGA - PROMIEN} r={1.8} />
+          <circle className="kolo" cx={x} cy={G - KOLO} r={KOLO} />
+          <circle className="piasta" cx={x} cy={G - KOLO} r={2.4} />
         </g>
       ))}
     </>
   );
 }
 
-// Naczepa z burtami (firanka, mega): rama, a nad nią skrzynia o podanej szerokości i wysokości.
-function Skrzynia({ szer, wys }: { szer: number; wys: number }) {
-  const x0 = 60 - szer / 2;
+// Rama podwozia. Rysowana przed kołami, koła są więc pod nią, jak w prawdziwej naczepie.
+function Rama({ szer }: { szer: number }) {
+  return <rect className="rama" x={SRODEK - szer / 2} y={POKLAD} width={szer} height={RAMA} rx={2} />;
+}
+
+// Naczepa z burtami i plandeką (firanka, mega): skrzynia o szerokości i wysokości w skali.
+function Skrzynia({ szer, wys, ramaSzer }: { szer: number; wys: number; ramaSzer: number }) {
+  const os = ramaSzer / 2 - KOLO;
   return (
     <>
-      <rect className="rama" x={x0 - 5} y={RAMA_Y} width={szer + 10} height={4} rx={1.5} />
-      <rect className="skrzynia" x={x0} y={RAMA_Y - wys} width={szer} height={wys} rx={2} />
-      <Kola xs={[x0 + 6, x0 + szer - 6]} />
+      <rect className="skrzynia" x={SRODEK - szer / 2} y={POKLAD - wys} width={szer} height={wys} rx={3} />
+      <Rama szer={ramaSzer} />
+      <Kola xs={[SRODEK - os, SRODEK + os]} />
     </>
   );
 }
 
-// Platforma: sama rama bez burt.
+// Platforma 13,6 m: sama rama i koła, bez burt.
 function Platforma() {
+  const os = 20 - KOLO;
   return (
     <>
-      <rect className="rama" x={38} y={RAMA_Y} width={44} height={4} rx={1.5} />
-      <Kola xs={[50, 70]} />
+      <Rama szer={40} />
+      <Kola xs={[SRODEK - os, SRODEK + os]} />
     </>
   );
 }
 
-// Zestaw modułowy: niska rama, na niej ładunek, a pod spodem więcej kół.
-function Modulowy({ szer, ladSzer, ladWys, xs }: { szer: number; ladSzer: number; ladWys: number; xs: number[] }) {
-  const gora = RAMA_Y + 2;
+// Zestaw modułowy: niska rama, cztery koła (po dwa na stronę, bliźniacze) i ładunek na ramie.
+// Koła nie nachodzą na siebie: odstęp między nimi to dokładnie dwie średnice.
+function Modulowy({ szer, ladSzer, ladWys }: { szer: number; ladSzer: number; ladWys: number }) {
+  const zew = szer / 2 - KOLO;
+  const wewn = szer / 2 - 3 * KOLO;
   return (
     <>
-      <rect className="rama" x={60 - szer / 2} y={gora} width={szer} height={4} rx={1.5} />
-      <rect className="ladunek" x={60 - ladSzer / 2} y={gora - ladWys} width={ladSzer} height={ladWys} rx={2} />
-      <Kola xs={xs} />
+      <rect className="ladunek" x={SRODEK - ladSzer / 2} y={POKLAD - ladWys} width={ladSzer} height={ladWys} rx={2} />
+      <Rama szer={szer} />
+      <Kola xs={[SRODEK - zew, SRODEK - wewn, SRODEK + wewn, SRODEK + zew]} />
     </>
   );
 }
@@ -57,24 +68,24 @@ function Modulowy({ szer, ladSzer, ladWys, xs }: { szer: number; ladSzer: number
 function Ksztalt({ typ }: { typ: TypNaczepy }): ReactElement {
   switch (typ) {
     case 'firanka':
-      return <Skrzynia szer={32} wys={35} />;
+      return <Skrzynia szer={40} wys={43} ramaSzer={48} />;
     case 'mega':
-      return <Skrzynia szer={32} wys={39} />;
+      return <Skrzynia szer={40} wys={48} ramaSzer={48} />;
     case 'firanka-poszerzana':
-      return <Skrzynia szer={39} wys={39} />;
+      return <Skrzynia szer={48} wys={48} ramaSzer={56} />;
     case 'platforma':
       return <Platforma />;
     case 'modulowy-120':
-      return <Modulowy szer={52} ladSzer={30} ladWys={12} xs={[40, 80]} />;
+      return <Modulowy szer={64} ladSzer={38} ladWys={22} />;
     case 'modulowy-300':
-      return <Modulowy szer={46} ladSzer={34} ladWys={18} xs={[34, 46, 74, 86]} />;
+      return <Modulowy szer={56} ladSzer={45} ladWys={26} />;
   }
 }
 
 export function Ikona({ typ }: { typ: TypNaczepy }) {
   return (
-    <svg className="ikona" viewBox="0 0 120 72" aria-hidden="true" focusable="false">
-      <path className="ziemia" d={`M6 ${PODLOGA} H114`} />
+    <svg className="ikona" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+      <path className="ziemia" d={`M8 ${G} H152`} />
       <Ksztalt typ={typ} />
     </svg>
   );

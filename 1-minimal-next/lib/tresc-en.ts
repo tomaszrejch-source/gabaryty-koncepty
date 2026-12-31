@@ -259,6 +259,41 @@ export const EN: Tresc = {
         pytanie: 'Do you work with private customers?',
         odpowiedz: 'Yes. Both large companies and private customers work with us.',
       },
+      {
+        pytanie: 'How long have you been operating?',
+        odpowiedz:
+          'Since 2007. Over these years we have built our own fleet and a partner network that lets us work across Europe.',
+      },
+      {
+        pytanie: 'What details should an enquiry include?',
+        odpowiedz:
+          'What you are moving (name, model and a photo), its dimensions (length, width and height), the total weight, the loading and unloading addresses, and the date if you know it. Your phone number alone is enough – we will settle the rest on the call.',
+      },
+      {
+        pytanie: 'Does my load need a permit?',
+        odpowiedz:
+          'It depends on the dimensions and weight. Enter them in the form and we will check whether your load needs a permit.',
+      },
+      {
+        pytanie: 'What permit categories are there?',
+        odpowiedz:
+          'Permits for moving non-standard vehicles come in categories I to VII. The category depends on the dimensions and weight of the set and on the roads along the route. We choose the right one and prepare the full set of applications.',
+      },
+      {
+        pytanie: 'How do you secure the load?',
+        odpowiedz:
+          'We secure it according to its weight and shape – with straps, chains, wedges and dunnage. Delicate parts, such as yachts or wind turbine blades, are secured separately.',
+      },
+      {
+        pytanie: 'Do you arrange an escort?',
+        odpowiedz:
+          'Where the rules require it, we provide pilot vehicles. For the largest loads we arrange a police escort.',
+      },
+      {
+        pytanie: 'Which trailers and sets do you have?',
+        odpowiedz:
+          'Curtain-siders and BDE trailers, Mega trailers, widened curtain-siders, 13.6 m flatbeds, and modular sets of 120 t and 300 t. We match them to the weight, dimensions and route.',
+      },
     ],
   },
   wycena: {
@@ -278,17 +313,6 @@ export const EN: Tresc = {
   form: {
     aria: 'Free quote form',
     pulapka: 'Leave this empty',
-    rodzajEtykieta: 'Type of load',
-    rodzaje: [
-      { klucz: 'rolnicze', etykieta: 'Agricultural machines' },
-      { klucz: 'lesne', etykieta: 'Forestry machines' },
-      { klucz: 'wiatraki', etykieta: 'Wind turbine parts' },
-      { klucz: 'zbiorniki', etykieta: 'Tanks and silos' },
-      { klucz: 'jachty', etykieta: 'Yachts and boats' },
-      { klucz: 'domy', etykieta: 'Modular houses' },
-      { klucz: 'fabryki', etykieta: 'Factory relocation' },
-      { klucz: 'budowlane', etykieta: 'Construction machines' },
-    ],
     trasaTytul: 'Route',
     kontaktTytul: 'Contact',
     imie: 'Full name',

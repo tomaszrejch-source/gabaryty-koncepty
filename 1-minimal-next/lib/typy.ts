@@ -107,8 +107,6 @@ export type Tresc = {
   form: {
     aria: string;
     pulapka: string;
-    rodzajEtykieta: string;
-    rodzaje: { klucz: string; etykieta: string }[];
     trasaTytul: string;
     kontaktTytul: string;
     imie: string;

@@ -258,6 +258,41 @@ export const PL: Tresc = {
         pytanie: 'Czy pracujecie z klientami indywidualnymi?',
         odpowiedz: 'Tak. Współpracują z nami zarówno duże firmy, jak i klienci indywidualni.',
       },
+      {
+        pytanie: 'Od kiedy działacie?',
+        odpowiedz:
+          'Od 2007 roku. Przez te lata rozbudowaliśmy własną flotę i sieć partnerów, dzięki którym działamy w całej Europie.',
+      },
+      {
+        pytanie: 'Jakie dane podać w zapytaniu?',
+        odpowiedz:
+          'Co przewozisz (nazwa, model i zdjęcie), wymiary (długość, szerokość i wysokość), masę całkowitą, miejsca załadunku i rozładunku oraz termin, jeśli go znasz. Wystarczy jednak sam numer telefonu – resztę ustalimy w rozmowie.',
+      },
+      {
+        pytanie: 'Czy mój ładunek wymaga zezwolenia?',
+        odpowiedz:
+          'To zależy od wymiarów i masy. Podaj je w formularzu, a sprawdzimy, czy ładunek wymaga zezwolenia.',
+      },
+      {
+        pytanie: 'Jakie są kategorie zezwoleń?',
+        odpowiedz:
+          'Zezwolenia na przejazd pojazdu nienormatywnego mają kategorie od I do VII. Kategoria zależy od wymiarów i masy zestawu oraz od dróg na trasie. Dobieramy właściwą i składamy komplet wniosków.',
+      },
+      {
+        pytanie: 'Jak zabezpieczacie ładunek?',
+        odpowiedz:
+          'Mocujemy go według masy i kształtu – pasami, łańcuchami, klinami i podkładami. Delikatne elementy, jak jachty czy łopaty wiatraków, zabezpieczamy osobno.',
+      },
+      {
+        pytanie: 'Czy organizujecie eskortę?',
+        odpowiedz:
+          'Gdy przepisy tego wymagają, zapewniamy pilotów. Przy największych ładunkach organizujemy eskortę policji.',
+      },
+      {
+        pytanie: 'Jakie zestawy macie do dyspozycji?',
+        odpowiedz:
+          'Firanki i BDE, megi, poszerzane firanki, platformy 13,6 m oraz zestawy modułowe 120 t i 300 t. Dobieramy je do masy, wymiarów i trasy.',
+      },
     ],
   },
   wycena: {
@@ -277,17 +312,6 @@ export const PL: Tresc = {
   form: {
     aria: 'Formularz darmowej wyceny',
     pulapka: 'Nie wypełniaj',
-    rodzajEtykieta: 'Rodzaj ładunku',
-    rodzaje: [
-      { klucz: 'rolnicze', etykieta: 'Maszyny rolnicze' },
-      { klucz: 'lesne', etykieta: 'Maszyny leśne' },
-      { klucz: 'wiatraki', etykieta: 'Elementy wiatraków' },
-      { klucz: 'zbiorniki', etykieta: 'Zbiorniki i silosy' },
-      { klucz: 'jachty', etykieta: 'Jachty i łodzie' },
-      { klucz: 'domy', etykieta: 'Domy modułowe' },
-      { klucz: 'fabryki', etykieta: 'Relokacja fabryk' },
-      { klucz: 'budowlane', etykieta: 'Maszyny budowlane' },
-    ],
     trasaTytul: 'Trasa',
     kontaktTytul: 'Kontakt',
     imie: 'Imię i nazwisko',
