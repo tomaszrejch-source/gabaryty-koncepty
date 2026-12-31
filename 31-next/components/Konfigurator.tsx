@@ -1,22 +1,25 @@
 'use client';
 
-// Konfigurator naczepy: suwaki, rysunek na żywo i wynik. Panel jest sterowany z zewnątrz, więc ten sam działa
-// na stronie głównej (KonfiguratorStart) i w pierwszym kroku wyceny (FormularzWyceny).
+// Konfigurator naczepy na stronie głównej: suwaki, rysunek na żywo, wynik i pole na numer.
+// Razem z numerem do biura idą wymiary i wynik, więc klient niczego nie przepisuje.
 import { useEffect, useRef, useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { dobierz, type Ladunek } from '../lib/dobor.ts';
-import { czytaj, doHasha, GRANICE, POLA, wGranicach, type Pole, type Stan } from '../lib/link.ts';
+import { czytaj, GRANICE, POLA, wGranicach, zAdresu, type Pole, type Stan } from '../lib/link.ts';
 import { liczba } from '../lib/liczby.ts';
 import type { Jezyk } from '../lib/strony.ts';
-import { TEL, TEL_NAPIS } from '../lib/wycena.ts';
+import type { Tresc } from '../lib/tresc.ts';
+import { TEL, TEL_NAPIS } from '../lib/kontakt.ts';
 import { RysunekZestawu } from './rysunki/Zestaw';
 import type { Ksztalt } from './rysunki/Ladunki';
 import { Fakty, nazwaNaczepy, type SlownikDoboru } from './Fakty';
+import { FormularzTelefonu } from './FormularzTelefonu';
+import type { Dane } from './Telefon';
 
 // Kolejność jak w listaPrzykladow w tekstach.
 const KSZTALTY_PRZYKLADOW: Ksztalt[] = ['koparka', 'ciagnik', 'kombajn', 'dom', 'zbiornik'];
 
-export function przyklad(t: SlownikDoboru, i: number): Stan {
+function przyklad(t: SlownikDoboru, i: number): Stan {
   const { nazwa: _n, ...l } = t.konfigurator.listaPrzykladow[i];
   return { ...l, ksztalt: KSZTALTY_PRZYKLADOW[i] };
 }
@@ -125,7 +128,7 @@ function Suwak({
   );
 }
 
-export function PanelKonfiguratora({
+function PanelKonfiguratora({
   t,
   stan,
   zmien,
@@ -196,23 +199,57 @@ export function PanelKonfiguratora({
   );
 }
 
-// Konfigurator na stronie głównej: wynik prowadzi do wyceny z tymi samymi wymiarami.
-export function KonfiguratorStart({ t, adresWyceny, zadzwon }: { t: SlownikDoboru; adresWyceny: string; zadzwon: string }) {
+// Wynik dla biura, zawsze po polsku.
+function dlaBiura(s: Stan, polski: SlownikDoboru, zPrzykladu: boolean): Dane {
+  const d = dobierz(s);
+  const k = polski.konfigurator;
+  const [dlugosc, szerokosc, wysokosc, waga] = POLA.map((x) => liczba(s[x], 'pl'));
+  return {
+    opis: `Prośba o telefon: ładunek ${dlugosc} × ${szerokosc} × ${wysokosc} m, ${waga} t`,
+    dlugosc,
+    szerokosc,
+    wysokosc,
+    waga,
+    uwagi: [
+      `Konfigurator (wstępnie): ${nazwaNaczepy(d, polski).nazwa}, wysokość na drodze ${liczba(d.wysokosc, 'pl')} m, zezwolenie: ${k.zezwolenia[d.zezwolenie]}, pilot: ${k.piloci[d.pilot]}`,
+      zPrzykladu ? 'Uwaga: to wymiary z przykładu, klient ich nie zmienił. Warto dopytać.' : '',
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  };
+}
+
+export function KonfiguratorStart({ t, polski, f, zadzwon }: { t: SlownikDoboru; polski: SlownikDoboru; f: Tresc['form']; zadzwon: string }) {
   const [stan, setStan] = useState<Stan>(() => przyklad(t, 0));
+  const wzory = useRef<Ladunek[]>(t.konfigurator.listaPrzykladow);
   const poza = dobierz(stan).poza;
+
+  // Wymiary przykładu z podstrony ładunku.
+  useEffect(() => {
+    const z = zAdresu(window.location.search);
+    if (!z) return;
+    wzory.current = [...wzory.current, z];
+    setStan(z);
+  }, []);
+
   return (
     <PanelKonfiguratora t={t} stan={stan} zmien={setStan}>
       <div className="konf-koniec">
-        {poza ? (
+        {poza && (
           <a className="p p--zolty" href={`tel:${TEL}`}>
             {zadzwon} {TEL_NAPIS}
           </a>
-        ) : (
-          <a className="p p--zolty" href={adresWyceny + doHasha(stan)}>
-            {t.konfigurator.wycen}
-          </a>
         )}
-        <p>{t.konfigurator.wstepnie}</p>
+        {/* ukryty zamiast usunięty, żeby wpisany numer nie znikał przy przesuwaniu suwaków */}
+        <div hidden={poza}>
+          <FormularzTelefonu
+            j={t.lang}
+            f={f}
+            etykieta={t.konfigurator.zostaw}
+            dodatki={() => dlaBiura(stan, polski, wzory.current.some((w) => POLA.every((x) => w[x] === stan[x])))}
+          />
+        </div>
+        <p className="konf-wstepnie">{t.konfigurator.wstepnie}</p>
       </div>
     </PanelKonfiguratora>
   );

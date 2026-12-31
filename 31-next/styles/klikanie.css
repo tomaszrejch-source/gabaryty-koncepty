@@ -12,20 +12,18 @@
 
 /* żółte przyciski: na jasnym tle ciemnieją, na ciemnym bieleją */
 .p--zolty { --n-tlo: var(--noc); --n-tekst: var(--kogut); --k-tlo: var(--noc-2); --k-tekst: #ffd58c; --n-halo: 0px; --n-obwodka: rgba(17, 39, 45, 0.22); }
-:is(.start, .cta-tekst, .szuflada, .zacheta) .p--zolty { --n-tlo: #fff; --n-tekst: var(--atrament); --k-tlo: #ffe3b0; --k-tekst: var(--atrament); --n-obwodka: rgba(255, 255, 255, 0.35); }
+:is(.start, .szuflada, .zacheta, .pas) .p--zolty { --n-tlo: #fff; --n-tekst: var(--atrament); --k-tlo: #ffe3b0; --k-tekst: var(--atrament); --n-obwodka: rgba(255, 255, 255, 0.35); }
 /* pozostałe przyciski robią się żółte */
 .p--ciemny, .p--bialy, .p--szklo, .p--kontur { --n-halo: 0px; --n-obwodka: rgba(246, 166, 35, 0.42); }
 
 /* elementy z własnym tłem: bez rozlewania koloru na boki */
 .menu a, .jezyk, .tel-pigulka, .burger, .szuflada-gora button, .szuflada nav a, .szuflada-dol .rzad,
 .plywajace a, .do-gory, .galeria-w, .miniatury button, .skoki a, .przyklady button, .suwak-liczba button,
-.kroki-pasek button, .podsumowanie button, .kontakt-rzedy a { --n-halo: 0px; }
+.okno-zamknij, .kontakt-rzedy a { --n-halo: 0px; }
 .plyw-tel { --n-tlo: #fff; --k-tlo: #ffe3b0; }
 .przyklady button[aria-pressed='true'], .menu a[aria-current] { --n-tekst: var(--atrament); }
-.plywajace a, .do-gory, .galeria-w, .burger, .suwak-liczba button { --n-obwodka: rgba(246, 166, 35, 0.42); }
-.zrodlo a, .blad a, .okruchy a, .wolisz a { --n-halo: 4px; }
-/* żółta słuchawka w nagłówku na wycenie (telefon) po naciśnięciu ciemnieje */
-@media (max-width: 1099px) { .naglowek--tel .tel-pigulka { --n-tlo: #fff; --k-tlo: var(--noc); --k-tekst: var(--kogut); } }
+.plywajace a, .do-gory, .galeria-w, .burger, .suwak-liczba button, .okno-zamknij { --n-obwodka: rgba(246, 166, 35, 0.42); }
+.zrodlo a, .blad a, .okruchy a { --n-halo: 4px; }
 
 a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
 :root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
@@ -59,15 +57,13 @@ a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
   a.naczepa:hover h3 { color: var(--zmierzch); }
   .ladunek:hover img { transform: scale(1.05); }
   .ladunek:hover .kolko { background: var(--kogut); transform: translateX(4px); }
-  .pole :is(input, textarea):hover:not(:focus, [aria-invalid]) { border-color: var(--zmierzch); }
-  .pory label:hover input:not(:checked) + span { border-color: var(--kogut); background: var(--kogut); }
+  .pole input:hover:not(:focus, [aria-invalid]) { border-color: var(--zmierzch); }
   .suwak input[type='range']:hover::-webkit-slider-thumb { background: var(--kogut-2); transform: scale(1.12); }
   .suwak input[type='range']:hover::-moz-range-thumb { background: var(--kogut-2); transform: scale(1.12); }
   .paski button:hover span { background: #fff; }
 }
 :is(.szuflada nav a, .szuflada-dol .rzad):active .ikona, :is(.szuflada nav a, .szuflada-dol .rzad):hover .ikona { color: inherit; opacity: 1; }
 .kontakt-rzedy a:active span > span { color: inherit; }
-.pory label:active span { border-color: var(--kogut-2); background: var(--kogut-2); color: var(--atrament); }
 .paski button:active span { background: var(--kogut); }
 .suwak input[type='range']:active::-webkit-slider-thumb { background: var(--kogut-2); transform: scale(1.18); box-shadow: 0 0 0 8px rgba(246, 166, 35, 0.32); }
 .suwak input[type='range']:active::-moz-range-thumb { background: var(--kogut-2); transform: scale(1.18); box-shadow: 0 0 0 8px rgba(246, 166, 35, 0.32); }

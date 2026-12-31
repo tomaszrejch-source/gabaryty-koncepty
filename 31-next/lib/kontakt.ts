@@ -1,5 +1,5 @@
-// Wysyłka formularzy i sprawdzanie telefonu: te same zasady co na stronie 30.
-// Zapytania odbiera wycena.php na transportgabarytowy.pl i przesyła na biuro@.
+// Dane firmy, sprawdzanie numeru telefonu i wysyłka prośby o telefon: te same zasady co na stronie 30.
+// Prośby odbiera wycena.php na transportgabarytowy.pl i przesyła na biuro@.
 
 export const ADRES = 'https://www.transportgabarytowy.pl/wycena.php';
 export const MAIL = 'biuro@transportgabarytowy.pl';
@@ -49,42 +49,35 @@ export function bladTekst(st: Sprawdzenie, en: boolean): string {
     return en ? 'Enter your phone number so we can call you back.' : 'Podaj numer telefonu, żebyśmy mogli oddzwonić.';
   if (st.powod === 'zaMalo')
     return en
-      ? `Too few digits: ${st.cyfry} of 9. Enter the whole number, e.g. 600 100 200.`
+      ? `Too few digits: ${st.cyfry}. Enter the whole number with the country code, e.g. +44 7700 900123.`
       : `Numer ma za mało cyfr: ${st.cyfry} z 9. Wpisz cały numer, np. 600 100 200.`;
   if (st.powod === 'zaDuzo')
     return en
-      ? `Too many digits: ${st.cyfry} instead of 9. Check for a typo.`
-      : `Numer ma za dużo cyfr: ${st.cyfry} zamiast 9. Sprawdź, czy nie ma literówki.`;
+      ? 'Add the country code, e.g. +44 7700 900123.'
+      : `Numer ma za dużo cyfr: ${st.cyfry} zamiast 9. Zagraniczny wpisz z kierunkowym, np. +49 30 1234567.`;
   return en
-    ? 'Enter a foreign number with the country code, e.g. +49 30 1234567.'
+    ? 'Check the number. A foreign one needs the country code, e.g. +44 7700 900123.'
     : 'Numer zagraniczny wpisz z kierunkowym, np. +49 30 1234567.';
 }
 
-// Podpowiedź pod polem, gdy nie ma błędu.
-export function podpowiedz(v: string, en: boolean): { tekst: string; ok: boolean } {
-  const st = sprawdzTelefon(v);
-  if (st.ok) return { tekst: en ? 'The number looks good' : 'Numer w porządku', ok: true };
-  const c = String(v).replace(/\D/g, '').length;
-  if (c && !/^\s*(\+|00)/.test(v))
-    return { tekst: en ? `${c} of 9 digits` : `${c} z 9 cyfr`, ok: false };
-  return {
-    tekst: en
-      ? '9 digits, e.g. 600 100 200. Foreign number with the country code (+49 …).'
-      : '9 cyfr, np. 600 100 200. Numer zagraniczny z kierunkowym (+49 …).',
-    ok: false,
-  };
+// „5 z 9” w polu podczas wpisywania polskiego numeru. Na stronie angielskiej licznik tylko by mylił.
+export function licznik(v: string, en: boolean): string {
+  const c = v.replace(/\D/g, '').length;
+  return en || !c || c > 9 || /^\s*(\+|00)/.test(v) ? '' : `${c} z 9`;
 }
 
-// Link awaryjny: gdy wysyłka nie wyjdzie, zapytanie można wysłać mailem.
-export function mailto(o: Record<string, string>, en: boolean): string {
-  const linie = Object.keys(o)
-    .filter((k) => o[k] && k !== 'www' && k !== 'zrodlo')
-    .map((k) => `${k}: ${o[k]}`);
-  return (
-    'mailto:' + MAIL +
-    '?subject=' + encodeURIComponent((en ? 'Quote: ' : 'Wycena: ') + (o.opis || o.telefon)) +
-    '&body=' + encodeURIComponent(linie.join('\n'))
-  );
+// Link awaryjny: gdy wysyłka nie wyjdzie, prośbę można wysłać mailem.
+const NAZWY: Record<string, string> = {
+  telefon: 'Telefon: ',
+  dlugosc: 'Długość (m): ',
+  szerokosc: 'Szerokość (m): ',
+  wysokosc: 'Wysokość (m): ',
+  waga: 'Masa (t): ',
+  uwagi: '',
+};
+export function mailto(o: Record<string, string>): string {
+  const linie = Object.entries(NAZWY).flatMap(([pole, nazwa]) => (o[pole] ? [nazwa + o[pole]] : []));
+  return `mailto:${MAIL}?subject=${encodeURIComponent(o.opis)}&body=${encodeURIComponent(linie.join('\n'))}`;
 }
 
 // no-cors: przeglądarka nie pokazuje odpowiedzi serwera, więc błąd widać tylko przy braku połączenia.

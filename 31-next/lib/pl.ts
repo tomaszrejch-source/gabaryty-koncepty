@@ -23,12 +23,10 @@ export const PL = {
     jak: 'Jak pracujemy',
     pytania: 'Pytania',
     kontakt: 'Kontakt',
-    wycena: 'Wycena',
   },
   start: 'Start',
   zadzwon: 'Zadzwoń',
-  wycen: 'Wyceń przewóz',
-  wycenKrotko: 'Wycena',
+  zostawNumer: 'Zostaw numer',
   sciezka: 'Ścieżka strony',
 
   home: {
@@ -48,7 +46,7 @@ export const PL = {
       { plik: '42', alt: 'Cały dom na niskiej naczepie skręca na rondzie o zmierzchu', punkt: '62% 50%' },
     ],
     pokazEtykieta: 'Zdjęcie w tle',
-    pas: { tekst: 'Nie masz czasu na formularz? Zostaw numer, oddzwonimy.', przycisk: 'Zamów telefon' },
+    pas: 'Zostaw numer. Oddzwonimy i wycenimy przewóz za darmo.',
     wstep: {
       tytul: 'Ty podajesz wymiary. My robimy resztę.',
       lead: 'Masz jednego opiekuna zlecenia, od pierwszej rozmowy do rozładunku.',
@@ -80,7 +78,7 @@ export const PL = {
     kroki: {
       tytul: 'Od telefonu do rozładunku',
       lista: [
-        { tytul: 'Podajesz wymiary', opis: 'Długość, szerokość, wysokość, masa i trasa. Gdy ich nie znasz, wystarczy model maszyny.' },
+        { tytul: 'Zostawiasz numer', opis: 'Oddzwaniamy i pytamy o wymiary, masę i trasę. Gdy ich nie znasz, wystarczy model maszyny.' },
         { tytul: 'Dostajesz cenę', opis: 'Dobieramy naczepę, sprawdzamy trasę i podajemy konkretną kwotę. Za wycenę nic nie płacisz.' },
         { tytul: 'Przewozimy', opis: 'Załatwiamy zezwolenia i pilotów, ładujemy, jedziemy i rozładowujemy.' },
       ],
@@ -102,7 +100,7 @@ export const PL = {
 
   cta: {
     tytul: 'Masz coś dużego do przewiezienia?',
-    tekst: 'Podaj wymiary albo zostaw numer. Policzymy przewóz za darmo.',
+    tekst: 'Zostaw numer. Oddzwonimy, zapytamy o szczegóły i policzymy przewóz za darmo.',
   },
 
   konfigurator: {
@@ -141,8 +139,8 @@ export const PL = {
     zalatwimy: 'załatwimy je za Ciebie',
     pilot: 'Pilot',
     piloci: ['niepotrzebny', 'jeden samochód', 'dwa samochody'],
-    wstepnie: 'To wynik wstępny. Dokładny dostaniesz razem z wyceną.',
-    wycen: 'Wyceń ten przewóz',
+    wstepnie: 'To wynik wstępny. Dokładny podamy przez telefon.',
+    zostaw: 'Zostaw numer, a policzymy ten przewóz',
     rysunek: 'Rysunek zestawu z ładunkiem w podanych wymiarach',
   },
 
@@ -166,7 +164,7 @@ export const PL = {
     zdjecie: 'Zdjęcie',
     pytajTelefon: 'Zadzwoń i zapytaj',
     przyklad: 'Przykład',
-    wycenPodobny: 'Wyceń podobny przewóz',
+    swojeWymiary: 'Sprawdź swoje wymiary',
   },
 
   naczepyStrona: {
@@ -250,7 +248,7 @@ export const PL = {
     lead: 'Sześć kroków i jeden opiekun, który pilnuje ich wszystkich.',
     plakietki: ['Darmowa wycena', 'Jeden opiekun zlecenia', 'Zezwolenia po naszej stronie', 'Polska i cała Europa'],
     kroki: [
-      { tytul: 'Telefon albo formularz', opis: 'Podajesz wymiary, masę i trasę. Możesz zostawić sam numer. Oddzwonimy i dopytamy o resztę.' },
+      { tytul: 'Zostawiasz numer', opis: 'Oddzwaniamy i pytamy o wymiary, masę i trasę. Możesz też zadzwonić od razu.' },
       { tytul: 'Dobór naczepy', opis: 'Patrzymy na masę, wymiary i dojazd. Przy wysokich ładunkach liczy się każdy centymetr, więc wybieramy najniższy pokład.' },
       { tytul: 'Sprawdzenie trasy', opis: 'Wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Gdy coś przeszkadza, planujemy objazd.' },
       { tytul: 'Cena i termin', opis: 'Dostajesz konkretną kwotę. Zależy od wymiarów, masy, odległości, rodzaju zezwolenia i tego, czy potrzebny jest pilot.' },
@@ -276,18 +274,18 @@ export const PL = {
     lead: 'Krótko i konkretnie. Gdy czegoś brakuje, zadzwoń.',
     grupy: [
       {
-        nazwa: 'Wycena',
+        nazwa: 'Cena',
         lista: [
-          { p: 'Ile kosztuje wycena?', o: 'Nic. Wypełnij formularz albo zadzwoń.' },
+          { p: 'Ile kosztuje wycena?', o: 'Nic. Zadzwoń albo zostaw numer, a oddzwonimy.' },
           { p: 'Od czego zależy cena przewozu?', o: 'Od wymiarów i masy ładunku, długości trasy, rodzaju zezwolenia i tego, czy potrzebny jest pilot.' },
-          { p: 'Jakie dane podać?', o: 'Wymiary, masę, miejsce załadunku i rozładunku oraz termin. Gdy ich nie znasz, wystarczy model maszyny albo sam numer telefonu.' },
+          { p: 'Jakie dane podać?', o: 'Na początek wystarczy numer telefonu. W rozmowie zapytamy o wymiary, masę, miejsce załadunku i rozładunku oraz termin. Gdy ich nie znasz, podaj model maszyny.' },
           { p: 'Czy pracujecie z osobami prywatnymi?', o: 'Tak. Wozimy dla dużych firm i dla klientów indywidualnych.' },
         ],
       },
       {
         nazwa: 'Zezwolenia',
         lista: [
-          { p: 'Czy mój ładunek wymaga zezwolenia?', o: 'To zależy od wymiarów i masy całego zestawu. Wstępnie sprawdzisz to w konfiguratorze, a my potwierdzimy to przy wycenie.' },
+          { p: 'Czy mój ładunek wymaga zezwolenia?', o: 'To zależy od wymiarów i masy całego zestawu. Wstępnie sprawdzisz to w konfiguratorze, a my potwierdzimy to w rozmowie.' },
           { p: 'Ile trwa załatwienie zezwolenia?', o: 'Przy prostszych przejazdach to zwykle kilka dni. Przy największych gabarytach trzeba liczyć więcej, dlatego warto odezwać się wcześniej.' },
           { p: 'Kto wydaje zezwolenie?', o: 'Zależnie od kategorii starosta, naczelnik urzędu celno-skarbowego, prezydent miasta albo GDDKiA. Wnioski składamy za Ciebie.' },
           { p: 'Kiedy potrzebny jest pilot?', o: 'Gdy zestaw przekracza 23 m długości, 3,2 m szerokości, 4,5 m wysokości albo 60 t. Powyżej 30 m, 3,6 m, 4,7 m albo 80 t jadą dwa samochody pilotów.' },
@@ -328,58 +326,20 @@ export const PL = {
     adres: 'Siedziba',
     kierunki: 'Jeździmy',
     kierunkiOpis: 'Polska, Niemcy, Anglia, Skandynawia, Wschód i cała Europa',
-    formTytul: 'Zadzwonimy do Ciebie',
-    formTekst: 'Zostaw numer, a my zapytamy o resztę.',
-    kiedy: 'Kiedy zadzwonić?',
-    pory: ['Jak najszybciej', 'Dziś po południu', 'Jutro rano', 'Jutro po południu'],
-    temat: 'Co chcesz przewieźć?',
-    tematPodp: 'np. koparka z Niemiec',
-    wyslij: 'Zadzwońcie do mnie',
-  },
-
-  wycenaStrona: {
-    tytul: 'Wyceń przewóz',
-    lead: 'Trzy krótkie kroki. Obowiązkowy jest tylko numer telefonu.',
-    kroki: ['Ładunek', 'Trasa', 'Kontakt'],
-    krok: 'Krok {n} z 3',
-    ladunek: { tytul: 'Jaki duży jest Twój ładunek?', pomin: 'Nie znam wymiarów, pomiń', dalej: 'Dalej: trasa' },
-    trasa: {
-      tytul: 'Skąd i dokąd jedziemy?',
-      skad: 'Skąd',
-      dokad: 'Dokąd',
-      podp: 'miasto albo kod i kraj',
-      termin: 'Kiedy',
-      terminPodp: 'np. w połowie stycznia',
-      opis: 'Co wieziemy',
-      opisPodp: 'np. koparka CAT 320',
-      dalej: 'Dalej: kontakt',
-    },
-    kontakt: {
-      tytul: 'Jak się z Tobą skontaktować?',
-      imie: 'Imię i nazwisko',
-      firma: 'Firma',
-      email: 'E-mail',
-      uwagi: 'Uwagi',
-      uwagiPodp: 'np. wąski wjazd, potrzebny dźwig',
-      nieobowiazkowo: 'nieobowiązkowo',
-      wyslij: 'Wyślij do wyceny',
-    },
-    wstecz: 'Wstecz',
-    podsumowanie: 'Twój przewóz',
-    brakWymiarow: 'wymiary ustalimy w rozmowie',
-    zmien: 'Zmień',
-    wolisz: 'Wolisz porozmawiać?',
-    dane: 'Dane z formularza służą nam tylko do przygotowania wyceny.',
   },
 
   form: {
-    telefon: 'Telefon',
-    telefonPodp: '600 100 200',
+    tytul: 'Zadzwonimy do Ciebie',
+    tekst: 'Zostaw numer, a my zapytamy o resztę.',
+    wyslij: 'Zadzwońcie do mnie',
+    zamknij: 'Zamknij',
+    telefon: 'Numer telefonu',
+    telefonPodp: 'np. 600 100 200',
     pulapka: 'Nie wypełniaj',
     wysylam: 'Wysyłam…',
     dziekujemy: 'Dziękujemy!',
     oddzwonimy: 'Oddzwonimy na numer {tel}.',
-    jeszcze: 'Wyślij kolejne zapytanie',
+    jeszcze: 'Podaj inny numer',
     blad: 'Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz albo',
     bladMail: 'wyślij e-mailem',
   },

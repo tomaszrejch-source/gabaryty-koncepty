@@ -12,7 +12,6 @@ const KOMPONENTY = {
   jak: 'JakPracujemy',
   pytania: 'Pytania',
   kontakt: 'Kontakt',
-  wycena: 'Wycena',
 };
 
 const app = new URL('../app/', import.meta.url);

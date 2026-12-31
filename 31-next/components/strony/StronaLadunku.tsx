@@ -2,10 +2,10 @@
 import type { Tresc, Usluga } from '../../lib/tresc.ts';
 import { USLUGI } from '../../lib/tresc.ts';
 import { dobierz } from '../../lib/dobor.ts';
-import { doHasha } from '../../lib/link.ts';
+import { doAdresu } from '../../lib/link.ts';
 import { liczba } from '../../lib/liczby.ts';
 import { PLIKI, type KluczUslugi } from '../../lib/strony.ts';
-import { TEL } from '../../lib/wycena.ts';
+import { TEL } from '../../lib/kontakt.ts';
 import { obraz } from '../../lib/zdjecia';
 import { Baner, KartaLadunku, KartaPytania, Nag, Ptaszki } from '../Czesci';
 import { Fakty, nazwaNaczepy } from '../Fakty';
@@ -31,7 +31,7 @@ export function StronaLadunku({ t, u }: { t: Tresc; u: Usluga }) {
   const ksztalt = KSZTALTY[u.klucz];
   const d = dobierz(l);
   const n = nazwaNaczepy(d, t);
-  const wycena = PLIKI.wycena[j] + doHasha({ ...l, ksztalt });
+  const konfigurator = `${PLIKI.home[j]}${doAdresu({ ...l, ksztalt })}#konfigurator`;
   const i = USLUGI[j].findIndex((x) => x.klucz === u.klucz);
   const inne = [1, 2, 3, 4].map((k) => USLUGI[j][(i + k) % USLUGI[j].length]);
   // Na banerze inne zdjęcie niż pierwsze w galerii, żeby to samo nie powtarzało się od razu pod spodem.
@@ -72,8 +72,8 @@ export function StronaLadunku({ t, u }: { t: Tresc; u: Usluga }) {
               <b>{t.usluga.pamietaj}</b>
               {u.pamietaj}
             </p>
-            <a className="p p--zolty" href={PLIKI.wycena[j]}>
-              {t.wycen}
+            <a className="p p--zolty" href="#numer">
+              {t.zostawNumer}
             </a>
             <a className="p p--kontur" href={`tel:${TEL}`}>
               <Ikona nazwa="telefon" />
@@ -108,10 +108,10 @@ export function StronaLadunku({ t, u }: { t: Tresc; u: Usluga }) {
               </dl>
               <Fakty d={d} t={t} />
               <div className="konf-koniec">
-                <a className="p p--zolty" href={wycena}>
-                  {t.usluga.wycenPodobny}
+                <a className="p p--zolty" href={konfigurator}>
+                  {t.usluga.swojeWymiary}
                 </a>
-                <p>{t.konfigurator.wstepnie}</p>
+                <p className="konf-wstepnie">{t.konfigurator.wstepnie}</p>
               </div>
             </div>
           </div>

@@ -27,8 +27,6 @@ function opisStrony(t: Tresc, klucz: Klucz): { title: string; description: strin
       return pod(t.pytaniaStrona.tytul, t.pytaniaStrona.lead);
     case 'kontakt':
       return pod(t.zakladki.kontakt, t.kontaktStrona.lead);
-    case 'wycena':
-      return pod(t.wycenaStrona.tytul, t.wycenaStrona.lead);
     default:
       throw new Error(`Brak opisu strony ${klucz}`);
   }

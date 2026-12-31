@@ -38,7 +38,7 @@ export function DoGory({ etykieta }: { etykieta: string }) {
     if (!el) return;
     const obserwator = new IntersectionObserver(([w]) => {
       setWidac(!w.isIntersecting);
-      document.documentElement.classList.toggle('przewiniete', !w.isIntersecting); // pływający przycisk wyceny
+      document.documentElement.classList.toggle('przewiniete', !w.isIntersecting); // pływający przycisk „Zostaw numer”
     });
     obserwator.observe(el);
     return () => obserwator.disconnect();

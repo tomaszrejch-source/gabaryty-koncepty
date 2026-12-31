@@ -19,6 +19,8 @@ function czcionka(nazwa: string, folder: string, grubosci: string): string {
 }
 
 const CZCIONKI = czcionka('Gabarito', 'gabarito-pl', '500 800') + czcionka('Figtree', 'figtree-pl', '400 700');
+// Miękkie przejście między zakładkami. Zgoda jest już tutaj, bo przeglądarka sprawdza ją, zanim wczyta plik CSS.
+const PRZEJSCIE = '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}';
 const PLIKI_CZCIONEK = ['gabarito-pl/gabarito-lacina', 'figtree-pl/figtree-lacina'];
 
 // Chrome wczytuje kolejną zakładkę zawczasu, gdy ktoś najedzie na link albo go dotknie, więc otwiera się od razu.
@@ -31,7 +33,7 @@ export function Korzen({ jezyk, children }: { jezyk: Jezyk; children: ReactNode 
         {PLIKI_CZCIONEK.map((p) => (
           <link key={p} rel="preload" as="font" type="font/woff2" href={`${BAZA}fonts/${p}.woff2`} crossOrigin="anonymous" />
         ))}
-        <style dangerouslySetInnerHTML={{ __html: CZCIONKI }} />
+        <style dangerouslySetInnerHTML={{ __html: CZCIONKI + PRZEJSCIE }} />
         <link rel="icon" href="ikona.svg" type="image/svg+xml" />
         <meta name="theme-color" content="#11272d" />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: ZAWCZASU }} />

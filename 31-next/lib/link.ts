@@ -1,5 +1,5 @@
-// Wymiary z konfiguratora przechodzą do wyceny w adresie: wycena.html#dl=9.5&szer=3&wys=3.1&masa=22&co=koparka
-// Po znaku # nic nie wychodzi na serwer, a strona działa też bez tych danych.
+// Stan konfiguratora: wymiary, masa i kształt na rysunku. Wymiary przykładu z podstrony ładunku przechodzą do konfiguratora
+// w adresie: index.html?dl=9.5&szer=3&wys=3.1&masa=22&co=koparka#konfigurator. Bez tych danych strona też działa.
 import type { Ladunek } from './dobor.ts';
 import type { Ksztalt } from '../components/rysunki/Ladunki';
 
@@ -28,12 +28,12 @@ export function czytaj(s: string): number | null {
   return Number(t);
 }
 
-export function doHasha(s: Stan): string {
-  return `#dl=${s.dl}&szer=${s.szer}&wys=${s.wys}&masa=${s.masa}&co=${s.ksztalt}`;
+export function doAdresu(s: Stan): string {
+  return `?dl=${s.dl}&szer=${s.szer}&wys=${s.wys}&masa=${s.masa}&co=${s.ksztalt}`;
 }
 
-export function zHasha(hash: string): Stan | null {
-  const p = new URLSearchParams(hash.replace(/^#/, ''));
+export function zAdresu(parametry: string): Stan | null {
+  const p = new URLSearchParams(parametry);
   const n = POLA.map((k) => czytaj(p.get(k) ?? ''));
   if (n.some((x) => x === null)) return null;
   const [dl, szer, wys, masa] = n as number[];

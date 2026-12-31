@@ -21,12 +21,10 @@ export const EN: Tresc = {
     jak: 'How we work',
     pytania: 'FAQ',
     kontakt: 'Contact',
-    wycena: 'Quote',
   },
   start: 'Home',
   zadzwon: 'Call us',
-  wycen: 'Get a quote',
-  wycenKrotko: 'Quote',
+  zostawNumer: 'Request a call',
   sciezka: 'Breadcrumb',
 
   home: {
@@ -46,7 +44,7 @@ export const EN: Tresc = {
       { plik: '42', alt: 'A whole house on a low trailer turning at a roundabout at dusk', punkt: '62% 50%' },
     ],
     pokazEtykieta: 'Background photo',
-    pas: { tekst: 'No time for a form? Leave your number and we will call you back.', przycisk: 'Request a call' },
+    pas: 'Leave your number. We will call back and price the transport for free.',
     wstep: {
       tytul: 'You give us the size. We do the rest.',
       lead: 'One person looks after your job, from the first call to unloading.',
@@ -78,7 +76,7 @@ export const EN: Tresc = {
     kroki: {
       tytul: 'From first call to unloading',
       lista: [
-        { tytul: 'You give us the size', opis: 'Length, width, height, weight and route. If you do not know them, the model of the machine is enough.' },
+        { tytul: 'You leave your number', opis: 'We call back and ask about the size, the weight and the route. If you do not know them, the model of the machine is enough.' },
         { tytul: 'You get a price', opis: 'We pick the trailer, check the route and name a price. The quote costs nothing.' },
         { tytul: 'We move it', opis: 'We arrange permits and escorts, load, drive and unload.' },
       ],
@@ -100,7 +98,7 @@ export const EN: Tresc = {
 
   cta: {
     tytul: 'Got something big to move?',
-    tekst: 'Give us the dimensions or leave your number. We will price the transport for free.',
+    tekst: 'Leave your number. We will call back, ask for the details and price the transport for free.',
   },
 
   konfigurator: {
@@ -139,8 +137,8 @@ export const EN: Tresc = {
     zalatwimy: 'we arrange it for you',
     pilot: 'Escort',
     piloci: ['not needed', 'one vehicle', 'two vehicles'],
-    wstepnie: 'This is a preliminary result. You will get the exact one with your quote.',
-    wycen: 'Quote this transport',
+    wstepnie: 'This is a preliminary result. We will give you the exact one over the phone.',
+    zostaw: 'Leave your number and we will price this transport',
     rysunek: 'Drawing of the set with a load of the given size',
   },
 
@@ -164,7 +162,7 @@ export const EN: Tresc = {
     zdjecie: 'Photo',
     pytajTelefon: 'Call and ask',
     przyklad: 'Example',
-    wycenPodobny: 'Quote a similar transport',
+    swojeWymiary: 'Check your own size',
   },
 
   naczepyStrona: {
@@ -248,7 +246,7 @@ export const EN: Tresc = {
     lead: 'Six steps and one person who looks after all of them.',
     plakietki: ['Free quote', 'One contact person', 'Permits on us', 'Poland and all of Europe'],
     kroki: [
-      { tytul: 'Call or form', opis: 'You give us the size, the weight and the route. Or just leave your number and we will call and ask about the rest.' },
+      { tytul: 'You leave your number', opis: 'We call back and ask about the size, the weight and the route. You can also call us right away.' },
       { tytul: 'Choosing the trailer', opis: 'We look at the weight, the size and the access. With tall loads every centimetre counts, so we pick the lowest deck.' },
       { tytul: 'Checking the route', opis: 'Bridges, roundabouts, narrow sections and axle load limits. If something is in the way, we plan a detour.' },
       { tytul: 'Price and date', opis: 'You get a specific price. It depends on the size, weight, distance, type of permit and whether an escort is needed.' },
@@ -274,18 +272,18 @@ export const EN: Tresc = {
     lead: 'Short and to the point. If something is missing, give us a call.',
     grupy: [
       {
-        nazwa: 'Quote',
+        nazwa: 'Price',
         lista: [
-          { p: 'How much does a quote cost?', o: 'Nothing. Fill in the form or call us.' },
+          { p: 'How much does a quote cost?', o: 'Nothing. Call us, or leave your number and we will call you back.' },
           { p: 'What does the price depend on?', o: 'On the size and weight of the load, the length of the route, the type of permit and whether an escort is needed.' },
-          { p: 'What details do you need?', o: 'The size, the weight, the loading and unloading places and the date. If you do not know them, the model of the machine or just your phone number is enough.' },
+          { p: 'What details do you need?', o: 'To start with, your phone number is enough. On the phone we will ask about the size, the weight, the loading and unloading places and the date. If you do not know them, tell us the model of the machine.' },
           { p: 'Do you work with private customers?', o: 'Yes. We drive for large companies and for individual customers.' },
         ],
       },
       {
         nazwa: 'Permits',
         lista: [
-          { p: 'Does my load need a permit?', o: 'It depends on the size and weight of the whole set. The configurator gives you a first answer and we confirm it when we quote.' },
+          { p: 'Does my load need a permit?', o: 'It depends on the size and weight of the whole set. The configurator gives you a first answer and we confirm it over the phone.' },
           { p: 'How long does a permit take?', o: 'For simpler jobs usually a few days. For the largest loads allow more time, so it pays to get in touch early.' },
           { p: 'Who issues the permit?', o: 'In Poland, depending on the category, the district office, the customs and tax office, the city president or GDDKiA. We file the applications for you.' },
           { p: 'When is an escort needed?', o: 'When the set exceeds 23 m in length, 3.2 m in width, 4.5 m in height or 60 t. Above 30 m, 3.6 m, 4.7 m or 80 t there are two escort vehicles.' },
@@ -326,58 +324,20 @@ export const EN: Tresc = {
     adres: 'Head office',
     kierunki: 'We drive to',
     kierunkiOpis: 'Poland, Germany, England, Scandinavia, the East and all of Europe',
-    formTytul: 'We will call you',
-    formTekst: 'Leave your number and we will ask about the rest.',
-    kiedy: 'When should we call?',
-    pory: ['As soon as possible', 'This afternoon', 'Tomorrow morning', 'Tomorrow afternoon'],
-    temat: 'What do you want to move?',
-    tematPodp: 'e.g. an excavator from Germany',
-    wyslij: 'Call me back',
-  },
-
-  wycenaStrona: {
-    tytul: 'Get a quote',
-    lead: 'Three short steps. Only the phone number is required.',
-    kroki: ['Load', 'Route', 'Contact'],
-    krok: 'Step {n} of 3',
-    ladunek: { tytul: 'How big is your load?', pomin: 'I don’t know the size, skip', dalej: 'Next: route' },
-    trasa: {
-      tytul: 'Where from and where to?',
-      skad: 'From',
-      dokad: 'To',
-      podp: 'town or postcode and country',
-      termin: 'When',
-      terminPodp: 'e.g. mid-January',
-      opis: 'What we are moving',
-      opisPodp: 'e.g. CAT 320 excavator',
-      dalej: 'Next: contact',
-    },
-    kontakt: {
-      tytul: 'How can we reach you?',
-      imie: 'Full name',
-      firma: 'Company',
-      email: 'E-mail',
-      uwagi: 'Notes',
-      uwagiPodp: 'e.g. narrow entrance, crane needed',
-      nieobowiazkowo: 'optional',
-      wyslij: 'Send for a quote',
-    },
-    wstecz: 'Back',
-    podsumowanie: 'Your transport',
-    brakWymiarow: 'we will work out the size by phone',
-    zmien: 'Change',
-    wolisz: 'Would you rather talk?',
-    dane: 'We use the details from this form only to prepare your quote.',
   },
 
   form: {
-    telefon: 'Phone',
-    telefonPodp: '600 100 200',
+    tytul: 'We will call you',
+    tekst: 'Leave your number and we will ask about the rest.',
+    wyslij: 'Call me back',
+    zamknij: 'Close',
+    telefon: 'Phone number',
+    telefonPodp: '+44 7700 900123',
     pulapka: 'Leave this empty',
     wysylam: 'Sending…',
     dziekujemy: 'Thank you!',
     oddzwonimy: 'We will call you back on {tel}.',
-    jeszcze: 'Send another enquiry',
+    jeszcze: 'Enter a different number',
     blad: 'It could not be sent. Check your internet connection and try again or',
     bladMail: 'send it by e-mail',
   },

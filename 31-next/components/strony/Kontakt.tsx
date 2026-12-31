@@ -1,7 +1,6 @@
 // Zakładka „Kontakt”: dane firmy i prośba o telefon.
 import type { Tresc } from '../../lib/tresc.ts';
-import { PLIKI } from '../../lib/strony.ts';
-import { MAIL, MAPA, SIEDZIBA, TEL, TEL_NAPIS } from '../../lib/wycena.ts';
+import { MAIL, MAPA, SIEDZIBA, TEL, TEL_NAPIS } from '../../lib/kontakt.ts';
 import { Baner } from '../Czesci';
 import { FormularzTelefonu } from '../FormularzTelefonu';
 import { Ikona } from '../Ikona';
@@ -61,14 +60,11 @@ export function Kontakt({ t }: { t: Tresc }) {
                 </div>
               </li>
             </ul>
-            <a className="p p--ciemny" href={PLIKI.wycena[t.lang]}>
-              {t.wycen}
-            </a>
           </div>
-          <div className="karta-formularza" id="telefon">
-            <h2>{k.formTytul}</h2>
-            <p>{k.formTekst}</p>
-            <FormularzTelefonu j={t.lang} f={t.form} k={k} pelny />
+          <div className="karta-formularza numer-karta" id="numer">
+            <h2>{t.form.tytul}</h2>
+            <p>{t.form.tekst}</p>
+            <FormularzTelefonu j={t.lang} f={t.form} />
           </div>
         </div>
       </section>

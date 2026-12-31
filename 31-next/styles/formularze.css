@@ -1,78 +1,58 @@
-/* Formularze: pola, pory telefonu, podziękowanie i wycena w trzech krokach. */
-.formularz { display: grid; gap: 16px; }
-.pole { display: grid; gap: 6px; align-content: start; min-width: 0; }
-.pole label { font-weight: 600; line-height: 1.35; }
-.pole label i { font-style: normal; font-weight: 400; font-size: 15px; color: var(--mgla); }
-.pole :is(input, textarea) { width: 100%; min-height: 54px; padding: 12px 16px; border: 2px solid #c9c8bf; border-radius: 13px; background: #fff; font-size: 17px; line-height: 1.4; transition: border-color 0.15s, box-shadow 0.15s; }
-.pole textarea { resize: vertical; min-height: 96px; }
-.pole :is(input, textarea)::placeholder { color: #75838a; opacity: 1; }
-.pole :is(input, textarea):focus { outline: 0; border-color: var(--zmierzch); box-shadow: 0 0 0 4px rgba(30, 70, 80, 0.18); }
-.pole input[aria-invalid] { border-color: #c43a22; }
-.pole-info { font-size: 15px; line-height: 1.4; color: var(--mgla); }
-.pole-info--blad { color: #a83019; font-weight: 500; }
-.pole-info--ok { color: #1f6b45; font-weight: 500; }
+/* Pole na numer telefonu, podziękowanie i okienko „Zadzwonimy do Ciebie”. */
+.formularz { display: grid; gap: 14px; }
+.pole { display: grid; min-width: 0; }
+.pole label { margin-bottom: 7px; font-weight: 600; line-height: 1.35; }
+.pole-numer { position: relative; }
+.pole-numer input { width: 100%; min-height: 60px; padding: 10px 58px 10px 18px; border: 2px solid #c9c8bf; border-radius: 15px; background: #fff; color: var(--atrament); font: 600 20.5px/1.3 var(--nag); transition: border-color 0.15s, box-shadow 0.15s; }
+.pole-numer input::placeholder { font: 400 17.5px/1.5 var(--txt); color: #66757c; opacity: 1; }
+.pole-numer input:focus { outline: 0; border-color: var(--zmierzch); box-shadow: 0 0 0 4px rgba(30, 70, 80, 0.18); }
+.pole-numer input[aria-invalid] { border-color: #c43a22; }
+.pole-numer span { position: absolute; top: 0; right: 16px; bottom: 0; display: grid; place-items: center; font-size: 15px; color: var(--mgla); pointer-events: none; }
+.pole-numer .ikona { width: 25px; height: 25px; stroke-width: 3; color: #1f7a4d; }
+.pole-blad { margin-top: 7px; font-size: 15.5px; line-height: 1.4; font-weight: 500; color: #a83019; }
 .pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-.pory legend { margin-bottom: 8px; font-weight: 600; line-height: 1.35; }
-.pory div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pory label { position: relative; cursor: pointer; }
-.pory input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.pory span { display: grid; place-items: center; min-height: 52px; padding: 8px 10px; border: 2px solid #c9c8bf; border-radius: 13px; background: #fff; font-weight: 600; font-size: 16px; line-height: 1.25; text-align: center; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
-.pory input:checked + span { border-color: var(--noc); background: var(--noc); color: #fff; }
-.pory input:focus-visible + span { outline: 3px solid var(--zmierzch); outline-offset: 2px; }
-
 .blad { padding: 14px 16px; border-radius: 13px; background: #fbe3dc; color: #7c2412; font-weight: 500; line-height: 1.5; }
-.drobne { margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--mgla); }
 
-.dzieki { display: grid; justify-items: start; gap: 6px; outline: 0; }
-.dzieki-znak { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 8px; border-radius: 50%; background: var(--kogut); animation: wskok 0.36s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.dzieki { display: grid; justify-items: start; gap: 14px; outline: 0; }
+.dzieki-znak { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--kogut); color: var(--atrament); animation: wskok 0.36s cubic-bezier(0.2, 1.5, 0.4, 1); }
 .dzieki-znak .ikona { width: 30px; height: 30px; stroke-width: 3; }
 @keyframes wskok { from { transform: scale(0.3); } }
-.dzieki b { font: 800 30px/1.1 var(--nag); letter-spacing: -0.02em; }
-.dzieki p { font-size: 18px; }
-.dzieki .p { margin-top: 14px; }
+.dzieki b { display: block; font: 800 28px/1.1 var(--nag); letter-spacing: -0.02em; }
+.dzieki p { margin-top: 3px; font-size: 18px; line-height: 1.45; }
+/* po wysłaniu znika też nagłówek karty: zostaje samo podziękowanie */
+.numer-karta:has(.dzieki) > :is(h2, h3, p) { display: none; }
 
-/* wycena */
-.wycena-strona { position: relative; isolation: isolate; padding: clamp(30px, 4vw, 56px) 0 var(--odstep); background: var(--piasek); }
-.wycena-tlo { position: absolute; inset: 0 0 auto; z-index: -1; height: 430px; background: var(--noc); overflow: hidden; }
-.wycena-tlo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-.wycena-tlo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 30, 36, 0.93), rgba(10, 30, 36, 0.66)); }
-.wycena-gora { color: #fff; }
-.wycena-gora p { margin-top: 10px; font-size: clamp(17.5px, 1.5vw, 20px); color: #e2ebec; }
-.wycena { scroll-margin-top: calc(var(--naglowek) + 16px); }
-.kroki-pasek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0 14px; color: #fff; }
-.kroki-pasek button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 16px 8px 9px; border: 2px solid rgba(255, 255, 255, 0.34); border-radius: 999px; background: rgba(10, 30, 36, 0.5); font: 600 18px/1.2 var(--nag); text-align: left; cursor: pointer; }
-.kroki-pasek button:disabled { cursor: default; }
-.kroki-pasek i { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, 0.18); font: 800 18px/1 var(--nag); }
-.kroki-pasek .teraz button { border-color: var(--kogut); background: var(--kogut); color: var(--atrament); }
-.kroki-pasek .teraz i { background: var(--noc); color: #fff; }
-.kroki-pasek .zrobiony i { background: var(--kogut); color: var(--atrament); }
-.kroki-pasek i .ikona { width: 20px; height: 20px; stroke-width: 3; }
-.wycena-karta { padding: clamp(24px, 3.4vw, 44px); border-radius: 28px; background: #fff; box-shadow: 0 18px 50px rgba(17, 39, 45, 0.14); }
-.wycena-nag { margin-bottom: 22px; }
-.wycena-nag p { color: var(--mgla); font-weight: 500; }
-.wycena-nag h2 { font-size: clamp(26px, 3vw, 38px); outline: 0; }
-.wycena-karta .konf { border-radius: 24px; box-shadow: inset 0 0 0 1px var(--linia); }
-.pola { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 22px; }
-.pole--cale { grid-column: 1 / -1; }
-.wycena-przyciski { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.wycena .blad { margin-top: 18px; }
-.podsumowanie { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-.podsumowanie > div { display: flex; align-items: center; gap: 16px; padding: 11px 12px 11px 18px; border-radius: 16px; background: var(--piasek); line-height: 1.35; }
-.podsumowanie b { display: block; font-family: var(--nag); font-weight: 700; font-size: 17.5px; }
-.podsumowanie span { font-size: 16px; color: var(--mgla); }
-.podsumowanie-trasa .ikona { display: inline; width: 16px; height: 16px; vertical-align: -2px; stroke-width: 2.6; }
-.podsumowanie button { padding: 9px 15px; border: 0; border-radius: 999px; background: var(--piasek-2); font-weight: 600; font-size: 15px; line-height: 1.2; cursor: pointer; }
-.wolisz { margin-top: 24px; text-align: center; font-size: 18px; }
-.wolisz a { font-family: var(--nag); font-weight: 700; font-size: 21px; text-decoration: underline; text-decoration-color: var(--kogut); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-@media (max-width: 640px) {
-  .kroki-pasek { gap: 6px; margin: 20px 0 12px; }
-  .kroki-pasek button { flex-direction: column; justify-content: center; gap: 5px; min-height: 72px; padding: 8px 4px; border-radius: 18px; font-size: 15.5px; }
-  .kroki-pasek i { width: 28px; height: 28px; font-size: 15px; }
-  .wycena-karta { margin-inline: calc(-1 * var(--brzeg) + 8px); padding: 22px 16px 24px; border-radius: 24px; }
-  .wycena-karta .konf { margin-inline: -8px; }
-  .pola { grid-template-columns: 1fr; gap: 16px; }
-  .wycena-przyciski { flex-direction: column-reverse; }
-  .wycena-przyciski .p { width: 100%; }
-  .podsumowanie > div { width: 100%; justify-content: space-between; }
+/* w pasie pod startem i w wyniku konfiguratora pole i przycisk stoją obok siebie */
+@media (min-width: 641px) {
+  :is(.pas, .konf-koniec) .formularz { grid-template: 'etykieta etykieta' 'pole przycisk' 'blad blad' 'wysylka wysylka' / minmax(0, 290px) auto; justify-content: start; gap: 0 12px; }
+  :is(.pas, .konf-koniec) .pole { display: contents; }
+  :is(.pas, .konf-koniec) .pole label { grid-area: etykieta; }
+  :is(.pas, .konf-koniec) .pole-numer { grid-area: pole; }
+  :is(.pas, .konf-koniec) .formularz > .p { grid-area: przycisk; }
+  :is(.pas, .konf-koniec) .pole-blad { grid-area: blad; }
+  :is(.pas, .konf-koniec) .blad { grid-area: wysylka; margin-top: 12px; max-width: 520px; }
 }
+:is(.pas, .konf-koniec) .dzieki { grid-template-columns: auto 1fr; align-items: center; gap: 14px 16px; }
+:is(.pas, .konf-koniec) .dzieki .p { grid-column: 1 / -1; }
+@media (min-width: 641px) {
+  :is(.pas, .konf-koniec) .dzieki { grid-template-columns: auto auto auto; justify-content: start; gap: 18px; }
+  :is(.pas, .konf-koniec) .dzieki .p { grid-column: auto; margin-left: 10px; }
+}
+
+/* okienko, które otwierają przyciski „Zostaw numer”; na telefonie stoi wysoko, żeby nie zasłoniła go klawiatura */
+.okno { width: min(430px, 100vw - 24px); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 28px; background: #fff; color: var(--atrament); box-shadow: 0 24px 70px rgba(6, 18, 22, 0.45); }
+.okno[open] { animation: okno 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes okno { from { opacity: 0; transform: translateY(16px); } }
+.okno::backdrop { background: rgba(6, 18, 22, 0.66); }
+.okno-in { position: relative; padding: 30px 30px 32px; }
+.okno h2 { padding-right: 58px; font-size: 31px; }
+.okno h2 + p { margin: 8px 0 20px; color: var(--mgla); }
+.okno-zamknij { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 14px; background: var(--piasek-2); cursor: pointer; }
+.okno-zamknij .ikona { width: 24px; height: 24px; }
+@media (max-width: 760px) {
+  .okno { margin-top: calc(var(--naglowek) + 14px); }
+  .okno-in { padding: 24px 20px 22px; }
+  .okno h2 { font-size: 26px; }
+}
+@media (max-width: 760px) and (max-height: 620px) { .okno { margin-top: 10px; } }
+@media (max-width: 1099px) { html:has(.okno[open]) { overflow: hidden; } }

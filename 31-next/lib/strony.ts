@@ -3,7 +3,7 @@
 
 export type Jezyk = 'pl' | 'en';
 
-// Zakładki w nagłówku i w menu na telefonie, w tej kolejności. Wycena jest osobnym, żółtym przyciskiem.
+// Zakładki w nagłówku i w menu na telefonie, w tej kolejności. Obok jest żółty przycisk „Zostaw numer”.
 export const ZAKLADKI = ['przewozimy', 'naczepy', 'zezwolenia', 'jak', 'pytania', 'kontakt'] as const;
 export type Zakladka = (typeof ZAKLADKI)[number];
 
@@ -19,7 +19,7 @@ export const KLUCZE_USLUG = [
 ] as const;
 export type KluczUslugi = (typeof KLUCZE_USLUG)[number];
 
-export type Klucz = 'home' | 'wycena' | Zakladka | KluczUslugi;
+export type Klucz = 'home' | Zakladka | KluczUslugi;
 
 export const PLIKI: Record<Klucz, Record<Jezyk, string>> = {
   home: { pl: 'index.html', en: 'en.html' },
@@ -36,7 +36,6 @@ export const PLIKI: Record<Klucz, Record<Jezyk, string>> = {
   zezwolenia: { pl: 'zezwolenia.html', en: 'permits.html' },
   jak: { pl: 'jak-pracujemy.html', en: 'how-we-work.html' },
   pytania: { pl: 'pytania.html', en: 'faq.html' },
-  wycena: { pl: 'wycena.html', en: 'quote.html' },
   kontakt: { pl: 'kontakt.html', en: 'contact.html' },
 };
 

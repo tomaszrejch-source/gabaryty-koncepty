@@ -70,8 +70,7 @@
   .menu a[aria-current]::after { left: 10px; right: 10px; }
 }
 @media (max-width: 1099px) {
-  .menu, .naglowek:not(.naglowek--tel) .tel-pigulka, .naglowek-prawa > .p { display: none; }
-  .naglowek--tel .tel-pigulka { border-color: var(--kogut); background: var(--kogut); }
+  .menu, .tel-pigulka, .naglowek-prawa > .p { display: none; }
   .naglowek-prawa { margin-left: auto; }
   .logo { font-size: 20px; }
   .burger {
@@ -87,15 +86,6 @@
     cursor: pointer;
   }
   .burger .ikona { width: 24px; height: 24px; }
-}
-
-/* najwęższe telefony: na wycenie w nagłówku jest jeszcze słuchawka */
-@media (max-width: 370px) {
-  .naglowek-in { gap: 8px; }
-  .naglowek-prawa { gap: 6px; }
-  .naglowek .logo { font-size: 18px; }
-  .naglowek .jezyk { padding-inline: 11px; }
-  .naglowek--tel .jezyk .ikona { display: none; }
 }
 
 /* szuflada z menu na telefonie: prawdziwe okno dialogowe, więc Esc i zaznaczanie klawiaturą działają same */
@@ -204,11 +194,11 @@ html:has(.szuflada[open]) { overflow: hidden; }
   gap: 8px;
 }
 .plywajace a { display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 8px 24px rgba(7, 24, 29, 0.34); }
-.plyw-wycena { opacity: 0; visibility: hidden; transform: translateX(12px); height: 56px; padding: 0 22px; border-radius: 999px; background: var(--zmierzch); color: #fff; font-weight: 700; font-size: 16.5px; white-space: nowrap; }
+.plyw-numer { opacity: 0; visibility: hidden; transform: translateX(12px); height: 56px; padding: 0 22px; border-radius: 999px; background: var(--zmierzch); color: #fff; font-weight: 700; font-size: 16.5px; white-space: nowrap; }
 .plyw-tel { width: 60px; height: 60px; border-radius: 50%; background: var(--kogut); color: var(--atrament); }
 .plyw-tel .ikona { width: 26px; height: 26px; stroke-width: 2.2; }
-/* przycisk wyceny pokazuje się po przewinięciu, bo na samej górze jest już ten sam przycisk */
-.przewiniete .plyw-wycena { opacity: 1; visibility: visible; transform: none; }
+/* „Zostaw numer” pokazuje się po przewinięciu i ustępuje, gdy na ekranie jest już pole na numer albo taki sam przycisk */
+.przewiniete:not(.numer-widac) .plyw-numer { opacity: 1; visibility: visible; transform: none; }
 @media (max-width: 1099px) { .plywajace { display: flex; } }
 
 /* strzałka do góry: na każdej stronie, pojawia się po przewinięciu */
@@ -240,5 +230,5 @@ html:has(.szuflada[open]) { overflow: hidden; }
 @media (max-width: 370px) {
   .do-gory { left: 10px; width: 50px; height: 50px; bottom: calc(19px + env(safe-area-inset-bottom)); }
   .plywajace { right: 10px; gap: 6px; }
-  .plyw-wycena { padding: 0 15px; font-size: 16px; }
+  .plyw-numer { padding: 0 15px; font-size: 16px; }
 }

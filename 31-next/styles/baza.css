@@ -168,7 +168,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .pomin:focus { top: 12px; }
 
 :focus-visible { outline: 3px solid var(--zmierzch); outline-offset: 3px; border-radius: 8px; }
-:is(.start, .baner, .sekcja--noc, .stopka, .cta, .szuflada, .pas) :focus-visible { outline-color: var(--kogut); }
+:is(.start, .baner, .sekcja--noc, .stopka, .cta-tekst, .szuflada, .pas) :focus-visible { outline-color: var(--kogut); }
 .p:focus-visible, .kolko:focus-visible { border-radius: 999px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -176,9 +176,8 @@ button, input, textarea { font: inherit; color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* miękkie przejście między zakładkami (Chrome i Safari); nagłówek stoi wtedy w miejscu */
+/* miękkie przejście między zakładkami (Chrome i Safari), włączone w Korzen.tsx; nagłówek stoi wtedy w miejscu */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
   ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; }
   .naglowek { view-transition-name: naglowek; }
 }

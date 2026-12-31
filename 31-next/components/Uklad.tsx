@@ -1,21 +1,24 @@
-// Ramka każdej strony: nagłówek z zakładkami, menu na telefonie, treść, pas kontaktu, stopka, pływające przyciski i strzałka.
+// Ramka każdej strony: nagłówek z zakładkami, menu na telefonie, treść, pas kontaktu, stopka, pływające przyciski, strzałka
+// i okienko z polem na numer.
 import type { ReactNode } from 'react';
 import type { Tresc } from '../lib/tresc.ts';
 import { USLUGI } from '../lib/tresc.ts';
 import { PLIKI, ZAKLADKI, zakladkaDla, type Klucz } from '../lib/strony.ts';
-import { MAIL, MAPA, SIEDZIBA, TEL, TEL_NAPIS } from '../lib/wycena.ts';
+import { MAIL, MAPA, SIEDZIBA, TEL, TEL_NAPIS } from '../lib/kontakt.ts';
 import { Ikona } from './Ikona';
 import { Logo } from './Logo';
 import { MenuTelefon } from './MenuTelefon';
 import { DoGory } from './DoGory';
 import { Cta } from './Cta';
+import { FormularzTelefonu } from './FormularzTelefonu';
+import { OknoNumeru } from './OknoNumeru';
 
 export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children: ReactNode }) {
   const j = t.lang;
   const inny = j === 'pl' ? 'en' : 'pl';
   const aktywna = zakladkaDla(klucz);
   const logo = <Logo href={PLIKI.home[j]} dokad={t.start} />;
-  const wycena = klucz === 'wycena' ? '#formularz' : PLIKI.wycena[j];
+  const temat = USLUGI.pl.find((u) => u.klucz === klucz)?.nazwa; // dla biura, zawsze po polsku
   const link = (z: (typeof ZAKLADKI)[number]) => (
     <a href={PLIKI[z][j]} aria-current={z === aktywna ? 'page' : undefined}>
       {t.zakladki[z]}
@@ -27,7 +30,7 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
       <a className="pomin" href="#tresc">
         {t.pomin}
       </a>
-      <header className={klucz === 'wycena' ? 'naglowek naglowek--tel' : 'naglowek'}>
+      <header className="naglowek">
         <div className="w naglowek-in">
           {logo}
           <nav className="menu" aria-label={t.menu}>
@@ -46,8 +49,8 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
               <Ikona nazwa="telefon" />
               <span>{TEL_NAPIS}</span>
             </a>
-            <a className="p p--zolty" href={wycena} aria-current={klucz === 'wycena' ? 'page' : undefined}>
-              {t.wycenKrotko}
+            <a className="p p--zolty" href="#numer">
+              {t.zostawNumer}
             </a>
             <MenuTelefon otworz={t.menuOtworz} zamknij={t.menuZamknij} logo={logo}>
               <nav aria-label={t.menu}>
@@ -71,8 +74,8 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
                   <Ikona nazwa="mail" />
                   {MAIL}
                 </a>
-                <a className="p p--zolty" href={wycena}>
-                  {t.wycen}
+                <a className="p p--zolty" href="#numer">
+                  {t.zostawNumer}
                 </a>
               </div>
             </MenuTelefon>
@@ -82,7 +85,7 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
 
       <main id="tresc">{children}</main>
 
-      {klucz !== 'kontakt' && klucz !== 'wycena' && <Cta t={t} />}
+      {klucz !== 'kontakt' && <Cta t={t} temat={temat} />}
 
       <footer className="stopka">
         <div className="w stopka-in">
@@ -109,9 +112,6 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
                 </li>
               ))}
               <li>
-                <a href={PLIKI.wycena[j]}>{t.zakladki.wycena}</a>
-              </li>
-              <li>
                 <a href={PLIKI[klucz][inny]} lang={inny} hrefLang={inny}>
                   {t.jezyk.etykieta}
                 </a>
@@ -132,17 +132,19 @@ export function Uklad({ t, klucz, children }: { t: Tresc; klucz: Klucz; children
       </footer>
 
       <DoGory etykieta={t.doGory} />
-      {/* na wycenie telefon jest w nagłówku, żeby nic nie zasłaniało suwaków i pól */}
-      {klucz !== 'wycena' && (
-        <aside className="plywajace" aria-label={t.zakladki.kontakt}>
-          <a className="plyw-wycena" href={wycena}>
-            {t.wycen}
-          </a>
-          <a className="plyw-tel" href={`tel:${TEL}`} aria-label={`${t.zadzwon}: ${TEL_NAPIS}`}>
-            <Ikona nazwa="telefon" />
-          </a>
-        </aside>
-      )}
+      <aside className="plywajace" aria-label={t.zakladki.kontakt}>
+        <a className="plyw-numer" href="#numer">
+          {t.zostawNumer}
+        </a>
+        <a className="plyw-tel" href={`tel:${TEL}`} aria-label={`${t.zadzwon}: ${TEL_NAPIS}`}>
+          <Ikona nazwa="telefon" />
+        </a>
+      </aside>
+      <OknoNumeru zamknij={t.form.zamknij}>
+        <h2 id="h-okno">{t.form.tytul}</h2>
+        <p>{t.form.tekst}</p>
+        <FormularzTelefonu j={j} f={t.form} temat={temat} />
+      </OknoNumeru>
     </>
   );
 }

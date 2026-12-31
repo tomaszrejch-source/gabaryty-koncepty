@@ -1,7 +1,6 @@
 // Zakładka „Jak pracujemy”: sześć kroków i lista rzeczy do przygotowania.
 import type { Tresc } from '../../lib/tresc.ts';
-import { PLIKI } from '../../lib/strony.ts';
-import { TEL, TEL_NAPIS } from '../../lib/wycena.ts';
+import { TEL, TEL_NAPIS } from '../../lib/kontakt.ts';
 import { Baner, Ptaszki } from '../Czesci';
 import { Ikona } from '../Ikona';
 
@@ -27,8 +26,8 @@ export function JakPracujemy({ t }: { t: Tresc }) {
             <h2>{s.przygotuj.tytul}</h2>
             <Ptaszki lista={s.przygotuj.lista} />
             <p className="skrot-uwaga">{s.przygotuj.uwaga}</p>
-            <a className="p p--zolty" href={PLIKI.wycena[t.lang]}>
-              {t.wycen}
+            <a className="p p--zolty" href="#numer">
+              {t.zostawNumer}
             </a>
             <a className="p p--kontur" href={`tel:${TEL}`}>
               <Ikona nazwa="telefon" />

@@ -8,7 +8,7 @@ Podgląd (GitHub Pages z gałęzi `main`): https://tomaszrejch-source.github.io/
 
 | Folder | Wersja | Co pokazuje | Układ wzorowany na |
 |---|---|---|---|
-| `31/` | Nr 31: nocny przejazd | Start ze zdjęciem na cały ekran, konfigurator dobierający naczepę, zezwolenie i pilota do wymiarów ładunku, osiem podstron ładunków z galerią i policzonym przykładem, naczepy, zezwolenia, jak pracujemy, pytania, wycena w trzech krokach i kontakt z prośbą o telefon. Po polsku i po angielsku, 32 strony | tinyvans.eu: układ i nastrój (jasny nagłówek, pigułki, duże zdjęcie o zmierzchu, piaskowe i ciemne pasy, karty). Kolory, znak, rysunki, zdjęcia i teksty są własne |
+| `31/` | Nr 31: nocny przejazd | Start ze zdjęciem na cały ekran, konfigurator dobierający naczepę, zezwolenie i pilota do wymiarów ładunku, osiem podstron ładunków z galerią i policzonym przykładem, naczepy, zezwolenia, jak pracujemy, pytania i kontakt. Zamiast formularza wyceny jest jedno pole na numer telefonu. Po polsku i po angielsku, 30 stron | tinyvans.eu: układ i nastrój (jasny nagłówek, pigułki, duże zdjęcie o zmierzchu, piaskowe i ciemne pasy, karty). Kolory, znak, rysunki, zdjęcia i teksty są własne |
 | `1-minimal/` | Nr 30: styl dużych firm | Start ze zdjęciami i osobne strony zakładek: usługi (osiem podstron według ładunku), tabor z rysunkami zestawów, zezwolenia, pytania, wycena (ciemny nagłówek z rysunkiem naczepy, trzy kroki, formularz z wymiarami i masą) i kontakt (telefon, e-mail, adres). Wersja polska (`index.html` i podstrony) i angielska (`en.html` i podstrony) | Silvasti: start ze zdjęciem i dwoma przyciskami, kafle usług ze zdjęciami, stopka z kontaktem. Zakładki zamiast rozwijanych menu |
 | `2-kalkulator/` | Kalkulator wymiarów | Na starcie pytanie, czy ładunek jest ponadgabarytowy; wynik trafia do wyceny | Collett & Sons: bloki usług i wyraźne wezwanie do kontaktu |
 | `3-tabor/` | Tabor i zestawy | Szesnaście zestawów z ładownością, filtry grup, podgląd zdjęcia | Felbermayr: opis działu i szeroki pas zdjęcia |
@@ -61,6 +61,7 @@ Next.js 16, eksport statyczny, React 19, TypeScript. Czcionki Gabarito i Figtree
 - `lib/pl.ts`, `lib/en.ts`, `lib/uslugi-pl.ts`, `lib/uslugi-en.ts`: treść. Typ i testy pilnują, żeby obie wersje miały te same pola. `lib/spacje.ts` dokłada twarde spacje.
 - `lib/dobor.ts`: konfigurator. Dobiera naczepę z `lib/zestawy.ts` i podaje kategorię zezwolenia (tabela GDDKiA I–V) oraz pilotów (Dz.U. 2023 poz. 2487, § 2). Masa własna i długość zestawu są przybliżone, dlatego wynik jest opisany jako wstępny.
 - `components/rysunki/`: rysunki pojazdów w skali 20 jednostek = 1 m. `Zestaw.tsx` rysuje zestaw z ładunkiem w podanych wymiarach.
+- `components/FormularzTelefonu.tsx`: jedyny formularz na stronie, samo pole na numer. Jest w pasie pod startem, w wyniku konfiguratora, w pasie na końcu zakładek, na stronie Kontakt i w okienku (`OknoNumeru.tsx`), które otwierają przyciski „Zostaw numer”. Z konfiguratora razem z numerem idą wymiary i wynik. Prośby odbiera `wycena.php` na transportgabarytowy.pl (`lib/kontakt.ts`).
 - `styles/klikanie.css`: kolory po najechaniu i naciśnięciu dla każdego klikanego elementu.
 - Miniatury galerii: `python3 tools/miniatury.py`. Czcionki: `tools/czcionki.py`. Ustawienia serwera: `tools/htaccess.txt`.
 

@@ -42,15 +42,15 @@
 .fakt dd span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.35; color: var(--mgla); }
 .fakt--uwaga .ikona { color: #c43a22; }
 .fakt--uwaga dd span { color: #a83019; font-weight: 500; }
-.konf-koniec { display: flex; align-items: center; gap: 12px 20px; }
-.konf-koniec .p { flex: none; }
-.konf-koniec p { font-size: 15px; line-height: 1.4; color: var(--mgla); }
+.konf-koniec { display: grid; justify-items: start; gap: 12px; padding-top: 20px; border-top: 1px solid var(--linia); }
+.konf-koniec .pole label { font: 700 20px/1.25 var(--nag); }
+.konf-wstepnie { font-size: 15px; line-height: 1.4; color: var(--mgla); }
 
 .konf--przyklad { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .konf--przyklad .konf-rysunek { grid-column: 1; grid-row: 1; }
 .konf--przyklad .konf-dol { grid-column: 2; grid-row: 1; align-content: center; }
 .konf--przyklad .fakty { grid-template-columns: 1fr; gap: 14px; }
-.konf--przyklad .konf-koniec { flex-direction: column; align-items: stretch; gap: 10px; }
+.konf--przyklad .konf-koniec { justify-items: stretch; gap: 10px; }
 .wymiary { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--linia); }
 .wymiary dt { font-size: 15px; line-height: 1.35; color: var(--mgla); }
 .wymiary dd { font: 700 21px/1.2 var(--nag); white-space: nowrap; }
@@ -77,7 +77,6 @@
   .przyklady button { flex: none; min-height: 44px; }
   .suwak-liczba button { width: 44px; height: 44px; }
   .fakty { grid-template-columns: 1fr; gap: 14px; }
-  .konf-koniec { flex-direction: column; align-items: stretch; }
-  .konf-koniec p { text-align: center; }
+  .konf-koniec { justify-items: stretch; }
   .wymiary { grid-template-columns: 1fr 1fr; }
 }

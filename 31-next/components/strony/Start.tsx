@@ -1,10 +1,11 @@
 // Strona główna.
 import type { Tresc } from '../../lib/tresc.ts';
-import { USLUGI } from '../../lib/tresc.ts';
+import { TRESC, USLUGI } from '../../lib/tresc.ts';
 import { PLIKI } from '../../lib/strony.ts';
 import { obraz } from '../../lib/zdjecia';
 import type { Rodzina } from '../../lib/zestawy.ts';
 import { KartaLadunku, KartaNaczepy, KartaPytania, Nag, Ptaszki } from '../Czesci';
+import { FormularzTelefonu } from '../FormularzTelefonu';
 import { Ikona } from '../Ikona';
 import { KonfiguratorStart } from '../Konfigurator';
 import { Obraz } from '../Obraz';
@@ -15,7 +16,7 @@ const DUZE: Rodzina[] = ['niskopodwozie', 'vario', 'tiefbett', 'kesselbrucke'];
 export function Start({ t }: { t: Tresc }) {
   const h = t.home;
   const j = t.lang;
-  const slownik = { lang: t.lang, konfigurator: t.konfigurator, rodziny: t.rodziny, zestawy: t.zestawy };
+  const slownik = (x: Tresc) => ({ lang: x.lang, konfigurator: x.konfigurator, rodziny: x.rodziny, zestawy: x.zestawy });
   return (
     <>
       <section className="start">
@@ -29,8 +30,8 @@ export function Start({ t }: { t: Tresc }) {
           </h1>
           <p className="start-lead">{h.lead}</p>
           <div className="przyciski">
-            <a className="p p--zolty" href={PLIKI.wycena[j]}>
-              {t.wycen}
+            <a className="p p--zolty" href="#numer">
+              {t.zostawNumer}
             </a>
             <a className="p p--szklo" href={PLIKI.naczepy[j]}>
               {h.naczepy}
@@ -42,11 +43,8 @@ export function Start({ t }: { t: Tresc }) {
 
       <section className="pas">
         <div className="w pas-in">
-          <p>{h.pas.tekst}</p>
-          <a className="p p--bialy" href={`${PLIKI.kontakt[j]}#telefon`}>
-            <Ikona nazwa="telefon" />
-            {h.pas.przycisk}
-          </a>
+          <p>{h.pas}</p>
+          <FormularzTelefonu j={j} f={t.form} />
         </div>
       </section>
 
@@ -70,7 +68,7 @@ export function Start({ t }: { t: Tresc }) {
       <section className="sekcja sekcja--noc" id="konfigurator" aria-labelledby="h-konf">
         <div className="w">
           <Nag znacznik={t.konfigurator.znacznik} tytul={t.konfigurator.tytul} tekst={t.konfigurator.tekst} id="h-konf" />
-          <KonfiguratorStart t={slownik} adresWyceny={PLIKI.wycena[j]} zadzwon={t.zadzwon} />
+          <KonfiguratorStart t={slownik(t)} polski={slownik(TRESC.pl)} f={t.form} zadzwon={t.zadzwon} />
         </div>
       </section>
 
