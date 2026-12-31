@@ -2,7 +2,7 @@
 import type { Jezyk, KluczUslugi, Zakladka } from './strony';
 
 // Typy naczep w zakładce Tabor. Każdy ma ikonę w components/Ikony.tsx.
-export type TypNaczepy = 'firanka' | 'mega' | 'firanka-poszerzana' | 'platforma' | 'modulowy-120' | 'modulowy-300';
+export type TypNaczepy = 'firanka' | 'mega' | 'firanka-poszerzana' | 'platforma' | 'niskopodwozie' | 'tiefbett';
 
 export type Zdjecie = { plik: string; alt: string };
 
@@ -66,13 +66,6 @@ export type Tresc = {
     kroki: { tytul: string; opis: string }[];
   };
   uslugi: { tytul: string; sub: string; siatkaTytul: string; zdjecie: string; alt: string };
-  realizacje: {
-    tytul: string;
-    sub: string;
-    zdjecie: string;
-    alt: string;
-    zdjecia: { plik: string; alt: string; podpis: string }[];
-  };
   tabor: {
     tytul: string;
     sub: string;
@@ -99,6 +92,7 @@ export type Tresc = {
     sub: string;
     zdjecie: string;
     alt: string;
+    wymiary: { dlugosc: string; wysokosc: string };
     formTytul: string;
     dalejTytul: string;
     dalej: [string, string][];

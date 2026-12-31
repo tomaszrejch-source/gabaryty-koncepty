@@ -42,31 +42,48 @@
   width: 100%;
   height: auto;
 }
-.wy-rysunek .podloze { stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; }
-.wy-rysunek .lin {
-  fill: none;
+.wy-rysunek .podloze { fill: none; stroke: rgba(255, 255, 255, 0.3); stroke-width: 1.4; }
+.wy-rysunek .p-kabina,
+.wy-rysunek .p-rama,
+.wy-rysunek .p-zderzak,
+.wy-rysunek .p-zbiornik,
+.wy-rysunek .p-opona,
+.wy-rysunek .p-lusterko,
+.wy-rysunek .l-zolte,
+.wy-rysunek .l-ciemne,
+.wy-rysunek .l-gasienica,
+.wy-rysunek .l-lyzka {
+  fill: var(--navy);
   stroke: #fff;
-  stroke-width: 4;
-  stroke-linecap: round;
+  stroke-width: 2;
   stroke-linejoin: round;
 }
-.wy-rysunek .cienki { stroke-width: 2.5; opacity: 0.75; }
-.wy-rysunek .kolo { fill: var(--navy); stroke: #fff; stroke-width: 4; }
-.wy-rysunek .osia { fill: var(--yellow); }
-.wy-rysunek .poklad { fill: var(--yellow); }
-.wy-rysunek .ladunek { fill: rgba(255, 255, 255, 0.1); stroke: #fff; stroke-width: 4; }
-.wy-rysunek .wymiar {
-  fill: none;
-  stroke: var(--yellow);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
+.wy-rysunek .l-zolte,
+.wy-rysunek .l-lyzka { fill: #23405F; }
+.wy-rysunek .p-szyba,
+.wy-rysunek .l-szyba { fill: rgba(255, 255, 255, 0.16); stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.2; }
+.wy-rysunek .p-felga,
+.wy-rysunek .l-wozek { fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.1; }
+.wy-rysunek .l-kolko { fill: var(--navy); stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.2; }
+.wy-rysunek .p-piasta,
+.wy-rysunek .p-swiatlo,
+.wy-rysunek .p-kogut,
+.wy-rysunek .n-rama,
+.wy-rysunek .n-najazd { fill: var(--yellow); }
+.wy-rysunek .n-swiatlo { fill: none; }
+.wy-rysunek .p-kreska,
+.wy-rysunek .l-kreska { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.1; }
+.wy-rysunek .p-blotnik,
+.wy-rysunek .n-noga,
+.wy-rysunek .l-silownik { fill: none; stroke: #fff; stroke-width: 1.8; }
+.wy-rysunek .pomoc { fill: none; stroke: var(--yellow); stroke-width: 0.9; stroke-dasharray: 2.4 2.4; opacity: 0.7; }
+.wy-rysunek .wymiar { fill: none; stroke: var(--yellow); stroke-width: 1.9; stroke-linecap: round; }
 .wy-rysunek .etykieta {
   fill: var(--yellow);
   font-family: var(--head);
   font-weight: 800;
-  font-stretch: 70%;
-  font-size: 22px;
+  font-stretch: 76%;
+  font-size: 15px;
 }
 
 /* trzy kroki pod nagłówkiem, na granicy z ciemnym pasem */

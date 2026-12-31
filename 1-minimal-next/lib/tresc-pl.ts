@@ -14,7 +14,6 @@ export const PL: Tresc = {
   nawJezyk: 'Wersja językowa',
   zakladki: {
     uslugi: 'Usługi',
-    realizacje: 'Realizacje',
     tabor: 'Tabor',
     zezwolenia: 'Zezwolenia',
     pytania: 'Pytania',
@@ -78,7 +77,7 @@ export const PL: Tresc = {
       },
       {
         tytul: 'Specjalistyczny tabor',
-        opis: 'Od lat inwestujemy we własną flotę – od firanek i platform po zestawy modułowe 300 t.',
+        opis: 'Od lat inwestujemy we własną flotę – od firanek i platform po niskopodwozia i tiefbetty.',
       },
       {
         tytul: 'Wykwalifikowana kadra',
@@ -125,29 +124,12 @@ export const PL: Tresc = {
     zdjecie: '59',
     alt: 'Ciągniki rolnicze na niskopodwoziu',
   },
-  realizacje: {
-    tytul: 'Realizacje',
-    sub: 'Zdjęcia z naszych przewozów. Każdy ładunek wymaga innego zestawu i innego zezwolenia.',
-    zdjecie: '25',
-    alt: 'Żółta wywrotka na niskopodwoziu na polu',
-    zdjecia: [
-      { plik: '3', alt: 'Łopata wiatraka na naczepie wśród drzew', podpis: 'Łopata wiatraka na naczepie' },
-      { plik: '6', alt: 'Szary zbiornik na naczepie za niebieską ciężarówką', podpis: 'Zbiornik na naczepie' },
-      { plik: '20', alt: 'Zbiornik z pojazdem eskorty', podpis: 'Zbiornik z eskortą' },
-      { plik: '35', alt: 'Duży zbiornik na naczepie nocą', podpis: 'Zbiornik na naczepie nocą' },
-      { plik: '57', alt: 'Żółty dźwig na ciężarówce wieloosiowej', podpis: 'Dźwig na ciężarówce' },
-      { plik: '63', alt: 'Zielony kombajn na niskopodwoziu', podpis: 'Kombajn na niskopodwoziu' },
-      { plik: '71', alt: 'Biały jacht żaglowy na naczepie', podpis: 'Jacht na naczepie' },
-      { plik: '90', alt: 'Długa belka stalowa na niskopodwoziu', podpis: 'Belka stalowa na niskopodwoziu' },
-      { plik: '91', alt: 'Żółta wywrotka przegubowa na niskopodwoziu', podpis: 'Wywrotka na niskopodwoziu' },
-    ],
-  },
   tabor: {
     tytul: 'Naczepa do każdego ładunku',
-    sub: 'Standardowe naczepy i zestawy modułowe. Dobieramy je do masy, wymiarów i trasy.',
+    sub: 'Standardowe naczepy, niskopodwozia i tiefbetty. Dobieramy je do masy, wymiarów i trasy.',
     zdjecie: '80',
     alt: 'Biały zbiornik na naczepie przy drodze',
-    kartyTytul: 'Tabor i zestawy modułowe',
+    kartyTytul: 'Nasz tabor',
     karty: [
       {
         typ: 'firanka',
@@ -179,21 +161,21 @@ export const PL: Tresc = {
         dane: [['Szerokość', '2,48 m']],
       },
       {
-        typ: 'modulowy-120',
-        nazwa: 'Zestaw modułowy 120 t',
+        typ: 'niskopodwozie',
+        nazwa: 'Niskopodwozie',
         dane: [
-          ['Ładowność', '120 t'],
-          ['Szerokość', '3,0–4,8 m'],
-          ['Wysokość pokładu', '0,8–1,4 m'],
+          ['Ładowność', '32–70 t'],
+          ['Szerokość', '2,5–3,0 m'],
+          ['Wysokość pokładu', '0,9–1,25 m'],
         ],
       },
       {
-        typ: 'modulowy-300',
-        nazwa: 'Zestaw modułowy 300 t',
+        typ: 'tiefbett',
+        nazwa: 'Tiefbett',
         dane: [
-          ['Ładowność', '300 t'],
-          ['Szerokość', '3,0–3,5 m'],
-          ['Wysokość pokładu', '0,8–1,4 m'],
+          ['Ładowność', '48–75 t'],
+          ['Szerokość', '2,75–3,84 m'],
+          ['Wysokość pokładu', '0,9–1,0 m'],
         ],
       },
     ],
@@ -291,7 +273,7 @@ export const PL: Tresc = {
       {
         pytanie: 'Jakie zestawy macie do dyspozycji?',
         odpowiedz:
-          'Firanki i BDE, megi, poszerzane firanki, platformy 13,6 m oraz zestawy modułowe 120 t i 300 t. Dobieramy je do masy, wymiarów i trasy.',
+          'Firanki i BDE, megi, poszerzane firanki, platformy 13,6 m, niskopodwozia i tiefbetty. Dobieramy je do masy, wymiarów i trasy.',
       },
     ],
   },
@@ -299,7 +281,8 @@ export const PL: Tresc = {
     tytul: 'Wycena transportu i kontakt',
     sub: 'Zaczynamy od wymiarów i masy ładunku oraz adresów załadunku i rozładunku. Wystarczy sam numer telefonu.',
     zdjecie: '23',
-    alt: 'Rysunek techniczny ładunku na naczepie z zaznaczoną długością i wysokością',
+    alt: 'Rysunek techniczny: koparka na niskopodwoziu z zaznaczoną długością i wysokością',
+    wymiary: { dlugosc: 'dł.', wysokosc: 'wys.' },
     formTytul: 'Zapytanie o wycenę',
     dalejTytul: 'Co dalej?',
     dalej: [

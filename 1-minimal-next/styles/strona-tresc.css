@@ -122,21 +122,66 @@
 .karta-ikona {
   display: grid;
   place-items: center;
-  padding: 28px 28px 22px;
+  padding: 34px 24px 26px;
   background: #fff;
   border-bottom: 1px solid var(--line);
 }
 .ikona {
   display: block;
-  width: min(100%, 300px);
+  width: 100%;
+  max-width: 420px;
   height: auto;
 }
 .ikona .ziemia { fill: none; stroke: #B7C6D6; stroke-width: 1.6; stroke-linecap: round; }
-.ikona .rama { fill: var(--navy); }
-.ikona .skrzynia,
-.ikona .ladunek { fill: var(--blue); }
-.ikona .kolo { fill: var(--ink); }
-.ikona .piasta { fill: var(--yellow); }
+
+/* ciągnik (p-), naczepa (n-) i ładunek (l-) */
+.ikona .p-kabina,
+.ikona .n-rama,
+.ikona .n-najazd { fill: var(--navy); }
+.ikona .p-rama,
+.ikona .p-zderzak,
+.ikona .p-lusterko,
+.ikona .p-opona,
+.ikona .l-ciemne,
+.ikona .l-gasienica,
+.ikona .l-lyzka { fill: var(--ink); }
+.ikona .p-szyba,
+.ikona .l-szyba { fill: #CFE0F1; }
+.ikona .p-zbiornik,
+.ikona .p-piasta { fill: #5B7087; }
+.ikona .p-felga { fill: #C6D2DF; }
+.ikona .p-swiatlo,
+.ikona .p-kogut,
+.ikona .l-zolte { fill: var(--yellow); }
+.ikona .p-kreska { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1; }
+.ikona .p-blotnik { fill: none; stroke: var(--navy); stroke-width: 2.2; }
+
+.ikona .n-plandeka { fill: var(--blue); }
+.ikona .n-falda { fill: none; stroke: rgba(6, 24, 48, .26); stroke-width: 1.4; }
+.ikona .n-napinacz { fill: none; stroke: #CFE0F1; stroke-width: 1.5; }
+.ikona .n-napis {
+  fill: #fff;
+  font-family: var(--head);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: .08em;
+}
+.ikona .n-wnetrze { fill: #E4ECF5; }
+.ikona .n-slupek { fill: none; stroke: #9FB2C6; stroke-width: 2.6; }
+.ikona .n-noga { fill: none; stroke: var(--navy); stroke-width: 2.4; }
+.ikona .n-oslona { fill: none; stroke: #8CA0B5; stroke-width: 2; }
+.ikona .n-swiatlo { fill: #E5483B; }
+
+.ikona .l-linia { fill: none; stroke: #F0B51E; stroke-width: 3.4; }
+.ikona .l-linia-cienka { fill: none; stroke: #F0B51E; stroke-width: 2.2; stroke-linejoin: round; }
+.ikona .l-kreska { fill: none; stroke: rgba(15, 27, 42, .5); stroke-width: 1.2; }
+.ikona .l-pas { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.ikona .l-rura { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+.ikona .l-ramie { fill: none; stroke: #D9A21B; stroke-width: 4; }
+.ikona .l-silownik { fill: none; stroke: #5B7087; stroke-width: 2.4; }
+.ikona .l-wozek { fill: #4A5A6C; }
+.ikona .l-kolko { fill: #9FB0C2; }
 .karta-in { padding: 22px 22px 26px; }
 .karta h3 { font-size: 19px; }
 .karta dl { margin-top: 14px; }

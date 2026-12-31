@@ -4,7 +4,7 @@
 export type Jezyk = 'pl' | 'en';
 
 // Zakładki w nagłówku, w tej kolejności.
-export const ZAKLADKI = ['uslugi', 'realizacje', 'tabor', 'zezwolenia', 'pytania', 'wycena', 'kontakt'] as const;
+export const ZAKLADKI = ['uslugi', 'tabor', 'zezwolenia', 'pytania', 'wycena', 'kontakt'] as const;
 export type Zakladka = (typeof ZAKLADKI)[number];
 
 // Osiem podstron z rodzajami ładunków (usługi).
@@ -33,7 +33,6 @@ export const PLIKI: Record<Klucz, Record<Jezyk, string>> = {
   domy: { pl: 'domy-modulowe.html', en: 'modular-homes.html' },
   fabryki: { pl: 'relokacja-fabryk.html', en: 'factory-relocation.html' },
   budowlane: { pl: 'maszyny-budowlane.html', en: 'construction-machinery.html' },
-  realizacje: { pl: 'realizacje.html', en: 'projects.html' },
   tabor: { pl: 'tabor.html', en: 'fleet.html' },
   zezwolenia: { pl: 'zezwolenia.html', en: 'permits.html' },
   pytania: { pl: 'pytania.html', en: 'faq.html' },

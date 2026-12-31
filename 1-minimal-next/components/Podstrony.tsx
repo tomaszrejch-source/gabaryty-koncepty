@@ -1,33 +1,12 @@
-// Podstrony zakładek: realizacje, tabor, zezwolenia, pytania, wycena i kontakt.
+// Podstrony zakładek: tabor, zezwolenia, pytania, wycena i kontakt.
 import type { Tresc } from '../lib/typy';
 import { PLIKI } from '../lib/strony';
 import { Obraz } from './Obraz';
 import { MAIL, SIEDZIBA, TEL } from '../lib/wycena';
 import { FormularzWyceny } from './Formularze';
 import { Ikona } from './Ikony';
+import { RysunekLadunku } from './RysunekLadunku';
 import { Cta, PhProsty, PhStrony } from './Czesci';
-
-export function Realizacje({ t }: { t: Tresc }) {
-  const r = t.realizacje;
-  return (
-    <>
-      <PhStrony t={t} tytul={r.tytul} sub={r.sub} plik={r.zdjecie} alt={r.alt} />
-      <section className="pas">
-        <div className="wrap">
-          <div className="galeria">
-            {r.zdjecia.map((z) => (
-              <figure key={z.plik}>
-                <Obraz plik={z.plik} alt={z.alt} sizes="(max-width: 760px) 100vw, 33vw" />
-                <figcaption>{z.podpis}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-      <Cta t={t} />
-    </>
-  );
-}
 
 export function Tabor({ t }: { t: Tresc }) {
   const b = t.tabor;
@@ -163,39 +142,6 @@ export function Pytania({ t }: { t: Tresc }) {
   );
 }
 
-// Rysunek techniczny: naczepa z ładunkiem, zaznaczona długość i wysokość. Własna grafika, a nie zdjęcie.
-function RysunekLadunku({ opis }: { opis: string }) {
-  return (
-    <figure className="wy-rysunek">
-      <svg viewBox="0 0 560 300" role="img" aria-label={opis}>
-        <line className="podloze" x1="16" y1="272" x2="544" y2="272" />
-        <path className="lin" d="M52 240V172Q52 150 74 150H120L172 200V240" />
-        <path className="lin cienki" d="M72 168H116L146 198H72Z" />
-        <path className="lin" d="M52 240H172" />
-        <circle className="kolo" cx="86" cy="256" r="16" />
-        <circle className="kolo" cx="150" cy="256" r="16" />
-        <circle className="osia" cx="86" cy="256" r="5" />
-        <circle className="osia" cx="150" cy="256" r="5" />
-        <rect className="poklad" x="172" y="228" width="296" height="12" />
-        <path className="lin" d="M172 240H468" />
-        <circle className="kolo" cx="398" cy="258" r="14" />
-        <circle className="kolo" cx="426" cy="258" r="14" />
-        <circle className="kolo" cx="452" cy="258" r="14" />
-        <rect className="ladunek" x="236" y="132" width="150" height="96" rx="20" />
-        <ellipse className="lin cienki" cx="311" cy="180" rx="34" ry="32" />
-        <path className="wymiar" d="M236 112H386M236 104V120M386 104V120" />
-        <text className="etykieta" x="311" y="98" textAnchor="middle">
-          dł.
-        </text>
-        <path className="wymiar" d="M212 132V228M204 132H220M204 228H220" />
-        <text className="etykieta" x="196" y="186" textAnchor="end">
-          wys.
-        </text>
-      </svg>
-    </figure>
-  );
-}
-
 // Zdjęcia z taśmy na dole strony: te same, co na podstronach koncepcji.
 const WYCENA_ZDJECIA = ['59', '25', '80', '44', '23'];
 
@@ -210,7 +156,7 @@ export function Wycena({ t }: { t: Tresc }) {
             <h1 id="h-wycena">{w.tytul}</h1>
             <p className="lead">{w.sub}</p>
           </div>
-          <RysunekLadunku opis={w.alt} />
+          <RysunekLadunku opis={w.alt} wymiary={w.wymiary} />
         </div>
       </section>
 

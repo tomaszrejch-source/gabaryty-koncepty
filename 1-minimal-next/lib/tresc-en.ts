@@ -15,7 +15,6 @@ export const EN: Tresc = {
   nawJezyk: 'Language',
   zakladki: {
     uslugi: 'Services',
-    realizacje: 'Projects',
     tabor: 'Fleet',
     zezwolenia: 'Permits',
     pytania: 'Questions',
@@ -79,7 +78,7 @@ export const EN: Tresc = {
       },
       {
         tytul: 'Specialised fleet',
-        opis: 'For years we have invested in our own fleet, from curtain-siders and flatbeds to 300 t modular sets.',
+        opis: 'For years we have invested in our own fleet, from curtain-siders and flatbeds to low-loaders and Tiefbett trailers.',
       },
       {
         tytul: 'Skilled crew',
@@ -126,29 +125,12 @@ export const EN: Tresc = {
     zdjecie: '59',
     alt: 'Two tractors on a low-loader',
   },
-  realizacje: {
-    tytul: 'Projects',
-    sub: 'Photos from our moves. Every load needs a different set of trailers and a different permit.',
-    zdjecie: '25',
-    alt: 'Yellow dump truck on a low-loader in a field',
-    zdjecia: [
-      { plik: '3', alt: 'Wind turbine blade on a trailer among trees', podpis: 'Wind turbine blade on a trailer' },
-      { plik: '6', alt: 'Grey tank on a trailer behind a blue truck', podpis: 'Tank on a trailer' },
-      { plik: '20', alt: 'Tank with an escort vehicle', podpis: 'Tank with an escort' },
-      { plik: '35', alt: 'Large tank on a trailer at night', podpis: 'Tank on a trailer at night' },
-      { plik: '57', alt: 'Yellow crane on a multi-axle truck', podpis: 'Crane on a truck' },
-      { plik: '63', alt: 'Green combine harvester on a low-loader', podpis: 'Combine harvester on a low-loader' },
-      { plik: '71', alt: 'White sailing yacht on a trailer', podpis: 'Yacht on a trailer' },
-      { plik: '90', alt: 'Long steel beam on a low-loader', podpis: 'Steel beam on a low-loader' },
-      { plik: '91', alt: 'Yellow articulated dump truck on a low-loader', podpis: 'Dump truck on a low-loader' },
-    ],
-  },
   tabor: {
     tytul: 'A trailer for every load',
-    sub: 'Standard trailers and modular sets. We match them to the weight, dimensions and route.',
+    sub: 'Standard trailers, low-loaders and Tiefbett trailers. We match them to the weight, dimensions and route.',
     zdjecie: '80',
     alt: 'White tank on a trailer by the road',
-    kartyTytul: 'Fleet and modular sets',
+    kartyTytul: 'Our fleet',
     karty: [
       {
         typ: 'firanka',
@@ -180,21 +162,21 @@ export const EN: Tresc = {
         dane: [['Width', '2.48 m']],
       },
       {
-        typ: 'modulowy-120',
-        nazwa: 'Modular set 120 t',
+        typ: 'niskopodwozie',
+        nazwa: 'Low-loader',
         dane: [
-          ['Capacity', '120 t'],
-          ['Width', '3.0–4.8 m'],
-          ['Deck height', '0.8–1.4 m'],
+          ['Capacity', '32–70 t'],
+          ['Width', '2.5–3.0 m'],
+          ['Deck height', '0.9–1.25 m'],
         ],
       },
       {
-        typ: 'modulowy-300',
-        nazwa: 'Modular set 300 t',
+        typ: 'tiefbett',
+        nazwa: 'Tiefbett',
         dane: [
-          ['Capacity', '300 t'],
-          ['Width', '3.0–3.5 m'],
-          ['Deck height', '0.8–1.4 m'],
+          ['Capacity', '48–75 t'],
+          ['Width', '2.75–3.84 m'],
+          ['Deck height', '0.9–1.0 m'],
         ],
       },
     ],
@@ -292,7 +274,7 @@ export const EN: Tresc = {
       {
         pytanie: 'Which trailers and sets do you have?',
         odpowiedz:
-          'Curtain-siders and BDE trailers, Mega trailers, widened curtain-siders, 13.6 m flatbeds, and modular sets of 120 t and 300 t. We match them to the weight, dimensions and route.',
+          'Curtain-siders and BDE trailers, Mega trailers, widened curtain-siders, 13.6 m flatbeds, low-loaders and Tiefbett trailers. We match them to the weight, dimensions and route.',
       },
     ],
   },
@@ -300,7 +282,8 @@ export const EN: Tresc = {
     tytul: 'Transport quote and contact',
     sub: 'We start with the dimensions and weight of the load and the loading and unloading addresses. Your phone number is enough.',
     zdjecie: '23',
-    alt: 'Technical drawing of a load on a trailer with length and height marked',
+    alt: 'Technical drawing: an excavator on a low-loader with length and height marked',
+    wymiary: { dlugosc: 'length', wysokosc: 'height' },
     formTytul: 'Quote request',
     dalejTytul: 'What happens next?',
     dalej: [
