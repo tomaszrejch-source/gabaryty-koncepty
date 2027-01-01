@@ -1,6 +1,6 @@
-:HL["./_next/static/chunks/3a0je6rnaw594.css","style"]
+:HL["./_next/static/chunks/3cxktd6pfu_z-.css","style"]
 :HL["../img/26-1536.webp","image",{"imageSrcSet":"../img/26-480.webp 480w, ../img/26-960.webp 960w, ../img/26-1536.webp 1536w","imageSizes":"(max-width: 760px) 60vw, 100vw","fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"permits","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":48,"c":"$Q2"}]]
-0:{"b":"sg8dP4jiGhRFqCkZOSmXQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bRcrGBBugxYG-BS52bXfW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

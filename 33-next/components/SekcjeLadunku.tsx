@@ -40,7 +40,8 @@ export function SekcjeLadunku({
       linki.forEach((a, id) => (id === biezacy ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
       const a = biezacy ? linki.get(biezacy) : undefined;
       // Na telefonie pasek przesuwa się palcem: bieżący dział ma być widoczny. Przesuwamy samą listę, nie stronę.
-      if (a && lista.scrollWidth > lista.clientWidth) lista.scrollTo({ left: a.offsetLeft - (lista.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      // Na samej górze strony, gdzie żaden dział nie jest bieżący, lista wraca na początek.
+      if (lista.scrollWidth > lista.clientWidth) lista.scrollTo({ left: a ? a.offsetLeft - (lista.clientWidth - a.offsetWidth) / 2 : 0, behavior: 'smooth' });
     };
     const ruch = () => {
       if (!czeka) czeka = requestAnimationFrame(ustaw);

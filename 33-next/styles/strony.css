@@ -1,25 +1,24 @@
 /* Treść stron: pokaz zdjęć, kolorowe zakładki, tytuł podstrony, bloki, karty ładunków, flota, galeria i kontakt. */
 
-/* pokaz zdjęć na starcie: strzałki po bokach, kropki na dole, nazwa na grafitowym polu */
+/* pokaz zdjęć na starcie: strzałki i kropki w jednym rzędzie na dole (strzałki po bokach nachodziły na tytuł), nazwa na grafitowym polu */
 .pokaz { position: relative; height: clamp(340px, 60vh, 620px); overflow: hidden; background: var(--ciemny); isolation: isolate; }
 .pokaz-zdjecia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s; }
 .pokaz-zdjecia img.aktywne { opacity: 1; }
-.pokaz-napis { position: absolute; inset: auto 0 0; padding-bottom: clamp(48px, 7vh, 72px); background: linear-gradient(to top, rgba(13, 15, 18, 0.74), rgba(13, 15, 18, 0)); padding-top: 90px; }
+.pokaz-napis { position: absolute; inset: auto 0 0; padding-bottom: clamp(58px, 7vh, 72px); background: linear-gradient(to top, rgba(13, 15, 18, 0.74), rgba(13, 15, 18, 0)); padding-top: 90px; }
 .pokaz-napis h1 { display: inline; padding: 6px 16px; background: var(--grafit); color: var(--biel); box-decoration-break: clone; -webkit-box-decoration-break: clone; line-height: 1.34; }
 .pokaz-napis p { width: fit-content; margin-top: 12px; padding: 5px 16px; background: var(--czerwien); color: var(--biel); font-family: var(--nag); font-size: clamp(17px, 1.8vw, 21px); letter-spacing: 0.02em; text-transform: uppercase; }
 .pokaz-napis .p { margin-top: 14px; min-height: 52px; }
-.pokaz-strzalka { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; padding: 0; border: 0; background: rgba(13, 15, 18, 0.52); color: var(--biel); cursor: pointer; }
-.pokaz-strzalka .ikona { width: 34px; height: 34px; stroke-width: 1.8; }
+.pokaz-strzalka { position: absolute; bottom: 3px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: rgba(13, 15, 18, 0.52); color: var(--biel); cursor: pointer; }
+.pokaz-strzalka .ikona { width: 28px; height: 28px; stroke-width: 1.8; }
 .pokaz-strzalka--lewa { left: clamp(8px, 2vw, 28px); }
 .pokaz-strzalka--prawa { right: clamp(8px, 2vw, 28px); }
-.kropki { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 2; display: flex; justify-content: center; gap: 2px; }
+.kropki { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 2; display: flex; justify-content: center; gap: 2px; pointer-events: none; } /* rząd kropek sięga od brzegu do brzegu: nie może zabierać dotyku strzałkom */
+.kropki button { pointer-events: auto; }
 .kropki button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; }
 .kropki span { width: 13px; height: 13px; border: 2px solid var(--biel); border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
 .kropki [aria-pressed='true'] span { background: var(--czerwien); border-color: var(--czerwien); }
 @media (max-width: 760px) {
   .pokaz { height: clamp(320px, 56vh, 480px); }
-  .pokaz-strzalka { top: 38%; width: 44px; height: 44px; }
-  .pokaz-strzalka .ikona { width: 28px; height: 28px; }
 }
 
 /* kolorowe zakładki na starcie: cztery przyciski, pod nimi ciemne pole z jedną treścią */

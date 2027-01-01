@@ -1,0 +1,32 @@
+/* Poprawki po teście na telefonach (1.01.2027). Dotyczą ekranów dotykowych i małych, na komputerze z myszą nic nie zmieniają. */
+
+/* 1. Cele dotyku: to, w co trafia palec, ma co najmniej 44 px wysokości */
+@media (pointer: coarse) {
+  .stopka h2 a, .stopka li a, .stopka-kontakt > a { display: flex; align-items: center; width: fit-content; min-height: 44px; padding-block: 4px; }
+  .okruchy { margin-bottom: 2px; }
+  .okruchy a { display: inline-flex; align-items: center; min-height: 44px; margin-inline: -8px; padding: 0 8px; }
+  .podzakladki a { height: calc(var(--pasek) - 6px); }
+  .kontakt-rzedy a, .dane dd a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .logo { min-height: 44px; }
+  .szuflada-dol .rzad { min-height: 44px; }
+}
+
+/* 2. Najwęższe telefony: tytuł na tablicy i adres e-mail mają się mieścić w ramce */
+@media (max-width: 420px) {
+  .panel--start .tablica { padding: 24px 20px; }
+  .panel--start h1 { font-size: clamp(26px, 8.6vw, 33px); }
+}
+@media (max-width: 380px) {
+  .kontakt-rzedy a[href^='mailto:'] { padding-block: 7px; font-size: min(19px, 5.1vw); }
+}
+
+/* 3. Telefon trzymany poziomo: ekran jest niski, więc przyklejony zostaje sam nagłówek, i to niższy.
+   Pasek podzakładek przewija się z treścią, a z pływających przycisków zostają słuchawka i strzałka do góry. */
+@media (orientation: landscape) and (max-height: 480px) {
+  :root { --naglowek: 54px; }
+  html { scroll-padding-top: calc(var(--naglowek) + 16px); }
+  .podzakladki { position: static; }
+  .plywajace .plyw-numer { display: none; }
+  .panel--start { min-height: calc(100svh - var(--naglowek)); }
+  .panel--start .tlo { aspect-ratio: auto; height: 58svh; min-height: 140px; }
+}

@@ -42,7 +42,8 @@ export function Tytul({ t, klucz, tytul, lead }: { t: Tresc; klucz: Klucz; tytul
 }
 
 // Karta ładunku: tytuł, jedno zdanie i zdjęcie z czerwoną plakietką „Więcej”.
-export function KartaLadunku({ t, u, naglowek: H = 'h3', sizes = '(max-width: 600px) 100vw, (max-width: 1099px) 50vw, 290px' }: { t: Tresc; u: Usluga; naglowek?: 'h2' | 'h3'; sizes?: string }) {
+// Na telefonie karty stoją po dwie w rzędzie i zdjęcie ma około 170 px, więc wystarcza najmniejszy plik (480 px).
+export function KartaLadunku({ t, u, naglowek: H = 'h3', sizes = '(max-width: 600px) 36vw, (max-width: 1099px) 50vw, 290px' }: { t: Tresc; u: Usluga; naglowek?: 'h2' | 'h3'; sizes?: string }) {
   return (
     <a className="ladunek bez-tla" href={PLIKI[u.klucz][t.lang]}>
       <div className="ladunek-opis">

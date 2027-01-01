@@ -186,6 +186,29 @@ Pomiar po zmianie, tą samą miarą: żadna para stron nie ma więcej niż 3% ws
 
 Sprawdzono po zmianach (Chromium, telefon w emulatorze): 32 – 54 strony, 21 szerokości, 1784 linki, 197 sprawdzeń przejścia, 41 przechwyconych wiadomości; 33 – 36 stron, 1012 linków, 364 sprawdzenia, 50 wiadomości; 34 – 34 strony, 784 linki, 330 sprawdzeń, 47 wiadomości. Dostępność (axe-core) bez uwag, kolory po najechaniu i naciśnięciu na każdej stronie. Na prawdziwy serwer nic nie wysłano.
 
+## Test na telefonie (1.01.2027)
+
+Prawdziwego telefonu przy teście nie było. Strony 30–34 sprawdzono w emulacji telefonu w Chromium (dotyk, gęstość ekranu, mobilny identyfikator przeglądarki): każdą podstronę na siedmiu ekranach, pięciu pionowych (320×460, 360×640, 390×664, 412×839, 430×740) i dwóch poziomych (568×256, 750×340). Razem 1302 pomiary (186 podstron × 7). Silnika Safari (WebKit) nie dało się tu uruchomić, więc pod iPhone'a sprawdzono sam kod pod znane pułapki: czcionkę w polach (co najmniej 16 px, inaczej iPhone przybliża stronę po dotknięciu pola), przedrostki `-webkit-`, jednostki `svh` i `dvh`, `text-size-adjust`.
+
+Sprawdzane było: wystawanie poza ekran, tekst ucięty albo wychodzący z ramki, wielkość celów dotyku, czcionka w polach, drobny tekst, przyklejone paski (ile ekranu zabierają), rzędy przewijane palcem, ostrość i waga zdjęć, przeskoki układu przy wczytaniu, linki `tel:` i `mailto:`, błędy w konsoli. Osobno, dotykiem: menu, okienko na numer, kotwice pod przyklejonymi paskami, formularze z przechwyconą wysyłką w pionie i w poziomie, obrót ekranu bez przeładowania i wygląd elementu po dotknięciu.
+
+Co wyszło i zostało poprawione. Poprawki są w `styles/telefon.css` (strony 31–34) i `styles/strona-telefon.css` (strona 30); dotyczą ekranów dotykowych i małych, na komputerze z myszą nic nie zmieniają:
+
+- Wszystkie strony: linki w stopce, okruszki, podzakładki, kropki pokazu zdjęć i linki z numerem w treści miały 14–38 px wysokości. Teraz pole dotyku ma co najmniej 44 px.
+- Nr 32: tytuł „Transport ponadgabarytowy” wychodził z zielonej tablicy na ekranach 320 i 360 px, a adres e-mail na Kontakcie łamał się w środku słowa.
+- Nr 33: strzałki pokazu zdjęć nachodziły na tytuł, także na komputerze przy oknie węższym niż około 1300 px; są teraz w jednym rzędzie z kropkami (zmiana w `styles/strony.css`, dla wszystkich szerokości). Karty ładunków (dwie w rzędzie) wczytywały na telefonie zdjęcia 1600 px do ramki 170 px; teraz biorą plik 480 px. Pasek działów po powrocie na górę strony wraca na początek. Szary pasek z numerem i językami jest na ekranach dotykowych wyższy (44 px).
+- Nr 34: przy otwartym menu strona pod spodem dawała się przewijać; adres e-mail w kaflu łamał się przed „pl”; tytuł na stronie O firmie wychodził o 4 px z ramki na 320 px.
+- Nr 32 i 33, telefon trzymany poziomo: nagłówek z paskiem podzakładek zabierały 45% ekranu. W poziomie przyklejony zostaje sam nagłówek (niższy), a z pływających przycisków słuchawka i strzałka do góry. Na stronach 31 i 34 w poziomie znika tylko napis „Zostaw numer” z pływającego przycisku.
+
+Po poprawkach wszystkie testy stron 30–34 przeszły ponownie: przegląd każdej podstrony (także wersje w tym repozytorium), przejście z przechwyconą wysyłką formularzy, klikanie, test telefonu (1302 pomiary) i test dotyku (838 sprawdzeń, 44 przechwycone wiadomości). Test szybkości dla telefonu (Lighthouse na lokalnej kopii, sześć podstron stron 32–34) dał 90–97 na 100, dostępność 100. Na prawdziwy serwer nic nie wysłano.
+
+Zostawione świadomie:
+
+- Zdjęcie w górze strony jest na telefonie rozciągane z pliku 960 px, więc na gęstym ekranie wygląda miękko. To wybór na rzecz szybkości: większy plik opóźnia pierwszy widok.
+- Telefon poziomo, ekran 256 px: komunikat o za krótkim numerze mieści się na ekranie tylko częściowo.
+- Nr 33, najmniejszy telefon (320×460): na pierwszym ekranie prawa strzałka pokazu zdjęć jest pod pływającą słuchawką, dopóki strona się nie przewinie.
+- Skrypty wymagają Safari 16.4 (iPhone 8 i nowsze po aktualizacji systemu) albo Chrome 94. Na starszych telefonach widać treść, działają linki i numer telefonu, ale nie otworzy się menu i nie wyśle się formularz.
+
 ## Do sprawdzenia przed wyborem
 
 1. Prawa do zdjęć nie są potwierdzone. Trzeba ustalić, czy firma może je publikować.
@@ -213,6 +236,7 @@ Sprawdzono po zmianach (Chromium, telefon w emulatorze): 32 – 54 strony, 21 sz
 22. Nowe zdania na stronach 32, 33 i 34 (obie wersje językowe) mówią to samo co dotychczasowe, ale innymi słowami. Firma ich jeszcze nie czytała.
 23. Strona nr 33: nowe działy stron ładunków („Zezwolenie i pilot”, „Co podać do wyceny”, po dwa dodatkowe pytania) powstały z tych samych faktów co reszta. Trzeba je sprawdzić z firmą, zwłaszcza to, przy których ładunkach zezwolenie jest potrzebne zwykle, a przy których tylko czasem.
 24. Strona nr 33: dla elementów wiatraków i relokacji fabryk dział „Na czym to jedzie” nie pokazuje rysunków, bo naczepa jest dobierana osobno. Jeśli firma chce tam konkretne naczepy, trzeba je wskazać.
+25. Test telefonu był w emulatorze, nie na prawdziwym urządzeniu. Przed wyborem warto otworzyć wybraną stronę na iPhonie i na telefonie z Androidem: menu, jedną podstronę ładunku, Kontakt i Wycenę.
 
 ## Źródło treści
 

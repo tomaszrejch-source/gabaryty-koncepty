@@ -42,7 +42,9 @@ export function Kontakt({ t }: { t: Tresc }) {
               <dt>{k.mail}</dt>
               <dd>
                 <a className="tekstowy" href={`mailto:${MAIL}`}>
-                  {MAIL}
+                  {/* na najwęższych telefonach adres łamie się po znaku @, a nie w środku słowa */}
+                  {MAIL.split('@')[0]}@<wbr />
+                  {MAIL.split('@')[1]}
                 </a>
               </dd>
             </div>
