@@ -204,7 +204,7 @@ Po poprawkach wszystkie testy stron 30–34 przeszły ponownie: przegląd każde
 
 Drugi przegląd celów dotyku (ten sam dzień). Pierwszy test pomijał link, jeśli w tym samym akapicie albo polu stał jakikolwiek dłuższy tekst. Pomijał więc też numer telefonu i e-mail na stronie Kontakt strony nr 30, które stoją w osobnej linii nad opisem i mają 23–26 px wysokości. Ostrzejszy przegląd liczy link jako „w zdaniu” tylko wtedy, gdy w tej samej linii stoi inny tekst (186 podstron × 4 ekrany, potem strona nr 30 na ośmiu ekranach). Numer i e-mail na Kontakcie strony nr 30 mają teraz pole dotyku 44 px; wygląd się nie zmienił. Po tej poprawce strona nr 30 przeszła wszystkie testy jeszcze raz.
 
-Kontrola wersji na serwerze. Pliki na 30–34.frachty.com porównano z przetestowanymi kopiami (skróty wszystkich podstron, skryptów, stylów, czcionek i zdjęć są zgodne), a strony otwarto w emulacji telefonu 375×812 z dotykiem: start, Kontakt i Wycena na każdej, z otwarciem menu. Formularze sprawdzono numerem o pięciu cyfrach przy zablokowanej wysyłce: pokazują błąd i nic nie wysyłają.
+Kontrola wersji na serwerze. Pliki na 30–34.frachty.com porównano z przetestowanymi kopiami (skróty wszystkich podstron, skryptów, stylów, czcionek i zdjęć są zgodne), a strony otwarto w emulacji telefonu 375×812 z dotykiem: start, Kontakt i Wycena na każdej, a na stronach 31–34 także menu (strona nr 30 ma menu zawsze widoczne). Formularze sprawdzono numerem o pięciu cyfrach przy zablokowanej wysyłce: pokazują błąd i nic nie wysyłają.
 
 Zostawione świadomie:
 
