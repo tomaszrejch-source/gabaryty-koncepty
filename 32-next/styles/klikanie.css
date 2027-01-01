@@ -1,21 +1,24 @@
 /* Podświetlanie: każdy klikany element wyraźnie zmienia kolor po najechaniu myszką i po naciśnięciu.
-   --n-* to najechanie, --k-* naciśnięcie. Bez wpisu poniżej element robi się biały z czarnym napisem,
-   a po naciśnięciu dostaje kolor koguta. Najechanie działa tylko z myszką, więc na telefonie kolor nie zostaje po dotknięciu. */
+   --n-* to najechanie, --k-* naciśnięcie. Bez wpisu poniżej element robi się zielony z białym napisem,
+   a po naciśnięciu żółty jak tablica objazdu. Najechanie działa tylko z myszką, więc na telefonie kolor nie zostaje po dotknięciu. */
 :root {
-  --n-tlo: var(--biel);
-  --n-tekst: #000;
-  --n-halo: 5px; /* o ile kolor wystaje poza napis */
-  --k-tlo: var(--kogut);
-  --k-tekst: #000;
-  --n-dotyk: rgba(246, 166, 35, 0.4);
+  --n-tlo: var(--zielen);
+  --n-tekst: var(--biel);
+  --n-halo: 4px; /* o ile kolor wystaje poza napis */
+  --k-tlo: var(--zolty);
+  --k-tekst: var(--tusz);
+  --n-dotyk: rgba(255, 209, 26, 0.5);
 }
-/* biały przycisk nie ma jak zbieleć, więc od razu bierze kolor koguta */
-.p--pelny, .plyw-numer { --n-tlo: var(--kogut); --k-tlo: var(--kogut-2); }
+/* to, co już jest zielone, ciemnieje */
+.p--pelny, .p--strzalka, .plyw-numer, .podzakladki a[aria-current], .szuflada nav a[aria-current] { --n-tlo: var(--tusz); }
+/* na zielonej tablicy i na ciemnych pasach podświetlenie jest białe */
+.tablica, .cta-tekst, .stopka, .wycena-bok { --n-tlo: var(--biel); --n-tekst: var(--tusz); }
+/* biały przycisk na zielonym tle nie ma jak zbieleć, więc ciemnieje */
+.tablica .p--pelny, .wycena-bok .p { --n-tlo: var(--tusz); --n-tekst: var(--biel); }
 
 /* elementy z własnym tłem albo ramką: bez rozlewania koloru na boki */
 .p, .menu a, .jezyk, .tel-pigulka, .burger, .szuflada-gora button, .szuflada nav a, .szuflada-dol .rzad,
 .plywajace a, .do-gory, .okno-zamknij, .podzakladki a, .odnosniki a { --n-halo: 0px; }
-.okruchy a, .zrodlo a, .blad a, .cta-wycena a { --n-halo: 4px; }
 
 a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
 :root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, outline-color 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
@@ -39,20 +42,21 @@ a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
     box-shadow: 0 0 0 var(--n-halo) var(--n-tlo);
     opacity: 1;
   }
-  .logo:hover { color: var(--kogut); }
-  .ladunek:hover { outline: 3px solid var(--biel); }
-  .ladunek:hover img { transform: scale(1.05); }
-  .ladunek:hover .kolko, .naczepa:hover .kolko { border-color: var(--biel); background: var(--biel); color: #000; transform: translateX(3px); }
-  .naczepa:hover { box-shadow: inset 0 0 0 2px var(--biel); }
-  .pole :is(input, textarea):hover:not(:focus, [aria-invalid]) { border-color: var(--biel); }
+  .logo:hover { color: var(--zolty); }
+  .ladunek:hover { outline: 3px solid var(--zielen); }
+  .ladunek:hover img { transform: scale(1.04); }
+  .ladunek:hover .kolko, .naczepa:hover .kolko { border-color: var(--zielen); background: var(--zielen); color: var(--biel); transform: translateX(3px); }
+  .naczepa:hover { box-shadow: inset 0 0 0 2px var(--zielen); }
+  .pole :is(input, textarea):hover:not(:focus, [aria-invalid]) { border-color: var(--zielen); }
 }
-/* ikony w podświetlonym wierszu biorą kolor napisu */
-:is(.szuflada nav a, .szuflada-dol .rzad):is(:hover, :active) .ikona { color: inherit; }
+/* ikony w podświetlonym elemencie biorą kolor napisu */
+:is(.szuflada nav a, .szuflada-dol .rzad, .jezyk, .tel-pigulka, .odnosniki a):is(:hover, :active) .ikona { color: inherit; }
+.menu a[aria-current]:is(:hover, :active)::after { background: currentColor; }
 
 /* logo, kafle i wiersze naczep podświetlają się ramką, a strzałka kolorem */
-.logo:active { color: var(--kogut-2); transform: scale(0.97); }
+.logo:active { color: #ffb400; transform: scale(0.97); }
 .ladunek .kolko, .naczepa .kolko { transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.2s; }
 .ladunek img { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.ladunek:active { outline: 4px solid var(--kogut); transform: scale(0.985); }
-.naczepa:active { box-shadow: inset 0 0 0 3px var(--kogut); transform: scale(0.99); }
-:is(.ladunek, .naczepa):active .kolko { border-color: var(--kogut); background: var(--kogut); color: #000; }
+.ladunek:active { outline: 4px solid var(--zolty); transform: scale(0.985); }
+.naczepa:active { box-shadow: inset 0 0 0 3px var(--tusz); transform: scale(0.99); }
+:is(.ladunek, .naczepa):active .kolko { border-color: var(--zolty); background: var(--zolty); color: var(--tusz); }

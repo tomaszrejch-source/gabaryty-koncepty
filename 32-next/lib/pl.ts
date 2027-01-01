@@ -41,7 +41,7 @@ export const PL = {
   nazwa: 'Transport Gabarytowy',
   meta: {
     tytul: 'Transport Gabarytowy: transport ponadgabarytowy w Polsce i w Europie',
-    opis: 'Przewozimy maszyny, zbiorniki, jachty i domy modułowe. Własna flota do 300 t, zezwolenia i piloci po naszej stronie. Zostaw numer, oddzwonimy z ceną.',
+    opis: 'Transport ponadgabarytowy maszyn, zbiorników, jachtów i domów modułowych. Zestawy do 300 t, komplet zezwoleń i pilotaż. Bezpłatna wycena przez telefon.',
   },
   pomin: 'Przejdź do treści',
   doGory: 'Do góry',
@@ -66,7 +66,7 @@ export const PL = {
 
   home: {
     h1: 'Transport ponadgabarytowy',
-    lead: 'Maszyny, zbiorniki, jachty i całe domy. W Polsce i w całej Europie, od 2007 roku.',
+    lead: 'Maszyny, zbiorniki, jachty, domy modułowe. Trasy po Polsce i Europie od 2007 roku.',
     foto: '23',
     alt: 'Segment wieży wiatraka jedzie wąską drogą między polami',
     punkt: '40% 62%',
@@ -81,8 +81,8 @@ export const PL = {
       },
       {
         sekcja: 'ladunki' as Sekcja,
-        tytul: 'Od koparki po łopatę wiatraka',
-        tekst: 'Maszyny, zbiorniki, jachty, domy i całe linie produkcyjne. Do każdego ładunku robimy osobny plan.',
+        tytul: 'Osiem rodzajów ładunków',
+        tekst: 'Maszyny, zbiorniki, jachty, domy i całe linie produkcyjne. Każdy ładunek ma własny plan przewozu.',
         przycisk: 'Zobacz ładunki',
         foto: '13',
         punkt: '60% 55%',
@@ -90,7 +90,7 @@ export const PL = {
       {
         sekcja: 'serwis' as Sekcja,
         tytul: 'Zezwolenia, trasa i piloci',
-        tekst: 'Załatwiamy formalności w Polsce i w każdym kraju na trasie. Ty nie chodzisz do żadnego urzędu.',
+        tekst: 'Formalności załatwiamy w Polsce i w każdym kraju na trasie. Urzędy zostają po naszej stronie.',
         przycisk: 'Zobacz serwis',
         foto: '33',
         punkt: '45% 45%',
@@ -107,14 +107,14 @@ export const PL = {
   },
 
   cta: {
-    tytul: 'Masz coś dużego do przewiezienia?',
-    tekst: 'Zostaw numer. Oddzwonimy, zapytamy o szczegóły i policzymy przewóz za darmo.',
+    tytul: 'Duży ładunek do przewiezienia?',
+    tekst: 'Zostaw numer telefonu. Oddzwonimy z pytaniami o szczegóły i bezpłatnie wycenimy przewóz.',
     foto: '103',
   },
 
   wycenaStrona: {
     tytul: 'Wycena transportu',
-    haslo: 'Opisz ładunek i trasę. Policzymy przewóz za darmo.',
+    haslo: 'Podaj dane ładunku i trasę. Wycenę przygotujemy bezpłatnie.',
     foto: '90',
     punkt: '50% 55%',
   },
@@ -126,7 +126,7 @@ export const PL = {
       haslo: 'Ciężkie ładunki, prosta droga.',
       akapity: [
         'Przewozimy to, co nie mieści się na zwykłej naczepie: za szerokie, za wysokie, za długie albo za ciężkie. Liczy się, żeby dojechało całe, bezpiecznie i na czas.',
-        'Mamy własną flotę i kierowców, którzy na co dzień jeżdżą z gabarytami. Naczepę dobieramy do masy, wymiarów i trasy, więc nie musisz wybierać jej sam.',
+        'Mamy własną flotę i kierowców, którzy na co dzień jeżdżą z gabarytami. Dobór naczepy do masy, wymiarów i trasy należy do nas.',
       ],
       listy: [
         {
@@ -153,9 +153,9 @@ export const PL = {
       tytul: 'Ładunki',
       haslo: 'Każdy centymetr policzony.',
       akapity: [
-        'Każdy taki przewóz jest inny, dlatego do każdego robimy osobny plan: naczepa, trasa, zezwolenia i sposób mocowania.',
-        'Przy wysokich i szerokich ładunkach liczy się każdy centymetr. Wiadukty, mosty, ronda i zwężenia sprawdzamy, zanim zestaw wyjedzie.',
-        'Kierowcy specjalizują się w ładunkach, które nie mieszczą się w normie. Na każdym etapie wiesz, co się dzieje.',
+        'Nie ma dwóch identycznych przewozów. Dla każdego powstaje osobny plan: naczepa, trasa, zezwolenia, mocowanie.',
+        'Przy ładunkach wysokich i szerokich decydują centymetry. Wiadukty, mosty, ronda i zwężenia sprawdzamy przed wyjazdem zestawu.',
+        'Kierowcy na co dzień wożą ładunki ponadnormatywne. Informację o przebiegu przewozu dostajesz na każdym etapie.',
       ],
       listy: [
         {
@@ -172,7 +172,7 @@ export const PL = {
       haslo: 'Sam przejazd to dopiero połowa roboty.',
       akapity: [
         'Zanim zestaw ruszy, trzeba dobrać naczepę, sprawdzić trasę i zdobyć zezwolenia. Robimy to za Ciebie.',
-        'Masz jednego opiekuna zlecenia, od pierwszej rozmowy do rozładunku. Na każdym etapie dajemy Ci znać, co się dzieje.',
+        'Zlecenie prowadzi jeden opiekun: od pierwszej rozmowy po rozładunek. O każdym etapie informuje na bieżąco.',
       ],
       listy: [
         {
@@ -180,9 +180,9 @@ export const PL = {
           pozycje: [
             'Dobór naczepy do masy, wymiarów i dojazdu',
             'Sprawdzenie trasy: wiadukty, mosty, ronda i zwężenia',
-            'Wnioski i zezwolenia w Polsce i w każdym kraju na trasie',
+            'Wnioski i zezwolenia, krajowe i zagraniczne',
             'Piloci, a przy największych ładunkach eskorta policji',
-            'Ekspertyza mostu, gdy zestaw jest za ciężki na zwykły przejazd',
+            'Ekspertyza mostu dla zestawów zbyt ciężkich na zwykły przejazd',
           ],
         },
       ],
@@ -194,9 +194,9 @@ export const PL = {
       tytul: 'Firma',
       haslo: 'Mamy moc do bycia najlepszymi.',
       akapity: [
-        'Jesteśmy firmą transportową. Od 2007 roku wozimy to, czego nie da się zapakować na zwykłą naczepę.',
-        'Od lat inwestujemy we własną flotę, od firanek po tiefbetty. Dzięki sieci partnerów jeździmy po całej Europie.',
-        'Wozimy dla dużych firm i dla klientów indywidualnych.',
+        'Jesteśmy firmą transportową, działamy od 2007 roku. Nasza specjalność to ładunki, których zwykła naczepa nie zabierze.',
+        'Jeździmy własną flotą, a sieć partnerów otwiera nam trasy w całej Europie.',
+        'Nasi klienci to duże firmy i osoby prywatne.',
       ],
       listy: [],
       kafle: 'Dowiedz się więcej',
@@ -211,8 +211,8 @@ export const PL = {
       nazwa: 'Naczepy standardowe',
       znak: '4 typy',
       tytul: 'Naczepy standardowe',
-      haslo: 'Gdy ładunek mieści się w normie albo wystaje tylko trochę.',
-      akapit: 'Trzy naczepy z plandeką i otwarta platforma. Pod plandeką zmieści się ładunek do 3 m szerokości i 3 m wysokości.',
+      haslo: 'Dla ładunków w normie i nieznacznie ją przekraczających.',
+      akapit: 'Trzy typy z plandeką oraz otwarta platforma. Pod plandeką: ładunek do 3 m szerokości i 3 m wysokości.',
       rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'],
       zestawy: [],
       ladunki: [],
@@ -241,7 +241,7 @@ export const PL = {
       nazwa: 'Tiefbetty',
       znak: '48–75 t',
       tytul: 'Tiefbetty',
-      haslo: 'Pokład obniżony między osiami. Na wysokie ładunki, gdy liczy się każdy centymetr.',
+      haslo: 'Pokład opuszczony między osiami. Wybierany, gdy o przejeździe decydują centymetry wysokości.',
       akapit: 'Trzy zestawy od 48 do 75 ton. Pokład leży metr nad drogą albo niżej.',
       rodziny: ['tiefbett'],
       zestawy: ['tief-4', 'tief-r', 'tief-w'],
@@ -251,7 +251,7 @@ export const PL = {
       nazwa: 'Kesselbrücke',
       znak: 'do 100 t',
       tytul: 'Kesselbrücke',
-      haslo: 'Zbiornik leży między belkami naczepy, tuż nad drogą.',
+      haslo: 'Zbiornik spoczywa między belkami naczepy, nisko nad jezdnią.',
       akapit: 'Zestaw na ośmiu osiach, do 100 ton. Szerokość od 3 do 4,8 m.',
       rodziny: ['kesselbrucke'],
       zestawy: ['kessel'],
@@ -264,7 +264,7 @@ export const PL = {
     osie: 'Osie',
     ladunki: 'Co na niej jeździ',
     inne: 'Pozostałe naczepy',
-    ciezsze: 'Cięższe ładunki, do 300 t, liczymy osobno.',
+    ciezsze: 'Ładunki cięższe, do 300 t, wyceniamy indywidualnie.',
   },
 
   // Zakładka Serwis: pięć stron.
@@ -274,11 +274,11 @@ export const PL = {
       tytul: 'Doradztwo i wycena',
       haslo: 'Zacznij od numeru telefonu. Resztę ustalimy w rozmowie.',
       akapity: [
-        'Oddzwaniamy i pytamy o wymiary, masę i trasę. Gdy ich nie znasz, wystarczy model maszyny.',
-        'Dobieramy naczepę, sprawdzamy trasę i podajemy konkretną kwotę. Za wycenę nic nie płacisz.',
+        'Dzwonimy i ustalamy wymiary, masę oraz trasę. Jeśli wymiarów brak, wystarczy model maszyny.',
+        'Następnie dobieramy naczepę, sprawdzamy trasę i podajemy jedną kwotę. Wycena jest bezpłatna.',
       ],
       listy: [
-        { tytul: 'Co warto mieć pod ręką', pozycje: PRZEJETE_PL.jakStrona.przygotuj.lista },
+        { tytul: 'Dane potrzebne do wyceny', pozycje: PRZEJETE_PL.jakStrona.przygotuj.lista },
         { tytul: 'Od czego zależy cena', pozycje: ['Wymiary i masa ładunku', 'Długość trasy', 'Rodzaj zezwolenia', 'To, czy potrzebny jest pilot'] },
       ],
       foto: '10',
@@ -286,11 +286,11 @@ export const PL = {
     },
     zezwolenia: {
       nazwa: 'Zezwolenia',
-      tytul: 'Zezwolenia załatwiamy za Ciebie',
-      haslo: 'Wnioski, trasa, piloci i eskorta. Ty nie chodzisz do żadnego urzędu.',
+      tytul: 'Komplet zezwoleń w naszych rękach',
+      haslo: 'Wnioski, trasa, piloci, eskorta. Bez Twoich wizyt w urzędach.',
       akapity: [
-        'Zezwolenie dobieramy do wymiarów, masy i dróg na trasie. Składamy komplet wniosków, także w każdym kraju, przez który jedzie zestaw.',
-        'Przy prostszych przejazdach to zwykle kilka dni. Największe gabaryty wymagają więcej czasu, dlatego warto odezwać się wcześniej.',
+        'Rodzaj zezwolenia zależy od wymiarów, masy i dróg na trasie. Komplet wniosków składamy także w każdym kraju, przez który przejeżdża zestaw.',
+        'Prostsze przejazdy: zwykle kilka dni. Największe gabaryty potrzebują więcej czasu, dlatego zgłoszenie warto wysłać wcześniej.',
       ],
       listy: [],
       foto: '8',
@@ -301,8 +301,8 @@ export const PL = {
       tytul: 'Trasę sprawdzamy przed wyjazdem',
       haslo: 'Wiadukty, mosty, ronda i zwężenia znamy, zanim zestaw ruszy.',
       akapity: [
-        'Sprawdzamy wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Gdy coś przeszkadza, planujemy objazd.',
-        'Przy wysokich ładunkach liczy się każdy centymetr, więc wybieramy najniższy pokład.',
+        'Pod lupę idą wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Każda przeszkoda to zaplanowany objazd.',
+        'Wysoki ładunek jedzie na najniższym możliwym pokładzie, bo o przejeździe decydują centymetry.',
       ],
       listy: [
         { tytul: 'Na co patrzymy', pozycje: ['Wiadukty i mosty', 'Ronda i zwężenia', 'Ograniczenia nacisku osi', 'Dojazd do miejsca załadunku i rozładunku'] },
@@ -317,7 +317,7 @@ export const PL = {
     pilotaz: {
       nazwa: 'Pilotaż',
       tytul: 'Pilot jedzie z nami',
-      haslo: 'Zapewniamy pilotów, a przy największych ładunkach eskortę policji.',
+      haslo: 'Pilotów zapewniamy my. Przy największych ładunkach dochodzi eskorta policji.',
       akapity: ['To, czy pilot jest potrzebny, zależy od wymiarów i masy całego zestawu, razem z naczepą. Sprawdzamy to przy każdym zleceniu.'],
       listy: [],
       foto: '29',
@@ -326,10 +326,10 @@ export const PL = {
     zaladunek: {
       nazwa: 'Załadunek',
       tytul: 'Załadunek i mocowanie',
-      haslo: 'Zgrywamy załadunek i rozładunek. W razie potrzeby organizujemy dźwig.',
+      haslo: 'Koordynujemy załadunek i rozładunek. Dźwig organizujemy, gdy jest potrzebny.',
       akapity: [
         'Maszyny na kołach i gąsienicach wjeżdżają na niską naczepę po najazdach. Otwartą platformę ładujemy z boku albo dźwigiem z góry.',
-        'Ładunek mocujemy zależnie od masy i kształtu. Na każdym etapie dajemy Ci znać, co się dzieje.',
+        'Sposób mocowania zależy od masy i kształtu ładunku. O przebiegu prac informujemy na bieżąco.',
       ],
       listy: [{ tytul: 'Czym mocujemy', pozycje: ['Pasy', 'Łańcuchy', 'Kliny', 'Podkłady', 'Osobne podpory pod jachty i łopaty wiatraków'] }],
       foto: '46',
@@ -338,13 +338,13 @@ export const PL = {
   } satisfies Record<KluczSerwisu, StronaSerwisu>,
   pilociTytul: 'Kiedy jedzie pilot',
   serwisInne: 'Pozostałe usługi',
-  kategorieUwaga: 'Liczą się wymiary całego zestawu, razem z naczepą.',
+  kategorieUwaga: 'O kategorii decydują wymiary całego zestawu wraz z naczepą.',
 
   // Zakładka Firma.
   firmaStrona: {
-    dlaczegoTytul: 'Dlaczego my',
-    kierunkiTytul: 'Dokąd jeździmy',
-    liczbyTytul: 'Firma w liczbach',
+    dlaczegoTytul: 'W skrócie o nas',
+    kierunkiTytul: 'Kierunki',
+    liczbyTytul: 'Liczby',
     jak: { nazwa: 'Jak pracujemy', foto: '63', punkt: '55% 55%' },
     pytania: { nazwa: 'Pytania', foto: '39', punkt: '55% 50%' },
   },
@@ -363,7 +363,7 @@ export const PL = {
   } satisfies Record<KluczUslugi, string>,
 
   stopka: {
-    haslo: 'Mamy moc do bycia najlepszymi.',
+    haslo: 'Firma transportowa. Przewozy ponadnormatywne od 2007 roku.',
     kontakt: 'Kontakt',
     prawa: 'Strona próbna nr 32.',
   },

@@ -69,7 +69,7 @@ export const EN: Tresc = {
   },
 
   cta: {
-    tytul: 'Got something big to move?',
+    tytul: 'Is a big move ahead of you?',
     tekst: 'Leave your number. We will call back and price the transport for free.',
     foto: '102',
   },
@@ -111,7 +111,7 @@ export const EN: Tresc = {
       rzedy: [
         { ikona: 'kalendarz', tytul: 'Experience', opis: 'Since 2007. Every job like this is different, so each one gets its own plan.' },
         { ikona: 'naczepa', tytul: 'Our own fleet', opis: 'We have been investing in our own trailers for years, from curtainsiders to tiefbett trailers and the Kesselbrücke.' },
-        { ikona: 'kierownica', tytul: 'Oversize drivers', opis: 'They specialise in loads that go beyond the standard limits.' },
+        { ikona: 'kierownica', tytul: 'Oversize drivers', opis: 'They know abnormal loads because they drive them every day.' },
         { ikona: 'dokument', tytul: 'Paperwork on us', opis: 'Permits, a route survey, a police escort and bridge assessments.' },
         { ikona: 'rozmowa', tytul: 'Constant contact', opis: 'One person looks after your job. You know what is happening, from loading to unloading.' },
         { ikona: 'swiat', tytul: 'Partner network', opis: 'It lets us drive all over Europe.' },
@@ -208,13 +208,13 @@ export const EN: Tresc = {
     zakladki: 'Trailer groups',
     grupy: [
       { id: 'standardowe', nazwa: 'Standard trailers', opis: 'Three curtain trailers and an open flatbed. When the load fits the standard limits or sticks out only a little.', rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'], zestawy: [] },
-      { id: 'niskopodwozia', nazwa: 'Low loaders', opis: 'A low deck and ramps. The machine drives on under its own power.', rodziny: ['niskopodwozie'], zestawy: ['semi-2', 'nisko-3', 'nisko-4', 'semi-4', 'nisko-5', 'nisko-6'] },
-      { id: 'vario', nazwa: 'Vario trailers', opis: 'A wide, extending deck for heavy and wide loads.', rodziny: ['vario'], zestawy: ['vario-5', 'vario-6'] },
-      { id: 'tiefbetty', nazwa: 'Tiefbett trailers', opis: 'A deck lowered between the axles. For tall loads, when every centimetre counts.', rodziny: ['tiefbett'], zestawy: ['tief-4', 'tief-r', 'tief-w'] },
-      { id: 'kesselbrucke', nazwa: 'Kesselbrücke', opis: 'The tank sits between the beams of the trailer, just above the road.', rodziny: ['kesselbrucke'], zestawy: ['kessel'] },
+      { id: 'niskopodwozia', nazwa: 'Low loaders', opis: 'A low trailer with ramps that the machine drives onto by itself.', rodziny: ['niskopodwozie'], zestawy: ['semi-2', 'nisko-3', 'nisko-4', 'semi-4', 'nisko-5', 'nisko-6'] },
+      { id: 'vario', nazwa: 'Vario trailers', opis: 'An extending deck for loads that are heavy as well as wide.', rodziny: ['vario'], zestawy: ['vario-5', 'vario-6'] },
+      { id: 'tiefbetty', nazwa: 'Tiefbett trailers', opis: 'The deck drops low between the axles, so a tall load gains precious centimetres.', rodziny: ['tiefbett'], zestawy: ['tief-4', 'tief-r', 'tief-w'] },
+      { id: 'kesselbrucke', nazwa: 'Kesselbrücke', opis: 'The tank rides between the trailer beams, very low above the road.', rodziny: ['kesselbrucke'], zestawy: ['kessel'] },
     ],
     osie: 'Axles',
-    uwaga: 'Heavier loads, up to 300 t, are priced individually.',
+    uwaga: 'Is your load heavier? Up to 300 t we price it separately.',
     nieWiesz: 'Not sure which trailer fits? Leave your number and we will choose it for you.',
   },
 
@@ -228,8 +228,8 @@ export const EN: Tresc = {
     wstepNadtytul: 'How it works',
     wstepTytul: 'We file all the applications for you',
     akapity: [
-      'We match the permit to the size, the weight and the roads on the route. We file all the applications, also in every country the set drives through.',
-      'For simpler jobs it usually takes a few days. The largest loads need more time, so it pays to get in touch early.',
+      'We check which permit your load and route require. We file the applications for you in Poland and in every country on the way.',
+      'For a simple permit you usually wait a few days. The largest loads need more time, so let us know as early as you can.',
     ],
     foto2: '12',
     foto2Alt: 'Wide panels on an extendable trailer behind a black and red truck',

@@ -59,7 +59,7 @@ export function Przeglad({ t, sekcja }: { t: Tresc; sekcja: Sekcja }) {
               ))}
             </ul>
           </Blok>
-          <Blok id="h-liczby" tytul={t.firmaStrona.liczbyTytul}>
+          <Blok id="h-liczby" tytul={t.firmaStrona.liczbyTytul} klasa="blok--zielony">
             <Liczby t={t} />
           </Blok>
           <Blok id="h-kierunki" tytul={t.firmaStrona.kierunkiTytul}>

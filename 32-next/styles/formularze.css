@@ -1,53 +1,53 @@
-/* Pole na numer telefonu, podziękowanie, formularz wyceny i okienko „Zadzwonimy do Ciebie”. */
+/* Pole na numer telefonu, podziękowanie, formularz wyceny i okienko z polem na numer. */
 .formularz { display: grid; gap: 14px; }
 .pole { display: grid; min-width: 0; }
-.pole label { margin-bottom: 8px; font-weight: 700; font-size: 13.5px; line-height: 1.35; letter-spacing: 0.1em; text-transform: uppercase; }
+.pole label { margin-bottom: 7px; font-weight: 700; font-size: 15.5px; line-height: 1.35; }
 .pole-numer { position: relative; }
 .pole-numer input {
   width: 100%;
   min-height: 58px;
   padding: 10px 58px 10px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--r);
-  background: var(--czern);
-  color: var(--biel);
+  border: 2px solid var(--linia-mocna);
+  border-radius: var(--r-maly);
+  background: var(--biel);
+  color: var(--tusz);
   font-weight: 700;
   font-size: 21px;
   line-height: 1.3;
-  letter-spacing: 0.02em;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.pole-numer input::placeholder { color: var(--popiel); font-weight: 400; font-size: 18px; letter-spacing: 0; opacity: 1; }
-.pole-numer input:focus { outline: 0; border-color: var(--biel); box-shadow: 0 0 0 3px var(--kogut); }
+.pole-numer input::placeholder { color: var(--popiel); font-weight: 400; font-size: 18px; opacity: 1; }
+.pole-numer input:focus { outline: 0; border-color: var(--zielen); box-shadow: 0 0 0 4px rgba(0, 119, 74, 0.22); }
 .pole-numer input[aria-invalid] { border-color: var(--blad); }
 .pole-numer span { position: absolute; top: 0; right: 16px; bottom: 0; display: grid; place-items: center; color: var(--szary); font-size: 14.5px; pointer-events: none; }
-.pole-numer .ikona { width: 24px; height: 24px; stroke-width: 3; color: var(--kogut); }
-.pole-blad { margin-top: 8px; color: var(--blad); font-size: 15.5px; line-height: 1.4; }
+.pole-numer .ikona { width: 24px; height: 24px; stroke-width: 3; color: var(--zielen); }
+.pole-blad { margin-top: 8px; color: var(--blad); font-weight: 600; font-size: 15.5px; line-height: 1.4; }
 .pulapka { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.blad { padding: 14px 16px; border: 1px solid var(--blad); border-radius: var(--r); line-height: 1.5; }
-.blad a { text-underline-offset: 3px; }
+.blad { padding: 14px 16px; border: 2px solid var(--blad); border-radius: var(--r-maly); background: #fdf1ef; line-height: 1.5; }
+.blad a { border-radius: 3px; font-weight: 700; text-underline-offset: 3px; }
 .blad a[href^='tel'] { white-space: nowrap; }
 .formularz > .p { width: 100%; }
 
 .dzieki { display: grid; justify-items: start; gap: 14px; outline: 0; }
-.dzieki-znak { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: var(--r); background: var(--kogut); color: #000; animation: wskok 0.32s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.dzieki-znak { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: var(--r-maly); background: var(--zielen); color: var(--biel); animation: wskok 0.32s cubic-bezier(0.2, 1.4, 0.4, 1); }
 .dzieki-znak .ikona { width: 28px; height: 28px; stroke-width: 3; }
 @keyframes wskok { from { transform: scale(0.3); } }
-.dzieki b { display: block; font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: 0.03em; text-transform: uppercase; }
+.dzieki b { display: block; font-weight: 800; font-size: 28px; line-height: 1.1; }
 .dzieki p { margin-top: 4px; color: var(--szary); font-size: 18px; line-height: 1.45; }
 /* po wysłaniu znika też nagłówek karty: zostaje samo podziękowanie */
 .numer-karta:has(.dzieki) > :is(h2, h3, p) { display: none; }
 
-/* Wycena transportu: trzy grupy pól w ramce z cienkiej linii, obok trzy kroki „Co dalej?”. Obowiązkowy jest tylko numer. */
-.wycena-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(24px, 4vw, 56px); align-items: start; }
-.wycena-karta { padding: clamp(20px, 3.2vw, 40px); background: var(--czern); }
-.wycena-karta > h2 { margin-bottom: clamp(20px, 2.6vw, 30px); font-size: clamp(24px, 2.6vw, 34px); }
+/* Wycena transportu: trzy grupy pól w białej karcie, obok zielona tablica z trzema krokami. Obowiązkowy jest tylko numer. */
+.wycena-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 350px); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.wycena-karta { padding: clamp(20px, 3.2vw, 40px); }
+.wycena-karta > h2 { margin-bottom: clamp(18px, 2.4vw, 28px); font-size: clamp(24px, 2.6vw, 34px); }
 .wycena-karta:has(.dzieki) > h2 { display: none; }
-.wycena { display: grid; gap: clamp(24px, 3vw, 34px); }
+.wycena { display: grid; gap: clamp(22px, 3vw, 32px); }
 .wycena fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-.wycena legend { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 16px; padding: 0; color: var(--kogut); font-weight: 700; font-size: 14px; line-height: 1.3; letter-spacing: 0.16em; text-transform: uppercase; }
+.wycena legend { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 14px; padding: 0; color: var(--zielen-2); font-weight: 800; font-size: 18px; line-height: 1.3; }
+.wycena legend::before { content: ''; width: 14px; height: 10px; background: var(--zielen); clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%); }
 .wycena legend::after { content: ''; flex: 1; height: 1px; background: var(--linia); }
-.pola { display: grid; gap: 16px; }
+.pola { display: grid; gap: 14px; }
 .pola--dwie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pola--trzy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pola--cztery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -55,12 +55,12 @@
 .wycena .pole { align-content: start; }
 .wycena .pole > :is(input, textarea) {
   width: 100%;
-  min-height: 58px;
-  padding: 12px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--r);
-  background: var(--czern);
-  color: var(--biel);
+  min-height: 56px;
+  padding: 12px 15px;
+  border: 2px solid var(--linia-mocna);
+  border-radius: var(--r-maly);
+  background: var(--biel);
+  color: var(--tusz);
   font: inherit;
   font-size: 18px;
   line-height: 1.4;
@@ -68,25 +68,30 @@
 }
 .wycena textarea { min-height: 112px; resize: vertical; }
 .wycena .pole > :is(input, textarea)::placeholder { color: var(--popiel); opacity: 1; }
-.wycena .pole > :is(input, textarea):focus { outline: 0; border-color: var(--biel); box-shadow: 0 0 0 3px var(--kogut); }
-/* „wymagany” przy numerze telefonu */
-.pole label i { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px solid var(--kogut); border-radius: var(--r); color: var(--kogut); font-style: normal; font-size: 11.5px; letter-spacing: 0.1em; vertical-align: 1px; }
+.wycena .pole > :is(input, textarea):focus { outline: 0; border-color: var(--zielen); box-shadow: 0 0 0 4px rgba(0, 119, 74, 0.22); }
+/* „wymagany” przy numerze telefonu: mała żółta tabliczka */
+.pole label i { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 5px; background: var(--zolty); color: var(--tusz); font-style: normal; font-weight: 700; font-size: 13px; vertical-align: 1px; }
 .wycena-koniec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 24px; align-items: center; }
-.wycena-koniec .p { min-height: 58px; padding-inline: 36px; }
+.wycena-koniec .p { min-height: 58px; padding-inline: 34px; }
 .drobne { color: var(--szary); font-size: 15.5px; line-height: 1.5; }
 
-.wycena-bok { position: sticky; top: calc(var(--naglowek) + 24px); }
-.wycena-bok h2 { font-size: clamp(22px, 2.2vw, 28px); }
-.wycena-bok ol { margin-top: 20px; border-top: 1px solid var(--linia); }
-.wycena-bok li { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--linia); }
-.wycena-bok .numer { flex: none; min-width: 34px; color: var(--popiel); font-weight: 700; font-size: 34px; line-height: 1; }
-.wycena-bok h3 { font-size: 17px; }
-.wycena-bok li p { margin-top: 4px; color: var(--szary); font-size: 16px; line-height: 1.5; }
-.wycena-wolisz { margin: 24px 0 14px; color: var(--szary); }
+/* kroki po wysłaniu: zielona tablica z białą ramką */
+.wycena-bok { position: sticky; top: calc(var(--naglowek) + 24px); padding: clamp(24px, 2.6vw, 32px); border-radius: 14px; background: var(--zielen); color: var(--biel); }
+.wycena-bok::before { content: ''; position: absolute; inset: 7px; border: 2px solid rgba(255, 255, 255, 0.92); border-radius: 9px; pointer-events: none; }
+.wycena-bok h2 { font-size: clamp(22px, 2.2vw, 27px); }
+.wycena-bok ol { margin-top: 14px; }
+.wycena-bok li { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; }
+.wycena-bok li + li { border-top: 1px solid rgba(255, 255, 255, 0.34); }
+.wycena-bok .numer { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 6px; background: var(--biel); color: var(--zielen-2); font-weight: 800; font-size: 18px; line-height: 1; }
+.wycena-bok h3 { font-weight: 800; font-size: 18px; }
+.wycena-bok li p { margin-top: 2px; color: #e6f3ec; font-size: 16px; line-height: 1.5; }
+.wycena-wolisz { margin: 14px 0 12px; font-weight: 600; }
+.wycena-bok .p { width: 100%; border-color: var(--biel); background: var(--biel); color: var(--zielen-2); }
 @media (max-width: 999px) {
   .wycena-uklad { grid-template-columns: minmax(0, 1fr); }
-  .wycena-bok { position: static; }
+  .wycena-bok { position: relative; top: auto; }
 }
+@media (min-width: 1000px) { .wycena-bok { position: sticky; } }
 @media (max-width: 760px) {
   .pola--trzy, .pola--cztery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pola--trzy .pole:last-child { grid-column: 1 / -1; }
@@ -95,18 +100,18 @@
 }
 @media (max-width: 460px) {
   .pola--dwie, .pola--trzy { grid-template-columns: minmax(0, 1fr); }
-  .wycena .pole > :is(input, textarea) { padding-inline: 14px; }
+  .wycena .pole > :is(input, textarea) { padding-inline: 13px; }
 }
 
 /* okienko, które otwierają przyciski „Zostaw numer”; na telefonie stoi wysoko, żeby nie zasłoniła go klawiatura */
-.okno { width: min(440px, 100vw - 24px); max-width: none; margin: auto; padding: 0; border: 1px solid var(--linia-mocna); border-radius: 6px; background: var(--czern); color: var(--biel); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8); }
+.okno { width: min(440px, 100vw - 24px); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 14px; background: var(--biel); color: var(--tusz); box-shadow: 0 24px 80px rgba(6, 24, 17, 0.5); }
 .okno[open] { animation: okno 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes okno { from { opacity: 0; transform: translateY(14px); } }
-.okno::backdrop { background: rgba(0, 0, 0, 0.74); }
-@supports (backdrop-filter: blur(1px)) { .okno::backdrop { backdrop-filter: blur(6px); } }
+.okno::backdrop { background: rgba(11, 42, 32, 0.72); }
+@supports (backdrop-filter: blur(1px)) { .okno::backdrop { backdrop-filter: blur(5px); } }
 .okno-in { position: relative; padding: 30px 30px 32px; }
 .okno h2 { padding-right: 56px; }
-.okno-zamknij { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--linia-mocna); border-radius: var(--r); background: var(--czern); color: var(--biel); cursor: pointer; }
+.okno-zamknij { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--zielen); border-radius: var(--r-maly); background: var(--biel); color: var(--zielen-2); cursor: pointer; }
 .okno-zamknij .ikona { width: 22px; height: 22px; }
 @media (max-width: 760px) {
   .okno { margin-top: calc(var(--naglowek) + 14px); }

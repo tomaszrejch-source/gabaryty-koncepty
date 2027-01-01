@@ -3,22 +3,21 @@ import type { ReactNode } from 'react';
 import { BAZA } from '../lib/konfig';
 import type { Jezyk } from '../lib/strony.ts';
 
-const LACINA = 'U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2192,U+2212';
+const LACINA = 'U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2212';
 const POLSKIE = 'U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C';
 
-const CZCIONKI = [400, 700]
-  .flatMap((waga) =>
-    [
-      ['lacina', LACINA],
-      ['polskie', POLSKIE],
-    ].map(
-      ([plik, zakres]) =>
-        `@font-face{font-family:'Barlow';font-style:normal;font-display:swap;font-weight:${waga};src:url(${BAZA}fonts/barlow-pl/barlow-${waga}-${plik}.woff2) format('woff2');unicode-range:${zakres}}`,
-    ),
+// Overpass: jeden plik na wszystkie grubości od 400 do 800, osobno łacina i polskie znaki.
+const CZCIONKI = [
+  ['lacina', LACINA],
+  ['polskie', POLSKIE],
+]
+  .map(
+    ([plik, zakres]) =>
+      `@font-face{font-family:'Overpass';font-style:normal;font-display:swap;font-weight:400 800;src:url(${BAZA}fonts/overpass-pl/overpass-${plik}.woff2) format('woff2');unicode-range:${zakres}}`,
   )
   .join('');
-// Tylko gruba odmiana idzie z wyprzedzeniem: nią pisane są nagłówki, menu i przyciski, czyli pierwszy ekran.
-const PLIKI_CZCIONEK = ['barlow-700-lacina'];
+// Plik z łaciną idzie z wyprzedzeniem: nim pisane są nagłówki, menu i przyciski, czyli pierwszy ekran.
+const PLIKI_CZCIONEK = ['overpass-lacina'];
 
 // Miękkie przejście między zakładkami. Zgoda jest już tutaj, bo przeglądarka sprawdza ją, zanim wczyta plik CSS.
 const PRZEJSCIE = '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}';
@@ -30,11 +29,11 @@ export function Korzen({ jezyk, children }: { jezyk: Jezyk; children: ReactNode 
     <html lang={jezyk}>
       <head>
         {PLIKI_CZCIONEK.map((p) => (
-          <link key={p} rel="preload" as="font" type="font/woff2" href={`${BAZA}fonts/barlow-pl/${p}.woff2`} crossOrigin="anonymous" />
+          <link key={p} rel="preload" as="font" type="font/woff2" href={`${BAZA}fonts/overpass-pl/${p}.woff2`} crossOrigin="anonymous" />
         ))}
         <style dangerouslySetInnerHTML={{ __html: CZCIONKI + PRZEJSCIE }} />
         <link rel="icon" href="ikona.svg" type="image/svg+xml" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#00774a" />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: ZAWCZASU }} />
       </head>
       <body>{children}</body>

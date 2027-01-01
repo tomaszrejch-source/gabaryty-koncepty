@@ -7,7 +7,7 @@ export const EN: Tresc = {
   nazwa: 'Transport Gabarytowy',
   meta: {
     tytul: 'Transport Gabarytowy: oversize transport in Poland and Europe',
-    opis: 'We move machinery, tanks, yachts and modular homes. Our own fleet for up to 300 t, permits and escorts on us. Leave your number and we will call back with a price.',
+    opis: 'Oversize transport of machinery, tanks, yachts and modular homes. Sets for up to 300 t, all permits and escorting. A free quote over the phone.',
   },
   pomin: 'Skip to content',
   doGory: 'Back to top',
@@ -32,7 +32,7 @@ export const EN: Tresc = {
 
   home: {
     h1: 'Oversize transport',
-    lead: 'Machines, tanks, yachts and whole houses. In Poland and all over Europe, since 2007.',
+    lead: 'Machinery, tanks, yachts, modular homes. Routes across Poland and Europe since 2007.',
     foto: '23',
     alt: 'Wind turbine tower section on a narrow road between fields',
     punkt: '40% 62%',
@@ -47,8 +47,8 @@ export const EN: Tresc = {
       },
       {
         sekcja: 'ladunki',
-        tytul: 'From excavators to turbine blades',
-        tekst: 'Machines, tanks, yachts, houses and whole production lines. Every load gets its own plan.',
+        tytul: 'Eight kinds of load',
+        tekst: 'Machines, tanks, yachts, houses and whole production lines. Each load has a transport plan of its own.',
         przycisk: 'See the loads',
         foto: '13',
         punkt: '60% 55%',
@@ -56,7 +56,7 @@ export const EN: Tresc = {
       {
         sekcja: 'serwis',
         tytul: 'Permits, route and escorts',
-        tekst: 'We handle the paperwork in Poland and in every country along the route. You do not visit a single office.',
+        tekst: 'Paperwork is handled in Poland and in each country on the route. The offices stay on our side.',
         przycisk: 'See the service',
         foto: '33',
         punkt: '45% 45%',
@@ -73,14 +73,14 @@ export const EN: Tresc = {
   },
 
   cta: {
-    tytul: 'Got something big to move?',
-    tekst: 'Leave your number. We will call back, ask for the details and price the transport for free.',
+    tytul: 'A big load to move?',
+    tekst: 'Leave a phone number. We call back with questions about the details and quote the transport free of charge.',
     foto: '103',
   },
 
   wycenaStrona: {
     tytul: 'Transport quote',
-    haslo: 'Describe the load and the route. We will price the transport for free.',
+    haslo: 'Enter the load details and the route. We prepare the quote free of charge.',
     foto: '90',
     punkt: '50% 55%',
   },
@@ -91,7 +91,7 @@ export const EN: Tresc = {
       haslo: 'Heavy loads, a clear road.',
       akapity: [
         'We move what will not fit on an ordinary trailer: too wide, too tall, too long or too heavy. What matters is that it arrives whole, safely and on time.',
-        'We have our own fleet and drivers who work with oversize loads every day. We match the trailer to the weight, the size and the route, so you do not have to choose it yourself.',
+        'We have our own fleet and drivers who work with oversize loads every day. Matching the trailer to the weight, size and route is our job.',
       ],
       listy: [
         {
@@ -118,9 +118,9 @@ export const EN: Tresc = {
       tytul: 'Loads',
       haslo: 'Every centimetre accounted for.',
       akapity: [
-        'Every job like this is different, so each one gets its own plan: the trailer, the route, the permits and the way we secure the load.',
-        'With tall and wide loads every centimetre counts. We check bridges, roundabouts and narrow sections before the set leaves.',
-        'Our drivers specialise in loads that go beyond the standard limits. You know what is happening at every stage.',
+        'No two transports are identical. A separate plan is drawn up for each: trailer, route, permits, securing.',
+        'With tall, wide loads centimetres decide. Bridges, roundabouts and narrow sections are checked before the set departs.',
+        'The drivers carry abnormal loads day in, day out. You receive a progress report at every stage.',
       ],
       listy: [
         {
@@ -137,7 +137,7 @@ export const EN: Tresc = {
       haslo: 'The drive itself is only half the job.',
       akapity: [
         'Before the set moves, someone has to pick the trailer, check the route and get the permits. We do that for you.',
-        'One person looks after your job, from the first call to unloading. We keep you posted at every stage.',
+        'A single coordinator runs the job: from the first call through to unloading. Each stage is reported as it happens.',
       ],
       listy: [
         {
@@ -145,9 +145,9 @@ export const EN: Tresc = {
           pozycje: [
             'A trailer matched to the weight, the size and the access',
             'A route check: bridges, roundabouts and narrow sections',
-            'Applications and permits in Poland and in every country along the route',
+            'Applications and permits, domestic and foreign',
             'Escorts and, for the largest loads, a police escort',
-            'A bridge assessment when the set is too heavy for an ordinary crossing',
+            'A bridge assessment for sets too heavy for an ordinary crossing',
           ],
         },
       ],
@@ -159,9 +159,9 @@ export const EN: Tresc = {
       tytul: 'Company',
       haslo: 'We have the power to be the best.',
       akapity: [
-        'We are a transport company. Since 2007 we have carried what will not fit on an ordinary trailer.',
-        'We have been investing in our own fleet for years, from curtainsiders to tiefbett trailers. With our network of partners we drive all over Europe.',
-        'We drive for large companies and for individual customers.',
+        'We are a transport company, in operation since 2007. Our speciality is loads an ordinary trailer cannot take.',
+        'We run our own fleet, and a network of partners opens routes for us throughout Europe.',
+        'Our customers are large companies and private individuals.',
       ],
       listy: [],
       kafle: 'Find out more',
@@ -175,8 +175,8 @@ export const EN: Tresc = {
       nazwa: 'Standard trailers',
       znak: '4 types',
       tytul: 'Standard trailers',
-      haslo: 'When the load fits the standard limits or sticks out only a little.',
-      akapit: 'Three curtain trailers and an open flatbed. Under the curtain there is room for a load up to 3 m wide and 3 m tall.',
+      haslo: 'For loads within the limits and those slightly beyond them.',
+      akapit: 'Three curtain types and an open flatbed. Under the curtain: a load up to 3 m wide and 3 m tall.',
       rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'],
       zestawy: [],
       ladunki: [],
@@ -205,7 +205,7 @@ export const EN: Tresc = {
       nazwa: 'Tiefbett',
       znak: '48–75 t',
       tytul: 'Tiefbett trailers',
-      haslo: 'A deck lowered between the axles. For tall loads, when every centimetre counts.',
+      haslo: 'A deck dropped between the axles. Chosen when centimetres of height decide whether the load gets through.',
       akapit: 'Three sets from 48 to 75 tonnes. The deck sits a metre above the road or lower.',
       rodziny: ['tiefbett'],
       zestawy: ['tief-4', 'tief-r', 'tief-w'],
@@ -215,7 +215,7 @@ export const EN: Tresc = {
       nazwa: 'Kesselbrücke',
       znak: 'up to 100 t',
       tytul: 'Kesselbrücke trailer',
-      haslo: 'The tank sits between the beams of the trailer, just above the road.',
+      haslo: 'The tank rests between the trailer beams, low above the roadway.',
       akapit: 'A set on eight axles, for up to 100 tonnes. Width from 3 to 4.8 m.',
       rodziny: ['kesselbrucke'],
       zestawy: ['kessel'],
@@ -228,7 +228,7 @@ export const EN: Tresc = {
     osie: 'Axles',
     ladunki: 'What travels on it',
     inne: 'Other trailers',
-    ciezsze: 'Heavier loads, up to 300 t, are priced individually.',
+    ciezsze: 'Heavier loads, up to 300 t, are quoted case by case.',
   },
 
   serwis: {
@@ -237,11 +237,11 @@ export const EN: Tresc = {
       tytul: 'Consulting and quote',
       haslo: 'Start with your phone number. We will agree the rest on the phone.',
       akapity: [
-        'We call back and ask about the size, the weight and the route. If you do not know them, the model of the machine is enough.',
-        'We pick the trailer, check the route and name a price. The quote costs nothing.',
+        'We call and establish the size, weight and route. If the dimensions are missing, the model of the machine is enough.',
+        'Then we choose the trailer, check the route and give a single amount. The quote is free.',
       ],
       listy: [
-        { tytul: 'What to have at hand', pozycje: PRZEJETE_EN.jakStrona.przygotuj.lista },
+        { tytul: 'Details needed for a quote', pozycje: PRZEJETE_EN.jakStrona.przygotuj.lista },
         { tytul: 'What the price depends on', pozycje: ['The size and weight of the load', 'The length of the route', 'The type of permit', 'Whether an escort is needed'] },
       ],
       foto: '10',
@@ -249,11 +249,11 @@ export const EN: Tresc = {
     },
     zezwolenia: {
       nazwa: 'Permits',
-      tytul: 'We arrange the permits for you',
-      haslo: 'Applications, route, escorts and police escort. You do not visit a single office.',
+      tytul: 'All permits in our hands',
+      haslo: 'Applications, route, escorts, police. No visits to any office on your part.',
       akapity: [
-        'We match the permit to the size, the weight and the roads on the route. We file all the applications, also in every country the set drives through.',
-        'For simpler jobs it usually takes a few days. The largest loads need more time, so it pays to get in touch early.',
+        'The type of permit depends on the size, the weight and the roads on the route. The full set of applications is filed in each country the set passes through as well.',
+        'Simpler trips: usually a few days. The largest loads need longer, so the enquiry is best sent early.',
       ],
       listy: [],
       foto: '8',
@@ -264,8 +264,8 @@ export const EN: Tresc = {
       tytul: 'We check the route before we leave',
       haslo: 'We know the bridges, roundabouts and narrow sections before the set moves.',
       akapity: [
-        'We check bridges, roundabouts, narrow sections and axle load limits. If something is in the way, we plan a detour.',
-        'With tall loads every centimetre counts, so we pick the lowest deck.',
+        'Bridges, roundabouts, narrow sections and axle load limits all go under the magnifying glass. Every obstacle means a planned detour.',
+        'A tall load travels on the lowest deck available, because centimetres decide whether it gets through.',
       ],
       listy: [
         { tytul: 'What we look at', pozycje: ['Bridges and viaducts', 'Roundabouts and narrow sections', 'Axle load limits', 'Access to the loading and unloading places'] },
@@ -280,7 +280,7 @@ export const EN: Tresc = {
     pilotaz: {
       nazwa: 'Escort',
       tytul: 'An escort drives with us',
-      haslo: 'We provide escort vehicles and, for the largest loads, a police escort.',
+      haslo: 'We supply the escort vehicles. For the largest loads a police escort is added.',
       akapity: ['Whether an escort is needed depends on the size and weight of the whole set, trailer included. We check it for every job.'],
       listy: [],
       foto: '29',
@@ -289,10 +289,10 @@ export const EN: Tresc = {
     zaladunek: {
       nazwa: 'Loading',
       tytul: 'Loading and securing',
-      haslo: 'We coordinate loading and unloading. If needed, we arrange a crane.',
+      haslo: 'Loading and unloading are coordinated by us. A crane is arranged whenever one is required.',
       akapity: [
         'Wheeled and tracked machines drive onto a low trailer over ramps. An open flatbed is loaded from the side or by crane from above.',
-        'We secure the load according to its weight and shape. We keep you posted at every stage.',
+        'How the load is secured depends on its weight and shape. Progress is reported as the work goes on.',
       ],
       listy: [{ tytul: 'What we secure with', pozycje: ['Straps', 'Chains', 'Wedges', 'Pads', 'Separate supports for yachts and turbine blades'] }],
       foto: '46',
@@ -301,12 +301,12 @@ export const EN: Tresc = {
   },
   pilociTytul: 'When an escort drives with us',
   serwisInne: 'Other services',
-  kategorieUwaga: 'What counts is the size of the whole set, trailer included.',
+  kategorieUwaga: 'The category is decided by the size of the whole set, trailer included.',
 
   firmaStrona: {
-    dlaczegoTytul: 'Why us',
-    kierunkiTytul: 'Where we drive',
-    liczbyTytul: 'The company in numbers',
+    dlaczegoTytul: 'About us in brief',
+    kierunkiTytul: 'Destinations',
+    liczbyTytul: 'The numbers',
     jak: { nazwa: 'How we work', foto: '63', punkt: '55% 55%' },
     pytania: { nazwa: 'FAQ', foto: '39', punkt: '55% 50%' },
   },
@@ -324,7 +324,7 @@ export const EN: Tresc = {
   },
 
   stopka: {
-    haslo: 'We have the power to be the best.',
+    haslo: 'A transport company. Abnormal loads since 2007.',
     kontakt: 'Contact',
     prawa: 'Trial site no. 32.',
   },

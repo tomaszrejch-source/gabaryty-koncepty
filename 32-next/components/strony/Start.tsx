@@ -1,8 +1,8 @@
-// Strona startowa: pięć zdjęć na cały ekran, każde z jednym zdaniem i jednym przyciskiem, a pod nimi firma w liczbach.
+// Strona startowa: zdjęcie z zieloną tablicą, cztery rzędy prowadzące do zakładek i firma w liczbach.
 import type { Tresc } from '../../lib/tresc.ts';
 import { PLIKI } from '../../lib/strony.ts';
 import { TEL, TEL_NAPIS } from '../../lib/kontakt.ts';
-import { Blok, Liczby, Panel } from '../Czesci';
+import { Blok, Liczby, Panel, Rzad } from '../Czesci';
 import { Ikona } from '../Ikona';
 
 export function Start({ t }: { t: Tresc }) {
@@ -23,17 +23,16 @@ export function Start({ t }: { t: Tresc }) {
         </div>
       </Panel>
       {t.home.panele.map((p) => (
-        <Panel key={p.sekcja} foto={p.foto} punkt={p.punkt}>
+        <Rzad key={p.sekcja} foto={p.foto} punkt={p.punkt}>
           <h2>{p.tytul}</h2>
           <p>{p.tekst}</p>
-          <div className="przyciski">
-            <a className="p p--kontur" href={PLIKI[p.sekcja][j]}>
-              {p.przycisk}
-            </a>
-          </div>
-        </Panel>
+          <a className="p p--strzalka" href={PLIKI[p.sekcja][j]}>
+            {p.przycisk}
+            <Ikona nazwa="strzalka" />
+          </a>
+        </Rzad>
       ))}
-      <Blok id="h-liczby" tytul={t.liczby.tytul}>
+      <Blok id="h-liczby" tytul={t.liczby.tytul} klasa="blok--zielony">
         <Liczby t={t} />
       </Blok>
     </>

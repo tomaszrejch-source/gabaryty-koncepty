@@ -1,11 +1,12 @@
-// Teksty przejęte bez zmian ze strony nr 31 (dane naczep, kategorie zezwoleń, pytania, formularz).
-// Fakty pochodzą z transportgabarytowy.pl. Progi pilotów są tu bez wysokości, tak jak na stronie nr 31.
+// Teksty strony nr 34: naczepy, kategorie zezwoleń, przebieg zlecenia, pytania, liczby, kontakt i formularze.
+// Fakty i liczby pochodzą z transportgabarytowy.pl i są takie same na wszystkich stronach próbnych.
+// Zdania są napisane osobno dla tej strony (1.01.2027), żeby strony 31–34 nie powtarzały tych samych tekstów.
 export const PRZEJETE_PL = {
   "rodziny": {
     "firanka": {
       "nazwa": "Firanka / BDE",
       "plakietka": "2,48 × 2,7 m",
-      "opis": "Zwykła naczepa z plandeką. Na palety, skrzynie i maszyny, które mieszczą się w normie.",
+      "opis": "Klasyczna plandeka. Wystarczy, gdy Twoje palety, skrzynie albo maszyna mieszczą się w normie.",
       "dane": [
         "szerokość 2,48 m",
         "wysokość 2,7 m"
@@ -14,7 +15,7 @@ export const PRZEJETE_PL = {
     "mega": {
       "nazwa": "Mega",
       "plakietka": "2,48 × 3,0 m",
-      "opis": "Niższa podłoga i trzy metry wysokości w środku.",
+      "opis": "Dzięki niższej podłodze masz w środku trzy metry wysokości.",
       "dane": [
         "szerokość 2,48 m",
         "wysokość 3,0 m"
@@ -23,7 +24,7 @@ export const PRZEJETE_PL = {
     "firanka-poszerzana": {
       "nazwa": "Firanka poszerzana",
       "plakietka": "3,0 × 3,0 m",
-      "opis": "Rozsuwa się na szerokość. Szeroka maszyna jedzie pod plandeką, sucha i zasłonięta.",
+      "opis": "Rozsuwamy ją na szerokość, a Twoja szeroka maszyna jedzie sucha i osłonięta plandeką.",
       "dane": [
         "szerokość 3,0 m",
         "wysokość 3,0 m"
@@ -32,7 +33,7 @@ export const PRZEJETE_PL = {
     "platforma": {
       "nazwa": "Platforma 13,6 m",
       "plakietka": "13,6 m",
-      "opis": "Otwarta, bez dachu i ścian. Ładujemy ją z boku albo dźwigiem z góry.",
+      "opis": "Otwarta naczepa bez ścian i dachu. Twój ładunek wjeżdża z boku albo trafia na nią dźwigiem.",
       "dane": [
         "długość 13,6 m",
         "szerokość 2,48 m"
@@ -41,7 +42,7 @@ export const PRZEJETE_PL = {
     "niskopodwozie": {
       "nazwa": "Niskopodwozie",
       "plakietka": "25–70 t",
-      "opis": "Niski pokład i najazdy. Koparka albo ciągnik wjeżdża na nią o własnych siłach.",
+      "opis": "Niska naczepa z najazdami. Twoja koparka albo ciągnik po prostu na nią wjeżdża.",
       "dane": [
         "szerokość 2,5–3,4 m",
         "pokład od 0,9 m"
@@ -50,7 +51,7 @@ export const PRZEJETE_PL = {
     "vario": {
       "nazwa": "Vario",
       "plakietka": "60–80 t",
-      "opis": "Szeroki, rozsuwany pokład na pięciu albo sześciu osiach. Do ciężkich i szerokich ładunków.",
+      "opis": "Pod Twój ciężki i szeroki ładunek: rozsuwany pokład na pięciu albo sześciu osiach.",
       "dane": [
         "szerokość 2,75–3,25 m",
         "pokład od 0,94 m"
@@ -59,7 +60,7 @@ export const PRZEJETE_PL = {
     "tiefbett": {
       "nazwa": "Tiefbett",
       "plakietka": "48–75 t",
-      "opis": "Pokład obniżony między osiami. Na wysokie ładunki, gdy liczy się każdy centymetr.",
+      "opis": "Pokład schodzi nisko między osie, więc wysoki ładunek zyskuje cenne centymetry.",
       "dane": [
         "szerokość 2,75–3,84 m",
         "pokład od 0,9 m"
@@ -68,7 +69,7 @@ export const PRZEJETE_PL = {
     "kesselbrucke": {
       "nazwa": "Kesselbrücke",
       "plakietka": "do 100 t",
-      "opis": "Zbiornik leży między belkami naczepy, tuż nad drogą.",
+      "opis": "Zbiornik jedzie między belkami naczepy, bardzo nisko nad drogą.",
       "dane": [
         "szerokość 3,0–4,8 m",
         "pokład od 0,8 m"
@@ -90,7 +91,7 @@ export const PRZEJETE_PL = {
     "kessel": "Kesselbrücke"
   },
   "tabela": {
-    "tytul": "Zestawy od najlżejszego do najcięższego",
+    "tytul": "Przegląd zestawów: od najlżejszych do najcięższych",
     "kolumny": [
       "Zestaw",
       "Ładowność",
@@ -98,11 +99,11 @@ export const PRZEJETE_PL = {
       "Wysokość pokładu"
     ],
     "pokladKrotko": "Pokład",
-    "uwaga": "Cięższe ładunki, do 300 t, liczymy osobno."
+    "uwaga": "Masz cięższy ładunek? Do 300 t policzymy go osobno."
   },
   "kategorie": {
-    "tytul": "Pięć kategorii zezwoleń",
-    "sub": "Liczą się wymiary całego zestawu, razem z naczepą.",
+    "tytul": "Pięć kategorii, jedna dla Twojego ładunku",
+    "sub": "Pamiętaj, że chodzi o wymiary całego zestawu, a nie tylko ładunku.",
     "etykiety": {
       "drogi": "Drogi",
       "wydaje": "Wydaje"
@@ -110,51 +111,51 @@ export const PRZEJETE_PL = {
     "lista": [
       {
         "nr": "I",
-        "tytul": "Szeroki, ale lekki",
-        "opis": "Do 3,5 m szerokości. Długość, wysokość i masa w normie.",
-        "drogi": "publiczne, bez autostrad i ekspresówek",
+        "tytul": "Gdy ładunek jest tylko szeroki",
+        "opis": "Gdy zestaw ma do 3,5 m szerokości, a długość, wysokość i masa są w normie.",
+        "drogi": "publiczne, ale nie autostrady i nie ekspresówki",
         "wydaje": "starosta"
       },
       {
         "nr": "II",
-        "tytul": "Trochę za duży",
-        "opis": "Do 3,2 m szerokości, 23 m długości i 4,3 m wysokości. Masa w normie.",
+        "tytul": "Gdy zestaw jest trochę za duży",
+        "opis": "Gdy zestaw ma do 3,2 m szerokości, do 23 m długości i do 4,3 m wysokości, a masa jest w normie.",
         "drogi": "wszystkie publiczne",
         "wydaje": "starosta albo naczelnik urzędu celno-skarbowego"
       },
       {
         "nr": "III",
-        "tytul": "Większy, po krajówkach",
-        "opis": "Do 3,4 m szerokości i 4,3 m wysokości. Do 23 m długości, a przy skrętnych osiach do 30 m. Masa w normie.",
+        "tytul": "Większy ładunek na krajówkach",
+        "opis": "Gdy zestaw ma do 3,4 m szerokości i do 4,3 m wysokości. Długość to 23 m, a ze skrętnymi osiami 30 m. Masa jest w normie.",
         "drogi": "krajowe",
         "wydaje": "GDDKiA albo naczelnik urzędu celno-skarbowego"
       },
       {
         "nr": "IV",
-        "tytul": "Cięższy, do 60 ton",
-        "opis": "Wymiary jak w kategorii III. Na dwujezdniowych autostradach i ekspresówkach do 4 m szerokości.",
+        "tytul": "Gdy zestaw waży do 60 ton",
+        "opis": "Wymiary jak w kategorii III, a na dwujezdniowej autostradzie albo ekspresówce możesz mieć do 4 m szerokości.",
         "drogi": "wszystkie publiczne",
         "wydaje": "GDDKiA"
       },
       {
         "nr": "V",
-        "tytul": "Wszystko, co większe",
-        "opis": "Jedna, dokładnie wyznaczona trasa. Zezwolenie jest ważne 14 dni, a na kilka przejazdów 30 dni.",
-        "drogi": "tylko trasa z zezwolenia",
+        "tytul": "Gdy ładunek przekracza wszystko powyżej",
+        "opis": "Dostajesz zezwolenie na jedną, ściśle określoną trasę. Masz na przejazd 14 dni, a przy kilku przejazdach 30 dni.",
+        "drogi": "tylko trasa podana w zezwoleniu",
         "wydaje": "GDDKiA albo prezydent miasta"
       }
     ],
-    "zrodlo": "Kategorie obowiązują od 13 marca 2021. Źródło:",
+    "zrodlo": "Te kategorie są w mocy od 13 marca 2021. Źródło:",
     "zrodloNazwa": "Ministerstwo Infrastruktury"
   },
   "piloci": {
     "jeden": {
       "tytul": "Jeden samochód",
-      "opis": "Gdy zestaw przekracza choć jedną z tych wartości:"
+      "opis": "Potrzebujesz go, gdy zestaw przekracza którąkolwiek z tych wartości:"
     },
     "dwa": {
       "tytul": "Dwa samochody",
-      "opis": "Z przodu i z tyłu, gdy zestaw przekracza choć jedną z tych wartości:"
+      "opis": "Jadą przed zestawem i za nim, gdy przekracza on którąkolwiek z tych wartości:"
     },
     "nazwy": [
       "długość",
@@ -173,75 +174,75 @@ export const PRZEJETE_PL = {
     ]
   },
   "jakStrona": {
-    "tytul": "Jak pracujemy",
-    "lead": "Sześć kroków i jeden opiekun, który pilnuje ich wszystkich.",
+    "tytul": "Jak wygląda współpraca",
+    "lead": "Od pierwszego telefonu do rozładunku w sześciu krokach, z jednym opiekunem po Twojej stronie.",
     "plakietki": [
-      "Darmowa wycena",
-      "Jeden opiekun zlecenia",
-      "Zezwolenia po naszej stronie",
-      "Polska i cała Europa"
+      "Wycena za darmo",
+      "Twój jeden opiekun",
+      "Zezwolenia masz z głowy",
+      "W Polsce i w całej Europie"
     ],
     "kroki": [
       {
-        "tytul": "Zostawiasz numer",
-        "opis": "Oddzwaniamy i pytamy o wymiary, masę i trasę. Możesz też zadzwonić od razu."
+        "tytul": "Dajesz nam znać",
+        "opis": "Zostawiasz numer, a my dzwonimy i dopytujemy o wymiary, masę i trasę. Nie chcesz czekać? Zadzwoń od razu."
       },
       {
-        "tytul": "Dobór naczepy",
-        "opis": "Patrzymy na masę, wymiary i dojazd. Przy wysokich ładunkach liczy się każdy centymetr, więc wybieramy najniższy pokład."
+        "tytul": "Wybieramy naczepę dla Ciebie",
+        "opis": "Sprawdzamy masę, wymiary i dojazd do Ciebie. Gdy ładunek jest wysoki, dajemy najniższy pokład, bo każdy centymetr ma znaczenie."
       },
       {
-        "tytul": "Sprawdzenie trasy",
-        "opis": "Wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. Gdy coś przeszkadza, planujemy objazd."
+        "tytul": "Planujemy przejazd",
+        "opis": "Zanim ruszymy, wiemy, gdzie są wiadukty, mosty, ronda, zwężenia i ograniczenia nacisku osi. W razie przeszkody prowadzimy zestaw objazdem."
       },
       {
-        "tytul": "Cena i termin",
-        "opis": "Dostajesz konkretną kwotę. Zależy od wymiarów, masy, odległości, rodzaju zezwolenia i tego, czy potrzebny jest pilot."
+        "tytul": "Poznajesz cenę i termin",
+        "opis": "Poznajesz konkretną cenę. Liczymy ją z wymiarów, masy, odległości, rodzaju zezwolenia i tego, czy potrzebujesz pilota."
       },
       {
-        "tytul": "Zezwolenia i piloci",
-        "opis": "Składamy wnioski i umawiamy pilotów. Proste zezwolenia to zwykle kilka dni, a największe gabaryty wymagają więcej czasu."
+        "tytul": "Formalności bierzemy na siebie",
+        "opis": "Ty nie wypełniasz żadnego wniosku: składamy je sami i umawiamy pilotów. Proste zezwolenia są zwykle po kilku dniach, największe gabaryty potrzebują więcej czasu."
       },
       {
-        "tytul": "Załadunek, droga, rozładunek",
-        "opis": "Mocujemy ładunek pasami, łańcuchami, klinami i podkładami. W razie potrzeby organizujemy dźwig. Na każdym etapie dajemy Ci znać."
+        "tytul": "Twój ładunek rusza w drogę",
+        "opis": "Twój ładunek mocujemy pasami, łańcuchami, klinami i podkładami, a gdy trzeba, załatwiamy dźwig. Na bieżąco wiesz, co się dzieje."
       }
     ],
     "przygotuj": {
-      "tytul": "Co warto mieć pod ręką",
+      "tytul": "Co dobrze wiedzieć, zanim zadzwonisz",
       "lista": [
-        "Co przewozisz: nazwa, model i zdjęcie",
-        "Długość, szerokość i wysokość",
-        "Masa razem z osprzętem",
-        "Miejsce załadunku i rozładunku",
-        "Termin, jeśli go znasz",
-        "Czy coś da się zdemontować"
+        "Co mamy przewieźć: nazwa, model, zdjęcie",
+        "Długość, szerokość oraz wysokość ładunku",
+        "Ile waży, razem z osprzętem",
+        "Skąd i dokąd jedziemy",
+        "Na kiedy tego potrzebujesz",
+        "Czy możesz coś zdjąć albo złożyć"
       ],
-      "uwaga": "Nie masz wszystkiego? Nic nie szkodzi. Zadzwoń, a pomożemy to ustalić."
+      "uwaga": "Czegoś brakuje? Spokojnie, zadzwoń. Dojdziemy do tego w rozmowie."
     }
   },
   "pytaniaStrona": {
-    "tytul": "Pytania i odpowiedzi",
-    "lead": "Krótko i konkretnie. Gdy czegoś brakuje, zadzwoń.",
+    "tytul": "Masz pytanie? Sprawdź tutaj",
+    "lead": "Odpowiadamy wprost. Nie ma tu Twojego pytania? Zadzwoń do nas.",
     "grupy": [
       {
         "nazwa": "Cena",
         "lista": [
           {
-            "p": "Ile kosztuje wycena?",
-            "o": "Nic. Zadzwoń albo zostaw numer, a oddzwonimy."
+            "p": "Czy za wycenę trzeba płacić?",
+            "o": "Nie, ani złotówki. Zadzwoń do nas albo zostaw numer i poczekaj na telefon."
           },
           {
-            "p": "Od czego zależy cena przewozu?",
-            "o": "Od wymiarów i masy ładunku, długości trasy, rodzaju zezwolenia i tego, czy potrzebny jest pilot."
+            "p": "Dlaczego ceny przewozów się różnią?",
+            "o": "Bo każdy ładunek jest inny. Liczą się jego wymiary i masa, długość trasy, rodzaj zezwolenia i to, czy potrzebujesz pilota."
           },
           {
-            "p": "Jakie dane podać?",
-            "o": "Na początek wystarczy numer telefonu. W rozmowie zapytamy o wymiary, masę, miejsce załadunku i rozładunku oraz termin. Gdy ich nie znasz, podaj model maszyny."
+            "p": "Co przygotować przed rozmową?",
+            "o": "Tylko numer telefonu. Resztę ustalimy razem: wymiary, masę, termin oraz skąd i dokąd jedzie ładunek. Nie znasz wymiarów? Podaj model maszyny."
           },
           {
-            "p": "Czy pracujecie z osobami prywatnymi?",
-            "o": "Tak. Wozimy dla dużych firm i dla klientów indywidualnych."
+            "p": "Nie mam firmy. Czy mogę zamówić transport?",
+            "o": "Tak. Wozimy dla klientów indywidualnych tak samo jak dla dużych firm."
           }
         ]
       },
@@ -249,24 +250,24 @@ export const PRZEJETE_PL = {
         "nazwa": "Zezwolenia",
         "lista": [
           {
-            "p": "Czy mój ładunek wymaga zezwolenia?",
-            "o": "To zależy od wymiarów i masy całego zestawu. Sprawdzamy to przy każdym zleceniu i mówimy od razu w rozmowie."
+            "p": "Czy na mój ładunek trzeba mieć zezwolenie?",
+            "o": "Sprawdzimy to za Ciebie. Liczą się wymiary i masa całego zestawu, a odpowiedź dostajesz od razu w rozmowie."
           },
           {
-            "p": "Ile trwa załatwienie zezwolenia?",
-            "o": "Przy prostszych przejazdach to zwykle kilka dni. Przy największych gabarytach trzeba liczyć więcej, dlatego warto odezwać się wcześniej."
+            "p": "Kiedy będę mieć zezwolenie?",
+            "o": "Przy prostym przejeździe zwykle po kilku dniach. Największe ładunki potrzebują więcej czasu, dlatego odezwij się do nas jak najwcześniej."
           },
           {
-            "p": "Kto wydaje zezwolenie?",
-            "o": "Zależnie od kategorii starosta, naczelnik urzędu celno-skarbowego, prezydent miasta albo GDDKiA. Wnioski składamy za Ciebie."
+            "p": "Czy muszę chodzić do urzędu?",
+            "o": "Nie. Zezwolenie wydaje, zależnie od kategorii, starosta, naczelnik urzędu celno-skarbowego, prezydent miasta albo GDDKiA, a wnioski składamy za Ciebie."
           },
           {
-            "p": "Kiedy potrzebny jest pilot?",
-            "o": "Gdy zestaw przekracza 23 m długości, 3,2 m szerokości albo 60 t. Powyżej 30 m, 3,6 m albo 80 t jadą dwa samochody pilotów."
+            "p": "Czy mój transport pojedzie z pilotem?",
+            "o": "Tak, jeśli zestaw przekroczy 23 m długości, 3,2 m szerokości albo 60 t. Gdy ma ponad 30 m, 3,6 m albo 80 t, jadą z nim dwa samochody pilotów."
           },
           {
-            "p": "Czym różni się transport ponadnormatywny od ponadgabarytowego?",
-            "o": "W praktyce to to samo. „Nienormatywny” to słowo z przepisów, a „ponadgabarytowy” to nazwa potoczna."
+            "p": "Ponadgabarytowy czy ponadnormatywny? Jak to nazywać?",
+            "o": "Możesz mówić tak i tak. „Nienormatywny” znajdziesz w przepisach, a „ponadgabarytowy” to słowo, którego używa się na co dzień."
           }
         ]
       },
@@ -274,20 +275,20 @@ export const PRZEJETE_PL = {
         "nazwa": "Przewóz",
         "lista": [
           {
-            "p": "Jak duży ładunek możecie zabrać?",
-            "o": "Do 300 ton i 6,5 m szerokości. Ostatecznie decydują zestaw i trasa, więc podaj wymiary, a sprawdzimy."
+            "p": "Czy mój ładunek nie jest za duży?",
+            "o": "Wozimy ładunki do 300 ton i do 6,5 m szerokości. Podaj swoje wymiary, a sprawdzimy zestaw i trasę, bo to one decydują na końcu."
           },
           {
-            "p": "Jak mocujecie ładunek?",
-            "o": "Pasami, łańcuchami, klinami i podkładami, zależnie od masy i kształtu. Jachty i łopaty wiatraków dostają osobne podpory."
+            "p": "Czy mój ładunek będzie dobrze zabezpieczony?",
+            "o": "Tak. Mocujemy go pasami, łańcuchami, klinami i podkładami, dobranymi do masy i kształtu. Jacht albo łopata wiatraka jedzie na osobnych podporach."
           },
           {
-            "p": "Czy pomagacie przy załadunku?",
-            "o": "Tak, zgrywamy załadunek i rozładunek, a w razie potrzeby organizujemy dźwig."
+            "p": "Czy pomożecie mi z załadunkiem?",
+            "o": "Tak. Zgramy załadunek z rozładunkiem, a jeśli potrzebujesz dźwigu, zorganizujemy go."
           },
           {
-            "p": "Jakie macie naczepy?",
-            "o": "Firanki i BDE, megi, firanki poszerzane, platformy, niskopodwozia, vario, tiefbetty i Kesselbrücke. Dobieramy je do ładunku i trasy."
+            "p": "Na czym pojedzie mój ładunek?",
+            "o": "Na jednej z naszych naczep. Mamy firanki i BDE, megi, firanki poszerzane, platformy, niskopodwozia, vario, tiefbetty i Kesselbrücke, a wybieramy tę, która pasuje do Twojego ładunku i trasy."
           }
         ]
       },
@@ -295,16 +296,16 @@ export const PRZEJETE_PL = {
         "nazwa": "Zagranica i firma",
         "lista": [
           {
-            "p": "Czy wozicie maszyny z zagranicy?",
-            "o": "Tak, regularnie z Anglii, Niemiec, Skandynawii i ze Wschodu. Dzięki sieci partnerów jeździmy po całej Europie."
+            "p": "Mam maszynę kupioną za granicą. Przywieziecie ją?",
+            "o": "Tak. Z Anglii, Niemiec, Skandynawii i ze Wschodu wozimy regularnie, a z siecią partnerów jeździmy po całej Europie."
           },
           {
-            "p": "Czy odbierzecie maszynę z aukcji?",
-            "o": "Tak, odbieramy maszyny z aukcji i placów dealerskich w całej Europie."
+            "p": "Maszyna czeka po aukcji. Odbierzecie ją za mnie?",
+            "o": "Tak. Odbierzemy ją z aukcji albo z placu dealera, gdziekolwiek w Europie."
           },
           {
-            "p": "Od kiedy działacie?",
-            "o": "Od 2007 roku. Przez ten czas zbudowaliśmy własną flotę i sieć partnerów w Europie."
+            "p": "Czy macie doświadczenie?",
+            "o": "Tak, wozimy ładunki ponadnormatywne od 2007 roku. Mamy własną flotę i sieć partnerów w Europie."
           }
         ]
       }
@@ -313,46 +314,46 @@ export const PRZEJETE_PL = {
   "dlaczego": [
     {
       "ikona": "kalendarz",
-      "tytul": "Od 2007 roku",
-      "opis": "Każdy taki przewóz jest inny, dlatego do każdego robimy osobny plan."
+      "tytul": "Działamy od 2007 roku",
+      "opis": "Twój przewóz dostaje własny plan, bo każdy ładunek tego typu jest inny."
     },
     {
       "ikona": "naczepa",
-      "tytul": "Własne naczepy",
-      "opis": "Od lat inwestujemy we własną flotę, od firanek po tiefbetty."
+      "tytul": "Flota na własność",
+      "opis": "Od lat inwestujemy w naczepy, którymi pojedzie Twój ładunek: od firanek po tiefbetty."
     },
     {
       "ikona": "kierownica",
-      "tytul": "Kierowcy od gabarytów",
-      "opis": "Specjalizują się w ładunkach, które nie mieszczą się w normie."
+      "tytul": "Doświadczeni kierowcy",
+      "opis": "Znają ładunki ponadnormatywne, bo wożą je na co dzień."
     },
     {
       "ikona": "rozmowa",
-      "tytul": "Stały kontakt",
-      "opis": "Wiesz, co się dzieje na każdym etapie, od załadunku po rozładunek."
+      "tytul": "Zawsze wiesz, co słychać",
+      "opis": "Od załadunku aż po rozładunek mówimy Ci, co dzieje się z ładunkiem."
     }
   ],
   "liczby": {
-    "tytul": "Firma w liczbach",
+    "tytul": "Nasze możliwości w liczbach",
     "lista": [
       {
         "liczba": "300 t",
-        "opis": "uniesie największy zestaw"
+        "opis": "tyle może ważyć Twój ładunek"
       },
       {
         "liczba": "6,5 m",
-        "opis": "szerokości może mieć ładunek"
+        "opis": "tyle może mieć na szerokość"
       },
       {
         "liczba": "16",
-        "opis": "typów zestawów do wyboru"
+        "opis": "typów zestawów, z których wybieramy"
       },
       {
         "liczba": "2007",
-        "opis": "od tego roku jesteśmy w trasie"
+        "opis": "od tego roku wozimy gabaryty"
       }
     ],
-    "kierunkiTytul": "Dokąd jeździmy",
+    "kierunkiTytul": "Dokąd dowieziemy Twój ładunek",
     "kierunki": [
       "Polska",
       "Niemcy",
@@ -363,18 +364,18 @@ export const PRZEJETE_PL = {
     ]
   },
   "kontaktStrona": {
-    "tytul": "Porozmawiajmy o Twoim ładunku",
-    "lead": "Zadzwoń, napisz albo zostaw numer. Wycena jest bezpłatna.",
-    "dane": "Najszybciej przez telefon",
+    "tytul": "Opowiedz nam o swoim ładunku",
+    "lead": "Wybierz, jak Ci wygodniej: telefon, e-mail albo Twój numer i nasz telefon do Ciebie. Za wycenę nie płacisz.",
+    "dane": "Zadzwoń, tak będzie najszybciej",
     "telefon": "Telefon",
     "mail": "E-mail",
     "adres": "Siedziba",
     "kierunki": "Jeździmy",
-    "kierunkiOpis": "Polska, Niemcy, Anglia, Skandynawia, Wschód i cała Europa"
+    "kierunkiOpis": "Polska i cała Europa, w tym Niemcy, Anglia, Skandynawia i Wschód"
   },
   "form": {
-    "tytul": "Zadzwonimy do Ciebie",
-    "tekst": "Zostaw numer, a my zapytamy o resztę.",
+    "tytul": "Daj numer, zadzwonimy",
+    "tekst": "Podaj tylko numer. Resztę ustalimy, kiedy zadzwonimy.",
     "wyslij": "Zadzwońcie do mnie",
     "zamknij": "Zamknij",
     "telefon": "Numer telefonu",
@@ -417,36 +418,36 @@ export const PRZEJETE_PL = {
     "uwagi": "Dodatkowe uwagi",
     "uwagiPodp": "np. trudny dojazd, godziny załadunku",
     "wyslij": "Wyślij zapytanie",
-    "drobne": "Wystarczy sam numer telefonu, resztę ustalimy w rozmowie. Wycena jest bezpłatna.",
+    "drobne": "Nie znasz wszystkich danych? Wpisz sam numer telefonu, a o resztę zapytamy. Wycena nic Cię nie kosztuje.",
     "oddzwonimy": "Oddzwonimy z wyceną na numer {tel}.",
     "jeszcze": "Wyślij kolejne zapytanie",
-    "dalejTytul": "Co dalej?",
+    "dalejTytul": "Trzy kroki do ceny",
     "dalej": [
       {
-        "tytul": "Oddzwaniamy",
-        "opis": "Dopytamy o ładunek i trasę."
+        "tytul": "Odbierasz telefon",
+        "opis": "Zapytamy o Twój ładunek oraz skąd i dokąd ma jechać."
       },
       {
-        "tytul": "Dobieramy zestaw",
-        "opis": "Naczepa, zezwolenia, piloci i trasa przejazdu."
+        "tytul": "Planujemy za Ciebie",
+        "opis": "Naczepę, zezwolenia, pilotów i trasę układamy sami."
       },
       {
-        "tytul": "Podajemy cenę",
-        "opis": "Konkretna kwota. Za wycenę nic nie płacisz."
+        "tytul": "Znasz cenę",
+        "opis": "Dostajesz konkretną kwotę, a za samą wycenę nie płacisz."
       }
     ],
-    "wolisz": "Wolisz od razu porozmawiać?",
-    "linkWPasie": "Wolisz podać wymiary i trasę?",
+    "wolisz": "A może po prostu zadzwonisz?",
+    "linkWPasie": "Chcesz od razu podać szczegóły?",
     "linkWPasieNapis": "Wypełnij formularz wyceny"
   },
   "usluga": {
-    "skrot": "W skrócie",
-    "przewozimy": "Co wozimy",
-    "kroki": "Jak to robimy",
-    "pamietaj": "O tym pamiętaj",
-    "pytania": "Pytania o ten przewóz",
-    "inne": "Inne ładunki",
+    "skrot": "W pigułce",
+    "przewozimy": "Co dla Ciebie przewieziemy",
+    "kroki": "Jak to wygląda u nas",
+    "pamietaj": "Dobrze wiedzieć",
+    "pytania": "Pytasz, odpowiadamy",
+    "inne": "Wozimy też",
     "zdjecie": "Zdjęcie",
-    "pytajTelefon": "Zadzwoń i zapytaj"
+    "pytajTelefon": "Zadzwoń, doradzimy"
   }
 };

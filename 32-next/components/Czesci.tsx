@@ -1,4 +1,4 @@
-// Wspólne części stron: zdjęcie na cały ekran z tekstem, góra podstrony, pasek podzakładek, kafle, listy i liczby.
+// Wspólne części stron: góra ze zdjęciem i zieloną tablicą, rząd ze zdjęciem, pasek podzakładek, kafle, listy i liczby.
 import type { CSSProperties, ReactNode } from 'react';
 import type { Tresc, Usluga } from '../lib/tresc.ts';
 import { PLIKI, PODSTRONY, type Klucz, type KluczNaczep, type Sekcja } from '../lib/strony.ts';
@@ -9,10 +9,10 @@ import { Pasek } from './Pasek';
 import { RysunekNaczepy } from './rysunki/Naczepy';
 
 const punkt = (p?: string) => (p ? ({ '--punkt': p } as CSSProperties) : undefined);
-// Zdjęcie w tle panelu zajmuje cały ekran. Na telefonie w pionie jest przycięte z boków, więc przeglądarka ma wziąć szerszy plik.
-const TLO = '(max-width: 760px) 180vw, 100vw';
-// Góra podstrony jest niższa i mocniej przyciemniona: na telefonie wystarcza średni plik, a zdjęcie pojawia się dwa razy szybciej.
-const TLO_PODSTRONY = '(max-width: 760px) 80vw, 100vw';
+// Zdjęcie na górze strony startowej zajmuje całą szerokość okna.
+const TLO = '100vw';
+// Góra podstrony: zdjęcie na całą szerokość okna.
+const TLO_PODSTRONY = '100vw';
 
 // Nazwa podstrony w stopce, na kaflu i w temacie prośby o telefon. Krótka wersja idzie na pasek podzakładek.
 export function nazwaPodstrony(t: Tresc, uslugi: Usluga[], k: Klucz, krotko = false): string {
@@ -25,7 +25,7 @@ export function nazwaPodstrony(t: Tresc, uslugi: Usluga[], k: Klucz, krotko = fa
   return u.nazwa;
 }
 
-// Zdjęcie na cały ekran z tekstem na dole: tak zbudowana jest strona startowa.
+// Góra strony startowej: duże zdjęcie, a na nim zielona tablica z tytułem i przyciskami.
 export function Panel({
   foto,
   alt = '',
@@ -42,12 +42,26 @@ export function Panel({
   return (
     <section className={pierwszy ? 'panel panel--start' : 'panel'} style={punkt(p)}>
       <Obraz plik={foto} alt={alt} sizes={TLO} priorytet={pierwszy} className="tlo" />
-      <div className="w panel-in">{children}</div>
+      <div className="w panel-in">
+        <div className="tablica">{children}</div>
+      </div>
     </section>
   );
 }
 
-// Góra podstrony: zdjęcie pod ciemną zasłoną albo czarne tło z rysunkiem obok, ścieżka, tytuł i hasło.
+// Rząd na stronie startowej: zdjęcie i obok tekst z jednym przyciskiem. Strony zamieniają się co drugi rząd.
+export function Rzad({ foto, punkt: p, children }: { foto: string; punkt?: string; children: ReactNode }) {
+  return (
+    <section className="panel panel--rzad" style={punkt(p)}>
+      <div className="w rzad">
+        <Obraz plik={foto} alt="" sizes="(max-width: 899px) 100vw, 620px" className="rzad-foto" />
+        <div className="rzad-tekst">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+// Góra podstrony: zdjęcie i zielona tablica ze ścieżką, tytułem i hasłem. Strony naczep mają zamiast zdjęcia rysunek obok tablicy.
 export function Hero({
   t,
   tytul,
@@ -68,10 +82,10 @@ export function Hero({
   children?: ReactNode;
 }) {
   return (
-    <section className={foto ? 'hero' : 'hero hero--czarny'} style={punkt(p)}>
+    <section className={foto ? 'hero' : 'hero hero--rysunek'} style={punkt(p)}>
       {foto && <Obraz plik={foto} alt="" sizes={TLO_PODSTRONY} priorytet className="tlo" />}
       <div className="w hero-in">
-        <div className="hero-tekst">
+        <div className="hero-tekst tablica">
           <nav className="okruchy" aria-label={t.sciezka}>
             <a href={PLIKI.home[t.lang]}>{t.start}</a>
             {sekcja && (
@@ -112,7 +126,7 @@ export function Podzakladki({ t, uslugi, sekcja, klucz }: { t: Tresc; uslugi: Us
 
 export type Kafel = { adres: string; nazwa: string; opis?: string; foto: string; punkt?: string };
 
-// Kafle ze zdjęciem prowadzące do podstron: nazwa leży na zdjęciu, obok strzałka.
+// Kafle prowadzące do podstron: zdjęcie u góry, pod nim nazwa, krótki opis i strzałka.
 export function Kafle({ pozycje, naglowek: H = 'h3' }: { pozycje: Kafel[]; naglowek?: 'h2' | 'h3' }) {
   const n = pozycje.length;
   // Szerokość kafla zależy od tego, ile ich jest w rzędzie.

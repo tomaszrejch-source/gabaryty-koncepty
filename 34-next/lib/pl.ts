@@ -86,7 +86,7 @@ export const PL = {
 
   // Pas ze zdjęciem na końcu każdej strony.
   cta: {
-    tytul: 'Masz coś dużego do przewiezienia?',
+    tytul: 'Czeka Cię przewóz czegoś dużego?',
     tekst: 'Zostaw numer. Oddzwonimy i policzymy przewóz za darmo.',
     foto: '102', // zdjęcie w tle, ozdobne
   },
@@ -128,7 +128,7 @@ export const PL = {
       rzedy: [
         { ikona: 'kalendarz', tytul: 'Doświadczenie', opis: 'Od 2007 roku. Każdy taki przewóz jest inny, dlatego do każdego robimy osobny plan.' },
         { ikona: 'naczepa', tytul: 'Własna flota', opis: 'Od lat inwestujemy we własne naczepy, od firanek po tiefbetty i Kesselbrücke.' },
-        { ikona: 'kierownica', tytul: 'Kierowcy od gabarytów', opis: 'Specjalizują się w ładunkach, które nie mieszczą się w normie.' },
+        { ikona: 'kierownica', tytul: 'Kierowcy od gabarytów', opis: 'Znają ładunki ponadnormatywne, bo wożą je na co dzień.' },
         { ikona: 'dokument', tytul: 'Formalności po naszej stronie', opis: 'Zezwolenia, objazd trasy, eskorta policji i ekspertyzy mostów.' },
         { ikona: 'rozmowa', tytul: 'Stały kontakt', opis: 'Jeden opiekun zlecenia. Wiesz, co się dzieje, od załadunku po rozładunek.' },
         { ikona: 'swiat', tytul: 'Sieć partnerów', opis: 'Dzięki niej jeździmy po całej Europie.' },
@@ -225,13 +225,13 @@ export const PL = {
     zakladki: 'Grupy naczep',
     grupy: [
       { id: 'standardowe', nazwa: 'Naczepy standardowe', opis: 'Trzy naczepy z plandeką i otwarta platforma. Gdy ładunek mieści się w normie albo wystaje tylko trochę.', rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'], zestawy: [] },
-      { id: 'niskopodwozia', nazwa: 'Niskopodwozia', opis: 'Niski pokład i najazdy. Maszyna wjeżdża o własnych siłach.', rodziny: ['niskopodwozie'], zestawy: ['semi-2', 'nisko-3', 'nisko-4', 'semi-4', 'nisko-5', 'nisko-6'] },
-      { id: 'vario', nazwa: 'Naczepy Vario', opis: 'Szeroki, rozsuwany pokład do ciężkich i szerokich ładunków.', rodziny: ['vario'], zestawy: ['vario-5', 'vario-6'] },
-      { id: 'tiefbetty', nazwa: 'Tiefbetty', opis: 'Pokład obniżony między osiami. Na wysokie ładunki, gdy liczy się każdy centymetr.', rodziny: ['tiefbett'], zestawy: ['tief-4', 'tief-r', 'tief-w'] },
-      { id: 'kesselbrucke', nazwa: 'Kesselbrücke', opis: 'Zbiornik leży między belkami naczepy, tuż nad drogą.', rodziny: ['kesselbrucke'], zestawy: ['kessel'] },
+      { id: 'niskopodwozia', nazwa: 'Niskopodwozia', opis: 'Niska naczepa z najazdami, na którą maszyna wjeżdża sama.', rodziny: ['niskopodwozie'], zestawy: ['semi-2', 'nisko-3', 'nisko-4', 'semi-4', 'nisko-5', 'nisko-6'] },
+      { id: 'vario', nazwa: 'Naczepy Vario', opis: 'Rozsuwany pokład dla ładunków, które są i ciężkie, i szerokie.', rodziny: ['vario'], zestawy: ['vario-5', 'vario-6'] },
+      { id: 'tiefbetty', nazwa: 'Tiefbetty', opis: 'Pokład schodzi nisko między osie, więc wysoki ładunek zyskuje cenne centymetry.', rodziny: ['tiefbett'], zestawy: ['tief-4', 'tief-r', 'tief-w'] },
+      { id: 'kesselbrucke', nazwa: 'Kesselbrücke', opis: 'Zbiornik jedzie między belkami naczepy, bardzo nisko nad drogą.', rodziny: ['kesselbrucke'], zestawy: ['kessel'] },
     ] satisfies GrupaFloty[],
     osie: 'Osie',
-    uwaga: 'Cięższe ładunki, do 300 t, liczymy osobno.',
+    uwaga: 'Masz cięższy ładunek? Do 300 t policzymy go osobno.',
     nieWiesz: 'Nie wiesz, która naczepa pasuje? Zostaw numer, dobierzemy ją za Ciebie.',
   },
 
@@ -245,8 +245,8 @@ export const PL = {
     wstepNadtytul: 'Jak to wygląda',
     wstepTytul: 'Komplet wniosków składamy za Ciebie',
     akapity: [
-      'Zezwolenie dobieramy do wymiarów, masy i dróg na trasie. Składamy komplet wniosków, także w każdym kraju, przez który jedzie zestaw.',
-      'Przy prostszych przejazdach to zwykle kilka dni. Największe gabaryty wymagają więcej czasu, dlatego warto odezwać się wcześniej.',
+      'Sprawdzamy, jakiego zezwolenia wymaga Twój ładunek i trasa. Wnioski składamy za Ciebie w Polsce i w każdym kraju po drodze.',
+      'Na proste zezwolenie czekasz zwykle kilka dni. Przy największych ładunkach potrzeba więcej czasu, więc daj nam znać jak najwcześniej.',
     ],
     foto2: '12',
     foto2Alt: 'Szerokie płyty na rozsuwanej naczepie za czarno-czerwoną ciężarówką',

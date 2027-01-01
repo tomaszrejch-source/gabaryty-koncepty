@@ -1,12 +1,12 @@
-// Teksty przejęte bez zmian ze strony nr 31 (dane naczep, kategorie zezwoleń, pytania, formularz).
-// Fakty pochodzą z transportgabarytowy.pl. Progi pilotów są tu bez wysokości, tak jak na stronie nr 31.
-import type { PRZEJETE_PL } from './przejete-pl.ts';
-export const PRZEJETE_EN: typeof PRZEJETE_PL = {
+// Wersja angielska. Teksty strony nr 34: naczepy, kategorie zezwoleń, przebieg zlecenia, pytania, liczby, kontakt i formularze.
+// Fakty i liczby pochodzą z transportgabarytowy.pl i są takie same na wszystkich stronach próbnych.
+// Zdania są napisane osobno dla tej strony (1.01.2027), żeby strony 31–34 nie powtarzały tych samych tekstów.
+export const PRZEJETE_EN = {
   "rodziny": {
     "firanka": {
       "nazwa": "Curtainsider / BDE",
       "plakietka": "2.48 × 2.7 m",
-      "opis": "An ordinary tarpaulin trailer. For pallets, crates and machines within the standard limits.",
+      "opis": "The classic curtainsider. It is all you need when your pallets, crates or machine fit the standard limits.",
       "dane": [
         "width 2.48 m",
         "height 2.7 m"
@@ -15,7 +15,7 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "mega": {
       "nazwa": "Mega",
       "plakietka": "2.48 × 3.0 m",
-      "opis": "A lower floor and three metres of height inside.",
+      "opis": "Thanks to the lower floor you get three metres of height inside.",
       "dane": [
         "width 2.48 m",
         "height 3.0 m"
@@ -24,7 +24,7 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "firanka-poszerzana": {
       "nazwa": "Extending curtainsider",
       "plakietka": "3.0 × 3.0 m",
-      "opis": "It extends sideways. A wide machine travels under the tarpaulin, dry and out of sight.",
+      "opis": "We extend it sideways and your wide machine travels dry, sheltered by the tarpaulin.",
       "dane": [
         "width 3.0 m",
         "height 3.0 m"
@@ -33,7 +33,7 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "platforma": {
       "nazwa": "Flatbed 13.6 m",
       "plakietka": "13.6 m",
-      "opis": "Open, with no roof or walls. We load it from the side or by crane from above.",
+      "opis": "An open trailer without walls or a roof. Your load comes on from the side or is lifted on by crane.",
       "dane": [
         "length 13.6 m",
         "width 2.48 m"
@@ -42,7 +42,7 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "niskopodwozie": {
       "nazwa": "Low loader",
       "plakietka": "25–70 t",
-      "opis": "A low deck and ramps. An excavator or a tractor drives on under its own power.",
+      "opis": "A low trailer with ramps. Your excavator or tractor simply drives onto it.",
       "dane": [
         "width 2.5–3.4 m",
         "deck from 0.9 m"
@@ -51,7 +51,7 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "vario": {
       "nazwa": "Vario",
       "plakietka": "60–80 t",
-      "opis": "A wide, extending deck on five or six axles. For heavy and wide loads.",
+      "opis": "For your heavy, wide load: an extending deck on five or six axles.",
       "dane": [
         "width 2.75–3.25 m",
         "deck from 0.94 m"
@@ -60,7 +60,7 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "tiefbett": {
       "nazwa": "Tiefbett",
       "plakietka": "48–75 t",
-      "opis": "The deck drops between the axles. For tall loads, when every centimetre counts.",
+      "opis": "The deck drops low between the axles, so a tall load gains precious centimetres.",
       "dane": [
         "width 2.75–3.84 m",
         "deck from 0.9 m"
@@ -69,7 +69,7 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "kesselbrucke": {
       "nazwa": "Kesselbrücke",
       "plakietka": "up to 100 t",
-      "opis": "The tank sits between the beams of the trailer, just above the road.",
+      "opis": "The tank rides between the trailer beams, very low above the road.",
       "dane": [
         "width 3.0–4.8 m",
         "deck from 0.8 m"
@@ -91,7 +91,7 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "kessel": "Kesselbrücke"
   },
   "tabela": {
-    "tytul": "Sets from the lightest to the heaviest",
+    "tytul": "Sets at a glance: lightest to heaviest",
     "kolumny": [
       "Set",
       "Payload",
@@ -99,11 +99,11 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
       "Deck height"
     ],
     "pokladKrotko": "Deck",
-    "uwaga": "Heavier loads, up to 300 t, are priced individually."
+    "uwaga": "Is your load heavier? Up to 300 t we price it separately."
   },
   "kategorie": {
-    "tytul": "Five permit categories in Poland",
-    "sub": "What counts is the size of the whole set, including the trailer.",
+    "tytul": "Five categories in Poland, one for your load",
+    "sub": "Remember that it is about the size of the whole set, not just the load.",
     "etykiety": {
       "drogi": "Roads",
       "wydaje": "Issued by"
@@ -111,51 +111,51 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "lista": [
       {
         "nr": "I",
-        "tytul": "Wide but light",
-        "opis": "Up to 3.5 m wide. Length, height and weight within the standard limits.",
-        "drogi": "public roads except motorways and expressways",
+        "tytul": "When the load is only wide",
+        "opis": "When the set is up to 3.5 m wide and its length, height and weight are within the limits.",
+        "drogi": "public roads, but not motorways or expressways",
         "wydaje": "district office (starosta)"
       },
       {
         "nr": "II",
-        "tytul": "Slightly too big",
-        "opis": "Up to 3.2 m wide, 23 m long and 4.3 m high. Weight within the standard limit.",
+        "tytul": "When the set is slightly too big",
+        "opis": "When the set is up to 3.2 m wide, up to 23 m long and up to 4.3 m high, and its weight is within the limit.",
         "drogi": "all public roads",
         "wydaje": "district office or customs and tax office"
       },
       {
         "nr": "III",
-        "tytul": "Bigger, on national roads",
-        "opis": "Up to 3.4 m wide and 4.3 m high. Up to 23 m long, or 30 m with steered axles. Weight within the standard limit.",
+        "tytul": "A bigger load on national roads",
+        "opis": "When the set is up to 3.4 m wide and up to 4.3 m high. Length is 23 m, or 30 m with steered axles. Weight is within the limit.",
         "drogi": "national roads",
         "wydaje": "GDDKiA or customs and tax office"
       },
       {
         "nr": "IV",
-        "tytul": "Heavier, up to 60 tonnes",
-        "opis": "Dimensions as in category III. On dual-carriageway motorways and expressways up to 4 m wide.",
+        "tytul": "When the set weighs up to 60 tonnes",
+        "opis": "Dimensions as in category III, and on a dual-carriageway motorway or expressway you may be up to 4 m wide.",
         "drogi": "all public roads",
         "wydaje": "GDDKiA, the national road authority"
       },
       {
         "nr": "V",
-        "tytul": "Everything bigger",
-        "opis": "One precisely defined route. The permit is valid for 14 days, or 30 days for several trips.",
-        "drogi": "only the route in the permit",
+        "tytul": "When the load goes beyond all of the above",
+        "opis": "You get a permit for one strictly defined route. You have 14 days for the trip, or 30 days for several trips.",
+        "drogi": "only the route stated in the permit",
         "wydaje": "GDDKiA or the city president"
       }
     ],
-    "zrodlo": "These categories have applied since 13 March 2021. Source:",
+    "zrodlo": "These categories have been in force since 13 March 2021. Source:",
     "zrodloNazwa": "Polish Ministry of Infrastructure"
   },
   "piloci": {
     "jeden": {
       "tytul": "One vehicle",
-      "opis": "When the set exceeds any one of these values:"
+      "opis": "You need one when the set exceeds any of these values:"
     },
     "dwa": {
       "tytul": "Two vehicles",
-      "opis": "In front and behind, when the set exceeds any one of these values:"
+      "opis": "They drive ahead of the set and behind it when it exceeds any of these values:"
     },
     "nazwy": [
       "length",
@@ -174,75 +174,75 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     ]
   },
   "jakStrona": {
-    "tytul": "How we work",
-    "lead": "Six steps and one person who looks after all of them.",
+    "tytul": "How working with us goes",
+    "lead": "From the first call to unloading in six steps, with one coordinator on your side.",
     "plakietki": [
-      "Free quote",
-      "One contact person",
-      "Permits on us",
-      "Poland and all of Europe"
+      "A free quote",
+      "Your single contact",
+      "Permits off your plate",
+      "In Poland and across Europe"
     ],
     "kroki": [
       {
-        "tytul": "You leave your number",
-        "opis": "We call back and ask about the size, the weight and the route. You can also call us right away."
+        "tytul": "You get in touch",
+        "opis": "You leave your number and we call to ask about the size, weight and route. Do not want to wait? Call right away."
       },
       {
-        "tytul": "Choosing the trailer",
-        "opis": "We look at the weight, the size and the access. With tall loads every centimetre counts, so we pick the lowest deck."
+        "tytul": "We choose your trailer",
+        "opis": "We check the weight, the size and the access to your site. When a load is tall, we give it the lowest deck, because every centimetre matters."
       },
       {
-        "tytul": "Checking the route",
-        "opis": "Bridges, roundabouts, narrow sections and axle load limits. If something is in the way, we plan a detour."
+        "tytul": "We plan the trip",
+        "opis": "Before we set off we know where the bridges, roundabouts, narrow sections and axle load limits are. If there is an obstacle, we take the set around it."
       },
       {
-        "tytul": "Price and date",
-        "opis": "You get a specific price. It depends on the size, weight, distance, type of permit and whether an escort is needed."
+        "tytul": "You get the price and date",
+        "opis": "You learn a specific price. We work it out from the size, weight, distance, type of permit and whether you need an escort."
       },
       {
-        "tytul": "Permits and escorts",
-        "opis": "We file the applications and book the escorts. Simple permits usually take a few days, the largest loads need more time."
+        "tytul": "We take on the paperwork",
+        "opis": "You do not fill in a single form: we file them and book the escorts. Simple permits are usually ready within a few days, the largest loads need more time."
       },
       {
-        "tytul": "Loading, driving, unloading",
-        "opis": "We secure the load with straps, chains, wedges and pads. If needed, we arrange a crane. We keep you posted at every stage."
+        "tytul": "Your load sets off",
+        "opis": "We secure your load with straps, chains, wedges and pads and, when needed, arrange a crane. You know what is happening all the way."
       }
     ],
     "przygotuj": {
-      "tytul": "What to have at hand",
+      "tytul": "Good to know before you call",
       "lista": [
-        "What you are moving: name, model and a photo",
-        "Length, width and height",
-        "Weight including attachments",
-        "Loading and unloading places",
-        "The date, if you know it",
-        "Whether anything can be taken off"
+        "What we are to move: name, model, photo",
+        "Length, width and height of the load",
+        "How much it weighs, attachments included",
+        "Where from and where to",
+        "When you need it done",
+        "Whether you can take anything off or fold it"
       ],
-      "uwaga": "Missing something? No problem. Call us and we will help you work it out."
+      "uwaga": "Something missing? No worries, just call. We will get there on the phone."
     }
   },
   "pytaniaStrona": {
-    "tytul": "Questions and answers",
-    "lead": "Short and to the point. If something is missing, give us a call.",
+    "tytul": "Got a question? Check here",
+    "lead": "Straight answers. Your question is not here? Give us a call.",
     "grupy": [
       {
         "nazwa": "Price",
         "lista": [
           {
-            "p": "How much does a quote cost?",
-            "o": "Nothing. Call us, or leave your number and we will call you back."
+            "p": "Do I have to pay for a quote?",
+            "o": "No, not a penny. Call us, or leave your number and wait for our call."
           },
           {
-            "p": "What does the price depend on?",
-            "o": "On the size and weight of the load, the length of the route, the type of permit and whether an escort is needed."
+            "p": "Why do transport prices differ?",
+            "o": "Because every load is different. What counts is its size and weight, the length of the route, the type of permit and whether you need an escort."
           },
           {
-            "p": "What details do you need?",
-            "o": "To start with, your phone number is enough. On the phone we will ask about the size, the weight, the loading and unloading places and the date. If you do not know them, tell us the model of the machine."
+            "p": "What should I prepare before the call?",
+            "o": "Just your phone number. We will work out the rest together: the size, the weight, the date and where the load is going from and to. Do not know the dimensions? Tell us the model of the machine."
           },
           {
-            "p": "Do you work with private customers?",
-            "o": "Yes. We drive for large companies and for individual customers."
+            "p": "I do not have a company. Can I order a transport?",
+            "o": "Yes. We carry for private customers just as we do for large companies."
           }
         ]
       },
@@ -250,24 +250,24 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
         "nazwa": "Permits",
         "lista": [
           {
-            "p": "Does my load need a permit?",
-            "o": "It depends on the size and weight of the whole set. We check it for every job and tell you straight away on the phone."
+            "p": "Does my load have to have a permit?",
+            "o": "We will check that for you. The size and weight of the whole set count, and you get the answer right on the call."
           },
           {
-            "p": "How long does a permit take?",
-            "o": "For simpler jobs usually a few days. For the largest loads allow more time, so it pays to get in touch early."
+            "p": "When will I have the permit?",
+            "o": "For a simple trip, usually within a few days. The largest loads need more time, so get in touch with us as early as possible."
           },
           {
-            "p": "Who issues the permit?",
-            "o": "In Poland, depending on the category, the district office, the customs and tax office, the city president or GDDKiA. We file the applications for you."
+            "p": "Do I have to go to any office?",
+            "o": "No. In Poland the permit is issued, depending on the category, by the district office, the customs and tax office, the city president or GDDKiA, and we file the applications for you."
           },
           {
-            "p": "When is an escort needed?",
-            "o": "When the set exceeds 23 m in length, 3.2 m in width or 60 t. Above 30 m, 3.6 m or 80 t there are two escort vehicles."
+            "p": "Will my transport travel with an escort?",
+            "o": "Yes, if the set exceeds 23 m in length, 3.2 m in width or 60 t. When it is over 30 m, 3.6 m or 80 t, two escort vehicles go with it."
           },
           {
-            "p": "Is an oversize load the same as an abnormal load?",
-            "o": "In practice, yes. “Abnormal” is the word used in regulations, “oversize” is what people say."
+            "p": "Oversize or abnormal? What should I call it?",
+            "o": "You can say either. You will find “abnormal” in the regulations, and “oversize” is the word people use day to day."
           }
         ]
       },
@@ -275,20 +275,20 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
         "nazwa": "Transport",
         "lista": [
           {
-            "p": "How large a load can you take?",
-            "o": "Up to 300 tonnes and 6.5 m wide. The set and the route decide in the end, so send us the size and we will check."
+            "p": "Is my load too big?",
+            "o": "We carry loads of up to 300 tonnes and up to 6.5 m wide. Give us your dimensions and we will check the set and the route, because they decide in the end."
           },
           {
-            "p": "How do you secure the load?",
-            "o": "With straps, chains, wedges and pads, depending on the weight and shape. Yachts and turbine blades get their own supports."
+            "p": "Will my load be properly secured?",
+            "o": "Yes. We fasten it with straps, chains, wedges and pads matched to its weight and shape. A yacht or a turbine blade rides on supports of its own."
           },
           {
-            "p": "Do you help with loading?",
-            "o": "Yes, we coordinate loading and unloading and, if needed, arrange a crane."
+            "p": "Will you help me with loading?",
+            "o": "Yes. We will line up loading and unloading, and if you need a crane, we will arrange it."
           },
           {
-            "p": "What trailers do you have?",
-            "o": "Curtainsiders and BDE, mega trailers, extending curtainsiders, flatbeds, low loaders, vario, tiefbett and Kesselbrücke. We match them to the load and the route."
+            "p": "What will my load travel on?",
+            "o": "On one of our trailers. We have curtainsiders and BDE, mega trailers, extending curtainsiders, flatbeds, low loaders, vario, tiefbett and Kesselbrücke, and we choose the one that suits your load and route."
           }
         ]
       },
@@ -296,16 +296,16 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
         "nazwa": "Abroad and the company",
         "lista": [
           {
-            "p": "Do you bring machines from abroad?",
-            "o": "Yes, regularly from England, Germany, Scandinavia and the East. With our network of partners we drive all over Europe."
+            "p": "I have a machine bought abroad. Will you bring it over?",
+            "o": "Yes. We carry regularly from England, Germany, Scandinavia and the East, and with our partner network we drive all over Europe."
           },
           {
-            "p": "Can you collect a machine from an auction?",
-            "o": "Yes, we collect machines from auctions and dealers all over Europe."
+            "p": "My machine is waiting after an auction. Will you collect it for me?",
+            "o": "Yes. We will collect it from the auction or the dealer’s yard, anywhere in Europe."
           },
           {
-            "p": "How long have you been in business?",
-            "o": "Since 2007. Over that time we have built our own fleet and a network of partners in Europe."
+            "p": "Do you have experience?",
+            "o": "Yes, we have carried abnormal loads since 2007. We have our own fleet and a network of partners in Europe."
           }
         ]
       }
@@ -314,46 +314,46 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
   "dlaczego": [
     {
       "ikona": "kalendarz",
-      "tytul": "Since 2007",
-      "opis": "Every job like this is different, so each one gets its own plan."
+      "tytul": "In business since 2007",
+      "opis": "Your transport gets a plan of its own, because every load of this kind is different."
     },
     {
       "ikona": "naczepa",
-      "tytul": "Our own trailers",
-      "opis": "We have been investing in our own fleet for years, from curtainsiders to tiefbett trailers."
+      "tytul": "A fleet we own",
+      "opis": "For years we have invested in the trailers your load will travel on: from curtainsiders to tiefbett trailers."
     },
     {
       "ikona": "kierownica",
-      "tytul": "Oversize drivers",
-      "opis": "They specialise in loads that go beyond the standard limits."
+      "tytul": "Experienced drivers",
+      "opis": "They know abnormal loads because they drive them every day."
     },
     {
       "ikona": "rozmowa",
-      "tytul": "Always in touch",
-      "opis": "You know what is happening at every stage, from loading to unloading."
+      "tytul": "You always know how it is going",
+      "opis": "From loading right through to unloading we tell you what is happening with your load."
     }
   ],
   "liczby": {
-    "tytul": "The company in numbers",
+    "tytul": "What we can do, in numbers",
     "lista": [
       {
         "liczba": "300 t",
-        "opis": "carried by our largest set"
+        "opis": "is how much your load may weigh"
       },
       {
         "liczba": "6.5 m",
-        "opis": "is how wide a load can be"
+        "opis": "is how wide it may be"
       },
       {
         "liczba": "16",
-        "opis": "types of sets to choose from"
+        "opis": "types of sets we choose from"
       },
       {
         "liczba": "2007",
-        "opis": "is the year we hit the road"
+        "opis": "the year we began carrying oversize loads"
       }
     ],
-    "kierunkiTytul": "Where we drive",
+    "kierunkiTytul": "Where we will take your load",
     "kierunki": [
       "Poland",
       "Germany",
@@ -364,18 +364,18 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     ]
   },
   "kontaktStrona": {
-    "tytul": "Let’s talk about your load",
-    "lead": "Call, write or leave your number. The quote is free.",
-    "dane": "The phone is fastest",
+    "tytul": "Tell us about your load",
+    "lead": "Choose what suits you: a call, an e-mail, or your number and a call from us. You do not pay for the quote.",
+    "dane": "Call us, it is the quickest way",
     "telefon": "Phone",
     "mail": "E-mail",
     "adres": "Head office",
     "kierunki": "We drive to",
-    "kierunkiOpis": "Poland, Germany, England, Scandinavia, the East and all of Europe"
+    "kierunkiOpis": "Poland and all of Europe, including Germany, England, Scandinavia and the East"
   },
   "form": {
-    "tytul": "We will call you",
-    "tekst": "Leave your number and we will ask about the rest.",
+    "tytul": "Give us your number, we will call",
+    "tekst": "Just give us your number. We will sort out the rest when we call.",
     "wyslij": "Call me back",
     "zamknij": "Close",
     "telefon": "Phone number",
@@ -418,36 +418,36 @@ export const PRZEJETE_EN: typeof PRZEJETE_PL = {
     "uwagi": "Additional notes",
     "uwagiPodp": "e.g. difficult access, loading hours",
     "wyslij": "Send request",
-    "drobne": "Your phone number is enough. We will settle the details on the call. The quote is free.",
+    "drobne": "Do not know all the details? Enter just your phone number and we will ask about the rest. The quote costs you nothing.",
     "oddzwonimy": "We will call you back on {tel} with the quote.",
     "jeszcze": "Send another request",
-    "dalejTytul": "What happens next?",
+    "dalejTytul": "Three steps to a price",
     "dalej": [
       {
-        "tytul": "We call back",
-        "opis": "We ask about the load and the route."
+        "tytul": "You pick up the phone",
+        "opis": "We ask about your load and where it is going from and to."
       },
       {
-        "tytul": "We choose the set",
-        "opis": "Trailer, permits, escort and route."
+        "tytul": "We plan it for you",
+        "opis": "We arrange the trailer, permits, escorts and route ourselves."
       },
       {
-        "tytul": "We give the price",
-        "opis": "A specific amount. The quote costs nothing."
+        "tytul": "You know the price",
+        "opis": "You get a specific amount, and you do not pay for the quote itself."
       }
     ],
-    "wolisz": "Prefer to talk right away?",
-    "linkWPasie": "Prefer to give dimensions and the route?",
+    "wolisz": "Or would you rather just call?",
+    "linkWPasie": "Want to give the details straight away?",
     "linkWPasieNapis": "Fill in the quote form"
   },
   "usluga": {
-    "skrot": "At a glance",
-    "przewozimy": "What we carry",
-    "kroki": "How we do it",
-    "pamietaj": "Keep in mind",
-    "pytania": "Questions about this transport",
-    "inne": "Other loads",
+    "skrot": "In a nutshell",
+    "przewozimy": "What we can move for you",
+    "kroki": "How we go about it",
+    "pamietaj": "Good to know",
+    "pytania": "You ask, we answer",
+    "inne": "We also carry",
     "zdjecie": "Photo",
-    "pytajTelefon": "Call and ask"
+    "pytajTelefon": "Call us for advice"
   }
 };
