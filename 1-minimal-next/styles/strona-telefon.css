@@ -7,9 +7,11 @@
   .okruch { margin-bottom: 13px; }
   .okruch a { display: inline-flex; align-items: center; min-height: 44px; }
   .karta dl a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -11px; }
-  .wy-kontakt a, .kontakt-dane a { position: relative; }
+  .wy-kontakt a, .kontakt-dane a, a.kontakt-wartosc { position: relative; }
   .wy-kontakt a::after { content: ''; position: absolute; inset: -8px 0; }
   .kontakt-dane a::after { content: ''; position: absolute; inset: -12px 0; }
+  /* strona Kontakt: numer i e-mail stoją w osobnej linii nad opisem, napis ma 23–26 px wysokości */
+  a.kontakt-wartosc::after { content: ''; position: absolute; inset: -10px 0 -11px; }
   /* stopka: linki stoją jeden pod drugim, każdy ma 44 px */
   .stopka-in > * { gap: 0; }
   .stopka-tyt, .stopka p { margin-bottom: 10px; }

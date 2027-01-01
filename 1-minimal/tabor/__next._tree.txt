@@ -1,6 +1,6 @@
-:HL["./_next/static/chunks/3cxktd6pfu_z-.css","style"]
+:HL["./_next/static/chunks/2ulv6--cfweo6.css","style"]
 :HL["../img/57-1448.webp","image",{"imageSrcSet":"../img/57-480.webp 480w, ../img/57-960.webp 960w, ../img/57-1448.webp 1448w","imageSizes":"(max-width: 760px) 60vw, 100vw","fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"tabor","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(pl)","h":48,"c":"$Q2"}]]
-0:{"b":"bRcrGBBugxYG-BS52bXfW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"fHoJQlVrGjN9UACHPhQ7P","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

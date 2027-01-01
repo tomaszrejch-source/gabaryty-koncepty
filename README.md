@@ -202,12 +202,19 @@ Co wyszło i zostało poprawione. Poprawki są w `styles/telefon.css` (strony 31
 
 Po poprawkach wszystkie testy stron 30–34 przeszły ponownie: przegląd każdej podstrony (także wersje w tym repozytorium), przejście z przechwyconą wysyłką formularzy, klikanie, test telefonu (1302 pomiary) i test dotyku (838 sprawdzeń, 44 przechwycone wiadomości). Test szybkości dla telefonu (Lighthouse na lokalnej kopii, sześć podstron stron 32–34) dał 90–97 na 100, dostępność 100. Na prawdziwy serwer nic nie wysłano.
 
+Drugi przegląd celów dotyku (ten sam dzień). Pierwszy test pomijał link, jeśli w tym samym akapicie albo polu stał jakikolwiek dłuższy tekst. Pomijał więc też numer telefonu i e-mail na stronie Kontakt strony nr 30, które stoją w osobnej linii nad opisem i mają 23–26 px wysokości. Ostrzejszy przegląd liczy link jako „w zdaniu” tylko wtedy, gdy w tej samej linii stoi inny tekst (186 podstron × 4 ekrany, potem strona nr 30 na ośmiu ekranach). Numer i e-mail na Kontakcie strony nr 30 mają teraz pole dotyku 44 px; wygląd się nie zmienił. Po tej poprawce strona nr 30 przeszła wszystkie testy jeszcze raz.
+
+Kontrola wersji na serwerze. Pliki na 30–34.frachty.com porównano z przetestowanymi kopiami (skróty wszystkich podstron, skryptów, stylów, czcionek i zdjęć są zgodne), a strony otwarto w emulacji telefonu 375×812 z dotykiem: start, Kontakt i Wycena na każdej, z otwarciem menu. Formularze sprawdzono numerem o pięciu cyfrach przy zablokowanej wysyłce: pokazują błąd i nic nie wysyłają.
+
 Zostawione świadomie:
 
 - Zdjęcie w górze strony jest na telefonie rozciągane z pliku 960 px, więc na gęstym ekranie wygląda miękko. To wybór na rzecz szybkości: większy plik opóźnia pierwszy widok.
 - Telefon poziomo, ekran 256 px: komunikat o za krótkim numerze mieści się na ekranie tylko częściowo.
 - Nr 33, najmniejszy telefon (320×460): na pierwszym ekranie prawa strzałka pokazu zdjęć jest pod pływającą słuchawką, dopóki strona się nie przewinie.
 - Skrypty wymagają Safari 16.4 (iPhone 8 i nowsze po aktualizacji systemu) albo Chrome 94. Na starszych telefonach widać treść, działają linki i numer telefonu, ale nie otworzy się menu i nie wyśle się formularz.
+- Linki w środku zdania („Wypełnij formularz wyceny”, źródło przepisów na stronie zezwoleń, „Zostaw numer” w dopisku na stronie nr 34) mają wysokość linii tekstu, 19–23 px. Na wąskim ekranie spadają czasem do osobnej linii. Zostały jak zwykłe linki w tekście.
+- Nr 33: link „dalej” pod kartą naczepy ma 38 px wysokości.
+- Nr 31: pola z liczbą i suwaki w konfiguratorze mają 34–38 px wysokości; obok są duże przyciski plus i minus.
 
 ## Do sprawdzenia przed wyborem
 
