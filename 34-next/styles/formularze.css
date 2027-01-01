@@ -42,15 +42,21 @@
 /* po wysłaniu znika też nagłówek karty: zostaje samo podziękowanie */
 .numer-karta:has(.dzieki) > :is(h2, h3, p) { display: none; }
 
-/* Wycena transportu: trzy grupy pól w białej karcie, obok ciemny panel „Co dalej?”. Obowiązkowy jest tylko numer. */
-.wycena-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(20px, 3vw, 40px); align-items: start; }
+/* Wycena transportu: trzy kroki w karcie na styku z górą strony, formularz w białej karcie i granatowy pasek z telefonem.
+   Obowiązkowy jest tylko numer. */
+.blok--wycena { padding-top: 0; }
+.wycena-uklad { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2.2vw, 26px); }
 .wycena-karta { padding: clamp(22px, 3.2vw, 44px); box-shadow: var(--cien); }
 .wycena-karta > .tytul { margin-bottom: clamp(20px, 2.6vw, 30px); }
 .wycena-karta:has(.dzieki) > :is(.nadtytul, .tytul) { display: none; }
-.wycena { display: grid; gap: clamp(22px, 2.8vw, 32px); }
+.wycena { display: grid; gap: clamp(20px, 2.6vw, 30px); }
+/* z lewej ładunek i trasa, z prawej kontakt na jasnoniebieskim polu */
+.wycena-lewa, .wycena-prawa { display: grid; align-content: start; gap: clamp(22px, 2.8vw, 30px); min-width: 0; }
+.wycena-prawa { padding: clamp(18px, 2.2vw, 26px); border-radius: var(--r); background: var(--mgla-2); }
+@media (min-width: 1000px) { .wycena { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(26px, 3vw, 44px); align-items: start; } }
 .wycena fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-.wycena legend { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 14px; padding: 0; color: var(--granat); font-weight: 700; font-size: 13px; line-height: 1.4; letter-spacing: 0.16em; text-transform: uppercase; }
-.wycena legend::after { content: ''; flex: 1; height: 1px; background: var(--linia); }
+.wycena legend { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 14px; padding: 0; color: var(--tekst); font-weight: 700; font-size: 20px; line-height: 1.3; letter-spacing: -0.015em; }
+.wycena legend::before { content: ''; width: 6px; height: 22px; flex: none; border-radius: 3px; background: var(--niebieski); }
 .pola { display: grid; gap: 14px 16px; }
 .pola--dwie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pola--trzy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -75,30 +81,38 @@
 .wycena .pole > :is(input, textarea):focus { outline: 0; border-color: var(--niebieski); box-shadow: 0 0 0 4px rgba(31, 73, 216, 0.25); }
 /* „wymagany” przy numerze telefonu */
 .pole label i { display: inline-block; margin-left: 4px; padding: 2px 9px; border-radius: 999px; background: var(--mgla-2); color: var(--niebieski-2); font-style: normal; font-weight: 700; font-size: 11.5px; line-height: 1.5; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 1px; }
-.wycena-koniec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 22px; align-items: center; }
-.wycena-koniec .p { min-height: 58px; padding-inline: 34px; }
+.wycena-koniec { display: grid; gap: 12px; }
+.wycena-koniec .p { width: 100%; min-height: 58px; padding-inline: 34px; }
 .drobne { color: var(--szary); font-size: 15px; line-height: 1.5; }
 
-.wycena-bok { position: sticky; top: calc(var(--naglowek) + var(--gora) + 20px); padding: clamp(24px, 2.6vw, 34px); border-radius: var(--r-duzy); background: var(--granat); color: var(--biel); }
-.wycena-bok .nadtytul { color: var(--blekit); }
-.wycena-bok h2 { margin-top: 12px; font-size: clamp(26px, 2.6vw, 32px); }
-.wycena-bok ol { display: grid; gap: 18px; margin-top: 24px; }
-.wycena-bok li { display: flex; align-items: flex-start; gap: 14px; }
-.wycena-bok .numer { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: rgba(109, 139, 255, 0.16); color: var(--blekit); font-weight: 700; font-size: 17px; }
-.wycena-bok h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; }
-.wycena-bok li p { margin-top: 3px; color: var(--szary-noc); font-size: 15.5px; line-height: 1.5; }
-.wycena-wolisz { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); color: var(--szary-noc); }
-.wycena-bok .cta-tel { margin-top: 6px; font-size: clamp(25px, 2.4vw, 30px); }
+/* trzy kroki po wysłaniu: biała karta, która zachodzi na dół góry strony */
+.wycena-kroki { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 18px clamp(24px, 4vw, 56px); align-items: center; margin-top: clamp(-60px, -4.4vw, -36px); padding: clamp(20px, 2.6vw, 30px) clamp(20px, 3vw, 40px); border: 1px solid var(--linia); border-radius: var(--r-duzy); background: var(--biel); box-shadow: var(--cien); }
+.wycena-kroki h2 { margin-top: 8px; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.15; letter-spacing: -0.025em; }
+.wycena-kroki ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px clamp(18px, 2.4vw, 32px); }
+.wycena-kroki li { display: flex; align-items: flex-start; gap: 14px; }
+.wycena-kroki .numer { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--niebieski); color: var(--biel); font-weight: 700; font-size: 18px; line-height: 1; }
+.wycena-kroki h3 { font-size: 17.5px; line-height: 1.3; letter-spacing: -0.01em; }
+.wycena-kroki li p { margin-top: 2px; color: var(--szary); font-size: 15px; line-height: 1.45; }
+/* granatowy pasek z numerem telefonu pod formularzem */
+.wycena-telefon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: clamp(18px, 2.4vw, 26px) clamp(20px, 3vw, 40px); border-radius: var(--r-duzy); background: var(--granat); color: var(--biel); }
+.wycena-telefon p { font-weight: 600; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35; letter-spacing: -0.01em; }
+.wycena-telefon .cta-tel { margin-top: 0; font-size: clamp(26px, 2.8vw, 34px); }
 @media (max-width: 999px) {
-  .wycena-uklad { grid-template-columns: minmax(0, 1fr); }
-  .wycena-bok { position: static; }
+  .wycena-kroki { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 759px) {
+  /* na telefonie najpierw formularz, potem kroki */
+  .wycena-kroki { order: 2; margin-top: 0; box-shadow: none; }
+  .wycena-kroki ol { grid-template-columns: minmax(0, 1fr); }
+  .wycena-karta { position: relative; z-index: 1; margin-top: -30px; }
+  .wycena-telefon { order: 3; }
 }
 @media (max-width: 760px) {
   .pola--trzy, .pola--cztery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pola--trzy .pole:last-child { grid-column: 1 / -1; }
-  .wycena-koniec { grid-template-columns: minmax(0, 1fr); }
-  .wycena-koniec .p { width: 100%; }
 }
+/* w wąskiej prawej kolumnie pola kontaktu stoją jedno pod drugim */
+@media (min-width: 1000px) and (max-width: 1199px) { .wycena-prawa .pola--dwie { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 460px) {
   .pola--dwie, .pola--trzy { grid-template-columns: minmax(0, 1fr); }
   .wycena .pole > :is(input, textarea) { padding-inline: 14px; }

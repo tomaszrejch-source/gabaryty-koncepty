@@ -1,4 +1,5 @@
 // Zezwolenia i pilotaż: co załatwiamy, pięć kategorii zezwoleń i progi, od których jedzie pilot.
+// Pasek działów pod rzędem usług prowadzi do kotwic: zasady, kategorie, pilot.
 import type { Tresc } from '../../lib/tresc.ts';
 import { Blok, Dane, Lista, Tytul } from '../Czesci';
 import { Obraz } from '../Obraz';
@@ -14,7 +15,7 @@ export function Zezwolenia({ t }: { t: Tresc }) {
     <>
       <Tytul t={t} klucz="zezwolenia" tytul={s.tytul} lead={s.lead} />
 
-      <section className="blok">
+      <section className="blok" id="zasady">
         <div className="w dwie">
           <div className="proza">
             {s.akapity.map((p) => (
@@ -32,7 +33,7 @@ export function Zezwolenia({ t }: { t: Tresc }) {
         <Obraz plik={s.foto} alt={s.fotoAlt} sizes="(max-width: 1240px) 100vw, 1200px" className="foto foto--szerokie" />
       </div>
 
-      <Blok id="h-kategorie" tytul={k.tytul} wstep={k.sub}>
+      <Blok id="h-kategorie" kotwica="kategorie" tytul={k.tytul} wstep={k.sub}>
         <ol className="kategorie">
           {k.lista.map((x) => (
             <li key={x.nr}>
@@ -58,7 +59,7 @@ export function Zezwolenia({ t }: { t: Tresc }) {
         </p>
       </Blok>
 
-      <Blok id="h-piloci" tytul={s.pilociTytul} wstep={s.pilociUwaga} klasa="blok--jasny">
+      <Blok id="h-piloci" kotwica="pilot" tytul={s.pilociTytul} wstep={s.pilociUwaga} klasa="blok--jasny">
         <div className="piloci">
           {(['jeden', 'dwa'] as const).map((ile) => (
             <div key={ile}>

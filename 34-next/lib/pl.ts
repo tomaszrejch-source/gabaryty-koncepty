@@ -23,7 +23,7 @@ export const PL = {
   nazwa: 'Transport Gabarytowy',
   meta: {
     tytul: 'Transport Gabarytowy: przewozy ponadnormatywne w Polsce i w Europie',
-    opis: 'Od 2007 roku wozimy maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. Zestawy do 300 t, zezwolenia i piloci po naszej stronie. Wycena jest bezpłatna.',
+    opis: 'Wozimy maszyny, zbiorniki, jachty, domy modułowe i części wiatraków od 2007 roku. Masz do dyspozycji zestawy do 300 t, a zezwolenia i pilotów załatwiamy za Ciebie. Wycena nic nie kosztuje.',
   },
   pomin: 'Przejdź do treści',
   doGory: 'Do góry',
@@ -49,14 +49,14 @@ export const PL = {
   home: {
     nadtytul: 'Transport ponadgabarytowy',
     tytul: ['Przewozimy to, co', 'nie mieści się w normie.'] as Dwie,
-    lead: 'Od 2007 roku wozimy maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. Zestawy do 300 t, zezwolenia i piloci po naszej stronie.',
+    lead: 'Twoją maszynę, zbiornik, jacht, dom modułowy albo część wiatraka przewieziemy zestawem do 300 t. Jeździmy od 2007 roku, a zezwolenia i pilotów bierzemy na siebie.',
     foto: '6',
     fotoAlt: 'Szary zbiornik za biało-granatową ciężarówką na mokrej ulicy',
     drugi: 'Zobacz, co przewozimy',
     uslugi: {
       nadtytul: 'Co przewozimy',
       tytul: ['Osiem rodzajów ładunków,', 'każdy z osobnym planem.'] as Dwie,
-      tekst: 'Do każdego dobieramy naczepę, trasę, zezwolenia i sposób mocowania.',
+      tekst: 'Dla Twojego ładunku wybierzemy naczepę, trasę, zezwolenia i mocowanie.',
       przycisk: 'Wszystkie usługi',
       karuzela: 'Rodzaje ładunków',
       poprzednie: 'Przesuń w lewo',
@@ -93,7 +93,7 @@ export const PL = {
 
   wycenaStrona: {
     nadtytul: 'Wycena transportu',
-    tytul: ['Opisz ładunek,', 'policzymy przewóz za darmo.'] as Dwie,
+    tytul: ['Podaj szczegóły,', 'a cenę poznasz za darmo.'] as Dwie,
     lead: 'Wystarczy numer telefonu. Im więcej podasz, tym szybciej dostaniesz cenę.',
     foto: '92',
     fotoAlt: 'Szara maszyna drogowa na czerwonej naczepie za białą ciężarówką',
@@ -105,7 +105,7 @@ export const PL = {
     nazwa: 'O firmie', // na pasku pod nagłówkiem i w stopce
     nadtytul: 'Kim jesteśmy',
     tytul: ['Od 2007 roku wozimy', 'ładunki ponadnormatywne.'] as Dwie,
-    lead: 'Maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. W Polsce i w całej Europie.',
+    lead: 'Twoje maszyny, zbiorniki, jachty, domy modułowe i części wiatraków dowozimy po Polsce i po całej Europie.',
     foto: '19',
     fotoAlt: 'Łopata uniesiona na specjalnym stelażu obok budynku',
     firma: {
@@ -126,10 +126,10 @@ export const PL = {
       tytul: ['Doświadczenie,', 'własna flota', 'i stały kontakt.'] as Trzy,
       tekst: 'Sześć rzeczy, które są w każdym naszym przewozie.',
       rzedy: [
-        { ikona: 'kalendarz', tytul: 'Doświadczenie', opis: 'Od 2007 roku. Każdy taki przewóz jest inny, dlatego do każdego robimy osobny plan.' },
+        { ikona: 'kalendarz', tytul: 'Doświadczenie', opis: 'Jeździmy od 2007 roku i wiemy, że Twój przewóz będzie inny niż poprzednie. Dlatego dostanie osobny plan.' },
         { ikona: 'naczepa', tytul: 'Własna flota', opis: 'Od lat inwestujemy we własne naczepy, od firanek po tiefbetty i Kesselbrücke.' },
         { ikona: 'kierownica', tytul: 'Kierowcy od gabarytów', opis: 'Znają ładunki ponadnormatywne, bo wożą je na co dzień.' },
-        { ikona: 'dokument', tytul: 'Formalności po naszej stronie', opis: 'Zezwolenia, objazd trasy, eskorta policji i ekspertyzy mostów.' },
+        { ikona: 'dokument', tytul: 'Formalności po naszej stronie', opis: 'Zezwolenia, objazd trasy, eskortę policji i ekspertyzy mostów załatwiamy bez Twojego udziału.' },
         { ikona: 'rozmowa', tytul: 'Stały kontakt', opis: 'Jeden opiekun zlecenia. Wiesz, co się dzieje, od załadunku po rozładunek.' },
         { ikona: 'swiat', tytul: 'Sieć partnerów', opis: 'Dzięki niej jeździmy po całej Europie.' },
       ] as Rzad[],
@@ -137,20 +137,20 @@ export const PL = {
     formalnosci: {
       nadtytul: 'Zezwolenia i piloci',
       tytul: ['Formalności bierzemy', 'na siebie.'] as Dwie,
-      tekst: 'Zezwolenie dobieramy do wymiarów, masy i dróg na trasie. Ty nie chodzisz do żadnego urzędu.',
+      tekst: 'Sami ustalamy, jakie zezwolenie pasuje do Twojego ładunku i trasy. Do urzędów chodzimy my, nie Ty.',
       przycisk: 'Zezwolenia i pilotaż',
       lista: [
         { ikona: 'dokument', tytul: 'Wnioski i zezwolenia', opis: 'Składamy komplet wniosków, także w każdym kraju na trasie.' },
         { ikona: 'trasa', tytul: 'Sprawdzenie i objazd trasy', opis: 'Wiadukty, mosty, ronda, zwężenia i naciski osi.' },
         { ikona: 'pilot', tytul: 'Samochody pilotów', opis: 'Jeden albo dwa, zależnie od wymiarów i masy zestawu.' },
         { ikona: 'tarcza', tytul: 'Eskorta policji', opis: 'Przy największych ładunkach.' },
-        { ikona: 'most', tytul: 'Ekspertyza mostu', opis: 'Gdy zestaw jest za ciężki na zwykły przejazd.' },
+        { ikona: 'most', tytul: 'Ekspertyza mostu', opis: 'Potrzebna, kiedy masa zestawu nie pozwala na zwykły przejazd przez most.' },
       ] as Rzad[],
     },
     kierunki: {
       nadtytul: 'Dokąd jeździmy',
       tytul: ['Polska', 'i cała Europa.'] as Dwie,
-      tekst: 'Regularnie wozimy maszyny z Anglii, Niemiec, Skandynawii i ze Wschodu.',
+      tekst: 'Twoją maszynę przywieziemy też z Anglii, Niemiec, Skandynawii albo ze Wschodu: jeździmy tam regularnie.',
     },
   },
 
@@ -178,7 +178,7 @@ export const PL = {
   uslugiStrona: {
     nadtytul: 'Usługi',
     tytul: ['Do każdego ładunku', 'robimy osobny plan.'] as Dwie,
-    lead: 'Naczepa, trasa, zezwolenia i sposób mocowania. Wybierz rodzaj ładunku.',
+    lead: 'Wybierz rodzaj ładunku i zobacz, jak go przewieziemy.',
     foto: '91',
     fotoAlt: 'Żółte wozidło przegubowe na czerwonej naczepie',
     wszystkie: 'Wszystkie usługi',
@@ -192,9 +192,9 @@ export const PL = {
       tekst: 'Bez względu na to, czy wieziemy koparkę, jacht czy segment wieży.',
       przycisk: 'Zezwolenia i pilotaż',
       lista: [
-        { ikona: 'naczepa', tytul: 'Dobór naczepy', opis: 'Do masy, wymiarów i dojazdu.' },
-        { ikona: 'trasa', tytul: 'Sprawdzenie trasy', opis: 'Wiadukty, mosty, ronda i zwężenia.' },
-        { ikona: 'dokument', tytul: 'Zezwolenia', opis: 'W Polsce i w każdym kraju na trasie.' },
+        { ikona: 'naczepa', tytul: 'Dobór naczepy', opis: 'Dopasowana do masy, wymiarów i dojazdu do Ciebie.' },
+        { ikona: 'trasa', tytul: 'Sprawdzenie trasy', opis: 'Znamy wiadukty, mosty, ronda i zwężenia, zanim ruszymy.' },
+        { ikona: 'dokument', tytul: 'Zezwolenia', opis: 'Polskie i zagraniczne, we wszystkich krajach po drodze.' },
         { ikona: 'pilot', tytul: 'Piloci', opis: 'A przy największych ładunkach eskorta policji.' },
         { ikona: 'lancuch', tytul: 'Mocowanie i załadunek', opis: 'Mocujemy ładunek i pomagamy przy załadunku.' },
         { ikona: 'rozmowa', tytul: 'Jeden opiekun', opis: 'Prowadzi zlecenie od początku do końca.' },
@@ -217,14 +217,14 @@ export const PL = {
   flotaStrona: {
     nadtytul: 'Flota',
     tytul: ['Szesnaście typów zestawów,', 'od firanki po Kesselbrücke.'] as Dwie,
-    lead: 'Naczepę dobieramy do masy, wymiarów i trasy.',
+    lead: 'Ty podajesz masę, wymiary i trasę, a my wybieramy naczepę.',
     foto: '17',
     fotoAlt: 'Ciężka maszyna budowlana na wieloosiowej naczepie za białą ciężarówką',
     sekcjaNadtytul: 'Naczepy',
     sekcjaTytul: ['Pięć grup,', 'jedna dobrana do ładunku.'] as Dwie,
     zakladki: 'Grupy naczep',
     grupy: [
-      { id: 'standardowe', nazwa: 'Naczepy standardowe', opis: 'Trzy naczepy z plandeką i otwarta platforma. Gdy ładunek mieści się w normie albo wystaje tylko trochę.', rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'], zestawy: [] },
+      { id: 'standardowe', nazwa: 'Naczepy standardowe', opis: 'Trzy naczepy pod plandeką i jedna otwarta platforma. Wybieramy je, gdy Twój ładunek jest w normie albo przekracza ją minimalnie.', rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'], zestawy: [] },
       { id: 'niskopodwozia', nazwa: 'Niskopodwozia', opis: 'Niska naczepa z najazdami, na którą maszyna wjeżdża sama.', rodziny: ['niskopodwozie'], zestawy: ['semi-2', 'nisko-3', 'nisko-4', 'semi-4', 'nisko-5', 'nisko-6'] },
       { id: 'vario', nazwa: 'Naczepy Vario', opis: 'Rozsuwany pokład dla ładunków, które są i ciężkie, i szerokie.', rodziny: ['vario'], zestawy: ['vario-5', 'vario-6'] },
       { id: 'tiefbetty', nazwa: 'Tiefbetty', opis: 'Pokład schodzi nisko między osie, więc wysoki ładunek zyskuje cenne centymetry.', rodziny: ['tiefbett'], zestawy: ['tief-4', 'tief-r', 'tief-w'] },
@@ -239,7 +239,7 @@ export const PL = {
     nazwa: 'Zezwolenia i pilotaż', // tytuł strony w wyszukiwarce i temat prośby o telefon
     nadtytul: 'Zezwolenia i pilotaż',
     tytul: ['Wnioski, trasa i piloci', 'są po naszej stronie.'] as Dwie,
-    lead: 'Zezwolenie dobieramy do wymiarów, masy i dróg na trasie.',
+    lead: 'Ty nie składasz żadnych wniosków. Zezwolenie załatwimy pod Twój ładunek i trasę.',
     foto: '20',
     fotoAlt: 'Dwa białe zbiorniki i samochód pilota na poboczu',
     wstepNadtytul: 'Jak to wygląda',
@@ -260,17 +260,17 @@ export const PL = {
     },
     pilociUwaga: 'Liczą się wymiary i masa całego zestawu, razem z naczepą.',
     co: [
-      { ikona: 'dokument', tytul: 'Wnioski i zezwolenia', opis: 'W Polsce i w każdym kraju na trasie.' },
+      { ikona: 'dokument', tytul: 'Wnioski i zezwolenia', opis: 'Polskie i zagraniczne, we wszystkich krajach po drodze.' },
       { ikona: 'trasa', tytul: 'Sprawdzenie i objazd trasy', opis: 'Wiadukty, mosty, ronda, zwężenia i naciski osi.' },
       { ikona: 'pilot', tytul: 'Samochody pilotów', opis: 'Jeden albo dwa, zależnie od wymiarów i masy zestawu.' },
       { ikona: 'tarcza', tytul: 'Eskorta policji', opis: 'Przy największych ładunkach.' },
-      { ikona: 'most', tytul: 'Ekspertyza mostu', opis: 'Gdy zestaw jest za ciężki na zwykły przejazd.' },
+      { ikona: 'most', tytul: 'Ekspertyza mostu', opis: 'Potrzebna, kiedy masa zestawu nie pozwala na zwykły przejazd przez most.' },
     ] as Rzad[],
   },
 
   kontaktNaglowek: {
     nadtytul: 'Kontakt',
-    tytul: ['Porozmawiajmy', 'o Twoim ładunku.'] as Dwie,
+    tytul: ['Opowiedz nam', 'o swoim ładunku.'] as Dwie,
   },
 
   stopka: {

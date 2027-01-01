@@ -30,8 +30,9 @@
 
 /* elementy z własnym tłem albo ramką: bez rozlewania koloru na boki */
 .p, .menu a, .jezyki a, .burger, .szuflada-gora button, .szuflada nav a, .szuflada-dol .rzad, .plywajace a, .do-gory, .okno-zamknij,
-.podzakladki a, .uslugi-pasek a, .tasma-stop, .pokaz-strzalka, .kropki button, .karta-guzik, .belka, .odsylacz, .filtry button, .powiekszenie button { --n-halo: 0px; }
-.okruchy a, .zrodlo a, .blad a, .stopka a, .cta-wycena a, .szybki-wycena a { --n-halo: 4px; }
+.podzakladki a, .uslugi-pasek a, .dzialy li a, .tasma-stop, .pokaz-strzalka, .kropki button, .karta-guzik, .belka, .odsylacz, .filtry button, .powiekszenie button { --n-halo: 0px; }
+.okruchy a, .zrodlo a, .blad a, .stopka a, .cta-wycena a, .szybki-wycena a, .dalej { --n-halo: 4px; }
+.do-wyceny-tel { --n-halo: 0px; }
 
 a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
 :root :is(a, button) { transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, outline-color 0.15s, transform 0.15s, opacity 0.15s, visibility 0.15s; }
@@ -68,7 +69,7 @@ a, button { -webkit-tap-highlight-color: var(--n-dotyk); }
   .kropki button:hover span { background: var(--tekst); border-color: var(--tekst); }
 }
 /* ikony i kropki w podświetlonym albo naciśniętym elemencie biorą kolor napisu */
-:is(.szuflada nav a, .szuflada-dol .rzad, .tasma-stop, .odsylacz, .cta-tel, .szybki-tel a, .p):is(:hover, :active) .ikona { color: inherit; }
+:is(.szuflada nav a, .szuflada-dol .rzad, .tasma-stop, .odsylacz, .cta-tel, .szybki-tel a, .p, .dalej, .do-wyceny-tel):is(:hover, :active) .ikona { color: inherit; }
 .uslugi-pasek a:active b { color: inherit; }
 
 /* logo, karty ładunków i zdjęcia w galerii podświetlają się ramką, a plakietka kolorem */

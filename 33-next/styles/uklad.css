@@ -114,28 +114,54 @@ html:has(.szuflada[open]) { overflow: hidden; }
   .tasma-tor ul { padding-right: 34px; }
 }
 
-/* rząd rysunków usług: na każdej stronie pod paskiem, prowadzi do ośmiu ładunków i zezwoleń */
-.uslugi-pasek { border-bottom: 1px solid var(--linia); background: linear-gradient(var(--biel) 30%, var(--jasny)); }
-.uslugi-pasek ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
-.uslugi-pasek a { position: relative; display: grid; grid-template-rows: 52px auto; justify-items: center; align-items: end; gap: 10px; height: 100%; padding: 18px 4px 16px; font-family: var(--nag); font-size: 15px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; text-decoration: none; color: var(--szary); }
-.uslugi-pasek .rysunek { width: auto; max-width: min(100%, 96px); max-height: 52px; }
+/* rząd zakładek z rysunkami usług: na każdej stronie pod paskiem, prowadzi do ośmiu ładunków i zezwoleń.
+   Otwarta zakładka jest biała, ma czerwoną belkę u góry i łączy się z paskiem działów pod spodem. */
+.uslugi-pasek { border-bottom: 1px solid var(--linia); background: var(--jasny); }
+.uslugi-pasek ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); padding-top: 12px; }
+.uslugi-pasek li { display: flex; }
+.uslugi-pasek a { position: relative; display: grid; grid-template-rows: 64px auto; justify-items: center; align-items: end; gap: 12px; width: 100%; padding: 20px 6px 18px; border: 1px solid transparent; border-bottom: 0; font-family: var(--nag); font-size: 16.5px; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; text-decoration: none; color: var(--szary); }
+.uslugi-pasek .rysunek { width: auto; max-width: min(100%, 112px); max-height: 64px; }
 .uslugi-pasek span { align-self: start; }
 .uslugi-pasek b { display: block; color: var(--tekst); font-weight: 500; }
-.uslugi-pasek a[aria-current]::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: 0; height: 4px; background: var(--czerwien); }
-.uslugi-pasek a[aria-current] b { color: var(--czerwien-2); }
-.uslugi-pasek--duzy a { grid-template-rows: 78px auto; gap: 16px; padding: 38px 4px 34px; font-size: 17px; }
-.uslugi-pasek--duzy .rysunek { max-width: min(100%, 124px); max-height: 78px; }
+.uslugi-pasek a[aria-current] { margin-bottom: -1px; border-color: var(--linia); background: var(--biel); }
+.uslugi-pasek a[aria-current]::before { content: ''; position: absolute; top: -1px; right: -1px; left: -1px; height: 5px; background: var(--czerwien); }
+.uslugi-pasek a[aria-current] b { color: var(--czerwien-2); font-weight: 600; }
+.uslugi-pasek--duzy ul { padding-top: 0; }
+.uslugi-pasek--duzy a { grid-template-rows: 84px auto; gap: 16px; padding: 38px 4px 34px; font-size: 17.5px; }
+.uslugi-pasek--duzy .rysunek { max-width: min(100%, 132px); max-height: 84px; }
 @media (max-width: 1099px) {
   /* na telefonie i tablecie rząd przesuwa się palcem; na stronie startowej robi się z niego siatka po trzy */
-  .uslugi-pasek ul { display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: calc(var(--brzeg) - 8px); }
+  .uslugi-pasek ul { display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 8px calc(var(--brzeg) - 8px) 0; }
   .uslugi-pasek ul::-webkit-scrollbar { display: none; }
-  .uslugi-pasek li { flex: 0 0 104px; }
-  .uslugi-pasek a { grid-template-rows: 40px auto; gap: 8px; padding: 12px 2px 12px; font-size: 13.5px; }
-  .uslugi-pasek .rysunek { max-width: 76px; max-height: 40px; }
-  .uslugi-pasek--duzy ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-inline: 0; width: min(100% - 2 * var(--brzeg), 1200px); }
+  .uslugi-pasek li { flex: 0 0 116px; }
+  .uslugi-pasek a { grid-template-rows: 46px auto; gap: 8px; padding: 14px 2px 13px; font-size: 14.5px; }
+  .uslugi-pasek .rysunek { max-width: 86px; max-height: 46px; }
+  .uslugi-pasek--duzy ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding: 0; width: min(100% - 2 * var(--brzeg), 1200px); }
   .uslugi-pasek--duzy li { flex: none; }
   .uslugi-pasek--duzy a { grid-template-rows: 56px auto; gap: 10px; padding: 22px 2px 18px; font-size: 14.5px; }
   .uslugi-pasek--duzy .rysunek { max-width: min(100%, 96px); max-height: 56px; }
+}
+
+/* pasek działów strony ładunku: rozwinięcie otwartej zakładki. Przykleja się pod nagłówkiem. */
+.dzialy { position: sticky; top: var(--naglowek); z-index: 40; border-bottom: 1px solid var(--linia); background: var(--biel); box-shadow: 0 8px 18px rgba(27, 30, 35, 0.07); }
+.dzialy-in { display: flex; align-items: center; gap: 18px; min-height: 58px; }
+.dzialy-nazwa { flex: none; padding-right: 18px; border-right: 1px solid var(--linia); font-family: var(--nag); font-weight: 500; font-size: 19px; line-height: 58px; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.dzialy ul { display: flex; flex: 1; gap: 2px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.dzialy ul::-webkit-scrollbar { display: none; }
+.dzialy li a { position: relative; display: flex; align-items: center; height: 58px; padding: 0 13px; font-family: var(--nag); font-size: 16.5px; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--szary); }
+.dzialy li a[aria-current] { color: var(--grafit); font-weight: 500; }
+.dzialy li a[aria-current]::after { content: ''; position: absolute; right: 13px; bottom: -1px; left: 13px; height: 4px; background: var(--czerwien); }
+.dzialy .p { flex: none; min-height: 42px; padding: 6px 18px; font-size: 16px; white-space: nowrap; }
+/* kotwice działów nie mogą schować się pod nagłówkiem i paskiem */
+html:has(.dzialy) { scroll-padding-top: calc(var(--naglowek) + 58px + 14px); }
+@media (max-width: 1199px) { .dzialy-nazwa { display: none; } }
+@media (max-width: 1099px) {
+  .dzialy .p { display: none; }
+  .dzialy-in { width: 100%; min-height: 50px; }
+  .dzialy ul { padding-inline: calc(var(--brzeg) - 10px); }
+  .dzialy li a { height: 50px; padding: 0 10px; font-size: 15.5px; }
+  .dzialy li a[aria-current]::after { right: 10px; left: 10px; }
+  html:has(.dzialy) { scroll-padding-top: calc(var(--naglowek) + 50px + 12px); }
 }
 
 /* podzakładki zakładki Firma */

@@ -180,7 +180,7 @@ export const PRZEJETE_PL = {
       "Wycena za darmo",
       "Twój jeden opiekun",
       "Zezwolenia masz z głowy",
-      "W Polsce i w całej Europie"
+      "Po Polsce i po Europie"
     ],
     "kroki": [
       {
@@ -222,7 +222,7 @@ export const PRZEJETE_PL = {
     }
   },
   "pytaniaStrona": {
-    "tytul": "Masz pytanie? Sprawdź tutaj",
+    "tytul": "Najczęstsze pytania",
     "lead": "Odpowiadamy wprost. Nie ma tu Twojego pytania? Zadzwoń do nas.",
     "grupy": [
       {

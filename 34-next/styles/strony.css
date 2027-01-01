@@ -49,10 +49,9 @@
 .dwie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .dwie--stos { align-items: start; }
 .dwie--stos .naglowek-sekcji { margin-bottom: 26px; }
-.dwie--kontakt { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; }
 .dwie--bez-foto { grid-template-columns: minmax(0, 780px); }
 .dwie .naglowek-sekcji:has(+ .lista) { margin-bottom: 22px; }
-@media (max-width: 899px) { .dwie, .dwie--kontakt { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { .dwie { grid-template-columns: minmax(0, 1fr); } }
 .foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-duzy); box-shadow: var(--cien); }
 .proza h3, .proza h2 { margin-top: 12px; }
 .proza h3 { font-size: clamp(24px, 2.6vw, 32px); }
@@ -233,14 +232,28 @@
   .zdjecia img, .zdjecia--1 img, .zdjecia--3 li:first-child img { aspect-ratio: 3 / 2; }
 }
 
-/* kontakt: rzędy z ikoną */
-.kontakt-rzedy { display: grid; gap: 12px; margin-top: 26px; }
-.kontakt-rzedy > div { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 16px 20px; border: 1px solid var(--linia); border-radius: var(--r); background: var(--biel); }
-.kontakt-rzedy .znak { grid-row: span 2; width: 48px; height: 48px; }
-.kontakt-rzedy dt { color: var(--szary); font-weight: 700; font-size: 12.5px; line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; }
-.kontakt-rzedy dd { font-weight: 600; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
-.kontakt-rzedy .tekstowy { display: inline-block; padding: 4px 0; text-decoration: none; }
-.kontakt-rzedy .duzy { font-weight: 700; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; letter-spacing: -0.02em; }
+/* kontakt: granatowy panel z dużym numerem, obok pole na numer; pod spodem trzy kafle i pasek do wyceny */
+.kontakt-uklad { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(16px, 2.2vw, 26px); align-items: stretch; }
+.kontakt-telefon { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: clamp(28px, 4.2vw, 56px); border-radius: var(--r-duzy); background: radial-gradient(120% 150% at 100% 0%, #16276a 0%, var(--granat) 48%, var(--noc) 100%); color: var(--biel); }
+.kontakt-telefon::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(135deg, rgba(109, 139, 255, 0.1) 0 26px, rgba(109, 139, 255, 0) 26px 52px); -webkit-mask-image: radial-gradient(80% 100% at 100% 0%, #000 0%, transparent 74%); mask-image: radial-gradient(80% 100% at 100% 0%, #000 0%, transparent 74%); }
+.kontakt-telefon .nadtytul { color: var(--blekit); }
+.kontakt-telefon h2 { max-width: 16ch; margin-top: 12px; font-size: clamp(25px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -0.025em; }
+.kontakt-numer { display: inline-flex; align-items: center; align-self: flex-start; gap: clamp(12px, 1.4vw, 18px); margin-top: clamp(20px, 2.6vw, 32px); padding: 6px 16px 6px 6px; border-radius: 20px; color: var(--biel); font-weight: 700; font-size: clamp(34px, 5.1vw, 62px); line-height: 1.1; letter-spacing: -0.035em; text-decoration: none; white-space: nowrap; }
+.kontakt-numer .znak { width: clamp(48px, 5vw, 64px); height: clamp(48px, 5vw, 64px); border-radius: 16px; background: rgba(109, 139, 255, 0.18); color: var(--blekit); }
+.kontakt-numer .ikona { width: 46%; height: 46%; }
+.kontakt-kafle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); margin-top: clamp(16px, 2.2vw, 26px); }
+.kontakt-kafle > div { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 18px 20px; border: 1px solid var(--linia); border-radius: var(--r); background: var(--mgla); }
+.kontakt-kafle .znak { grid-row: span 2; width: 48px; height: 48px; }
+.kontakt-kafle dt { color: var(--szary); font-weight: 700; font-size: 12.5px; line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; }
+.kontakt-kafle dd { font-weight: 600; font-size: 17.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.kontakt-kafle .tekstowy { display: inline-block; padding: 4px 0; text-decoration: none; }
+.kontakt-wycena { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: clamp(12px, 1.6vw, 18px); padding: 18px 22px; border: 1px solid var(--linia); border-radius: var(--r); background: var(--biel); font-size: 17.5px; line-height: 1.45; text-decoration: none; }
+.kontakt-wycena b { font-weight: 700; }
+.kontakt-wycena span { color: var(--niebieski-2); font-weight: 600; }
+.kontakt-wycena b { color: var(--tekst); }
+.kontakt-wycena .ikona { width: 24px; height: 24px; color: var(--niebieski); }
+@media (max-width: 999px) { .kontakt-kafle { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { .kontakt-uklad { grid-template-columns: minmax(0, 1fr); } }
 
 .dopisek { margin-top: 26px; color: var(--szary); }
 .dopisek b { color: var(--tekst); }

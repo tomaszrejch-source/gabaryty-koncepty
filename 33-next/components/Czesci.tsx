@@ -58,9 +58,9 @@ export function KartaLadunku({ t, u, naglowek: H = 'h3', sizes = '(max-width: 60
 }
 
 // Blok treści z nagłówkiem.
-export function Blok({ id, tytul, wstep, klasa, children }: { id: string; tytul: string; wstep?: string; klasa?: string; children: ReactNode }) {
+export function Blok({ id, tytul, wstep, klasa, kotwica, children }: { id: string; tytul: string; wstep?: string; klasa?: string; kotwica?: string; children: ReactNode }) {
   return (
-    <section className={klasa ? `blok ${klasa}` : 'blok'} aria-labelledby={id}>
+    <section id={kotwica} className={klasa ? `blok ${klasa}` : 'blok'} aria-labelledby={id}>
       <div className="w">
         <h2 id={id}>{tytul}</h2>
         {wstep && <p className="blok-wstep">{wstep}</p>}

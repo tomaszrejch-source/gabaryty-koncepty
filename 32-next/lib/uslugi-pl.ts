@@ -271,7 +271,7 @@ export const USLUGI_PL: Usluga[] = [
     pamietaj: 'Potrzebna jest masa z głowicą i osprzętem. Sama maszyna waży mniej, co zmienia dobór naczepy.',
     pytania: [
       { p: 'Czy odbiór prosto z lasu jest możliwy?', o: 'Tak, pod warunkiem że zestaw tam wjedzie. Weryfikujemy to przed przyjęciem zlecenia.' },
-      { p: 'Czy przywozicie maszyny leśne z zagranicy?', o: 'Tak. Najczęściej ze Szwecji, Finlandii, Norwegii i Niemiec.' },
+      { p: 'Czy przywozicie maszyny leśne z zagranicy?', o: 'Tak. Główne kierunki to Szwecja, Finlandia, Norwegia i Niemcy.' },
     ],
   },
 ];

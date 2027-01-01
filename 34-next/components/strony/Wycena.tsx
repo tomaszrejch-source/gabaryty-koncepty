@@ -1,4 +1,5 @@
-// Wycena transportu: formularz w białej karcie, obok ciemny panel „Co dalej?” z numerem telefonu.
+// Wycena transportu: trzy kroki w białej karcie na styku z górą strony, pod nimi formularz (ładunek i trasa z lewej,
+// kontakt z prawej), a na końcu granatowy pasek z numerem telefonu.
 import type { Tresc } from '../../lib/tresc.ts';
 import { TEL, TEL_NAPIS } from '../../lib/kontakt.ts';
 import { Hero } from '../Czesci';
@@ -12,20 +13,14 @@ export function Wycena({ t }: { t: Tresc }) {
     <>
       <Hero nadtytul={s.nadtytul} tytul={s.tytul} lead={s.lead} foto={s.foto} fotoAlt={s.fotoAlt} />
 
-      <section className="blok blok--jasny" aria-labelledby="h-wycena">
+      <section className="blok blok--jasny blok--wycena" aria-labelledby="h-wycena">
         <div className="w wycena-uklad">
-          <div className="karta-formularza wycena-karta" id="numer">
-            <p className="nadtytul">{s.formNadtytul}</p>
-            <h2 id="h-wycena" className="tytul tytul--maly">
-              {w.formTytul}
-            </h2>
-            <FormularzWyceny t={t} />
-          </div>
-
-          <aside className="wycena-bok" aria-labelledby="h-dalej">
-            <p className="nadtytul">{s.dalejNadtytul}</p>
-            <h2 id="h-dalej">{w.dalejTytul}</h2>
-            <ol>
+          <div className="wycena-kroki">
+            <div>
+              <p className="nadtytul">{s.dalejNadtytul}</p>
+              <h2 id="h-dalej">{w.dalejTytul}</h2>
+            </div>
+            <ol aria-labelledby="h-dalej">
               {w.dalej.map((k, i) => (
                 <li key={k.tytul}>
                   <span className="numer" aria-hidden="true">
@@ -38,7 +33,18 @@ export function Wycena({ t }: { t: Tresc }) {
                 </li>
               ))}
             </ol>
-            <p className="wycena-wolisz">{w.wolisz}</p>
+          </div>
+
+          <div className="karta-formularza wycena-karta" id="numer">
+            <p className="nadtytul">{s.formNadtytul}</p>
+            <h2 id="h-wycena" className="tytul tytul--maly">
+              {w.formTytul}
+            </h2>
+            <FormularzWyceny t={t} />
+          </div>
+
+          <aside className="wycena-telefon" aria-label={w.wolisz}>
+            <p>{w.wolisz}</p>
             <a className="cta-tel" href={`tel:${TEL}`}>
               <Ikona nazwa="telefon" />
               {TEL_NAPIS}

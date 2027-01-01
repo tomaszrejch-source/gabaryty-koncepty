@@ -7,7 +7,7 @@ export const EN: Tresc = {
   nazwa: 'Transport Gabarytowy',
   meta: {
     tytul: 'Transport Gabarytowy: abnormal load transport since 2007',
-    opis: 'We move machinery, tanks, yachts, modular homes and wind turbine parts. Sets for up to 300 t, permits and escorts on us. Leave your number and we will call back.',
+    opis: 'A transport company for abnormal loads: machinery, tanks, yachts, modular homes and wind turbine parts. We take up to 300 t and 6.5 m of width. Leave your number and we call back.',
   },
   pomin: 'Skip to content',
   doGory: 'Back to top',
@@ -62,7 +62,7 @@ export const EN: Tresc = {
 
   home: {
     h1: 'Abnormal load transport',
-    lead: 'In Poland and all over Europe, since 2007.',
+    lead: 'We drive across Poland and all of Europe. Since 2007.',
     pokaz: 'Photo',
     poprzednie: 'Previous photo',
     nastepne: 'Next photo',
@@ -81,7 +81,7 @@ export const EN: Tresc = {
       pytania: 'FAQ',
     },
     numerTytul: 'We will call you',
-    numerTekst: 'Leave your number. We will call back, ask about the size, the weight and the route, and price the transport for free.',
+    numerTekst: 'Give us your phone number. We will call back, establish the size, weight and route, and then quote the transport free of charge.',
     numerTelefon: 'Prefer to call right away?',
     wszystkiePytania: 'All questions',
     calyOpis: 'See all the steps',
@@ -95,7 +95,7 @@ export const EN: Tresc = {
 
   wycenaStrona: {
     tytul: 'Transport quote',
-    lead: 'Describe the load and the route and we will price the transport for free. A phone number is enough.',
+    lead: 'Tell us what needs moving and where to, and we will prepare a free quote. If you prefer, leave just a phone number.',
   },
 
   firmaStrona: {
@@ -114,7 +114,7 @@ export const EN: Tresc = {
       { ikona: 'kalendarz', tytul: 'Experience', opis: 'On the road since 2007. No two oversize loads are alike, so we plan every job from scratch.' },
       { ikona: 'naczepa', tytul: 'Our own fleet', opis: 'We have been buying our own trailers for years: curtainsiders, tiefbett trailers and the Kesselbrücke.' },
       { ikona: 'kierownica', tytul: 'Oversize drivers', opis: 'Loads beyond the standard limits are their daily work.' },
-      { ikona: 'dokument', tytul: 'We take care of the paperwork', opis: 'Permits, a route survey, a police escort and bridge assessments. You do not visit a single office.' },
+      { ikona: 'dokument', tytul: 'We take care of the paperwork', opis: 'We arrange the permits, the route survey, the police escort and the bridge assessments. The customer does not have to visit any office.' },
       { ikona: 'rozmowa', tytul: 'Constant contact', opis: 'One person runs your job. From loading to unloading they keep you up to date.' },
       { ikona: 'swiat', tytul: 'Partner network', opis: 'It is what lets us operate all over Europe.' },
     ],
@@ -124,7 +124,7 @@ export const EN: Tresc = {
 
   flotaStrona: {
     tytul: 'Fleet',
-    lead: 'Sixteen types of sets. We match the trailer to the weight, the size and the route.',
+    lead: 'We have sixteen types of sets. Which one goes is decided by the weight, the size and the route.',
     skoki: 'Trailer groups',
     grupy: [
       { id: 'standardowe', nazwa: 'Standard trailers', opis: 'Three kinds of curtain trailer and an open flatbed. For loads within the limits and those that exceed them only slightly.', rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'], zestawy: [] },
@@ -140,23 +140,23 @@ export const EN: Tresc = {
 
   uslugiStrona: {
     tytul: 'Services',
-    lead: 'Every load gets its own plan: the trailer, the route, the permits and the way we secure it.',
+    lead: 'Every load gets a plan of its own, in which we settle the trailer, the route, the permits and the way of securing it.',
     ladunkiTytul: 'What we move',
     wKazdymTytul: 'Part of every job',
     wKazdym: [
       'A trailer chosen for the weight, the size and the access to the site',
       'A route checked for bridges, roundabouts and narrow sections',
-      'Permits in Poland and in every country along the route',
+      'Polish and foreign permits, for every country on the route',
       'Escort vehicles and, for the largest loads, a police escort as well',
       'Securing the load and help with loading',
       'One contact person',
     ],
-    zezwolenia: { tytul: 'Permits and escort', tekst: 'Applications, route, escorts and police escort. See how it works.' },
+    zezwolenia: { tytul: 'Permits and escort', tekst: 'Who files the applications, who checks the route and when an escort comes along. See how it works.' },
   },
 
   zezwoleniaStrona: {
     tytul: 'Permits and escort',
-    lead: 'Applications, the route, escorts and a police escort are on us.',
+    lead: 'We file the applications ourselves, check the route ourselves, and book escorts and the police when they are needed.',
     akapity: [
       'The kind of permit follows from the size, the weight and the roads the set will use. We file every application ourselves, including in the countries along the route.',
       'A simpler trip can usually be arranged in a few days. The largest loads take longer, so it is best to contact us in advance.',
@@ -167,15 +167,31 @@ export const EN: Tresc = {
       'Route checked and surveyed',
       'Escort vehicles',
       'A police escort for the largest loads',
-      'A bridge assessment when the set is too heavy for an ordinary crossing',
+      'A bridge assessment, if the set is too heavy to cross without one',
     ],
     pilociTytul: 'When an escort drives with us',
+    skokKategorie: 'Permit categories',
     pilociUwaga: 'What is taken into account is the size and weight of the whole set: tractor, trailer and load.',
     foto: '44',
     fotoAlt: 'Escort van following a set with a tank on a bend in the road',
   },
 
-  ladunekStrona: { foto: 'Photos', naczepa: 'Trailer', inne: 'Other loads' },
+  ladunekStrona: {
+    foto: 'Photos',
+    naczepa: 'Trailer',
+    inne: 'Other loads',
+    sekcje: 'On this page',
+    skoki: { co: 'Loads', jak: 'Process', naczepy: 'Trailers', zezwolenia: 'Permit', wycena: 'For a quote', zdjecia: 'Photos', pytania: 'Questions' },
+    naczepyTytul: 'What it travels on',
+    naczepyOsobno: 'For this load we choose the trailer separately each time. All our sets are described on the fleet page.',
+    flota: 'See the whole fleet',
+    wFlocie: 'Sets and payloads',
+    zezwolenieTytul: 'Permit and escort',
+    zezwolenieWiecej: 'Permit categories and escorting',
+    wycenaTytul: 'What to give us for a quote',
+    wycenaTekst: 'The more we know, the sooner we can name a price. If there is something you do not know, a phone number alone is enough.',
+    wycenaPrzycisk: 'Get a quote for this transport',
+  },
 
   galeriaStrona: {
     tytul: 'Gallery',

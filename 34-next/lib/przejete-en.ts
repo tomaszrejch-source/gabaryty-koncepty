@@ -180,7 +180,7 @@ export const PRZEJETE_EN = {
       "A free quote",
       "Your single contact",
       "Permits off your plate",
-      "In Poland and across Europe"
+      "Around Poland and Europe"
     ],
     "kroki": [
       {
@@ -222,7 +222,7 @@ export const PRZEJETE_EN = {
     }
   },
   "pytaniaStrona": {
-    "tytul": "Got a question? Check here",
+    "tytul": "Most common questions",
     "lead": "Straight answers. Your question is not here? Give us a call.",
     "grupy": [
       {

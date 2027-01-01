@@ -102,7 +102,7 @@ export const EN: Tresc = {
             'Vario: 60–80 t',
             'Tiefbett trailers: 48–75 t',
             'Kesselbrücke: up to 100 t',
-            'Heavier loads, up to 300 t, are priced individually',
+            'Heavier loads, up to 300 t: quoted individually',
           ],
         },
         {

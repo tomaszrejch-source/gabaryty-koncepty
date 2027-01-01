@@ -1,5 +1,7 @@
 // Treść strony nr 32 po polsku. Fakty pochodzą z transportgabarytowy.pl (te same co na stronach nr 30 i 31).
 // Układ zakładek i tematy przeglądów są wzorowane na baumann-move.com, teksty są napisane od nowa.
+// Wygląd od 1.01.2027: jasna strona z zielonymi tablicami (własny projekt, zamiast czarnego ze zdjęciami na cały ekran).
+// Zdania tej strony są osobne: nie powtarzają się na stronach 31, 33 i 34.
 // Typ Tresc powstaje z tego pliku, więc wersja angielska musi mieć dokładnie te same pola.
 import type { KluczNaczep, KluczSerwisu, KluczUslugi, Sekcja } from './strony.ts';
 import type { IdZestawu, Rodzina } from './zestawy.ts';
@@ -137,7 +139,7 @@ export const PL = {
             'Vario: 60–80 t',
             'Tiefbetty: 48–75 t',
             'Kesselbrücke: do 100 t',
-            'Cięższe ładunki, do 300 t, liczymy osobno',
+            'Ładunki cięższe, do 300 t: wycena indywidualna',
           ],
         },
         {

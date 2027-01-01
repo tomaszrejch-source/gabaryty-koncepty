@@ -18,7 +18,7 @@ export const PL = {
   nazwa: 'Transport Gabarytowy',
   meta: {
     tytul: 'Transport Gabarytowy: przewozy ponadnormatywne od 2007 roku',
-    opis: 'Przewozimy maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. Zestawy do 300 t, zezwolenia i piloci po naszej stronie. Zostaw numer, oddzwonimy.',
+    opis: 'Firma transportowa od ładunków ponadnormatywnych: maszyny, zbiorniki, jachty, domy modułowe i części wiatraków. Zabieramy do 300 t i 6,5 m szerokości. Zostaw numer, oddzwonimy.',
   },
   pomin: 'Przejdź do treści',
   doGory: 'Do góry',
@@ -75,7 +75,7 @@ export const PL = {
 
   home: {
     h1: 'Przewozy ponadnormatywne',
-    lead: 'W Polsce i w całej Europie, od 2007 roku.',
+    lead: 'Jeździmy po Polsce i po całej Europie. Od 2007 roku.',
     pokaz: 'Zdjęcie',
     poprzednie: 'Poprzednie zdjęcie',
     nastepne: 'Następne zdjęcie',
@@ -95,7 +95,7 @@ export const PL = {
       pytania: 'Pytania',
     },
     numerTytul: 'Zadzwonimy do Ciebie',
-    numerTekst: 'Zostaw numer. Oddzwonimy, zapytamy o wymiary, masę i trasę i policzymy przewóz za darmo.',
+    numerTekst: 'Podaj numer telefonu. Oddzwonimy, ustalimy wymiary, masę i trasę, a potem bezpłatnie wycenimy przewóz.',
     numerTelefon: 'Wolisz zadzwonić od razu?',
     wszystkiePytania: 'Wszystkie pytania',
     calyOpis: 'Zobacz wszystkie kroki',
@@ -109,7 +109,7 @@ export const PL = {
 
   wycenaStrona: {
     tytul: 'Wycena transportu',
-    lead: 'Opisz ładunek i trasę, a policzymy przewóz za darmo. Wystarczy sam numer telefonu.',
+    lead: 'Napisz, co i dokąd trzeba przewieźć, a przygotujemy bezpłatną wycenę. Jeśli wolisz, zostaw tylko numer telefonu.',
   },
 
   firmaStrona: {
@@ -128,7 +128,7 @@ export const PL = {
       { ikona: 'kalendarz', tytul: 'Doświadczenie', opis: 'Jeździmy od 2007 roku. Nie ma dwóch takich samych gabarytów, więc każdy przewóz planujemy od zera.' },
       { ikona: 'naczepa', tytul: 'Własna flota', opis: 'Własne naczepy kupujemy od lat: mamy firanki, tiefbetty i Kesselbrücke.' },
       { ikona: 'kierownica', tytul: 'Kierowcy od gabarytów', opis: 'Ładunki wychodzące poza normę to ich codzienna praca.' },
-      { ikona: 'dokument', tytul: 'Papiery bierzemy na siebie', opis: 'Zezwolenia, objazd trasy, eskorta policji i ekspertyzy mostów. Ty nie chodzisz do żadnego urzędu.' },
+      { ikona: 'dokument', tytul: 'Papiery bierzemy na siebie', opis: 'Załatwiamy zezwolenia, objazd trasy, eskortę policji i ekspertyzy mostów. Klient nie musi odwiedzać żadnego urzędu.' },
       { ikona: 'rozmowa', tytul: 'Stały kontakt', opis: 'Zlecenie prowadzi jedna osoba. Od załadunku do rozładunku masz od niej bieżące informacje.' },
       { ikona: 'swiat', tytul: 'Sieć partnerów', opis: 'To ona pozwala nam jeździć po całej Europie.' },
     ],
@@ -138,7 +138,7 @@ export const PL = {
 
   flotaStrona: {
     tytul: 'Flota',
-    lead: 'Szesnaście typów zestawów. Naczepę dobieramy do masy, wymiarów i trasy.',
+    lead: 'Mamy szesnaście typów zestawów. O tym, który pojedzie, decydują masa, wymiary i trasa.',
     skoki: 'Grupy naczep',
     grupy: [
       { id: 'standardowe', nazwa: 'Naczepy standardowe', opis: 'Trzy rodzaje naczep z plandeką oraz otwarta platforma. Na ładunki w normie i takie, które przekraczają ją nieznacznie.', rodziny: ['firanka', 'mega', 'firanka-poszerzana', 'platforma'], zestawy: [] },
@@ -154,23 +154,23 @@ export const PL = {
 
   uslugiStrona: {
     tytul: 'Usługi',
-    lead: 'Do każdego ładunku robimy osobny plan: naczepa, trasa, zezwolenia i sposób mocowania.',
+    lead: 'Każdy ładunek dostaje własny plan, w którym ustalamy naczepę, trasę, zezwolenia i sposób mocowania.',
     ladunkiTytul: 'Co przewozimy',
     wKazdymTytul: 'W każdym przewozie',
     wKazdym: [
       'Naczepa dobrana do masy, wymiarów i dojazdu na miejsce',
       'Trasa sprawdzona pod kątem wiaduktów, mostów, rond i zwężeń',
-      'Zezwolenia w Polsce i w każdym kraju na trasie',
+      'Zezwolenia polskie i zagraniczne, dla każdego kraju na trasie',
       'Samochody pilotujące, a dla największych ładunków także eskorta policji',
       'Mocowanie ładunku i pomoc przy załadunku',
       'Jeden opiekun zlecenia',
     ],
-    zezwolenia: { tytul: 'Zezwolenia i pilotaż', tekst: 'Wnioski, trasa, piloci i eskorta. Zobacz, jak to wygląda.' },
+    zezwolenia: { tytul: 'Zezwolenia i pilotaż', tekst: 'Kto składa wnioski, kto sprawdza trasę i kiedy jedzie pilot. Zobacz, jak to wygląda.' },
   },
 
   zezwoleniaStrona: {
     tytul: 'Zezwolenia i pilotaż',
-    lead: 'Wnioski, trasa, piloci i eskorta policji są po naszej stronie.',
+    lead: 'Wnioski składamy sami, trasę sprawdzamy sami, a pilotów i eskortę policji zamawiamy wtedy, gdy są potrzebni.',
     akapity: [
       'Rodzaj zezwolenia wynika z wymiarów, masy i dróg, którymi pojedzie zestaw. Wszystkie wnioski składamy sami, również w krajach leżących na trasie.',
       'Prostszy przejazd udaje się zwykle załatwić w kilka dni. Przy największych gabarytach trwa to dłużej, więc dobrze jest zgłosić się z wyprzedzeniem.',
@@ -181,15 +181,32 @@ export const PL = {
       'Trasa sprawdzona i objechana',
       'Samochody pilotów',
       'Eskortę policji przy największych ładunkach',
-      'Ekspertyzę mostu, gdy zestaw jest za ciężki na zwykły przejazd',
+      'Ekspertyzę mostu, jeśli zestaw jest zbyt ciężki, by przejechać bez niej',
     ],
     pilociTytul: 'Kiedy jedzie pilot',
+    skokKategorie: 'Kategorie zezwoleń',
     pilociUwaga: 'Pod uwagę bierze się wymiary i masę całego zestawu: ciągnika, naczepy i ładunku.',
     foto: '44',
     fotoAlt: 'Samochód pilota jedzie za zestawem ze zbiornikiem na łuku drogi',
   },
 
-  ladunekStrona: { foto: 'Zdjęcia', naczepa: 'Naczepa', inne: 'Pozostałe ładunki' },
+  // Strona ładunku w wersji rozwiniętej: pod rzędem usług jest pasek z działami strony.
+  ladunekStrona: {
+    foto: 'Zdjęcia',
+    naczepa: 'Naczepa',
+    inne: 'Pozostałe ładunki',
+    sekcje: 'Na tej stronie',
+    skoki: { co: 'Ładunki', jak: 'Przebieg', naczepy: 'Naczepy', zezwolenia: 'Zezwolenie', wycena: 'Do wyceny', zdjecia: 'Zdjęcia', pytania: 'Pytania' },
+    naczepyTytul: 'Na czym to jedzie',
+    naczepyOsobno: 'Do tego ładunku naczepę dobieramy za każdym razem osobno. Wszystkie nasze zestawy są opisane na stronie floty.',
+    flota: 'Zobacz całą flotę',
+    wFlocie: 'Zestawy i ładowności',
+    zezwolenieTytul: 'Zezwolenie i pilot',
+    zezwolenieWiecej: 'Kategorie zezwoleń i pilotaż',
+    wycenaTytul: 'Co podać do wyceny',
+    wycenaTekst: 'Im więcej wiemy, tym szybciej podamy cenę. Jeśli czegoś nie znasz, wystarczy sam numer telefonu.',
+    wycenaPrzycisk: 'Wyceń ten przewóz',
+  },
 
   galeriaStrona: {
     tytul: 'Galeria',

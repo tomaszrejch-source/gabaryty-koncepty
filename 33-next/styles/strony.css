@@ -102,6 +102,44 @@
 .skrot-uwaga b { display: block; color: var(--tekst); }
 .skrot .p { width: 100%; }
 
+/* strona ładunku, działy dodane w wersji rozwiniętej */
+/* naczepy do tego ładunku: rysunek, nazwa, zdanie, liczby i link do floty */
+.naczepy-ladunku { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.naczepy-ladunku > li { display: grid; align-content: start; gap: 16px; padding: 24px clamp(18px, 2.4vw, 28px) 26px; border: 1px solid var(--linia); border-top: 6px solid var(--grafit); background: var(--biel); }
+.naczepy-ladunku .rysunek { max-width: 420px; }
+.naczepy-ladunku h3 { font-size: 23px; }
+.naczepy-ladunku p { margin-top: 6px; color: var(--szary); }
+.plakietki-danych { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.plakietki-danych li { padding: 4px 11px; background: var(--popiel); font-weight: 600; font-size: 15.5px; line-height: 1.4; }
+.dalej { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 5px 0; color: var(--czerwien-2); font-family: var(--nag); font-weight: 500; font-size: 17.5px; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; }
+.dalej .ikona { width: 19px; height: 19px; }
+.naczepy-osobno { max-width: 760px; padding: 22px 26px; border: 1px solid var(--linia); border-left: 6px solid var(--grafit); background: var(--biel); font-size: 18px; }
+@media (max-width: 760px) { .naczepy-ladunku { grid-template-columns: 1fr; } }
+
+/* zezwolenie i pilot przy tym ładunku: zdanie wyjaśnienia i dwa progi */
+.dwie--zezwolenie { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.duzy-akapit { max-width: 52ch; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; }
+.dwie--zezwolenie .p { margin-top: 24px; }
+.progi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.progi > div { padding: 20px 22px 10px; border: 1px solid var(--linia); border-top: 6px solid var(--czerwien); background: var(--biel); }
+.progi h3 { font-size: 21px; }
+.progi p { margin: 6px 0 10px; color: var(--szary); font-size: 16px; line-height: 1.45; }
+.progi .dane > div:last-child { border-bottom: 0; }
+@media (max-width: 899px) { .dwie--zezwolenie { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .progi { grid-template-columns: 1fr; } }
+
+/* co podać do wyceny: lista po lewej, przyciski po prawej */
+.do-wyceny { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 28px clamp(28px, 5vw, 64px); align-items: center; padding: clamp(24px, 3.4vw, 40px); border: 1px solid var(--linia); border-top: 6px solid var(--czerwien); background: var(--biel); }
+.do-wyceny h2 { margin-bottom: 10px; }
+.do-wyceny p { max-width: 56ch; margin-bottom: 20px; color: var(--szary); }
+.do-wyceny .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-weight: 500; }
+.do-wyceny-bok { display: grid; gap: 10px; }
+.do-wyceny-bok .p { width: 100%; }
+.do-wyceny-tel { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; margin-top: 4px; font-family: var(--nag); font-weight: 500; font-size: 26px; letter-spacing: 0.02em; text-decoration: none; }
+.do-wyceny-tel .ikona { width: 22px; height: 22px; color: var(--czerwien); }
+@media (max-width: 899px) { .do-wyceny { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .do-wyceny .lista { grid-template-columns: 1fr; } }
+
 /* kroki po kolei */
 .kroki { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
 .kroki i { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; background: var(--czerwien); color: var(--biel); font-family: var(--nag); font-style: normal; font-weight: 500; font-size: 23px; }
@@ -116,6 +154,8 @@
 .pytania > div { padding: 20px 0 22px; border-top: 1px solid var(--linia); }
 .pytania :is(h2, h3) { font-size: 20px; line-height: 1.3; text-transform: none; letter-spacing: 0; }
 .pytania p { margin-top: 8px; color: var(--szary); }
+.blok--jasny .pytania { gap: 14px; }
+.blok--jasny .pytania > div { padding: 20px 24px 22px; border: 1px solid var(--linia); background: var(--biel); }
 .karty-pole .pytania > div { border-color: rgba(255, 255, 255, 0.2); }
 .karty-pole .pytania p { color: var(--szary-noc); }
 @media (max-width: 760px) { .pytania { grid-template-columns: 1fr; } }
@@ -206,7 +246,7 @@ h2.belka { margin-bottom: 22px; }
 .zdjecia { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .zdjecia li { grid-column: span 2; aspect-ratio: 3 / 2; overflow: hidden; background: var(--popiel); }
 .zdjecia img { width: 100%; height: 100%; object-fit: cover; }
-.zdjecia--5 li:nth-child(n + 4) { grid-column: span 3; aspect-ratio: 16 / 9; }
+.zdjecia--5 li:nth-child(n + 4), .zdjecia--2 li { grid-column: span 3; aspect-ratio: 16 / 9; }
 .zdjecia--1 li { grid-column: span 4; aspect-ratio: 16 / 9; }
 @media (max-width: 760px) {
   .zdjecia { gap: 8px; }

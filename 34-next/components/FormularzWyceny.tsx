@@ -68,47 +68,52 @@ export function FormularzWyceny({ t }: { t: Tresc }) {
     <form className="wycena" onSubmit={wyslijFormularz} noValidate aria-label={w.formTytul}>
       <Pulapka f={f} />
 
-      <fieldset>
-        <legend>{w.ladunekTytul}</legend>
-        <div className="pola pola--cztery">
-          {pole('opis', w.opis, w.opisPodp, { cale: true })}
-          {pole('waga', w.waga, w.wagaPodp, { liczba: true })}
-          {pole('dlugosc', w.dlugosc, w.dlugoscPodp, { liczba: true })}
-          {pole('szerokosc', w.szerokosc, w.szerokoscPodp, { liczba: true })}
-          {pole('wysokosc', w.wysokosc, w.wysokoscPodp, { liczba: true })}
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>{w.trasaTytul}</legend>
-        <div className="pola pola--trzy">
-          {pole('zaladunek', w.zaladunek, w.miejscePodp)}
-          {pole('rozladunek', w.rozladunek, w.miejscePodp)}
-          {pole('termin', w.termin, w.terminPodp)}
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>{w.kontaktTytul}</legend>
-        <div className="pola pola--dwie">
-          <PoleTelefonu tel={tel} etykieta={f.telefon} dopisek={w.wymagany} podp={f.telefonPodp} />
-          {pole('imie', w.imie, undefined, { auto: 'name' })}
-          {pole('firma', w.firma, undefined, { auto: 'organization' })}
-          {pole('email', w.email, undefined, { auto: 'email', typ: 'email' })}
-          <div className="pole pole--cale">
-            <label htmlFor={`${id}-uwagi`}>{w.uwagi}</label>
-            <textarea id={`${id}-uwagi`} name="uwagi" rows={3} placeholder={w.uwagiPodp} />
+      {/* z lewej ładunek i trasa, z prawej kontakt i przycisk; na telefonie jedno pod drugim */}
+      <div className="wycena-lewa">
+        <fieldset>
+          <legend>{w.ladunekTytul}</legend>
+          <div className="pola pola--cztery">
+            {pole('opis', w.opis, w.opisPodp, { cale: true })}
+            {pole('waga', w.waga, w.wagaPodp, { liczba: true })}
+            {pole('dlugosc', w.dlugosc, w.dlugoscPodp, { liczba: true })}
+            {pole('szerokosc', w.szerokosc, w.szerokoscPodp, { liczba: true })}
+            {pole('wysokosc', w.wysokosc, w.wysokoscPodp, { liczba: true })}
           </div>
-        </div>
-      </fieldset>
+        </fieldset>
 
-      <div className="wycena-koniec">
-        <button className="p p--pelny" type="submit" disabled={wysylanie}>
-          {wysylanie ? f.wysylam : w.wyslij}
-        </button>
-        <p className="drobne">{w.drobne}</p>
+        <fieldset>
+          <legend>{w.trasaTytul}</legend>
+          <div className="pola pola--trzy">
+            {pole('zaladunek', w.zaladunek, w.miejscePodp)}
+            {pole('rozladunek', w.rozladunek, w.miejscePodp)}
+            {pole('termin', w.termin, w.terminPodp)}
+          </div>
+        </fieldset>
       </div>
-      {blad && <BladWysylki f={f} dane={blad} en={en} />}
+
+      <div className="wycena-prawa">
+        <fieldset>
+          <legend>{w.kontaktTytul}</legend>
+          <div className="pola pola--dwie">
+            <PoleTelefonu tel={tel} etykieta={f.telefon} dopisek={w.wymagany} podp={f.telefonPodp} />
+            {pole('imie', w.imie, undefined, { auto: 'name' })}
+            {pole('firma', w.firma, undefined, { auto: 'organization' })}
+            {pole('email', w.email, undefined, { auto: 'email', typ: 'email' })}
+            <div className="pole pole--cale">
+              <label htmlFor={`${id}-uwagi`}>{w.uwagi}</label>
+              <textarea id={`${id}-uwagi`} name="uwagi" rows={3} placeholder={w.uwagiPodp} />
+            </div>
+          </div>
+        </fieldset>
+
+        <div className="wycena-koniec">
+          <button className="p p--pelny" type="submit" disabled={wysylanie}>
+            {wysylanie ? f.wysylam : w.wyslij}
+          </button>
+          <p className="drobne">{w.drobne}</p>
+        </div>
+        {blad && <BladWysylki f={f} dane={blad} en={en} />}
+      </div>
     </form>
   );
 }

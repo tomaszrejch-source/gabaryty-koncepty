@@ -60,6 +60,26 @@ test('każdy ładunek ma stronę i te same zdjęcia w obu językach', () => {
   USLUGI_PL.forEach((u, i) => assert.deepEqual(USLUGI_EN[i].zdjecia.map((z) => z.plik), u.zdjecia.map((z) => z.plik)));
 });
 
+test('rozwinięta strona ładunku: naczepy z floty, lista do wyceny i cztery pytania, tak samo w obu językach', () => {
+  const grupy = PL.flotaStrona.grupy;
+  USLUGI_PL.forEach((u, i) => {
+    const e = USLUGI_EN[i];
+    assert.deepEqual(e.naczepy, u.naczepy, `${u.klucz}: te same naczepy w obu językach`);
+    for (const r of u.naczepy) {
+      assert.ok(r in PL.rodziny, `${u.klucz}: rodzina naczep ${r} istnieje`);
+      assert.ok(grupy.some((g) => (g.rodziny as string[]).includes(r)), `${u.klucz}: naczepa ${r} jest w jednej z grup floty`);
+    }
+    // wiersz „Naczepa” w karcie z danymi mówi o tych samych naczepach co dział „Na czym to jedzie”
+    for (const r of u.naczepy) assert.ok(u.dane[0][1].toLowerCase().includes(PL.rodziny[r].nazwa.toLowerCase().slice(0, 7)), `${u.klucz}: ${u.dane[0][1]} a ${r}`);
+    assert.equal(u.doWyceny.length, 5, `${u.klucz}: pięć pozycji do wyceny`);
+    assert.equal(e.doWyceny.length, 5);
+    assert.equal(u.pytania.length, 4, `${u.klucz}: cztery pytania`);
+    assert.equal(e.pytania.length, 4);
+    assert.ok(u.zezwolenie.length > 60 && e.zezwolenie.length > 60, `${u.klucz}: zdanie o zezwoleniu`);
+    assert.equal(new Set(u.pytania.map((x) => x.p)).size, 4, `${u.klucz}: pytania się nie powtarzają`);
+  });
+});
+
 test('flota: każda rodzina naczep i każdy zestaw jest w dokładnie jednej grupie', () => {
   for (const t of [PL, EN]) {
     const g = t.flotaStrona.grupy;

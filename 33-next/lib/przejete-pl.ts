@@ -222,7 +222,7 @@ export const PRZEJETE_PL = {
     }
   },
   "pytaniaStrona": {
-    "tytul": "Pytania klientów i nasze odpowiedzi",
+    "tytul": "Pytania klientów",
     "lead": "Zebraliśmy pytania, które słyszymy najczęściej. Jeśli Twojego tu nie ma, po prostu zadzwoń.",
     "grupy": [
       {

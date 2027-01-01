@@ -222,7 +222,7 @@ export const PRZEJETE_EN = {
     }
   },
   "pytaniaStrona": {
-    "tytul": "Customers’ questions, our answers",
+    "tytul": "Customers’ questions",
     "lead": "We have collected the questions we hear most often. If yours is not here, simply call.",
     "grupy": [
       {

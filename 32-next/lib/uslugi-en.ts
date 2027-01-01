@@ -250,7 +250,7 @@ export const USLUGI_EN: Usluga[] = [
     pamietaj: 'The weight with the head and attachments is needed. The bare machine weighs less, which changes the choice of trailer.',
     pytania: [
       { p: 'Is collection straight from the forest possible?', o: 'Yes, provided the set can get in. We verify that before accepting the job.' },
-      { p: 'Do you bring forestry machines from abroad?', o: 'Yes. Most often from Sweden, Finland, Norway and Germany.' },
+      { p: 'Do you bring forestry machines from abroad?', o: 'Yes. The main directions are Sweden, Finland, Norway and Germany.' },
     ],
   },
 ];

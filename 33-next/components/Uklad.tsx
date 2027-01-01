@@ -14,6 +14,7 @@ import { Cta } from './Cta';
 import { FormularzTelefonu } from './FormularzTelefonu';
 import { OknoNumeru } from './OknoNumeru';
 import { Przewijany } from './Przewijany';
+import { SekcjeLadunku, type Dzial } from './SekcjeLadunku';
 import { Tasma } from './Tasma';
 import { IkonaUslugi } from './rysunki/Ladunki';
 
@@ -24,6 +25,26 @@ export function Uklad({ t, klucz, start, children }: { t: Tresc; klucz: Klucz; s
   const logo = <Logo href={PLIKI.home[j]} dokad={t.start} />;
   // Czego dotyczy prośba o telefon. Dla biura, zawsze po polsku i ze zwykłymi spacjami.
   const temat = klucz === 'home' || klucz === 'kontakt' ? undefined : nazwaStrony(TRESC.pl, USLUGI.pl, klucz).replace(/\u00a0/g, ' ');
+  // Strona ładunku i strona zezwoleń mają pod rzędem usług pasek z działami. Dział ze zdjęciami jest tylko wtedy, gdy zdjęć jest więcej niż jedno.
+  const ladunek = USLUGI[j].find((u) => u.klucz === klucz);
+  const s = t.ladunekStrona.skoki;
+  const dzialy: Dzial[] = ladunek
+    ? [
+        { id: 'co', nazwa: s.co },
+        { id: 'jak', nazwa: s.jak },
+        { id: 'naczepy', nazwa: s.naczepy },
+        { id: 'zezwolenie', nazwa: s.zezwolenia },
+        ...(ladunek.zdjecia.length > 1 ? [{ id: 'zdjecia', nazwa: s.zdjecia }] : []),
+        { id: 'do-wyceny', nazwa: s.wycena },
+        { id: 'pytania', nazwa: s.pytania },
+      ]
+    : klucz === 'zezwolenia'
+      ? [
+          { id: 'zasady', nazwa: t.zezwoleniaStrona.coTytul },
+          { id: 'kategorie', nazwa: t.zezwoleniaStrona.skokKategorie },
+          { id: 'pilot', nazwa: t.zezwoleniaStrona.pilociTytul },
+        ]
+      : [];
 
   return (
     <>
@@ -127,6 +148,14 @@ export function Uklad({ t, klucz, start, children }: { t: Tresc; klucz: Klucz; s
             })}
           </Przewijany>
         </nav>
+        {dzialy.length > 0 && (
+          <SekcjeLadunku
+            etykieta={t.ladunekStrona.sekcje}
+            nazwa={ladunek ? ladunek.nazwa : t.zezwoleniaStrona.tytul}
+            dzialy={dzialy}
+            wycena={{ adres: PLIKI.wycena[j], napis: ladunek ? t.ladunekStrona.wycenaPrzycisk : t.wycena.przycisk }}
+          />
+        )}
         {aktywna === 'firma' && (
           <nav className="podzakladki" aria-label={t.zakladki.firma}>
             <Przewijany className="w">
